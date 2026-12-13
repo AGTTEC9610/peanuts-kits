@@ -71,3 +71,7 @@ python scripts/validate_kits.py
 python -m unittest discover -s tests -v
 python scripts/build_feed.py --out dist/feed.v1.json
 ```
+
+## License
+
+Copyright (C) 2026 davdxpx. Licensed under `GPL-3.0-only` (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
