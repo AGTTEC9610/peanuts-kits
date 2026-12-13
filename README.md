@@ -16,7 +16,7 @@ peanuts-kits/
 │       ├── compat.toml          # Device compatibility & thermal/power/RAM telemetry (pnk-compat/1)
 │       ├── README.md            # Human-readable notes & tested hardware summary
 │       ├── profile/
-│       │   ├── runtime.toml     # Core v2 typed runtime policies (pnk-runtime/1)
+│       │   ├── runtime.toml     # Typed runtime policies (pnk-runtime/1)
 │       │   └── patches.toml     # Typed expect-verified patch operations (patch-ops/1)
 │       ├── display/
 │       │   └── screen.toml      # Native screen-fill rules (pnk-display/1)
@@ -74,4 +74,4 @@ python scripts/build_feed.py --out dist/feed.v1.json
 
 ## License
 
-Copyright (C) 2026 davdxpx. Licensed under `GPL-3.0-only` (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
+Copyright (C) 2026 davdxpx igawa6. Licensed under `GPL-3.0-only` (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).

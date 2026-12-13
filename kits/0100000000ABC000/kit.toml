@@ -5,9 +5,9 @@ name = "Example Quest"
 version = "1.0.2"
 released = "2026-12-13"
 authors = ["davdxpx"]
-license = "MIT"
+license = "GPL-3.0-only"
 source = "https://github.com/peanuts-native/peanuts-kits"
-summary = "Synthetic example kit (zero game data) matching pnk/1 and Core v2 schemas."
+summary = "Synthetic example kit (zero game data) matching pnk/1 and pnk-runtime/1 schemas."
 
 [abi]
 core_api = 2
