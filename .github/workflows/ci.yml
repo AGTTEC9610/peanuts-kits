@@ -1,0 +1,41 @@
+name: peanuts-kits CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-build-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate kits and trust metadata
+        env:
+          PYTHONUTF8: "1"
+        run: python scripts/validate_kits.py
+
+      - name: Run unit tests
+        env:
+          PYTHONUTF8: "1"
+        run: python -m unittest discover -s tests -v
+
+      - name: Build release feed
+        env:
+          PYTHONUTF8: "1"
+        run: python scripts/build_feed.py --out dist/feed.v1.json
+
+      - name: Upload generated feed artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: peanuts-kits-feed
+          path: dist/
+          if-no-files-found: error

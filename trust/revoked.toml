@@ -1,0 +1,13 @@
+# Revoked public Ed25519 keys for peanuts-kits.
+# Clients reject kits signed by any key ID or public key listed here.
+
+format = "pnk-revoked/1"
+
+# Example entry format:
+# [[revoked]]
+# id = "retired-key-id"
+# public_key_hex = "0000000000000000000000000000000000000000000000000000000000000000"
+# revoked_on = "2026-12-13"
+# reason = "Rotated via carry-chain handover."
+
+revoked = []

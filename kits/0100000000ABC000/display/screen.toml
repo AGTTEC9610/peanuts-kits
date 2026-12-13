@@ -1,0 +1,8 @@
+format = "pnk-display/1"
+
+[support]
+min_aspect = 1.0
+max_aspect = 2.4
+modes = ["native_fill", "16:9", "4:3"]
+grade = "full"
+respect_safe_insets = true

@@ -1,0 +1,28 @@
+# Public Ed25519 trust registry for peanuts-kits (placeholder / example format only).
+# Never commit private keys to this repository.
+
+format = "pnk-trust/1"
+
+[[keys]]
+id = "peanuts-official-placeholder-2026"
+role = "official"
+tier = "official"
+owner = "peanuts-kits-maintainers"
+algorithm = "ed25519"
+# Synthetic 32-byte placeholder public key (all-zero pattern + tag; not a real signing key).
+public_key_hex = "0000000000000000000000000000000000000000000000000000000000000001"
+status = "placeholder"
+added_on = "2026-12-13"
+notes = "Example Tier-1 official release key entry; replace with maintainer offline public key at release."
+
+[[keys]]
+id = "example-creator-placeholder-2026"
+role = "creator"
+tier = "trusted_creator"
+owner = "example-creator"
+algorithm = "ed25519"
+public_key_hex = "0000000000000000000000000000000000000000000000000000000000000002"
+status = "placeholder"
+added_on = "2026-12-13"
+carry_chain = []
+notes = "Example Tier-2 Mistel creator public key structure."
