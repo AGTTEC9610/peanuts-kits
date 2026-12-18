@@ -1,3 +1,13 @@
-# Every change is reviewed by a maintainer: davdxpx, then igawa6. A kit's own authors (kit.toml authors) are asked too, by the Kit lane
-# workflow, since GitHub takes only accounts with write access here.
-* @davdxpx @igawa6
+# Only these need a maintainer's review (davdxpx, then igawa6): what decides how kits are checked, signed and released.
+# Everything else, every kit above all, needs the checks only; the Kit lane workflow asks a kit's own authors (kit.toml authors).
+/.github/ @davdxpx @igawa6
+/tools/ @davdxpx @igawa6
+/scripts/ @davdxpx @igawa6
+/trust/ @davdxpx @igawa6
+/core.lock @davdxpx @igawa6
+/catalog/ @davdxpx @igawa6
+/LICENSE @davdxpx @igawa6
+/NOTICE @davdxpx @igawa6
+/SECURITY.md @davdxpx @igawa6
+# A kit's code (extra/*.py runs in the app's packer)
+/kits/*/extra/ @davdxpx @igawa6

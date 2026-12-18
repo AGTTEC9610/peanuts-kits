@@ -1,7 +1,8 @@
 # Maintaining peanuts-kits
 
-A few people keep this repository: the maintainers (CODEOWNERS: davdxpx, igawa6) review and merge, and each kit's own authors review the
-changes of their kit. Scripts and workflows do everything that can be checked, so a review is about what cannot: does the kit make the game
+A few people keep this repository: the maintainers (davdxpx, igawa6) merge, and each kit's own authors review the changes of their kit.
+A maintainer's review is required only where `.github/CODEOWNERS` names one: workflows, kitctl and scripts, `trust/`, `core.lock`,
+`catalog/`, the licence files and a kit's code (`extra/`). A kit's data needs green checks and a maintainer to merge it. Scripts and workflows do everything that can be checked, so a review is about what cannot: does the kit make the game
 better, and was it played.
 
 ## Every day
@@ -30,8 +31,8 @@ better, and was it played.
 settings, `-DryRun` says what it would do. What it sets:
 
 - **Rulesets** (`.github/rulesets/`, also importable under Settings › Rules › Rulesets): main only through pull requests, the checks
-  *Kit rules*, *Policy* and *Docs and scripts* required, a review by a code owner required (admins may merge a pull request without it),
-  linear history, no force push; release tags never moved or deleted.
+  *Kit rules*, *Policy* and *Docs and scripts* required, a code owner's review only for the paths CODEOWNERS names (admins may merge a
+  pull request without it), linear history, no force push; release tags never moved or deleted.
 - **Environment `kits-release`**: required reviewers (the maintainers), only the `main` branch, secrets `KITS_CI_KEY` and
   `KITS_CI_PASSPHRASE` ([keys](keys.md)).
 - **Discussions** stay off: questions, ideas and device reports go to the Peanuts Native Discord.
