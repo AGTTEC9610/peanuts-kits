@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100e8b028b54000"
+title_id = "0100E8B028B54000"
+name = "Trails in the Sky 2nd Chapter (Asia)"
+version = "1.0.0"
+released = "2026-12-18"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E8B028B54000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 1
+
+[game]
+program_id = "0100E8B028B54000"
+engine = "custom"
+romfs_marker = "multilang_resource_list.json"
+
+[builds."1.0.3a"]
+main = "7e1de35bfa52f4a89320ed2eb9c09948"
+sdk = "148394139d9d26ca8afd5c9ba5d30601"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

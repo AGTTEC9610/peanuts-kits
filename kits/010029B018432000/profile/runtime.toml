@@ -1,0 +1,97 @@
+format = "pnk-runtime/1"
+driver_rules = []
+options = []
+
+[engine]
+family = "custom"
+preset = "custom_v1"
+
+[memory]
+mem_reserve = 4294967296
+mem_alias = 268435456
+sys_resource = 0
+app_pool = 3444572160
+mem_stack = 268435456
+mem_used = 142327808
+address_space_bits = 36
+stdalloc_cap = 0
+mem_map_limit = true
+
+[pacing]
+fps_limit = 0
+fps_limit_max = 0
+fps_limit_min = 0
+fps_target = 0
+fps_modes = []
+present_interval = "game"
+fps_limit_present = false
+fps_hold = true
+fps_owned_default = false
+fps_step_elapsed = false
+
+[display_defaults]
+op_mode = "auto"
+perf_mode = "follow"
+screen_mode = "default"
+screen_mode_free = false
+needs_firmware_fonts = false
+movie_nv12_colorspace = 0
+avc_low_latency = true
+
+[policies.gpu]
+tex_residency = "standard"
+tex_upload_track = "follow"
+tex_linger = "off"
+tex_soft_mips = 0
+render_pass = "dynamic"
+barrier_mode = "coalesced"
+pso_prep = "seeded_and_learned"
+pso_async = "async_skip_warm"
+sparse_textures = "auto"
+render_cond = true
+gpu_timestamps = "segment"
+image_raw32 = false
+tbuf_copy = true
+mem_fileback = true
+pool_giveback = "sync"
+push_desc_qcom_old = true
+sb_gw = false
+fg_grid = false
+fg_compositor_rotate = false
+
+[policies.nvn]
+replay_threading = "worker"
+dirty_block_kb = 64
+vconv_range = true
+
+[policies.host]
+thread_pacing = "power_save"
+spin_budget_us = 25
+core_preempt = "off"
+alloc_big_align = true
+audio_clock = "frames"
+audio_feeder_ring = true
+ikb_appear_delay = 0
+ikb_word_guard = false
+
+[policies.power]
+gpu_floor = "off"
+adpf = "hint_only"
+thermal_cap_30fps = false
+
+[metadata]
+title_id = "010029B018432000"
+program_id = "010029B018432000"
+name = "Ghost Trick: Phantom Detective"
+package = "v0"
+romfs_marker = "re_chunk_000.pak"
+shader_note = "Ghost Trick: Phantom Detective shaders"
+baseline = 0
+builds = ["v0\t1.0.0\tmain=9f52de8549d91cfe840e6d1094f5e3b4\tsubsdk0=7e9f31f59e001cf5d9b546ffb233f480\tsdk=2bf3519216f5b9d3e8ce26863c2e98b6"]
+android_builds = []
+cheats = []
+devtools = []
+graphics_scale = []
+scene_arg = []
+
+[legacy_env]

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100cc80140f8000"
+title_id = "0100CC80140F8000"
+name = "TRIANGLE STRATEGY"
+version = "1.0.1"
+released = "2026-12-07"
+authors = ["igawa6", "zelkibuilds"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CC80140F8000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100CC80140F8000"
+engine = "ue4"
+romfs_marker = "Newera/Content/Paks/Newera-Switch.pak"
+
+[builds."1.1.1"]
+main = "9cb4490e8a718bae392c59b0368d7c4e"
+sdk = "5bcf525f24eb28658a8d67ac27800d9b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

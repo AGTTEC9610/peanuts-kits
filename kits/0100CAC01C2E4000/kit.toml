@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100cac01c2e4000"
+title_id = "0100CAC01C2E4000"
+name = "Mighty Morphin Power Rangers: Rita's Rewind"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["Filip722"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CAC01C2E4000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100CAC01C2E4000"
+engine = "custom"
+romfs_marker = "assets/sprites/megazord.sprite"
+
+[builds."1.0.7"]
+main = "853cdb15aeb823f102f8a456570597aa"
+sdk = "1ea0b9fe6cd6867b18e374a5d53d7950"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

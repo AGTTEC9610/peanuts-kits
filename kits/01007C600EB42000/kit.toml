@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01007c600eb42000"
+title_id = "01007C600EB42000"
+name = "No More Heroes 3"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01007C600EB42000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01007C600EB42000"
+engine = "ue4"
+romfs_marker = "JACKET/Content/Paks/JACKET-Switch.pak"
+
+[builds."1.1.1"]
+main = "8f55f6f72c9e9f4e0b6f2872f3d6bc48"
+sdk = "d9add76fc264863d85fbbd1d70076c76"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01003e601e324000"
+title_id = "01003E601E324000"
+name = "DRAGON QUEST III HD-2D Remake"
+version = "1.2.2"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003E601E324000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01003E601E324000"
+engine = "ue4"
+romfs_marker = "Nicola/Content/Paks/Nicola-Switch_0_P.pak"
+
+[builds."1.1.2"]
+main = "a6bd61cfb142e663f59f4d92b4ed0474"
+sdk = "a5cb2175cad2ca2afdd4c13577dbd079"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

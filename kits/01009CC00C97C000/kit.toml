@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01009cc00c97c000"
+title_id = "01009CC00C97C000"
+name = "DEAD OR ALIVE Xtreme 3 Scarlet"
+version = "1.0.1"
+released = "2026-12-08"
+authors = ["marojiro"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01009CC00C97C000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01009CC00C97C000"
+engine = "custom"
+romfs_marker = "00/data_00.lnk"
+
+[builds."1.0.6"]
+main = "71102550c57d57db950d16f3eb5af72e"
+sdk = "184751379007f9c50fc96ba4d26a5dca"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

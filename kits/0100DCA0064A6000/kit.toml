@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100dca0064a6000"
+title_id = "0100DCA0064A6000"
+name = "Luigi's Mansion 3"
+version = "1.1.8"
+released = "2026-12-11"
+authors = ["davdxpx", "igawa6", "nckstwrt"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100DCA0064A6000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100DCA0064A6000"
+engine = "custom"
+romfs_marker = "wwiseaudio/streamedfiles.pck"
+
+[builds."1.4.0"]
+main = "79e5950ffa85acf63e28c9aec051eac2"
+sdk = "fcf93a41b08c5193a1410d262602dc62"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/010089d018d18000"
+title_id = "010089D018D18000"
+name = "We Love Katamari REROLL + Royal Reverie"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6", "Filip722"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010089D018D18000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010089D018D18000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/aa/Switch/image_assets_all_9b838b1187cca1642cc1d358b459dde9.bundle"
+
+[builds."1.0.2"]
+main = "e32265e56ee025fbcf364d140bd35f05"
+sdk = "2587a39ac2547a780ec0e4b77e22afab"
+status = "supported"
+shaders = "base"
+
+[builds."1.0.3"]
+main = "9fc7af389b98f61a4a7dca719a0e61f4"
+sdk = "2587a39ac2547a780ec0e4b77e22afab"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

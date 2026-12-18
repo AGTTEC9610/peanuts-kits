@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010008c00b2f2000"
+title_id = "010008C00B2F2000"
+name = "Steven Universe: Save the Light"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6", "JosiahHumphrey"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010008C00B2F2000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010008C00B2F2000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.0.2"]
+main = "2d253b5a8d9a7b43a1aa185d53d24a44"
+sdk = "d95547528dcd684e2813ec83d338a472"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

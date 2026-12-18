@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/0100b99019412000"
+title_id = "0100B99019412000"
+name = "Mario vs. Donkey Kong"
+version = "1.0.0"
+released = "2026-12-10"
+authors = ["Filip722", "Kyss007"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B99019412000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100B99019412000"
+engine = "custom"
+romfs_marker = "Model/World08_Textures.bfres.zs"
+
+[builds."1.0.0"]
+main = "37ce685a99f0bc0fb72132c40015f101"
+sdk = "d5a1029a57d8cd4fdf4eacad87b0cfd0"
+status = "supported"
+shaders = "base"
+
+[builds."1.0.1"]
+main = "43ae51ee9766867da5f1272ca0d3d8a6"
+sdk = "d5a1029a57d8cd4fdf4eacad87b0cfd0"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

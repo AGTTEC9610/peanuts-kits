@@ -1,0 +1,40 @@
+format = "pnk/1"
+id = "peanuts/01007b600d5bc000"
+title_id = "01007B600D5BC000"
+name = "Devil May Cry 3 Special Edition"
+version = "1.0.0"
+released = "2026-12-18"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01007B600D5BC000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01007B600D5BC000"
+engine = "custom"
+romfs_marker = "data/dmc3/dmc3-0.nbz"
+
+[builds."1.0.0"]
+main = "010bcee657eafedfbe822470e3e02749"
+sdk = "3ae34e689d7a35f13cbf42bfd672af8b"
+status = "supported"
+shaders = "base"
+
+[builds."1.0.1"]
+main = "258d8ba560cfa34c3f2250230d8d8483"
+sdk = "3ae34e689d7a35f13cbf42bfd672af8b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01006f600ffc8000"
+title_id = "01006F600FFC8000"
+name = "LEGO MARVEL Super Heroes"
+version = "1.0.3"
+released = "2026-12-10"
+authors = ["intermission88", "igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006F600FFC8000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01006F600FFC8000"
+engine = "custom"
+romfs_marker = "GAME.DAT"
+
+[builds."1.0.1"]
+main = "5d769abcad9f2743805a77e138efc900"
+sdk = "ad3fdfbd62a5f4b082d385ffe420d440"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

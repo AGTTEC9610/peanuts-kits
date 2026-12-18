@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010047000e9aa000"
+title_id = "010047000E9AA000"
+name = "AO Tennis 2"
+version = "1.0.0"
+released = "2026-12-10"
+authors = ["intermission88"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010047000E9AA000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010047000E9AA000"
+engine = "custom"
+romfs_marker = "data/7a/ca4c8c4c324373"
+
+[builds."1.7.0"]
+main = "01eb7a6de827bfd9d12cc4e5dfcca722"
+sdk = "e064f7b5c9d79ad0cfa35a2ddd7041be"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

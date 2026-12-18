@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010089701567a000"
+title_id = "010089701567A000"
+name = "Picross S GENESIS & Master System edition"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["zeedif"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010089701567A000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010089701567A000"
+engine = "custom"
+romfs_marker = "Data/sharedassets0.assets"
+
+[builds."1.1.0"]
+main = "3f6e693178118a4d9996a45cdc289a7a"
+sdk = "d9add76fc264863d85fbbd1d70076c76"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

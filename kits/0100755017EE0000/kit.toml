@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/0100755017ee0000"
+title_id = "0100755017EE0000"
+name = "FANTASY LIFE i: The Girl Who Steals Time"
+version = "1.2.0"
+released = "2026-12-08"
+authors = ["igawa6", "tapionallanaire"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100755017EE0000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100755017EE0000"
+engine = "custom"
+romfs_marker = "Game/Content/sound/movie/prime/w1920/movie_staffRoll.usm"
+
+[builds."1.5.0"]
+main = "74bcac96835db9aeeb29bce78be410ea"
+sdk = "f9ed9d26b4ad414362affee1658db28a"
+status = "supported"
+shaders = "base"
+
+[builds."2.2.0"]
+main = "6e4502b822cb120486285ce14f16e490"
+sdk = "f9ed9d26b4ad414362affee1658db28a"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

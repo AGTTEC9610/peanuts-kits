@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01005270232f2000"
+title_id = "01005270232F2000"
+name = "OCTOPATH TRAVELER 0"
+version = "1.2.1"
+released = "2026-12-07"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01005270232F2000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01005270232F2000"
+engine = "ue4"
+romfs_marker = "Octopath_Traveler0/Content/Paks/pakchunk0-Switch.pak"
+
+[builds."1.0.5"]
+main = "9fe60a212cff9b9a3656ab63d4f882e5"
+sdk = "7bba185a35ee9b4d0af66a4df910a823"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

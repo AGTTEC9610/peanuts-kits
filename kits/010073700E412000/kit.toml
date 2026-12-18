@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010073700e412000"
+title_id = "010073700E412000"
+name = "Doraemon Story of Seasons"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6", "Filip722"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010073700E412000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010073700E412000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/Movie/movie_000.mp4"
+
+[builds."1.1.0"]
+main = "d5285c0a02fdc14ca1c961fec60a3b47"
+sdk = "0bce43d102a52d02033ca5e145d4be53"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

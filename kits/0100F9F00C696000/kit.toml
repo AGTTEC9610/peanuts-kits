@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100f9f00c696000"
+title_id = "0100F9F00C696000"
+name = "Crash Team Racing Nitro-Fueled"
+version = "1.1.2"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F9F00C696000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100F9F00C696000"
+engine = "custom"
+romfs_marker = "archives/update.pak"
+
+[builds."1.0.15"]
+main = "1c689518406930512c13ddf4217e7676"
+sdk = "3ae34e689d7a35f13cbf42bfd672af8b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

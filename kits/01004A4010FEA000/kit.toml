@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01004a4010fea000"
+title_id = "01004A4010FEA000"
+name = "Bayonetta 3"
+version = "1.0.3"
+released = "2026-12-10"
+authors = ["igawa6", "tapionallanaire"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01004A4010FEA000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01004A4010FEA000"
+engine = "custom"
+romfs_marker = "root_000.pkz"
+
+[builds."1.2.0"]
+main = "b47cc79b88b7091ea514b2b725c50ae0"
+sdk = "357efc198e728cb5d55265aff304f03c"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

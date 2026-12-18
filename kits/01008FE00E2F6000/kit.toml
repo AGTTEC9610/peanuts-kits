@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/01008fe00e2f6000"
+title_id = "01008FE00E2F6000"
+name = "One Piece Pirate Warriors 4"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008FE00E2F6000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01008FE00E2F6000"
+engine = "custom"
+romfs_marker = "File/CMN/AssetRelease/Retail/FieldEditor4.rdb.bin"
+
+[builds."1.0.0"]
+main = "89cdfa58be2a5449836991ef1ac87009"
+sdk = "0444aea83c4abc8f12a7ac7ba5c0dd3a"
+status = "supported"
+shaders = "base"
+
+[builds."1.8.7"]
+main = "033ac7a47cbe4097a9f7d5af316aa585"
+sdk = "0444aea83c4abc8f12a7ac7ba5c0dd3a"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

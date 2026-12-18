@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010060a00b53c000"
+title_id = "010060A00B53C000"
+name = "Broforce"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["rossmessing"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010060A00B53C000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010060A00B53C000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/sharedsounds.assetbundle"
+
+[builds."1.1.3167"]
+main = "e6f75241a0b6a74f83d3e22e48e8e664"
+sdk = "26ffb122262ca25e4c016c0af2f92a29"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

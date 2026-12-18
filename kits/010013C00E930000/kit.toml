@@ -1,0 +1,47 @@
+format = "pnk/1"
+id = "peanuts/010013c00e930000"
+title_id = "010013C00E930000"
+name = "Hollow Knight: Silksong"
+version = "1.2.0"
+released = "2026-12-15"
+authors = ["tapionallanaire", "ZahakJ", "igawa6", "rossmessing"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010013C00E930000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010013C00E930000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.0.30000"]
+main = "fc9ea4ccc955d5799f37752b2d730b31"
+sdk = "e01950c58e17b080c90494784ea1dd29"
+status = "supported"
+shaders = "base"
+
+[builds."1.0.30000b"]
+main = "fc9ea4ccc955d5799f37752b2d730b31"
+sdk = "e01950c58e17b080c90494784ea1dd29"
+status = "supported"
+shaders = "base"
+
+[builds."1.1.33182"]
+main = "cef8a524ed1f33d8760115f2af05d94c"
+sdk = "c668ae02ea221e429677aa61d3dab7c6"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

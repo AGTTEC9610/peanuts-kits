@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01006000040c2000"
+title_id = "01006000040C2000"
+name = "Yoshi's Crafted World"
+version = "1.0.4"
+released = "2026-12-07"
+authors = ["igawa6", "ts-miller", "999sian"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006000040C2000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01006000040C2000"
+engine = "ue4"
+romfs_marker = "PJ033/Content/Paks/PJ033-Switch.pak"
+
+[builds."1.0.1"]
+main = "44ae9fd12897c7028bdc393bb0d833d3"
+sdk = "af7348498c7759b0f3f0396a8a36014c"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

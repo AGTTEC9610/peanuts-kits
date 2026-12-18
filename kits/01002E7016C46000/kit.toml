@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/01002e7016c46000"
+title_id = "01002E7016C46000"
+name = "Cult of the Lamb"
+version = "1.0.2"
+released = "2026-12-11"
+authors = ["bryan-era24", "davdxpx", "igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01002E7016C46000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 2
+
+[game]
+program_id = "01002E7016C46000"
+engine = "custom"
+romfs_marker = "Data/resources.resource"
+
+[builds."1.5.28"]
+main = "316a4d4881a9f1e077a07262e917917c"
+sdk = "871fb219c95d507fd5b45f667d51f9c1"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01006d0017f7a000"
+title_id = "01006D0017F7A000"
+name = "Mario & Luigi: Brothership"
+version = "1.1.0"
+released = "2026-12-08"
+authors = ["igawa6", "aaron4567891-prog"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006D0017F7A000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01006D0017F7A000"
+engine = "ue4"
+romfs_marker = "Vermillion/Content/Paks/Vermillion-Switch.ucas"
+
+[builds."1.0.1"]
+main = "bf0607ac795b593a3f685934c249147c"
+sdk = "5bcf525f24eb28658a8d67ac27800d9b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

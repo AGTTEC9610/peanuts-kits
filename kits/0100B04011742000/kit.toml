@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100b04011742000"
+title_id = "0100B04011742000"
+name = "Monster Hunter Rise"
+version = "1.0.1"
+released = "2026-12-15"
+authors = ["tapionallanaire", "bombastompa", "stiben7"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B04011742000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100B04011742000"
+engine = "custom"
+romfs_marker = "re_chunk_000.pak.patch_001.pak"
+
+[builds."16.0.2"]
+main = "c9a3dd7702075ecd90101f4555389582"
+sdk = "2d369d9999e3e10e665106f840ffff9b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

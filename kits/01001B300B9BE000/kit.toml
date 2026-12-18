@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01001b300b9be000"
+title_id = "01001B300B9BE000"
+name = "Diablo III: Eternal Collection"
+version = "1.1.2"
+released = "2026-12-07"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01001B300B9BE000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01001B300B9BE000"
+engine = "custom"
+romfs_marker = "CPKs/Common.cpk"
+
+[builds."2.7.7.92380"]
+main = "2607a74f5df7754cc0357b5df7e49693"
+sdk = "3ae34e689d7a35f13cbf42bfd672af8b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

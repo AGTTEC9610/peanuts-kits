@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01009bf0072d4000"
+title_id = "01009BF0072D4000"
+name = "Captain Toad: Treasure Tracker"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["intermission88"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01009BF0072D4000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01009BF0072D4000"
+engine = "nintendo"
+romfs_marker = "ShaderData/RenderMaterial.szs"
+
+[builds."1.4.2"]
+main = "41eae379c103e9a512cfa931ba400e93"
+sdk = "3ae34e689d7a35f13cbf42bfd672af8b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

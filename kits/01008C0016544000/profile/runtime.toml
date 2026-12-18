@@ -1,0 +1,116 @@
+format = "pnk-runtime/1"
+options = []
+
+[engine]
+family = "unity_modern"
+preset = "unity_modern_v1"
+
+[memory]
+mem_reserve = 19730006016
+mem_alias = 17179869184
+sys_resource = 16777216
+app_pool = 3444572160
+mem_stack = 2147483648
+mem_used = 67108864
+address_space_bits = 36
+stdalloc_cap = 0
+mem_map_limit = true
+
+[pacing]
+fps_limit = 60
+fps_limit_max = 120
+fps_limit_min = 30
+fps_target = 0
+fps_modes = []
+present_interval = "display"
+fps_limit_present = false
+fps_hold = true
+fps_owned_default = false
+fps_step_elapsed = false
+
+[display_defaults]
+op_mode = "auto"
+perf_mode = "follow"
+screen_mode = "default"
+screen_mode_free = false
+needs_firmware_fonts = false
+movie_nv12_colorspace = 0
+avc_low_latency = true
+
+[policies.gpu]
+tex_residency = "standard"
+tex_upload_track = "follow"
+tex_linger = "off"
+tex_soft_mips = 0
+render_pass = "dynamic"
+barrier_mode = "coalesced"
+pso_prep = "seeded_and_learned"
+pso_async = "async_skip_warm"
+sparse_textures = "auto"
+render_cond = true
+gpu_timestamps = "segment"
+image_raw32 = false
+tbuf_copy = true
+mem_fileback = true
+pool_giveback = "sync"
+push_desc_qcom_old = true
+sb_gw = false
+fg_grid = false
+fg_compositor_rotate = false
+
+[policies.nvn]
+replay_threading = "worker"
+dirty_block_kb = 64
+vconv_range = true
+
+[policies.host]
+thread_pacing = "power_save"
+spin_budget_us = 25
+core_preempt = "off"
+alloc_big_align = true
+audio_clock = "frames"
+audio_feeder_ring = true
+ikb_appear_delay = 0
+ikb_word_guard = false
+
+[policies.power]
+gpu_floor = "off"
+adpf = "hint_only"
+thermal_cap_30fps = false
+
+[[driver_rules]]
+recommend = "turnip"
+
+[driver_rules.when]
+any = false
+driver_id = 8
+driver_version_expr = [
+    "driver.version&0xffc00000=0x80000000",
+    "driver.version&0x3ff000<0x320000",
+]
+raw_terms = [
+    "driver.id=8",
+    "driver.version&0xffc00000=0x80000000",
+    "driver.version&0x3ff000<0x320000",
+]
+
+[metadata]
+title_id = "01008C0016544000"
+program_id = "01008C0016544000"
+name = "Sea of Stars"
+package = "v983040"
+romfs_marker = "Data/globalgamemanagers"
+shader_note = "Sea of Stars shaders"
+baseline = 0
+builds = [
+    "v0\t1.0.45861\tmain=092cd60ef7c038ef934191dbb6011809\tsubsdk0=ff0149d0b5e882b87c2f06a981302b13\tsdk=3053b22935e32ddf15ef81997603e5c2",
+    "v786432\t2.0.59001\tmain=1399a83376b1b1c2e5756fbdf7491956\tsubsdk0=ff0149d0b5e882b87c2f06a981302b13\tsdk=3053b22935e32ddf15ef81997603e5c2",
+    "v983040\t3.0.60151\tmain=a98aed47b317106cce87c4a682916216\tsubsdk0=ff0149d0b5e882b87c2f06a981302b13\tsdk=3053b22935e32ddf15ef81997603e5c2",
+]
+android_builds = []
+cheats = []
+devtools = []
+graphics_scale = []
+scene_arg = []
+
+[legacy_env]

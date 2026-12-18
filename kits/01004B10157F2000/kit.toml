@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01004b10157f2000"
+title_id = "01004B10157F2000"
+name = "Persona 5 Royal (Asia)"
+version = "1.0.0"
+released = "2026-12-18"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01004B10157F2000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 1
+
+[game]
+program_id = "01004B10157F2000"
+engine = "custom"
+romfs_marker = "CPK/PATCH1.CPK"
+
+[builds."1.0.2"]
+main = "d4b150b29a931cd381e2a30318fc299f"
+sdk = "357efc198e728cb5d55265aff304f03c"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

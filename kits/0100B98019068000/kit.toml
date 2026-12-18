@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100b98019068000"
+title_id = "0100B98019068000"
+name = "Pepper Grinder"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["rossmessing"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B98019068000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100B98019068000"
+engine = "custom"
+romfs_marker = "Assets.dat"
+
+[builds."1.0.4"]
+main = "04585a3522571f9eea761d0cc0419e77"
+sdk = "12f161039300861f1054371f0e36b8c9"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

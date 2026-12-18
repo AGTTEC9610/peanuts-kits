@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010055d009f78000"
+title_id = "010055D009F78000"
+name = "Fire Emblem: Three Houses"
+version = "1.2.5"
+released = "2026-12-10"
+authors = ["igawa6", "JoeGeC"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010055D009F78000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010055D009F78000"
+engine = "custom"
+romfs_marker = "DATA1.bin"
+
+[builds."1.2.0"]
+main = "89048449ba238c8cf565518b83bf02d3"
+sdk = "b2872a7bcc589969fb7afb8e372414e4"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

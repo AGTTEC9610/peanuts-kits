@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010012101468c000"
+title_id = "010012101468C000"
+name = "Metroid Prime Remastered"
+version = "1.0.4"
+released = "2026-12-07"
+authors = ["igawa6", "bombastompa", "raptaml"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010012101468C000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010012101468C000"
+engine = "custom"
+romfs_marker = "Preload/DuplicateData.pak"
+
+[builds."1.0.0"]
+main = "67c9ca1428222752f951021464a7b359"
+sdk = "2217a4a3c1f3c883278de72f8b008224"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100a6301214e000"
+title_id = "0100A6301214E000"
+name = "Fire Emblem Engage"
+version = "1.2.3"
+released = "2026-12-13"
+authors = ["tapionallanaire", "igawa6", "davdxpx", "gerdguerrero"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100A6301214E000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100A6301214E000"
+engine = "unity"
+romfs_marker = "Data/data.unity3d"
+
+[builds."2.0.0"]
+main = "8c08b9719e085f91847b5e0f935d9488"
+sdk = "56ec24747ec9e7f19b3efb062483a19d"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

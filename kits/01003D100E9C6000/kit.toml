@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01003d100e9c6000"
+title_id = "01003D100E9C6000"
+name = "The Witcher 3: Wild Hunt — Complete Edition"
+version = "1.0.2"
+released = "2026-12-10"
+authors = ["Eduard-Golub", "igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003D100E9C6000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01003D100E9C6000"
+engine = "custom"
+romfs_marker = "content/patch0/texture.cache"
+
+[builds."4.04b"]
+main = "4bc4a8a814fd46a4831b3aa8e689886b"
+sdk = "d5a1029a57d8cd4fdf4eacad87b0cfd0"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

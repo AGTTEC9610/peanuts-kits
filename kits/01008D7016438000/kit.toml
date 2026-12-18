@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/01008d7016438000"
+title_id = "01008D7016438000"
+name = "13 Sentinels: Aegis Rim (Asia)"
+version = "1.0.0"
+released = "2026-12-18"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008D7016438000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01008D7016438000"
+engine = "custom"
+romfs_marker = "ROBO_CN.CPK"
+
+[builds."1.00"]
+main = "311947020f64f5742ce3c16162c4d87f"
+sdk = "2d369d9999e3e10e665106f840ffff9b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

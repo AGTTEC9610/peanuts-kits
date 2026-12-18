@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100f6701fed4000"
+title_id = "0100F6701FED4000"
+name = "The Legend of Heroes: Trails through Daybreak II"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["tapionallanaire"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F6701FED4000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100F6701FED4000"
+engine = "custom"
+romfs_marker = "asset/asset_config.json"
+
+[builds."1.0.0"]
+main = "49ee48d255d782fa3f7447bd71e55d1c"
+sdk = "38873c89d24e5d11020e8d0aafe51cab"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

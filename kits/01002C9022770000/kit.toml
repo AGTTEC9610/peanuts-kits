@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/01002c9022770000"
+title_id = "01002C9022770000"
+name = "Trails in the Sky 1st Chapter"
+version = "1.1.1"
+released = "2026-12-07"
+authors = ["igawa6", "tapionallanaire", "Tauburn42"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01002C9022770000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01002C9022770000"
+engine = "custom"
+romfs_marker = "multilang_resource_list.json"
+
+[builds."1.0.7"]
+main = "8963a531fa7f27a52323081ace0f2f6e"
+sdk = "148394139d9d26ca8afd5c9ba5d30601"
+status = "supported"
+shaders = "base"
+
+[builds."1.0.8"]
+main = "4cabd528adbc28e8f35ec047c0abc4cd"
+sdk = "148394139d9d26ca8afd5c9ba5d30601"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

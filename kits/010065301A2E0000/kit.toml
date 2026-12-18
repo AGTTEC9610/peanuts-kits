@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010065301a2e0000"
+title_id = "010065301A2E0000"
+name = "STAR OCEAN THE SECOND STORY R"
+version = "1.0.3"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010065301A2E0000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010065301A2E0000"
+engine = "unity"
+romfs_marker = "Data/data.unity3d"
+
+[builds."1.1.0"]
+main = "d214ba64d902aeda4197b57debabd01b"
+sdk = "8618895246b420329b77746b960a66ab"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

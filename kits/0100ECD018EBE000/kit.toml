@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100ecd018ebe000"
+title_id = "0100ECD018EBE000"
+name = "Paper Mario: The Thousand-Year Door"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6", "Filip722"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ECD018EBE000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100ECD018EBE000"
+engine = "nintendo"
+romfs_marker = "sound/sound.bfsar"
+
+[builds."1.0.1"]
+main = "0effe4af1dec3a7966b934d4a7c3d2bf"
+sdk = "8618895246b420329b77746b960a66ab"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

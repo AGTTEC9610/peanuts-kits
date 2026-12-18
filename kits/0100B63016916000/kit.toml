@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100b63016916000"
+title_id = "0100B63016916000"
+name = "My Time at Sandrock"
+version = "1.1.3"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B63016916000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100B63016916000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.4.2.0"]
+main = "b74dfd27fc9da1b4e19d06e3d40dd370"
+sdk = "3053b22935e32ddf15ef81997603e5c2"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

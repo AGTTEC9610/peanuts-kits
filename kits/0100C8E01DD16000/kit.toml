@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100c8e01dd16000"
+title_id = "0100C8E01DD16000"
+name = "Europa"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100C8E01DD16000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100C8E01DD16000"
+engine = "ue4"
+romfs_marker = "EuropaSwitch/Content/Paks/EuropaSwitch-Switch.pak"
+
+[builds."1.4.0"]
+main = "3f2e96a4396944a1c60d83e9127e4b6e"
+sdk = "311deab1f062b504f3d646a49ddcd4e8"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

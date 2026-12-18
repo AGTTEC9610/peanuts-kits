@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100ed400eec2000"
+title_id = "0100ED400EEC2000"
+name = "Story of Seasons: Friends of Mineral Town"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6", "Filip722"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ED400EEC2000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100ED400EEC2000"
+engine = "custom"
+romfs_marker = "resource/ui/bustup_data.lzs"
+
+[builds."1.0.5"]
+main = "64da1f5fc96186983970b193056255ea"
+sdk = "3ae34e689d7a35f13cbf42bfd672af8b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/010054b01ad92000"
+title_id = "010054B01AD92000"
+name = "Unicorn Overlord (Asia)"
+version = "1.0.0"
+released = "2026-12-18"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010054B01AD92000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010054B01AD92000"
+engine = "custom"
+romfs_marker = "Unicorn.CPK"
+
+[builds."1.05"]
+main = "9c3116f0333ea157526612d17354b375"
+sdk = "12f161039300861f1054371f0e36b8c9"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

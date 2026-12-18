@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01009d901bc56000"
+title_id = "01009D901BC56000"
+name = "Donkey Kong Country Returns HD"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6", "aaron4567891-prog"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01009D901BC56000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01009D901BC56000"
+engine = "custom"
+romfs_marker = "Data/sharedassets5.assets"
+
+[builds."1.1.0"]
+main = "991eccf3339153e469f15936fac59c52"
+sdk = "6075151627016eef437c1312f2e3ed56"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/010035f022078000"
+title_id = "010035F022078000"
+name = "DRAGON BALL: Sparking! ZERO"
+version = "1.2.1"
+released = "2026-12-10"
+authors = ["igawa6", "Ezequiel-CE", "dnyan007"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010035F022078000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010035F022078000"
+engine = "ue4"
+romfs_marker = "SparkingZERO/Content/Paks/pakchunk0-Switch.ucas"
+
+[builds."1.0.0"]
+main = "764daf48e0d3500e369c1baffa5159d6"
+sdk = "2aef2cffb104ee7c9e212fd2f4c731e9"
+status = "supported"
+shaders = "base"
+
+[builds."2.0.76"]
+main = "68edafd68c7bc1a1af50b82aac838018"
+sdk = "2aef2cffb104ee7c9e212fd2f4c731e9"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

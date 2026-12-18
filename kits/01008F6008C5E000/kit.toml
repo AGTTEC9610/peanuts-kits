@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/01008f6008c5e000"
+title_id = "01008F6008C5E000"
+name = "Pokémon Violet"
+version = "1.0.4"
+released = "2026-12-10"
+authors = ["igawa6", "aaron4567891-prog"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008F6008C5E000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01008F6008C5E000"
+engine = "custom"
+romfs_marker = "arc/data.trpfs"
+
+[builds."1.0.0"]
+main = "959ed651bf1ae0cccafe8c3f4c64bfd2"
+sdk = "3644a6760469451cabc99f00c540acc2"
+status = "supported"
+shaders = "base"
+
+[builds."4.0.0"]
+main = "709bfd66115298640155fcc4979dba15"
+sdk = "bb560bdfa85b4a97786ae2c3b7995df6"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

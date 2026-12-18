@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01001e9023920000"
+title_id = "01001E9023920000"
+name = "Trails in the Sky 1st Chapter (Asia)"
+version = "1.0.0"
+released = "2026-12-18"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01001E9023920000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 1
+
+[game]
+program_id = "01001E9023920000"
+engine = "custom"
+romfs_marker = "movie_sc/mp4/sora_1st_ed.mp4"
+
+[builds."1.0.6.1"]
+main = "6656ba1b5b8ac30af10728f8b257a24c"
+sdk = "7bba185a35ee9b4d0af66a4df910a823"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

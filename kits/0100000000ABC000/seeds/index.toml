@@ -1,8 +1,0 @@
-format = "pnk-seeds/1"
-
-[[seed]]
-backend = "turnip"
-gpu_family = "adreno-a7xx"
-file = "turnip-a7xx.seed"
-build_id = "A1B2C3D4E5F6071899AABBCCDDEEFF00"
-pipeline_count = 1

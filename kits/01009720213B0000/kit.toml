@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01009720213b0000"
+title_id = "01009720213B0000"
+name = "CAPTAIN TSUBASA 2: WORLD FIGHTERS"
+version = "1.1.1"
+released = "2026-12-07"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01009720213B0000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01009720213B0000"
+engine = "ue4"
+romfs_marker = "CaptainTsubasa2WF/Content/Paks/CaptainTsubasa2WF-Switch.ucas"
+
+[builds."1.0.6"]
+main = "63ad5f65431ae17b1bb2304fd3abc521"
+sdk = "ad9ee4518b1d8ca811fbdf35fc4f26d5"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010021a0197ba000"
+title_id = "010021A0197BA000"
+name = "Picross S9"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["zeedif"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010021A0197BA000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010021A0197BA000"
+engine = "custom"
+romfs_marker = "Data/sharedassets0.assets"
+
+[builds."1.0.0"]
+main = "93d7947d262dc4468eb1ae92b53b11b4"
+sdk = "2aef2cffb104ee7c9e212fd2f4c731e9"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

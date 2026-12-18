@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/01007a3024d10000"
+title_id = "01007A3024D10000"
+name = "THE HOUSE OF THE DEAD 2: Remake"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["Sed-El"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01007A3024D10000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01007A3024D10000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/Master.bank"
+
+[builds."1.0.0"]
+main = "16ae183b4953cc0616e227ff2eaa7be1"
+sdk = "191086db0c8bb8477a320ccd7942a254"
+status = "supported"
+shaders = "base"
+
+[builds."1.0.2"]
+main = "a6f2e97d9d49d82c40fac30e3d2497d8"
+sdk = "191086db0c8bb8477a320ccd7942a254"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

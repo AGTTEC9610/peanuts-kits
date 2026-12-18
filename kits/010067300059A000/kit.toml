@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010067300059a000"
+title_id = "010067300059A000"
+name = "Mario + Rabbids Kingdom Battle"
+version = "1.0.0"
+released = "2026-12-10"
+authors = ["jhuerta27"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010067300059A000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010067300059A000"
+engine = "custom"
+romfs_marker = "moria/sdf/nx/data/sdf-B-1052.sdfdata"
+
+[builds."1.9.589692"]
+main = "3b39e0c06b8841f1baf0ea4d54286bfe"
+sdk = "9de92bad67c4150268943ab4843ace65"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

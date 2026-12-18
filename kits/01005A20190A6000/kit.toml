@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01005a20190a6000"
+title_id = "01005A20190A6000"
+name = "NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS"
+version = "1.1.1"
+released = "2026-12-10"
+authors = ["igawa6", "tapionallanaire"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01005A20190A6000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01005A20190A6000"
+engine = "custom"
+romfs_marker = "data/launch/data1.cpk"
+
+[builds."1.70"]
+main = "48ece454b61412b9fb46fab2be3f5ef7"
+sdk = "2aef2cffb104ee7c9e212fd2f4c731e9"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

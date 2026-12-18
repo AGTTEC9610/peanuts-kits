@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100606026f12000"
+title_id = "0100606026F12000"
+name = "FINAL FANTASY RESONANCE"
+version = "1.3.2"
+released = "2026-12-07"
+authors = ["igawa6", "tapionallanaire", "danielcamilo1"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100606026F12000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100606026F12000"
+engine = "ue4"
+romfs_marker = "FFRS/Content/Paks/FFRS-Switch.ucas"
+
+[builds."1.0.1"]
+main = "84e182f72ee1da4f477804bd05b54c15"
+sdk = "0023a1b06130cd795f7bc4613772af0a"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01002da013484000"
+title_id = "01002DA013484000"
+name = "The Legend of Zelda: Skyward Sword HD"
+version = "1.2.2"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01002DA013484000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01002DA013484000"
+engine = "custom"
+romfs_marker = "Sound/WZSound.brsar"
+
+[builds."1.0.1"]
+main = "5441af3c89f97e1d25a8ccf14c742bf8"
+sdk = "b39add63421be525d352e576dab438d3"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

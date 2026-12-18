@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01003d200baa2000"
+title_id = "01003D200BAA2000"
+name = "Pokémon Mystery Dungeon: Rescue Team DX"
+version = "1.0.1"
+released = "2026-12-07"
+authors = ["igawa6", "shamonj03"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003D200BAA2000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01003D200BAA2000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/ab/se_ev.ab"
+
+[builds."1.0.0"]
+main = "ca19d0695861144b8a0fd0c438264a76"
+sdk = "e30d2170165e907aba457c79fd83383d"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

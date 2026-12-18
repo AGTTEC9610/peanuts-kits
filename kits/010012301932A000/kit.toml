@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010012301932a000"
+title_id = "010012301932A000"
+name = "Melatonin"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6", "pd-phuc"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010012301932A000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010012301932A000"
+engine = "custom"
+romfs_marker = "Data/sharedassets48.assets.resS"
+
+[builds."231013_2"]
+main = "d98bd80670184d3c16d36e5862cf277a"
+sdk = "2587a39ac2547a780ec0e4b77e22afab"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

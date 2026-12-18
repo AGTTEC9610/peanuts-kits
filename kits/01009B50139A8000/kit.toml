@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01009b50139a8000"
+title_id = "01009B50139A8000"
+name = "Doraemon Story of Seasons - Friends of the Great Kingdom"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6", "Filip722"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01009B50139A8000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01009B50139A8000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/BGM/BGM.awb"
+
+[builds."1.3.0"]
+main = "5ba4e2e62ea4254e4e8c815622889d59"
+sdk = "3644a6760469451cabc99f00c540acc2"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

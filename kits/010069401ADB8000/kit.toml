@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010069401adb8000"
+title_id = "010069401ADB8000"
+name = "Unicorn Overlord"
+version = "1.1.2"
+released = "2026-12-07"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010069401ADB8000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010069401ADB8000"
+engine = "custom"
+romfs_marker = "Unicorn.CPK"
+
+[builds."1.05"]
+main = "c841ffe2717ff03a13990480c51da73f"
+sdk = "12f161039300861f1054371f0e36b8c9"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

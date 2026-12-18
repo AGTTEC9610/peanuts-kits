@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/01008bc024fde000"
+title_id = "01008BC024FDE000"
+name = "STEINS;GATE RE:BOOT"
+version = "1.1.1"
+released = "2026-12-10"
+authors = ["skyhong2002", "igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008BC024FDE000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01008BC024FDE000"
+engine = "custom"
+romfs_marker = "image_hd_body.bin"
+
+[builds."1.0.3"]
+main = "e9016a42a1b2bfa323bc987215c30af3"
+sdk = "0023a1b06130cd795f7bc4613772af0a"
+status = "supported"
+shaders = "base"
+
+[builds."1.0.4"]
+main = "335fbf2ce31c1cd82211e8f74eb639a2"
+sdk = "0023a1b06130cd795f7bc4613772af0a"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

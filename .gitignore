@@ -1,6 +1,10 @@
-dist/
+/tools/kitctl/target/
+/dist/
+/release/
 __pycache__/
-*.py[cod]
-.pytest_cache/
-*.pnk
+*.pyc
 .DS_Store
+# pnk-keys trust folders: private keys never enter the repository
+**/private/
+*.key
+*.pnk

@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/010029b0118e8000"
+title_id = "010029B0118E8000"
+name = "Need For Speed™ Hot Pursuit Remastered"
+version = "1.0.0"
+released = "2026-12-18"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010029B0118E8000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010029B0118E8000"
+engine = "custom"
+romfs_marker = "UI/MOVIES/1254893.BIK"
+
+[builds."1.0.3"]
+main = "799d1061182c1302e08e706b84ce76e5"
+sdk = "d9add76fc264863d85fbbd1d70076c76"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

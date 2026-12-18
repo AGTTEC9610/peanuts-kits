@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100d9f01d474000"
+title_id = "0100D9F01D474000"
+name = "Rhythm Heaven Groove"
+version = "1.0.0"
+released = "2026-12-10"
+authors = ["Coolaaron88"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100D9F01D474000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100D9F01D474000"
+engine = "custom"
+romfs_marker = "sound/sm/showtime/n_virus_very_hard.cwv"
+
+[builds."1.0.0"]
+main = "03ff4a3bec96bde3a2e37ce3aa4caa0c"
+sdk = "cff2680fe74cb7d8d13b525730d1a7fd"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010051c0134f8000"
+title_id = "010051C0134F8000"
+name = "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET"
+version = "1.0.4"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010051C0134F8000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010051C0134F8000"
+engine = "ue4"
+romfs_marker = "AT/Content/Paks/pakchunk0-Switch.pak"
+
+[builds."1.70"]
+main = "e99dffa39354b6068f8e7c984c77bc84"
+sdk = "ad3fdfbd62a5f4b082d385ffe420d440"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

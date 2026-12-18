@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100f4300bf2c000"
+title_id = "0100F4300BF2C000"
+name = "New Pokemon Snap"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["ssv0225"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F4300BF2C000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100F4300BF2C000"
+engine = "custom"
+romfs_marker = "nx/Pack/LevelComposite/master/LC_011_A.drp"
+
+[builds."?"]
+main = "7b30946b60d3c9bba659466497377c5a"
+sdk = "0617f669301f922a811886048dd7b41a"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

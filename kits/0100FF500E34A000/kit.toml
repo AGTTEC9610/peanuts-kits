@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100ff500e34a000"
+title_id = "0100FF500E34A000"
+name = "Xenoblade Chronicles: Definitive Edition"
+version = "1.1.4"
+released = "2026-12-15"
+authors = ["tapionallanaire"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100FF500E34A000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100FF500E34A000"
+engine = "custom"
+romfs_marker = "sound/jp.pck"
+
+[builds."1.1.2"]
+main = "92c78bb3dcbbc3f7a3caf601d7b85f7a"
+sdk = "ad3fdfbd62a5f4b082d385ffe420d440"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

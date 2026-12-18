@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/0100d2d009028000"
+title_id = "0100D2D009028000"
+name = "INSIDE"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6", "trustworthytroi"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100D2D009028000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100D2D009028000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.0.0"]
+main = "257ff7eddedd1e46a72518fabe401eda"
+sdk = "2c478941dc5a7fb745c31b92bc1f7ddf"
+status = "supported"
+shaders = "base"
+
+[builds."1.0.3"]
+main = "ac413cb004fe9940b127b59fbb2c65d8"
+sdk = "2c478941dc5a7fb745c31b92bc1f7ddf"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

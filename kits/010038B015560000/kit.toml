@@ -1,0 +1,48 @@
+format = "pnk/1"
+id = "peanuts/010038b015560000"
+title_id = "010038B015560000"
+name = "FINAL FANTASY TACTICS - The Ivalice Chronicles"
+version = "1.0.0"
+released = "2026-12-10"
+authors = ["igawa6", "tapionallanaire"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010038B015560000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 1
+
+[game]
+program_id = "010038B015560000"
+engine = "custom"
+romfs_marker = "resources/release/master/system/ffto/fftpack.en.bin"
+
+[builds."1.2.0"]
+main = "aaaa1ed3b0a458d66ab322e166622286"
+sdk = "d83a56a5558798414c78ec722867a7da"
+status = "supported"
+shaders = "base"
+
+[builds."1.4.0"]
+main = "3cfd457814dd647f4cd0f0ae9f9454d2"
+sdk = "d83a56a5558798414c78ec722867a7da"
+status = "supported"
+shaders = "base"
+
+[builds."1.5.0"]
+main = "1516af3dbe60fd3f206e2e11cbed46a2"
+sdk = "d83a56a5558798414c78ec722867a7da"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100cf401a98e000"
+title_id = "0100CF401A98E000"
+name = "Contra: Operation Galuga"
+version = "1.0.0"
+released = "2026-12-18"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CF401A98E000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "0100CF401A98E000"
+engine = "custom"
+romfs_marker = "Data/resources.resource"
+
+[builds."1.0.2"]
+main = "5ecfb8f85105fe3c156d0254f91dae23"
+sdk = "12f161039300861f1054371f0e36b8c9"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

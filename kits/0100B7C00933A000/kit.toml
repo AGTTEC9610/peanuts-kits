@@ -1,0 +1,40 @@
+format = "pnk/1"
+id = "peanuts/0100b7c00933a000"
+title_id = "0100B7C00933A000"
+name = "Pikmin 4"
+version = "1.0.0"
+released = "2026-12-18"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B7C00933A000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100B7C00933A000"
+engine = "ue4"
+romfs_marker = "Carrot4/Content/Paks/Carrot4-Switch.ucas"
+
+[builds."1.1.1"]
+main = "060f827bd2b38703e9ea11e3210d89bc"
+sdk = "30a1e87b52f5a2ac9879685cbfb93d7c"
+status = "supported"
+shaders = "base"
+
+[builds."2.0.0"]
+main = "1f66b8766b2e3b4b113ea2d2ef57ff26"
+sdk = "30a1e87b52f5a2ac9879685cbfb93d7c"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

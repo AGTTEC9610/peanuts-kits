@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/0100152000022000"
+title_id = "0100152000022000"
+name = "Mario Kart 8 Deluxe"
+version = "1.4.0"
+released = "2026-12-09"
+authors = ["davdxpx", "blocker-3", "igawa6", "intermission88"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100152000022000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100152000022000"
+engine = "custom"
+romfs_marker = "UI/cmn/movie/StaffCredits.mp4"
+
+[builds."4.0.0"]
+main = "2c336a9bcf79c3040ce506cdd391b578"
+sdk = "ba520906609c503227871a314a94fb5f"
+status = "supported"
+shaders = "base"
+
+[builds."4.0.1"]
+main = "158c0c7399aabd7bf83795c2ef3484c7"
+sdk = "ba520906609c503227871a314a94fb5f"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

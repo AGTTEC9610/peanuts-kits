@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/0100620012d6e000"
+title_id = "0100620012D6E000"
+name = "Big Brain Academy: Brain vs. Brain"
+version = "1.0.0"
+released = "2026-12-18"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100620012D6E000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100620012D6E000"
+engine = "custom"
+romfs_marker = "Archive/Permanent~01Boot.nx.bea"
+
+[builds."1.2.0"]
+main = "bfed48f22df30be71b4eeae5b0373a9f"
+sdk = "2d369d9999e3e10e665106f840ffff9b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

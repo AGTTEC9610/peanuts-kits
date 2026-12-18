@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010025901432a000"
+title_id = "010025901432A000"
+name = "Picross S6"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["zeedif"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010025901432A000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010025901432A000"
+engine = "custom"
+romfs_marker = "Data/sharedassets0.assets"
+
+[builds."1.3.0"]
+main = "5a6cc5a87bc3454c8a032dc7642faadb"
+sdk = "357efc198e728cb5d55265aff304f03c"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

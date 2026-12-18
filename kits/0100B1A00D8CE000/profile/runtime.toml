@@ -1,0 +1,152 @@
+format = "pnk-runtime/1"
+
+[engine]
+family = "custom"
+preset = "custom_v1"
+
+[memory]
+mem_reserve = 69390565376
+mem_alias = 68719476736
+sys_resource = 8388608
+app_pool = 3444572160
+mem_stack = 268435456
+mem_used = 67108864
+address_space_bits = 36
+stdalloc_cap = 0
+mem_map_limit = true
+
+[pacing]
+fps_limit = 60
+fps_limit_max = 0
+fps_limit_min = 30
+fps_target = 0
+fps_modes = []
+present_interval = "game"
+fps_limit_present = false
+fps_hold = true
+fps_owned_default = false
+fps_step_elapsed = false
+
+[display_defaults]
+op_mode = "auto"
+perf_mode = "follow"
+screen_mode = "default"
+screen_mode_free = false
+needs_firmware_fonts = false
+movie_nv12_colorspace = 0
+avc_low_latency = true
+
+[policies.gpu]
+tex_residency = "standard"
+tex_upload_track = "follow"
+tex_linger = "off"
+tex_soft_mips = 0
+render_pass = "dynamic"
+barrier_mode = "coalesced"
+pso_prep = "seeded_and_learned"
+pso_async = "async_skip_warm"
+sparse_textures = "auto"
+render_cond = true
+gpu_timestamps = "segment"
+image_raw32 = false
+tbuf_copy = true
+mem_fileback = true
+pool_giveback = "sync"
+push_desc_qcom_old = true
+sb_gw = false
+fg_grid = false
+fg_compositor_rotate = false
+
+[policies.nvn]
+replay_threading = "worker"
+dirty_block_kb = 64
+vconv_range = true
+
+[policies.host]
+thread_pacing = "power_save"
+spin_budget_us = 25
+core_preempt = "off"
+alloc_big_align = true
+audio_clock = "own"
+audio_feeder_ring = true
+ikb_appear_delay = 0
+ikb_word_guard = false
+
+[policies.power]
+gpu_floor = "off"
+adpf = "hint_only"
+thermal_cap_30fps = false
+
+[[driver_rules]]
+set_option = "DM_NVN_REPORT_VALUE_TS=on"
+
+[driver_rules.when]
+any = true
+driver_version_expr = []
+raw_terms = []
+
+[[driver_rules]]
+set_policy = "fps_cap=30"
+
+[driver_rules.when]
+any = false
+driver_version_expr = []
+gpu_vendor = 20803
+gpu_device = 1124403713
+raw_terms = [
+    "gpu.vendor=0x5143",
+    "gpu.device=0x43050a01",
+]
+
+[[driver_rules]]
+set_option = "DM_VK_NO_OCCLUSION=on option.DM_VK_IR3_NOPREAMBLE=on"
+
+[driver_rules.when]
+any = false
+driver_id = 18
+driver_version_expr = []
+gpu_vendor = 20803
+gpu_device = 1124403713
+raw_terms = [
+    "driver.id=18",
+    "gpu.vendor=0x5143",
+    "gpu.device=0x43050a01",
+]
+
+[[options]]
+id = "DM_NVN_REPORT_VALUE_TS"
+label = "GPU timing for dynamic resolution"
+description = "Lets the game measure its GPU time, so its dynamic resolution lowers the resolution when the GPU falls behind. Restart the game to apply."
+default = false
+scope = "restart"
+
+[[options]]
+id = "DM_VK_NO_OCCLUSION"
+label = "No occlusion queries"
+description = "Counts every object as visible instead of testing each one on the GPU. Faster on the tested Adreno 740 with Turnip. Restart the game to apply."
+default = false
+scope = "restart"
+
+[[options]]
+id = "DM_VK_IR3_NOPREAMBLE"
+label = "No shader preambles"
+description = "Builds shaders without Turnip's preambles, which cost more than they save in this game's many short draws. Turnip only. Restart the game to apply."
+default = false
+scope = "restart"
+
+[metadata]
+title_id = "0100B1A00D8CE000"
+program_id = "0100B1A00D8CE000"
+name = "DOOM Eternal"
+package = "v983040"
+romfs_marker = "base/gameresources.resources"
+shader_note = "DOOM Eternal shaders"
+baseline = 2
+builds = ["v983040\t1.15\tmain=3aaa4d3e5a1a0f88aebdb473568ed36d\tsdk=2217a4a3c1f3c883278de72f8b008224"]
+android_builds = []
+cheats = []
+devtools = []
+graphics_scale = []
+scene_arg = []
+
+[legacy_env]

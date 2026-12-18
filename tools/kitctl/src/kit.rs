@@ -1,0 +1,341 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 igawa6, davdxpx and contributors
+
+//! A kit folder (`kits/<title ID>/`) and the `.pnk` made from it.
+//!
+//! The folder holds the archive's files as they are in the archive, plus files that stay in the repository:
+//! `README.md` (the game's notes), `NOTES.tsv` (the kit's versions and what each changed) and `extra/` (files the app
+//! release and the PC builder take, which no kit carries: code and the release's prewarm inputs). `kit.toml` in the
+//! folder has no `[modules]` table; packing adds it from the files, so a digest is never edited by hand.
+
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use pnk_format::{
+    MAX_ARCHIVE_BYTES, MAX_MANIFEST_BYTES, MAX_UNPACKED_BYTES, TrustPolicy, build_pnk_zip_with_cert,
+    canonical_tree_digest, module_for_path, parse_kit_manifest, sha256_hex, sign_kit_toml, validate_zero_game_data,
+};
+
+use crate::Res;
+use crate::feed::Index;
+use crate::notes::Notes;
+
+/// The cross-game fix kit's folder name (pnk-kits.md, "Fix table").
+pub const FIXES_ID: &str = "fixes";
+/// Files and folders of a kit folder that never go into its archive.
+pub const REPO_ONLY: [&str; 3] = ["README.md", "NOTES.tsv", "extra"];
+/// What `extra/` may hold: code (the app's tools.zip carries it), the release's prewarm inputs and the PC builder's file.
+pub const EXTRA_FILES: [&str; 3] = ["vk_prewarm.bin", "vk_programs.bin", "pc_build.tsv"];
+
+pub fn is_title_id(s: &str) -> bool {
+    s.len() == 16 && s.bytes().all(|b| b.is_ascii_digit() || (b'A'..=b'F').contains(&b))
+}
+
+pub fn all_ids(repo: &Path) -> Res<Vec<String>> {
+    let mut ids = Vec::new();
+    for e in fs::read_dir(repo.join("kits")).map_err(|e| format!("kits/: {e}"))? {
+        let name = e.map_err(|e| e.to_string())?.file_name().to_string_lossy().into_owned();
+        if is_title_id(&name) || name == FIXES_ID {
+            ids.push(name);
+        }
+    }
+    ids.sort();
+    Ok(ids)
+}
+
+/// Every file below `dir`, by its path relative to `dir` with `/` separators, sorted by bytes.
+pub fn walk(dir: &Path) -> Res<Vec<(String, PathBuf)>> {
+    fn go(base: &Path, d: &Path, out: &mut Vec<(String, PathBuf)>) -> Res<()> {
+        for e in fs::read_dir(d).map_err(|e| format!("{}: {e}", d.display()))? {
+            let p = e.map_err(|e| e.to_string())?.path();
+            if p.is_dir() {
+                go(base, &p, out)?;
+            } else {
+                let rel = p.strip_prefix(base).unwrap().to_string_lossy().replace('\\', "/");
+                out.push((rel, p));
+            }
+        }
+        Ok(())
+    }
+    let mut out = Vec::new();
+    if dir.is_dir() {
+        go(dir, dir, &mut out)?;
+    }
+    out.sort_by(|a, b| a.0.as_bytes().cmp(b.0.as_bytes()));
+    Ok(out)
+}
+
+/// The fields of a kit folder's `kit.toml` that kitctl itself needs.
+pub struct KitToml {
+    pub text: String,
+    pub title_id: String,
+    pub name: String,
+    pub version: String,
+    pub abi: toml::Table,
+}
+
+impl KitToml {
+    pub fn read(dir: &Path) -> Res<Self> {
+        let path = dir.join("kit.toml");
+        let text = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let doc: toml::Table = text.parse().map_err(|e| format!("{}: {e}", path.display()))?;
+        let s = |k: &str| doc.get(k).and_then(|v| v.as_str()).unwrap_or("").to_string();
+        let abi = doc.get("abi").and_then(|v| v.as_table()).cloned().unwrap_or_default();
+        Ok(Self { title_id: s("title_id"), name: s("name"), version: s("version"), abi, text })
+    }
+}
+
+/// core.lock: the peanuts-native and pnk-crates commits this catalog is checked against, and the ABI every kit names.
+pub struct CoreLock {
+    pub abi: toml::Table,
+}
+
+impl CoreLock {
+    pub fn read(repo: &Path) -> Res<Self> {
+        let text = fs::read_to_string(repo.join("core.lock")).map_err(|e| format!("core.lock: {e}"))?;
+        let doc: toml::Table = text.parse().map_err(|e| format!("core.lock: {e}"))?;
+        let abi = doc.get("abi").and_then(|v| v.as_table()).cloned().ok_or("core.lock has no [abi] table")?;
+        let commit = doc.get("pnk_crates").and_then(|t| t.get("commit")).and_then(|v| v.as_str()).unwrap_or("");
+        if commit.len() != 40 || !include_str!("../Cargo.toml").contains(&format!("rev = \"{commit}\"")) {
+            return Err(format!("core.lock names pnk-crates {commit:?}, tools/kitctl/Cargo.toml pins another: move both together"));
+        }
+        Ok(Self { abi })
+    }
+}
+
+/// What a module's change asks of a phone that has the kit's game built (the manifest's `impact`).
+/// shortcut: profile is always "code" (a game.tsv or patch table change may change the rewritten code);
+/// split profile by key, as the app's Kits.fix does, once the app reads runtime.toml for play-only changes.
+pub fn impact(module: &str) -> &'static str {
+    match module {
+        "profile" | "readers" => "code",
+        "shaders" => "shaders",
+        "display" | "content" | "mods" => "content",
+        "compat" => "meta",
+        _ => "play", // seeds, presets, ux
+    }
+}
+
+/// The archive's payload: every file of the folder but kit.toml and the repository-only ones, by archive path.
+pub fn payload(dir: &Path) -> Res<Vec<(String, Vec<u8>)>> {
+    let mut out = Vec::new();
+    for (rel, p) in walk(dir)? {
+        let top = rel.split('/').next().unwrap();
+        if rel == "kit.toml" || REPO_ONLY.contains(&top) {
+            continue;
+        }
+        out.push((rel, fs::read(&p).map_err(|e| format!("{}: {e}", p.display()))?));
+    }
+    Ok(out)
+}
+
+/// kit.toml as the archive holds it: the folder's text and a `[modules]` table of the payload's digests.
+pub fn sealed_toml(kit: &KitToml, files: &[(String, Vec<u8>)]) -> Res<String> {
+    if kit.text.lines().any(|l| l.trim() == "[modules]") {
+        return Err("kit.toml has a [modules] table: leave it out, kitctl pack writes it from the files".into());
+    }
+    let refs: Vec<(&str, &[u8])> = files.iter().map(|(p, b)| (p.as_str(), b.as_slice())).collect();
+    let digests = canonical_tree_digest(&refs).map_err(|e| e.to_string())?;
+    let mut t = kit.text.trim_end().to_string();
+    t.push_str("\n\n[modules]\n");
+    for (m, d) in &digests {
+        t.push_str(&format!("{m} = {{ sha256 = \"{d}\", impact = \"{}\" }}\n", impact(m)));
+    }
+    Ok(t)
+}
+
+/// The key a release signs with: a delegated signing key and the root's certificate for it (pnk-keys).
+pub struct Signer {
+    seed: [u8; 32],
+    cert: Vec<u8>,
+}
+
+impl Signer {
+    pub fn load(key_file: &Path, cert_file: &Path) -> Res<Self> {
+        let text = fs::read_to_string(key_file).map_err(|e| format!("{}: {e}", key_file.display()))?;
+        let key = pnk_keys::KeyFile::parse(&text).map_err(|e| format!("{}: {e}", key_file.display()))?;
+        let pass = passphrase(&key.name)?;
+        let seed = key.unseal(&pass).map_err(|e| format!("{}: {e}", key_file.display()))?;
+        let cert = fs::read(cert_file).map_err(|e| format!("{}: {e}", cert_file.display()))?;
+        Ok(Self { seed: *seed, cert })
+    }
+    pub fn seed(&self) -> &[u8; 32] {
+        &self.seed
+    }
+}
+
+impl Drop for Signer {
+    fn drop(&mut self) {
+        self.seed = [0; 32];
+    }
+}
+
+/// A signing key's passphrase: the first line of the file PNK_KEYS_PASSPHRASE_FILE names (CI), else asked.
+pub fn passphrase(name: &str) -> Res<String> {
+    if let Ok(f) = std::env::var("PNK_KEYS_PASSPHRASE_FILE") {
+        let t = fs::read_to_string(&f).map_err(|e| format!("PNK_KEYS_PASSPHRASE_FILE: {e}"))?;
+        return Ok(t.lines().next().unwrap_or("").to_string());
+    }
+    rpassword::prompt_password(format!("Passphrase of {name}: ")).map_err(|e| e.to_string())
+}
+
+/// The kit's archive bytes, signed when a signer is given.
+pub fn build(dir: &Path, signer: Option<&Signer>) -> Res<(KitToml, Vec<u8>)> {
+    let kit = KitToml::read(dir)?;
+    let files = payload(dir)?;
+    let sealed = sealed_toml(&kit, &files)?;
+    let sig = signer.map(|s| sign_kit_toml(s.seed(), sealed.as_bytes()));
+    let entries: Vec<(&str, &[u8], bool)> = files.iter().map(|(p, b)| (p.as_str(), b.as_slice(), true)).collect();
+    let zip = build_pnk_zip_with_cert(sealed.as_bytes(), sig.as_deref(), signer.map(|s| s.cert.as_slice()), &entries)
+        .map_err(|e| format!("{}: {e}", kit.title_id))?;
+    Ok((kit, zip))
+}
+
+pub fn file_name(id: &str, version: &str) -> String {
+    format!("{id}-{version}.pnk")
+}
+
+pub fn pack_all(repo: &Path, ids: &[String], out: &Path, signer: Option<&Signer>) -> Res<bool> {
+    fs::create_dir_all(out).map_err(|e| format!("{}: {e}", out.display()))?;
+    for id in ids {
+        let (kit, zip) = build(&repo.join("kits").join(id), signer)?;
+        let name = file_name(id, &kit.version);
+        fs::write(out.join(&name), &zip).map_err(|e| format!("{name}: {e}"))?;
+        println!("{name}\t{}\t{}", zip.len(), sha256_hex(&zip));
+    }
+    Ok(true)
+}
+
+/// Every problem of one kit folder, in words a contributor can act on. Empty: the kit is good.
+pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> Vec<String> {
+    let dir = repo.join("kits").join(id);
+    let mut p = Vec::new();
+    let kit = match KitToml::read(&dir) {
+        Ok(k) => k,
+        Err(e) => return vec![e],
+    };
+    if id != FIXES_ID && kit.title_id != id {
+        p.push(format!("kit.toml: title_id is {:?}, the folder is {id}", kit.title_id));
+    }
+    for (k, want) in &lock.abi {
+        if kit.abi.get(k) != Some(want) {
+            p.push(format!("kit.toml: [abi] {k} must be {want} as core.lock names it (a core bump moves every kit at once)"));
+        }
+    }
+    let files = match payload(&dir) {
+        Ok(f) => f,
+        Err(e) => return vec![e],
+    };
+    let mut total = 0usize;
+    for (path, bytes) in &files {
+        total += bytes.len();
+        if module_for_path(path).is_none() {
+            p.push(format!("{path}: not part of a .pnk module (profile/, shaders/, seeds/, display/, presets/, ux/, content/, compat/, mods/, readers/, compat.toml)"));
+        }
+        if let Err(e) = validate_zero_game_data(path) {
+            p.push(format!("{path}: {e}"));
+        }
+        if path.ends_with(".py") {
+            p.push(format!("{path}: code goes in extra/ (the app's own tools carry it), a kit holds data only"));
+        }
+        let table = path.ends_with(".tsv") || path.ends_with(".toml");
+        if table && bytes.len() > MAX_MANIFEST_BYTES {
+            p.push(format!("{path}: {} MiB, a .pnk table may hold {} MiB", mib(bytes.len()), mib(MAX_MANIFEST_BYTES)));
+        }
+    }
+    if total > MAX_UNPACKED_BYTES {
+        p.push(format!("the kit's files are {} MiB, a .pnk may unpack to {} MiB", mib(total), mib(MAX_UNPACKED_BYTES)));
+    }
+    for (rel, _) in walk(&dir.join("extra")).unwrap_or_default() {
+        let ok = rel.ends_with(".py") || EXTRA_FILES.contains(&rel.as_str()) || rel.starts_with("mod_ports/");
+        if !ok {
+            p.push(format!("extra/{rel}: extra/ holds code, {} and mod_ports/ only", EXTRA_FILES.join(", ")));
+        }
+    }
+    if !dir.join("README.md").is_file() {
+        p.push("README.md is missing: the game's notes (what it is, what works, what was checked)".into());
+    }
+    match Notes::read(&dir.join("NOTES.tsv")) {
+        Ok(n) => {
+            p.extend(n.problems());
+            match n.latest() {
+                Some(v) if v.version != kit.version => p.push(format!(
+                    "NOTES.tsv: its newest version is {}, kit.toml says {}: a change gets a new version in both",
+                    v.version, kit.version
+                )),
+                None => p.push("NOTES.tsv has no version row".into()),
+                _ => {}
+            }
+        }
+        Err(e) => p.push(e),
+    }
+    match files.iter().find(|(f, _)| f == "profile/runtime.toml") {
+        Some((_, b)) => match pnk_profile::parse_runtime_toml(b) {
+            Ok(rt) => {
+                let baseline = kit.abi.get("engine_baseline").and_then(|v| v.as_integer()).unwrap_or(0) as u32;
+                let bin = pnk_profile::compile_profile_bin(&rt, baseline);
+                if let Err(e) = pnk_profile::verify_profile_bin(&bin) {
+                    p.push(format!("profile/runtime.toml: its profile.bin does not verify: {e:?}"));
+                }
+            }
+            Err(e) => p.push(format!("profile/runtime.toml: {e}")),
+        },
+        None if id != FIXES_ID => p.push("profile/runtime.toml is missing".into()),
+        None => {}
+    }
+    if !p.is_empty() {
+        return p;
+    }
+    // The archive as a phone gets it: built, then read back by pnk-crates with no trust (a pull request's kit is unsigned).
+    match build(&dir, None) {
+        Ok((_, zip)) => {
+            if zip.len() > MAX_ARCHIVE_BYTES {
+                p.push(format!("the .pnk is {} MiB, the app takes {} MiB", mib(zip.len()), mib(MAX_ARCHIVE_BYTES)));
+            }
+            let sealed = sealed_toml(&kit, &files).unwrap_or_default();
+            if let Err(e) = parse_kit_manifest(sealed.as_bytes()) {
+                p.push(format!("kit.toml: {e}"));
+            } else if let Err(e) = pnk::probe_kit_bytes(&zip, &TrustPolicy::default(), None) {
+                p.push(format!("the .pnk does not open: {e}"));
+            }
+            if let Some(entry) = index.and_then(|i| i.kits.get(id)) {
+                if entry.version == kit.version && entry.payload_sha256 != payload_digest(&sealed) {
+                    p.push(format!(
+                        "the kit changed but its version is still {} as released: add a version to NOTES.tsv and kit.toml",
+                        kit.version
+                    ));
+                }
+            }
+        }
+        Err(e) => p.push(e),
+    }
+    p
+}
+
+/// A digest of the sealed kit.toml, which names every module's digest: the same for the same files, signed or not.
+pub fn payload_digest(sealed_toml: &str) -> String {
+    sha256_hex(sealed_toml.as_bytes())
+}
+
+pub fn check_all(repo: &Path, ids: &[String], index: Option<&Index>) -> Res<bool> {
+    let lock = CoreLock::read(repo)?;
+    let mut bad = BTreeMap::new();
+    for id in ids {
+        let p = check(repo, id, &lock, index);
+        if !p.is_empty() {
+            bad.insert(id.clone(), p);
+        }
+    }
+    for (id, problems) in &bad {
+        for problem in problems {
+            println!("{id}: {problem}");
+        }
+    }
+    println!("{} of {} kits good", ids.len() - bad.len(), ids.len());
+    Ok(bad.is_empty())
+}
+
+fn mib(n: usize) -> String {
+    format!("{:.1}", n as f64 / 1048576.0)
+}

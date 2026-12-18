@@ -1,0 +1,8 @@
+# No line-end conversion anywhere: kits are hashed byte for byte (module digests, the packer's rewrite key and shader inputs digest),
+# so every checkout must hold the same bytes as the kit a phone downloads.
+* -text
+# The large shader tables: folded in GitHub's diffs, left out of language counts.
+kits/*/shaders/** linguist-generated=true -diff
+# Windows scripts keep CRLF line ends (cmd.exe misreads some LF-only batch files)
+*.bat text eol=crlf
+*.ps1 text eol=crlf

@@ -1,0 +1,47 @@
+format = "pnk/1"
+id = "peanuts/01008c0016544000"
+title_id = "01008C0016544000"
+name = "Sea of Stars"
+version = "1.1.1"
+released = "2026-12-07"
+authors = ["igawa6", "Alliance-Sky"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008C0016544000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01008C0016544000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.0.45861"]
+main = "092cd60ef7c038ef934191dbb6011809"
+sdk = "3053b22935e32ddf15ef81997603e5c2"
+status = "supported"
+shaders = "base"
+
+[builds."2.0.59001"]
+main = "1399a83376b1b1c2e5756fbdf7491956"
+sdk = "3053b22935e32ddf15ef81997603e5c2"
+status = "supported"
+shaders = "base"
+
+[builds."3.0.60151"]
+main = "a98aed47b317106cce87c4a682916216"
+sdk = "3053b22935e32ddf15ef81997603e5c2"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

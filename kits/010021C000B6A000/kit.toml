@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010021c000b6a000"
+title_id = "010021C000B6A000"
+name = "The Binding of Isaac: Afterbirth+"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010021C000B6A000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010021C000B6A000"
+engine = "custom"
+romfs_marker = "rp_patch/resources.zh/font/teammeatfontextended12_0.pcx"
+
+[builds."1.7.9b"]
+main = "b6e5bdb9dc12e1d1a25cbfda17f4be24"
+sdk = "3644a6760469451cabc99f00c540acc2"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

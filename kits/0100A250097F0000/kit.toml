@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/0100a250097f0000"
+title_id = "0100A250097F0000"
+name = "DRAGON BALL FighterZ"
+version = "1.1.0"
+released = "2026-12-10"
+authors = ["FrenklinFish", "igawa6", "dnyan007"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100A250097F0000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100A250097F0000"
+engine = "ue4"
+romfs_marker = "RED/Content/Paks/pakchunk0-Switch.pak"
+
+[builds."1.0.0"]
+main = "af996c8a822d1e8b902d91ed4019852d"
+sdk = "e01ad5381c948c4ec3b0bb210b08d5c8"
+status = "supported"
+shaders = "base"
+
+[builds."1.33"]
+main = "39adb54619956c8e93d3a37777f32ece"
+sdk = "e01ad5381c948c4ec3b0bb210b08d5c8"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

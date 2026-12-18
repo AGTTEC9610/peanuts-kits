@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100d1b006744000"
+title_id = "0100D1B006744000"
+name = "Crash Bandicoot N. Sane Trilogy"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["Sed-El"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100D1B006744000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100D1B006744000"
+engine = "custom"
+romfs_marker = "archives/shaders_nx.pak"
+
+[builds."1.0.0"]
+main = "29e1a37d84227147a50a18d055fbb032"
+sdk = "c871c614793a419581104bec9379efa3"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

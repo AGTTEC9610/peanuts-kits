@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/01005ea01c0fc001"
+title_id = "01005EA01C0FC001"
+name = "SONIC X SHADOW GENERATIONS - Sonic Generations"
+version = "1.0.0"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01005EA01C0FC001"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 1
+
+[game]
+program_id = "01005EA01C0FC001"
+engine = "custom"
+romfs_marker = "movie/StaffRoll.usm"
+
+[builds."1.1.0"]
+main = "d91c67509c6aed8d949e33c6b1aee307"
+sdk = "311deab1f062b504f3d646a49ddcd4e8"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

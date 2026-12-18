@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010062e01fe0c000"
+title_id = "010062E01FE0C000"
+name = "Digimon Story Time Stranger"
+version = "1.0.3"
+released = "2026-12-10"
+authors = ["igawa6", "intermission88"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010062E01FE0C000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010062E01FE0C000"
+engine = "custom"
+romfs_marker = "app_0.nx64.mvgl"
+
+[builds."1.2.2"]
+main = "135c83cdea06aec2d858e1bc7d53d72f"
+sdk = "c668ae02ea221e429677aa61d3dab7c6"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

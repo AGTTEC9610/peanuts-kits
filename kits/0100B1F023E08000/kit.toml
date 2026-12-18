@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100b1f023e08000"
+title_id = "0100B1F023E08000"
+name = "Is This Seat Taken?"
+version = "1.0.0"
+released = "2026-12-10"
+authors = ["rossmessing"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B1F023E08000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100B1F023E08000"
+engine = "custom"
+romfs_marker = "Data/sharedassets0.resource"
+
+[builds."1.0.1"]
+main = "a9510b2544751edb00bbee2fe7c164b7"
+sdk = "d83a56a5558798414c78ec722867a7da"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

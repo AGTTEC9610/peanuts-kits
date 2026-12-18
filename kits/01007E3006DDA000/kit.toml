@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01007e3006dda000"
+title_id = "01007E3006DDA000"
+name = "Kirby Star Allies"
+version = "1.0.2"
+released = "2026-12-10"
+authors = ["intermission88"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01007E3006DDA000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01007E3006DDA000"
+engine = "custom"
+romfs_marker = "mov/Product/Opening.mp4"
+
+[builds."4.0.0a"]
+main = "d55608916fa56c184f2a8fe80da0427c"
+sdk = "af7348498c7759b0f3f0396a8a36014c"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

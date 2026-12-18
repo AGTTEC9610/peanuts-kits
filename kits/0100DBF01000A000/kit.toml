@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100dbf01000a000"
+title_id = "0100DBF01000A000"
+name = "Burnout Paradise Remastered"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6", "murizada1"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100DBF01000A000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100DBF01000A000"
+engine = "custom"
+romfs_marker = "VIDEOS/INTRO.MP4"
+
+[builds."1.0.0"]
+main = "74570fa2709ed714006cd65c42a97dc6"
+sdk = "230994acc1eb0f13878dd155361beff3"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

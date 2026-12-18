@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010076f0049a2000"
+title_id = "010076F0049A2000"
+name = "Bayonetta"
+version = "1.0.1"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010076F0049A2000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010076F0049A2000"
+engine = "custom"
+romfs_marker = "data00.cpk"
+
+[builds."1.1"]
+main = "1f4a4708615f76f7cad4f12b5c417806"
+sdk = "8ceabb1750539c3874cc9fab45cab335"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

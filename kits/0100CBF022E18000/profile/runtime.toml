@@ -1,0 +1,129 @@
+format = "pnk-runtime/1"
+
+[engine]
+family = "custom"
+preset = "custom_v1"
+
+[memory]
+mem_reserve = 4294967296
+mem_alias = 268435456
+sys_resource = 0
+app_pool = 3444572160
+mem_stack = 268435456
+mem_used = 218103808
+address_space_bits = 36
+stdalloc_cap = 0
+mem_map_limit = true
+
+[pacing]
+fps_limit = 0
+fps_limit_max = 0
+fps_limit_min = 0
+fps_target = 30
+fps_modes = []
+present_interval = "display"
+fps_limit_present = false
+fps_hold = true
+fps_owned_default = false
+fps_step_elapsed = false
+
+[display_defaults]
+op_mode = "auto"
+perf_mode = "follow"
+screen_mode = "default"
+screen_mode_free = false
+needs_firmware_fonts = false
+movie_nv12_colorspace = 0
+avc_low_latency = true
+
+[policies.gpu]
+tex_residency = "standard"
+tex_upload_track = "follow"
+tex_linger = "off"
+tex_soft_mips = 0
+render_pass = "dynamic"
+barrier_mode = "coalesced"
+pso_prep = "seeded_and_learned"
+pso_async = "async_skip_warm"
+sparse_textures = "auto"
+render_cond = true
+gpu_timestamps = "segment"
+image_raw32 = false
+tbuf_copy = true
+mem_fileback = true
+pool_giveback = "sync"
+push_desc_qcom_old = true
+sb_gw = false
+fg_grid = false
+fg_compositor_rotate = false
+
+[policies.nvn]
+replay_threading = "worker"
+dirty_block_kb = 64
+vconv_range = true
+
+[policies.host]
+thread_pacing = "power_save"
+spin_budget_us = 25
+core_preempt = "off"
+alloc_big_align = true
+audio_clock = "frames"
+audio_feeder_ring = true
+ikb_appear_delay = 0
+ikb_word_guard = false
+
+[policies.power]
+gpu_floor = "off"
+adpf = "hint_only"
+thermal_cap_30fps = false
+
+[[driver_rules]]
+set_option = "DM_VK_EAGER_TEX=on"
+
+[driver_rules.when]
+any = true
+driver_version_expr = []
+raw_terms = []
+
+[[driver_rules]]
+recommend = "turnip"
+
+[driver_rules.when]
+any = false
+driver_id = 8
+driver_version_expr = []
+raw_terms = ["driver.id=8"]
+
+[[options]]
+id = "DM_VK_EAGER_TEX"
+label = "Arena lighting fix"
+description = "Uploads texture pool entries on registration so the arena light-probe bake does not read empty slots on its first frame."
+default = false
+scope = "restart"
+
+[[options]]
+id = "DM_NBA_MYCAREER_OFFLINE"
+label = "Offline MyCAREER"
+description = "Plays MyCAREER without a connection: build a player, the draft, then the season's games one after another. The City, MyTEAM and online rewards stay off."
+default = false
+scope = "restart"
+
+[metadata]
+title_id = "0100CBF022E18000"
+program_id = "0100CBF022E18000"
+name = "NBA 2K26"
+package = "v655360"
+romfs_marker = "0A"
+shader_note = "Visual Concepts 2K .iff ZIP archives indexed by 0A (Oodle LZNA-compressed NVN .shader blobs)"
+baseline = 0
+builds = [
+    "v196608\t1.03\tmain=e7d2cd194bd65809aeca4fa9cef26fed\tsubsdk1=754d6d2a8e06f3244984af42e1cca6c9\tsdk=df7a3960c74c3a4803f826c587153252",
+    "v655360\t1.10\tmain=bfcffdc00177da09e0170798facab8f9\tsubsdk1=754d6d2a8e06f3244984af42e1cca6c9\tsdk=df7a3960c74c3a4803f826c587153252",
+]
+android_builds = []
+cheats = []
+devtools = []
+graphics_scale = []
+scene_arg = []
+
+[legacy_env]

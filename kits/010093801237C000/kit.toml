@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010093801237c000"
+title_id = "010093801237C000"
+name = "Metroid Dread"
+version = "1.3.4"
+released = "2026-12-10"
+authors = ["igawa6", "ts-miller"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010093801237C000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010093801237C000"
+engine = "custom"
+romfs_marker = "system/shd"
+
+[builds."2.1.0"]
+main = "646761f643afebb379edd5e6a5151af2"
+sdk = "2d369d9999e3e10e665106f840ffff9b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

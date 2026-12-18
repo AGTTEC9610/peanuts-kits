@@ -1,0 +1,19 @@
+# What this catalog is checked against. A core bump (.github/workflows/core-bump.yml) moves all of it in one pull request.
+# peanuts_native: the app commit whose game profiles were imported and whose rules the kits follow.
+# pnk_crates: the .pnk reader of that app; tools/kitctl/Cargo.toml pins the same commit (kitctl check refuses a mismatch).
+# abi: what every kit.toml names in [abi]; kitctl check refuses a kit that names anything else.
+
+[peanuts_native]
+repository = "https://github.com/igawa6/peanuts-native"
+branch = "dev"
+commit = "a5962daf2253d2517cb44fbdf72f39f71643c5d9"
+
+[pnk_crates]
+repository = "https://github.com/davdxpx/pnk-crates"
+commit = "f3b62453e2889fad043614701600bfdcd17b623e"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2

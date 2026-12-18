@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100a0f00da68000"
+title_id = "0100A0F00DA68000"
+name = "Monster Sanctuary"
+version = "1.1.3"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100A0F00DA68000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100A0F00DA68000"
+engine = "unity"
+romfs_marker = "Data/data.unity3d"
+
+[builds."2.1.0"]
+main = "8ea928b6aa10c84f9e69129c45bcaaaf"
+sdk = "290c9a04234847a176aa1c375c16af99"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

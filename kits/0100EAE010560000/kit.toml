@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100eae010560000"
+title_id = "0100EAE010560000"
+name = "Captain Tsubasa: Rise of New Champions"
+version = "1.0.2"
+released = "2026-12-10"
+authors = ["igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100EAE010560000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100EAE010560000"
+engine = "custom"
+romfs_marker = "movie/EndRoll.usm"
+
+[builds."?"]
+main = "f3c08d1ae79b7bd60357a2e8038f280d"
+sdk = "230994acc1eb0f13878dd155361beff3"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

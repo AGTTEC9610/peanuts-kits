@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/010051701fb46000"
+title_id = "010051701FB46000"
+name = "Monster Train 2"
+version = "1.0.0"
+released = "2026-12-18"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010051701FB46000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010051701FB46000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.1.1"]
+main = "b337cdea2be300e638a0dfb74e9115a9"
+sdk = "6075151627016eef437c1312f2e3ed56"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01008dd013200000"
+title_id = "01008DD013200000"
+name = "Ori and the Will of the Wisps"
+version = "1.0.3"
+released = "2026-12-11"
+authors = ["ltkien0105", "igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008DD013200000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01008DD013200000"
+engine = "custom"
+romfs_marker = "Data/data_1.unity3d"
+
+[builds."1.2.1"]
+main = "11c33c7c2dbd3c5491841f67495c7ee8"
+sdk = "014256a5d58180219805a7d05fba02e4"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

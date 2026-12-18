@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01006a800016e000"
+title_id = "01006A800016E000"
+name = "Super Smash Bros. Ultimate"
+version = "1.0.1"
+released = "2026-12-06"
+authors = ["igawa6", "bryan-era24"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006A800016E000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01006A800016E000"
+engine = "custom"
+romfs_marker = "data.arc"
+
+[builds."13.0.5"]
+main = "21450c647b8c5940ed5b68218ea128fd"
+sdk = "5fd4f531c1195e9e5510c9e73f22cd39"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

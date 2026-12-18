@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010057d006492000"
+title_id = "010057D006492000"
+name = "OCTOPATH TRAVELER"
+version = "1.1.5"
+released = "2026-12-12"
+authors = ["Alliance-Sky", "igawa6"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010057D006492000"
+
+[abi]
+core_api = 2
+min_app = "0.3.0"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010057D006492000"
+engine = "ue4"
+romfs_marker = "Kingship/Content/Paks/Kingship-Switch.pak"
+
+[builds."1.0.5"]
+main = "67dacc049ceee8585b1583336c565b43"
+sdk = "ae34e75d02925f4417b24499ad80c394"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
