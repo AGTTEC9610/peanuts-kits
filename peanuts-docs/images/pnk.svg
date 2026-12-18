@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="168" height="168">
+  <circle cx="54" cy="54" r="50" fill="#1E5B3A"/>
+  <!-- inside of the box -->
+  <path fill="#6B3F1D" stroke="#3B2A1A" stroke-width="2.2" stroke-linejoin="round" d="M28,66 L35,59 H73 L80,66 Z"/>
+  <!-- the peanut of Peanuts Native, rising out of the box -->
+  <g transform="translate(54 47) scale(0.62) translate(-54 -54.5)">
+    <path fill="#FFF6E0" stroke="#3B2A1A" stroke-width="3.2" d="M54,16 C66.5,16 74,25 73,36.5 C72.3,44 67,49 63.5,53.5 C67.5,58 75,63 75,72.5 C75,84.5 65.5,93 54,93 C42.5,93 33,84.5 33,72.5 C33,63 40.5,58 44.5,53.5 C41,49 35.7,44 35,36.5 C34,25 41.5,16 54,16 Z"/>
+    <path fill="none" stroke="#F2B705" stroke-width="2.6" stroke-linecap="round" d="M46.5,53.5 Q54,57.5 61.5,53.5"/>
+    <path fill="#3B2A1A" d="M45.8,28.5 h16.4 a3.8,3.8 0 0 1 3.8,3.8 v7.4 a3.8,3.8 0 0 1 -3.8,3.8 h-16.4 a3.8,3.8 0 0 1 -3.8,-3.8 v-7.4 a3.8,3.8 0 0 1 3.8,-3.8 Z"/>
+    <path fill="#FFD43B" d="M46.2,30.1 h15.6 a2.6,2.6 0 0 1 2.6,2.6 v6.6 a2.6,2.6 0 0 1 -2.6,2.6 h-15.6 a2.6,2.6 0 0 1 -2.6,-2.6 v-6.6 a2.6,2.6 0 0 1 2.6,-2.6 Z"/>
+    <path fill="#3B2A1A" d="M47.8,61.5 h12.4 a3.8,3.8 0 0 1 3.8,3.8 v10.9 a3.8,3.8 0 0 1 -3.8,3.8 h-12.4 a3.8,3.8 0 0 1 -3.8,-3.8 v-10.9 a3.8,3.8 0 0 1 3.8,-3.8 Z"/>
+    <path fill="#FFD43B" d="M48.2,63.1 h11.6 a2.6,2.6 0 0 1 2.6,2.6 v10.1 a2.6,2.6 0 0 1 -2.6,2.6 h-11.6 a2.6,2.6 0 0 1 -2.6,-2.6 v-10.1 a2.6,2.6 0 0 1 2.6,-2.6 Z"/>
+  </g>
+  <!-- flaps, open -->
+  <path fill="#D9A15B" stroke="#3B2A1A" stroke-width="2.2" stroke-linejoin="round" d="M28,66 L14,57 L23,52 L35,59 Z"/>
+  <path fill="#D9A15B" stroke="#3B2A1A" stroke-width="2.2" stroke-linejoin="round" d="M80,66 L94,57 L85,52 L73,59 Z"/>
+  <!-- front of the box -->
+  <path fill="#C98B45" stroke="#3B2A1A" stroke-width="2.4" stroke-linejoin="round" d="M28,66 H80 V87 a4,4 0 0 1 -4,4 H32 a4,4 0 0 1 -4,-4 Z"/>
+  <path fill="#E8C08A" d="M49.5,66 h9 v25 h-9 Z"/>
+  <path fill="none" stroke="#3B2A1A" stroke-width="2.4" stroke-linejoin="round" d="M28,66 H80 V87 a4,4 0 0 1 -4,4 H32 a4,4 0 0 1 -4,-4 Z"/>
+</svg>

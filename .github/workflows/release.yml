@@ -95,9 +95,13 @@ jobs:
       - name: Upload to the draft
         run: |
           while IFS= read -r f; do
-            [ -n "$f" ] && gh release upload "$TAG" "dist/$f" --repo "$GITHUB_REPOSITORY" --clobber
+            if [ -n "$f" ]; then gh release upload "$TAG" "dist/$f" --repo "$GITHUB_REPOSITORY" --clobber; fi
           done < out/upload.txt
           gh release upload "$TAG" out/feed.json out/feed.json.sig out/index.json --repo "$GITHUB_REPOSITORY" --clobber
+          # The root-signed trust lists, so a phone learns a new release key or a revoked one with the feed (rollback-checked by serial)
+          for f in trust/public/delegations.toml trust/public/revocations.toml; do
+            if [ -f "$f" ]; then gh release upload "$TAG" "$f" --repo "$GITHUB_REPOSITORY" --clobber; fi
+          done
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file out/notes.md
           {
             echo "### $TAG"

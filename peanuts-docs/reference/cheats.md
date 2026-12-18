@@ -54,7 +54,7 @@ At attach dmnt records the process's regions (`svc::GetInfo`) in its metadata; a
 | 2 | Alias | `InfoType_AliasRegionAddress` |
 | 3 | Aslr | `InfoType_AslrRegionAddress` |
 | 4 | Non-relative | 0: the offset is an absolute address |
-| 5–F | | main (the `default:` case shares main's) |
+| 5-F | | main (the `default:` case shares main's) |
 
 The bases are fixed for the life of the attach. Games with virtual address memory map their memory with `svcMapPhysicalMemory`, which the kernel accepts only inside the alias region (`R_UNLESS(page_table.IsInAliasRegion(address, size), ...)`, `kern_svc_physical_memory.cpp`), so their objects are found through type 2 or through pointers, not through `heap+` ([memory.md, the alias region](memory.md#virtual-address-memory-and-the-alias-region)). There is no stack selector: a stack is reached by an absolute address or a register.
 
@@ -108,7 +108,7 @@ So registers, saved values, loop tops and the condition depth carry from one che
 
 ### Decoding
 
-The opcode is the top nybble; C, D, E, F take the next nybble (`0xC0`…), and `0xF0`… takes a third (`0xFF0`…). Valid opcodes: 0–A, C0–C4, FF0, FF1, FFF. Anything else (B, C5–CF, D0–EF, F00–FEF, FF2–FFE) fails decoding. A width T outside 1, 2, 4, 8 is decoded but makes the access or comparison a no-op (`GetVmInt` returns 0, the read or write `switch` has no case for it). Immediate offsets are 40 bits in opcodes 0, 1 and 5 (`AA AAAAAAAA`) and 36 bits in A, C0 and FFF (`a aaaaaaaa`).
+The opcode is the top nybble; C, D, E, F take the next nybble (`0xC0`…), and `0xF0`… takes a third (`0xFF0`…). Valid opcodes: 0-A, C0-C4, FF0, FF1, FFF. Anything else (B, C5-CF, D0-EF, F00-FEF, FF2-FFE) fails decoding. A width T outside 1, 2, 4, 8 is decoded but makes the access or comparison a no-op (`GetVmInt` returns 0, the read or write `switch` has no case for it). Immediate offsets are 40 bits in opcodes 0, 1 and 5 (`AA AAAAAAAA`) and 36 bits in A, C0 and FFF (`a aaaaaaaa`).
 
 ### 0: store static
 
@@ -137,7 +137,7 @@ The opcode is the top nybble; C, D, E, F take the next nybble (`0xC0`…), and `
 | 1 | `reg[R] + A` (M ignored) |
 | 2 | `reg[S] + A`, S in the nybble after I |
 | 3 | `base(M) + reg[S] + A` |
-| 0 or 4–F | `base(M) + A` |
+| 0 or 4-F | `base(M) + A` |
 
 The read copies only T bytes into the 64-bit register (`ReadCheatProcessMemoryUnsafe(src_address, std::addressof(m_registers[...]), bit_width)`): on the Switch's little-endian core **a T < 8 load replaces the low T bytes and keeps the register's upper bytes**. It does not zero-extend.
 
@@ -148,13 +148,13 @@ The read copies only T bytes into the 64-bit register (`ReadCheatProcessMemoryUn
 ### 7 and 9: arithmetic
 
 - **7** (legacy) `7T0RC000 VVVVVVVV`: `reg[R] op= V`, V a 32-bit value zero-extended, C = 0 add, 1 sub, 2 mul, 3 shl, 4 shr. Other C: no operation. Then `reg[R]` is truncated to T bytes in place (T outside 1/2/4/8: not truncated).
-- **9** `9TCRS0s0` (register operand) or `9TCRS100 V…` (immediate of T bytes, two words for T = 8): `reg[R] = reg[S] op operand`, C = 0 add, 1 sub, 2 mul, 3 shl, 4 shr, 5 and, 6 or, 7 not (`~reg[S]`), 8 xor, 9 move, 10–13 float add / sub / mul / div (T = 4 single, T = 8 double; any other T gives 0). The result is truncated to T bytes. An unknown C stores 0. Shifts are C++ shifts of a 64-bit value; amounts of 64 or more are undefined in C++, so the source does not define them.
+- **9** `9TCRS0s0` (register operand) or `9TCRS100 V…` (immediate of T bytes, two words for T = 8): `reg[R] = reg[S] op operand`, C = 0 add, 1 sub, 2 mul, 3 shl, 4 shr, 5 and, 6 or, 7 not (`~reg[S]`), 8 xor, 9 move, 10-13 float add / sub / mul / div (T = 4 single, T = 8 double; any other T gives 0). The result is truncated to T bytes. An unknown C stores 0. Shifts are C++ shifts of a 64-bit value; amounts of 64 or more are undefined in C++, so the source does not define them.
 
 ### 8 and C4: key-press conditionals
 
-`kHeld` is `hid::GetKeysHeld`: the **held** buttons (not newly pressed, whatever the format doc's "hidKeysDown()" says), OR-ed over handheld and players 1–8, from the system-extended npad state, read once at the start of the pass (0 if the read fails).
+`kHeld` is `hid::GetKeysHeld`: the **held** buttons (not newly pressed, whatever the format doc's "hidKeysDown()" says), OR-ed over handheld and players 1-8, from the system-extended npad state, read once at the start of the pass (0 if the read fails).
 
-- **8** `8kkkkkkk`: a 28-bit mask; met when every bit of the mask is held (`(mask & kHeld) == mask`). Other buttons may be held too; a mask of 0 is always met. Bits 24–27 are SL / SR of the Joy-Cons.
+- **8** `8kkkkkkk`: a 28-bit mask; met when every bit of the mask is held (`(mask & kHeld) == mask`). Other buttons may be held too; a mask of 0 is always met. Bits 24-27 are SL / SR of the Joy-Cons.
 - **C4** `C4r00000 kkkkkkkk kkkkkkkk`: a 64-bit mask. r ≠ 0 (auto-repeat): as 8. r = 0: met only on the pass where the mask is fully held and **was not fully held on the previous pass** (`s_keyold`, one static for every C4 in the program, updated at the end of each executed pass).
 
 ### A: store register
@@ -171,7 +171,7 @@ The read copies only T bytes into the 64-bit register (`ReadCheatProcessMemoryUn
 
 ### C3: static registers
 
-`C3000XXx`: XX < 0x80 loads `reg[x] = static[XX]`; XX ≥ 0x80 stores `static[XX] = reg[x]`. A cheat can only read 0x00–0x7F (homebrew writes them through `WriteStaticRegister`) and only write 0x80–0xFF (homebrew reads them). They keep their values across passes and toggles, until detach or a homebrew `ResetStaticRegisters`.
+`C3000XXx`: XX < 0x80 loads `reg[x] = static[XX]`; XX ≥ 0x80 stores `static[XX] = reg[x]`. A cheat can only read 0x00-0x7F (homebrew writes them through `WriteStaticRegister`) and only write 0x80-0xFF (homebrew reads them). They keep their values across passes and toggles, until detach or a homebrew `ResetStaticRegisters`.
 
 ### FF0, FF1, FFF
 
@@ -214,7 +214,7 @@ The host side is what [peanuts-docs/development/development.md, Cheats](../devel
 | A failed write | ignored; cheat stays on | same, counted as above; a write into main past the game's own image (the host's key page, frame step page and patch areas) or a code write refused below turns the cheat off | same | |
 | Reachable memory | any mapped user-readable page (read), user-writable or code / read-only data (write); all five memory types | a read: any page the guest block (stacks, the alias region, MapMemory'd pages) or a module (NSO, NRO) maps; a write: main (code included, through its alias), the opened heap, another module's data and bss, any other mapped guest page; never another module's code or read-only data, never the host's own memory | same for the game's memory | A write into another module's code, which the debug SVC allows, fails here (counted). |
 | Heap before `SetHeapSize` | heap base known at attach; accesses fail silently until mapped | the cheat waits until the heap opens | different | None visible. |
-| Memory types 2, 3, 4, 5–F | alias, ASLR, absolute, main | the same, from the host's layout (`region_base`: the alias region is checked against the block's partition, else refused with `[RED]`) | same | |
+| Memory types 2, 3, 4, 5-F | alias, ASLR, absolute, main | the same, from the host's layout (`region_base`: the alias region is checked against the block's partition, else refused with `[RED]`) | same | |
 | Else at depth 0 | dmnt aborts | that cheat is turned off for the session (`mismatched else`), the others run | lenient | A file that would crash dmnt runs here without that cheat. |
 | End at depth 0 | no-op | no-op | same | |
 | Unknown opcode | the pass stops at it; later cheats do not run; nothing marked | the cheat is marked unsupported and never runs; others run | different | One bad cheat does not stop the others here. |
@@ -223,13 +223,13 @@ The host side is what [peanuts-docs/development/development.md, Cheats](../devel
 | Opcode 9 unknown math type (14, 15) | stores 0 | stores 0 | same | |
 | Opcode C4 | 64-bit mask; `r = 0` met on the pass where the mask became held, against `s_keyold`, one static for every C4, set at the end of each executed pass | the same, against one value set at the end of each pass that ran a VM cheat (a pass of only never-decrease cheats leaves it); a dry run never changes it; bits above 23 are never held (as for 8) | same | A one-shot C4 cheat fires once per press here too. |
 | Opcodes FF0, FF1, FFF | implemented | cheat marked unsupported, never runs | different | Cheats that pause the game or log stay off here. |
-| Opcode 8 mask | 28 bits, held keys of every controller; bits 24–27 SL / SR | 28 bits, the keys held on any input source (`dm_cheats_keys`), read once per pass; bits 24–27 are never held, no input source reports SL / SR | same, but SL / SR | Cheats bound to SL / SR never trigger. |
+| Opcode 8 mask | 28 bits, held keys of every controller; bits 24-27 SL / SR | 28 bits, the keys held on any input source (`dm_cheats_keys`), read once per pass; bits 24-27 are never held, no input source reports SL / SR | same, but SL / SR | Cheats bound to SL / SR never trigger. |
 | Opcode 5 with T < 8 | upper register bytes kept | upper register bytes kept | same | |
 | Opcode 0 offset register | always added | always added | same | |
 | Running past the end, truncated words | pass ends, partial instruction not run | the cheat is marked `(truncated)` at load and never runs; its whole words do not run either | different | A cheat cut short does nothing here; on a Switch its first instructions run. |
 | Loop with N = 0, endless loop | effectively endless; VM thread blocked | a step cap (4,000,000 instructions in one pass) turns that cheat off with `[RED]`; the frame goes on | different | A file that would hang dmnt runs here without that cheat. |
 | Nesting | unlimited depth; one loop per register | unlimited depth; one loop per register | same | |
-| Static registers | persist across passes; cleared at detach; homebrew fills 0x00–0x7F | persist; cleared when a file loads; nothing fills them (cheats read 0) | same, no writer | Cheats driven by an overlay's static registers do nothing here. |
+| Static registers | persist across passes; cleared at detach; homebrew fills 0x00-0x7F | persist; cleared when a file loads; nothing fills them (cheats read 0) | same, no writer | Cheats driven by an overlay's static registers do nothing here. |
 | Frozen addresses | `dmnt:cht` list, written after each pass | no such list; `freeze` is compiled into cheats, plus host-only never-decrease | different | Overlay freezes have no equivalent; compiled freezes behave like cheats. |
 | Writes into main's code | allowed by the debug write SVC | on the Mac, through a writable alias of the image, with an icache flush, except into a word the rewriter changed or moved (`main.changed.tsv`: its sites, cuts, lock acquires, and the windows and spin waits that run from copies), which turns the cheat off with the reason; refused whole without that list (modules from an older rewriter). On the iPhone never: its code pages are the app's signed pages. On Android (no alias of main there) with the game's threads stopped, the page made writable, the words stored, the icache flushed and the protection put back (`engine/peanuts/peanuts_cheats.inc`): only words whose value changes, all of a pass in one stop; a run of words a stopped thread stands in waits for a later pass; a cheat that stops running (switched off, refused, gone from a reloaded file) puts back the original words no other running cheat writes | different | Most code patches apply on the Mac and on Android. One that writes over a rewritten word, often the off half of a pair putting the Switch's original instruction back over the rewriter's branch, would undo the site (an SVC or TLS read running natively) or never run, so it stays off. On the iPhone only data cheats run. On Android a code cheat switched off leaves the game's own code, so a file's "Restore Code" entry is not needed there. <!-- PEANUTS: the Android cells --> |
 

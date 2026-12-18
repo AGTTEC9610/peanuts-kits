@@ -1,4 +1,4 @@
-# 06 — The developer loop: which tool when, and before a pull request
+# 06, The developer loop: which tool when, and before a pull request
 
 One page for people and agents: the tools this repository has for building, running, debugging, measuring and checking a change, when to use which, and what a pull request needs. It links to where each tool is described instead of repeating it. Game files, builds and runs stay outside the repository ([AGENTS.md](https://github.com/davdxpx/peanuts-native/blob/core-v2/AGENTS.md)).
 

@@ -177,7 +177,7 @@ The `chmod` is needed: a file `adb shell` writes there belongs to the shell user
 
 ## Frame capture and replay on the phone
 
-A graphics test that boots the game and plays into the first level takes 1–3 minutes. Instead: capture one level frame once, then replay it on the phone without the game, as often as needed, in about half a minute a run (a tenth of a second of it the frame itself). The replay runs the current build's NVN → Vulkan replay (`engine/gfx/vk_android`) on the frame's recorded commands, pool memory and textures, and reports the CPU recording time, the GPU time and the picture.
+A graphics test that boots the game and plays into the first level takes 1-3 minutes. Instead: capture one level frame once, then replay it on the phone without the game, as often as needed, in about half a minute a run (a tenth of a second of it the frame itself). The replay runs the current build's NVN → Vulkan replay (`engine/gfx/vk_android`) on the frame's recorded commands, pool memory and textures, and reports the CPU recording time, the GPU time and the picture.
 
 - **Capture** (in the game, `vka_capture.c`): `DM_NVN_CAPTURE=@<seconds>:1:<path>` in `env.txt` captures the first frame that starts after that many seconds of the run (`<frame>:1:<path>` a frame number, as on the Mac: [peanuts-docs/development/development.md](../development.md#frame-capture-and-replay)). It writes the file (about 3.2 GB for the tunnel: 2.65 GB of pool memory, 490 MB of render targets and other GPU-only images, the frame's 4 submissions) and `<path>.live.png`, the presented image; the run goes on afterwards. Captures are game data: they stay in `/sdcard/Switch2/040074A01BF12000-work/captures/` (or the work folder on the Mac), never in the repository.
 - **Replay** (`nxreplay`, `vka_replay.c`): an executable run from `adb shell` as the shell user, with `libnxhost.so` beside it in `/data/local/tmp/nxreplay` (no APK install; the app is not touched). It reads the capture and the pack's shader library from `/sdcard`, keeps its own pipeline cache beside it (seeded once from the app's), and writes PNGs beside the capture.
@@ -349,17 +349,17 @@ sed -i '' -e 's/^disk.dataPartition.size=.*/disk.dataPartition.size=24G/' -e 's/
 adb -s emulator-5554 wait-for-device
 ```
 
-Then steps 2–4 and 6 with `adb -s emulator-5554` (the push takes about 5 minutes), and start the game with the intent of step 5. Without a display the window is the emulator's virtual one, and `adb shell input` events come from a virtual device, which the launcher does not give a player; press buttons with the host's scripted input instead, in `env.txt` ([Diagnostic switches](#diagnostic-switches)), for example A every 5 s from 25 s to leave the title:
+Then steps 2-4 and 6 with `adb -s emulator-5554` (the push takes about 5 minutes), and start the game with the intent of step 5. Without a display the window is the emulator's virtual one, and `adb shell input` events come from a virtual device, which the launcher does not give a player; press buttons with the host's scripted input instead, in `env.txt` ([Diagnostic switches](#diagnostic-switches)), for example A every 5 s from 25 s to leave the title:
 
 ```sh
 adb -s emulator-5554 shell 'f=/sdcard/Android/data/dev.nxnative.android/files/env.txt; printf "DM_KEYS=25:A,30:A,35:A,40:A,45:A,50:A\nDM_FS=1\n" > $f; chmod 666 $f'
 ```
 
-A good run on the emulator (Donkey Kong Bananza 458752): stages 1–8 within about 7 s (2 s once the RomFS is in the page cache), the title menu at 67 draws a frame; after the presses the first level loads and its opening runs at about 740 draws a frame with 3.5 GB resident. The `[RED]` lines are the graphics stubs of [PORTING.md](PORTING.md#stubs-in-this-build) and the placed-memory ones above. The game's note has the details ([Boot (Android)](https://github.com/davdxpx/peanuts-native/blob/core-v2/games/040074A01BF12000/README.md#boot-android)).
+A good run on the emulator (Donkey Kong Bananza 458752): stages 1-8 within about 7 s (2 s once the RomFS is in the page cache), the title menu at 67 draws a frame; after the presses the first level loads and its opening runs at about 740 draws a frame with 3.5 GB resident. The `[RED]` lines are the graphics stubs of [PORTING.md](PORTING.md#stubs-in-this-build) and the placed-memory ones above. The game's note has the details ([Boot (Android)](https://github.com/davdxpx/peanuts-native/blob/core-v2/games/040074A01BF12000/README.md#boot-android)).
 
 ## Overlay and frame generation (LSFG)
 
-The overlay is on by default: the build tag at the top left (`Banana Native test · <branch>@<commit> · <time>`, the same as the log's first line `[nxlaunch] build …`) and at the top right the throttle dot with the frame rate (`<n> fps`; `-- fps` before the first frame and while nothing is presented), the frame time and GPU time, the CPU clock caps and the battery (README, Overlay: the dot's thresholds; each item has its own switch). Turn it off in the main screen or in the controls' settings (hold the top-centre button); `DM_OVERLAY=0` in `env.txt` hides it for a run.
+The overlay is on by default: the build tag at the top left (`Banana Native test | <branch>@<commit> | <time>`, the same as the log's first line `[nxlaunch] build …`) and at the top right the throttle dot with the frame rate (`<n> fps`; `-- fps` before the first frame and while nothing is presented), the frame time and GPU time, the CPU clock caps and the battery (README, Overlay: the dot's thresholds; each item has its own switch). Turn it off in the main screen or in the controls' settings (hold the top-centre button); `DM_OVERLAY=0` in `env.txt` hides it for a run.
 
 Frame generation needs the user's own `Lossless.dll` (Lossless Scaling for Windows):
 

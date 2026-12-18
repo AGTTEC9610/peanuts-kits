@@ -201,7 +201,7 @@ A decoder hands out as many outputs as it has slots, and while every slot is tak
 ### Parameter sets in `Configure` made the H.264 decoder without RGBA
 
 - **Symptom:** a native-texture movie shows as a strip of small grey copies at the top of the screen.
-- **Cause:** the texture held NV12 bytes. In RGBA8, 405 rows of 1920 pixels are exactly a 1920×1080 NV12 frame, rows 0–270 the luma at video black (16) and rows 270–405 the chroma (128). This game's MP4 demuxer hands the parameter sets to `Configure` (`csd-0` / `csd-1`), which made the H.264 decoder there without switching it to RGBA, and the first packet then found it made.
+- **Cause:** the texture held NV12 bytes. In RGBA8, 405 rows of 1920 pixels are exactly a 1920×1080 NV12 frame, rows 0-270 the luma at video black (16) and rows 270-405 the chroma (128). This game's MP4 demuxer hands the parameter sets to `Configure` (`csd-0` / `csd-1`), which made the H.264 decoder there without switching it to RGBA, and the first packet then found it made.
 - **Fix:** both paths now go through `md_avc_open` (`hle_movie.c`).
 - **Found on:** [Absolum](../../kits/0100A83022A22000/README.md) (H.264 logos, FNA3D's `nx_video_player.cpp`: type 1, output 3, mode 2). Monster Hunter Rise's movies never brought parameter sets to `Configure`.
 

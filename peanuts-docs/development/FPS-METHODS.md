@@ -11,7 +11,7 @@ sh scripts/fps-survey.sh
 ## How to pick (try in this order: cheapest and most general first)
 
 1. **Survey the engine** (`survey.md`: engine, SDK, modules). Methods found *by name* work on any build of that engine, so check them first.
-2. **Test the game's timing**: at caps of 30 and 60, does a 3-second walk land in the same place? If it does, the game steps by elapsed time (method A). If movement halves at 30, it counts frames (methods C–H).
+2. **Test the game's timing**: at caps of 30 and 60, does a 3-second walk land in the same place? If it does, the game steps by elapsed time (method A). If movement halves at 30, it counts frames (methods C-H).
 3. **Exact build ID in FPSLocker Warehouse** → method D.
 4. **Emulator FPS-mod archive or community patch for this build** → method E.
 5. **Nothing published** → reverse-engineer the limiter (methods F, G, H), or settle for Game owned only (method J).

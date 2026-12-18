@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 davdxpx
-"""The catalog: which kits are released, and the Supported games page (peanuts-docs/players/supported-games.md), from
+"""The catalog: which kits are released, the Supported games page (peanuts-docs/players/supported-games.md) and the game lists of
+README.md (between its <!-- ...:start --> and <!-- ...:end --> marks), from
 catalog/games.tsv (order, names, companion, contributors) and each kits/<title ID>/kit.toml (versions, kit version).
 
     python3 scripts/catalog.py             # write the page
@@ -61,7 +62,8 @@ def badge(login):
             f'&logo=github&logoColor=white" style="vertical-align: middle;" alt="{login}"></a>')
 
 
-def page(root=ROOT):
+def table(root=ROOT):
+    """The released games' table (the Supported games page's and the README's) and their count"""
     lines = []
     for r in sorted(rows(root), key=lambda r: r['name'].casefold()):
         k = kit(r['title_id'], root) or {}
@@ -69,13 +71,51 @@ def page(root=ROOT):
         link = f"[{k.get('version', '?')}]({REPO}/tree/main/kits/{r['title_id']})"
         lines.append(f"| {r['name']} | `{r['title_id']}` | {shown} | {link} | {'Yes' if r['companion'] == 'yes' else 'No'} | "
                      f"{' '.join(badge(a) for a in r['contributors'])} |")
-    count = len(lines)
+    head = '| Game | Title ID | Game update | Kit | Companion | Brought by |\n|---|---|---|---|---|---|\n'
+    return len(lines), head + '\n'.join(lines) + '\n'
+
+
+def page(root=ROOT):
+    count, rows_md = table(root)
     return ('# Supported games\n\n'
             '<!-- Written by scripts/catalog.py from catalog/games.tsv and the kits. Edit catalog/games.tsv or a kit, not this page. -->\n\n'
             f'peanuts-kits releases a build kit for {count} games. Game update shows the versions a kit builds; Kit is the kit\'s version '
             '(the app shows it under Library › Kits); Companion whether the game is in the Eden Duo Companions catalog; Brought by the '
             'community members who brought the game to Peanuts Native.\n\n'
-            '| Game | Title ID | Game update | Kit | Companion | Brought by |\n|---|---|---|---|---|---|\n' + '\n'.join(lines) + '\n')
+            + rows_md)
+
+
+def coming(root=ROOT):
+    """The kits that are not released yet (a kit folder without a row in catalog/games.tsv), by name"""
+    released = {r['title_id'] for r in rows(root)}
+    out = []
+    for d in sorted((root / 'kits').iterdir()):
+        k = kit(d.name, root)
+        if k is not None and d.name not in released and len(d.name) == 16:
+            out.append((k.get('name', d.name), d.name, ', '.join(dict.fromkeys(versions(k))) or '?'))
+    return sorted(out, key=lambda r: r[0].casefold())
+
+
+def readme(root=ROOT):
+    """README.md with its generated parts (badges, the released games, the coming ones) as this writes them"""
+    text = (root / 'README.md').read_text(encoding='utf-8')
+    count, rows_md = table(root)
+    nxt = coming(root)
+    parts = {
+        'badges': ('<p align="center">\n'
+                   f'  <img alt="games" src="https://img.shields.io/badge/games-{count}-1E5B3A">\n'
+                   f'  <img alt="coming next" src="https://img.shields.io/badge/coming_next-{len(nxt)}-F2B705">\n'
+                   '  <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">\n'
+                   '</p>\n'),
+        'games': (f'{count} games have a kit. Game update is the version of the game the kit is made for, Kit the kit\'s own version, Companion '
+                  'whether the game has a companion for the second screen, and Brought by who brought it to Peanuts Native.\n\n' + rows_md),
+        'next': ('| Game | Title ID | Game update |\n|---|---|---|\n' + ''.join(f'| {n} | `{t}` | {v} |\n' for n, t, v in nxt)),
+    }
+    for name, body in parts.items():
+        start, end = f'<!-- {name}:start -->', f'<!-- {name}:end -->'
+        i, j = text.index(start) + len(start), text.index(end)
+        text = text[:i] + '\n' + body + text[j:]
+    return text
 
 
 def game_options(root=ROOT):
@@ -97,9 +137,12 @@ def main(argv):
     if '--check' in argv:
         if not PAGE.is_file() or PAGE.read_text(encoding='utf-8') != want:
             bad.append(f'{PAGE.relative_to(ROOT).as_posix()} is out of date: run python3 scripts/catalog.py')
+        if (ROOT / 'README.md').read_text(encoding='utf-8') != readme():
+            bad.append('README.md is out of date: run python3 scripts/catalog.py')
     else:
         PAGE.parent.mkdir(parents=True, exist_ok=True)
         PAGE.write_text(want, encoding='utf-8', newline='\n')
+        (ROOT / 'README.md').write_text(readme(), encoding='utf-8', newline='\n')
     for b in bad:
         print(b)
     print(f'catalog: {len(rows())} released games' + (f', {len(bad)} problems' if bad else ''))

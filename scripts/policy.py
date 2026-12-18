@@ -6,6 +6,7 @@
   - no game data: no game, key, firmware or container file anywhere, no file larger than MAX_FILE;
   - the kit files people write (kit.toml, NOTES.tsv, runtime.toml, compat.toml, Markdown) have LF line ends and no byte order mark;
   - every top-level entry is one this repository has (TOP);
+  - no em dash, en dash or middle dot in the text this repository writes (everything outside kits/);
   - no commit names an AI tool as its author, committer or co-author (the project's rule: commits carry the people who made them).
 
     python3 scripts/policy.py [--commits <base>..<head>]
@@ -25,6 +26,8 @@ FORBIDDEN_NAME = {'prod.keys', 'title.keys', 'dev.keys', 'main', 'main.npdm', 'r
 # The kit files people write here. A profile's tables are data the packer hashes as they are (some came with a CR from Peanuts Native,
 # and changing a byte would change the game's shader inputs), so they are left as they are.
 AUTHORED = {'kit.toml', 'NOTES.tsv', 'runtime.toml', 'compat.toml'}
+# Text this repository writes outside the kits (pages, forms, scripts): no em or en dashes and no middle dots
+WRITTEN = {'.md', '.yml', '.yaml', '.py', '.rs', '.toml', '.tsv', '.sh', '.ps1', '.json', '.txt'}
 AI = re.compile(r'\b(claude|anthropic|chatgpt|openai|codex|copilot|gemini|cursor ?ai|devin)\b', re.I)
 TRAILER = re.compile(r'^(co-authored-by|signed-off-by|generated-by|assisted-by):(.*)$', re.I | re.M)
 GENERATED = re.compile(r'generated (with|by) .*(claude|chatgpt|copilot|gemini|codex|ai\b)', re.I)
@@ -51,6 +54,11 @@ def files_problems():
         size = p.stat().st_size
         if size > MAX_FILE:
             out.append(f'{rel}: {size >> 20} MiB, files here stay under {MAX_FILE >> 20} MiB')
+        if not rel.startswith('kits/') and p.suffix.lower() in WRITTEN:
+            text = p.read_text(encoding='utf-8', errors='replace')
+            for ch, what in (('\u2014', 'an em dash'), ('\u2013', 'an en dash'), ('\u00b7', 'a middle dot')):
+                if ch in text:
+                    out.append(f'{rel}: {what}; write a comma, a colon, a hyphen or | instead')
         if rel.startswith('kits/') and (name in AUTHORED or p.suffix.lower() == '.md'):
             b = p.read_bytes()
             if b'\r' in b:

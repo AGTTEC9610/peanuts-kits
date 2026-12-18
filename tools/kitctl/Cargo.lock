@@ -459,7 +459,7 @@ dependencies = [
 [[package]]
 name = "pnk"
 version = "0.1.0"
-source = "git+https://github.com/davdxpx/pnk-crates?rev=f6727410fe8941876d72dade2e37ce3bfc1ff4c2#f6727410fe8941876d72dade2e37ce3bfc1ff4c2"
+source = "git+https://github.com/davdxpx/pnk-crates?rev=b4abba57b33275022ee63c7e8bbc15de81339eca#b4abba57b33275022ee63c7e8bbc15de81339eca"
 dependencies = [
  "ed25519-dalek",
  "hex",
@@ -473,7 +473,7 @@ dependencies = [
 [[package]]
 name = "pnk-format"
 version = "0.1.0"
-source = "git+https://github.com/davdxpx/pnk-crates?rev=f6727410fe8941876d72dade2e37ce3bfc1ff4c2#f6727410fe8941876d72dade2e37ce3bfc1ff4c2"
+source = "git+https://github.com/davdxpx/pnk-crates?rev=b4abba57b33275022ee63c7e8bbc15de81339eca#b4abba57b33275022ee63c7e8bbc15de81339eca"
 dependencies = [
  "base64",
  "crc32fast",
@@ -488,7 +488,7 @@ dependencies = [
 [[package]]
 name = "pnk-keys"
 version = "0.1.0"
-source = "git+https://github.com/davdxpx/pnk-crates?rev=f6727410fe8941876d72dade2e37ce3bfc1ff4c2#f6727410fe8941876d72dade2e37ce3bfc1ff4c2"
+source = "git+https://github.com/davdxpx/pnk-crates?rev=b4abba57b33275022ee63c7e8bbc15de81339eca#b4abba57b33275022ee63c7e8bbc15de81339eca"
 dependencies = [
  "argon2",
  "base64",
@@ -504,7 +504,7 @@ dependencies = [
 [[package]]
 name = "pnk-patchops"
 version = "0.1.0"
-source = "git+https://github.com/davdxpx/pnk-crates?rev=f6727410fe8941876d72dade2e37ce3bfc1ff4c2#f6727410fe8941876d72dade2e37ce3bfc1ff4c2"
+source = "git+https://github.com/davdxpx/pnk-crates?rev=b4abba57b33275022ee63c7e8bbc15de81339eca#b4abba57b33275022ee63c7e8bbc15de81339eca"
 dependencies = [
  "pnk-format",
  "toml",
@@ -513,7 +513,7 @@ dependencies = [
 [[package]]
 name = "pnk-profile"
 version = "0.1.0"
-source = "git+https://github.com/davdxpx/pnk-crates?rev=f6727410fe8941876d72dade2e37ce3bfc1ff4c2#f6727410fe8941876d72dade2e37ce3bfc1ff4c2"
+source = "git+https://github.com/davdxpx/pnk-crates?rev=b4abba57b33275022ee63c7e8bbc15de81339eca#b4abba57b33275022ee63c7e8bbc15de81339eca"
 dependencies = [
  "crc32fast",
  "pnk-format",

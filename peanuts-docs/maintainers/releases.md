@@ -7,6 +7,8 @@ holds every kit that is new or changed since the release before, and three files
   the oldest app it needs. An unchanged kit keeps the address of the release that first carried it, so every release's feed lists every kit
   and only new kits are uploaded.
 - `feed.json.sig`: the feed's Ed25519 signature by the release key.
+- `delegations.toml` and `revocations.toml`: the root-signed trust lists of `trust/public/`, so a phone learns a new release key, or a
+  revoked one, with the feed. Each carries a serial; the app refuses an older list than one it has.
 - `index.json`: this repository's record of the same kits (file, size, digests, release tag), which the next release and Kit rules compare
   against: a kit whose files changed but whose version did not is refused.
 

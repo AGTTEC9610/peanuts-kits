@@ -65,7 +65,7 @@ python3 -m pip install lz4 "capstone>=5,<6" fonttools zbic "backports.zstd; pyth
 python3 scripts/build_ipa_from_nsp.py ~/Games/MarioWonder
 ```
 
-The IPA appears in the game's folder. The first build takes 30–60 minutes and needs free disk space of about twice the game's size plus 10 GB; building again is much faster.
+The IPA appears in the game's folder. The first build takes 30-60 minutes and needs free disk space of about twice the game's size plus 10 GB; building again is much faster.
 
 To play on the Mac instead, add `--platform mac-app`: you get a Mac app of the game to open from Finder. All options: [The packing script in detail](../development/development.md#the-packing-script-in-detail).
 
@@ -164,7 +164,7 @@ Under a game, "60 fps with 1.2.0" means it runs at 60 fps (30 on the Switch) wit
 <tr>
 <td align="center" valign="top" width="33%"><img src="https://github.com/davdxpx/peanuts-native/blob/core-v2/peanuts-docs/images/donkey-kong-country-tropical-freeze.jpg" width="256" alt="Donkey Kong Country: Tropical Freeze"><br><small><b><a href="../../games/0100C1F0051B6000/README.md">Donkey Kong Country: Tropical Freeze</a></b></small></td>
 <td align="center" valign="top" width="33%"><img src="https://github.com/davdxpx/peanuts-native/blob/core-v2/peanuts-docs/images/dragon-quest-vii-reimagined.jpg" width="256" alt="DRAGON QUEST VII Reimagined"><br><small><b><a href="../../games/0100A9D01C446000/README.md">DRAGON QUEST VII Reimagined</a></b></small></td>
-<td align="center" valign="top" width="33%"><img src="https://github.com/davdxpx/peanuts-native/blob/core-v2/peanuts-docs/images/dragon-quest-xi-s.jpg" width="256" alt="DRAGON QUEST XI S: Echoes of an Elusive Age – Definitive Edition"><br><small><b><a href="../../games/01006C300E9F0000/README.md">DRAGON QUEST XI S: Echoes of an Elusive Age – Definitive Edition</a></b><br>60 fps with 1.0.4</small></td>
+<td align="center" valign="top" width="33%"><img src="https://github.com/davdxpx/peanuts-native/blob/core-v2/peanuts-docs/images/dragon-quest-xi-s.jpg" width="256" alt="DRAGON QUEST XI S: Echoes of an Elusive Age, Definitive Edition"><br><small><b><a href="../../games/01006C300E9F0000/README.md">DRAGON QUEST XI S: Echoes of an Elusive Age, Definitive Edition</a></b><br>60 fps with 1.0.4</small></td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><img src="https://github.com/davdxpx/peanuts-native/blob/core-v2/peanuts-docs/images/final-fantasy-resonance.jpg" width="256" alt="FINAL FANTASY RESONANCE"><br><small><b><a href="../../games/0100606026F12000/README.md">FINAL FANTASY RESONANCE</a></b><br>60 fps with 1.0.1</small></td>
@@ -227,7 +227,7 @@ Under a game, "60 fps with 1.2.0" means it runs at 60 fps (30 on the Switch) wit
 <td align="center" valign="top" width="33%"><img src="https://github.com/davdxpx/peanuts-native/blob/core-v2/peanuts-docs/images/super-smash-bros-ultimate.jpg" width="256" alt="Super Smash Bros. Ultimate"><br><small><b><a href="../../games/01006A800016E000/README.md">Super Smash Bros. Ultimate</a></b><br>offline</small></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><img src="https://github.com/davdxpx/peanuts-native/blob/core-v2/peanuts-docs/images/taiko-risshiden-v-dx.jpg" width="256" alt="Taiko Risshiden V DX"><br><small><b><a href="../../games/0100346017304000/README.md">Taiko Risshiden V DX</a></b><br>Japanese · played by touch</small></td>
+<td align="center" valign="top" width="33%"><img src="https://github.com/davdxpx/peanuts-native/blob/core-v2/peanuts-docs/images/taiko-risshiden-v-dx.jpg" width="256" alt="Taiko Risshiden V DX"><br><small><b><a href="../../games/0100346017304000/README.md">Taiko Risshiden V DX</a></b><br>Japanese | played by touch</small></td>
 <td align="center" valign="top" width="33%"><img src="https://github.com/davdxpx/peanuts-native/blob/core-v2/peanuts-docs/images/unicorn-overlord.jpg" width="256" alt="Unicorn Overlord"><br><small><b><a href="../../games/010069401ADB8000/README.md">Unicorn Overlord</a></b></small></td>
 <td align="center" valign="top" width="33%"><img src="https://github.com/davdxpx/peanuts-native/blob/core-v2/peanuts-docs/images/yoshis-crafted-world.jpg" width="256" alt="Yoshi's Crafted World"><br><small><b><a href="../../games/01006000040C2000/README.md">Yoshi's Crafted World</a></b></small></td>
 </tr>
@@ -316,7 +316,7 @@ Under a game, "60 fps with 1.2.0" means it runs at 60 fps (30 on the Switch) wit
 
 ### For developers
 
-[How it works](../development/development.md) · [Game notes](game-profile.md#games) · [Bring-up and debugging](../agents/README.md) · [Contributing](https://github.com/davdxpx/peanuts-native/blob/core-v2/CONTRIBUTING.md)
+[How it works](../development/development.md) | [Game notes](game-profile.md#games) | [Bring-up and debugging](../agents/README.md) | [Contributing](https://github.com/davdxpx/peanuts-native/blob/core-v2/CONTRIBUTING.md)
 
 ### License
 

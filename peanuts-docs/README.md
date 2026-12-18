@@ -1,15 +1,13 @@
 <p align="center">
-  <img src="images/peanuts-native.svg" width="126" height="126" alt="Peanuts Native">
-  <img src="images/x.svg" width="56" height="126" alt="×">
-  <img src="images/mistel.svg" width="126" height="126" alt="Mistel">
+  <img src="images/pnk.svg" width="128" height="128" alt="Peanuts Native Kits">
 </p>
 
 # peanuts-docs
 
 The documentation of **peanuts-kits**, the home of every build kit of Peanuts Native. A kit (`.pnk`) is everything the app needs to know
 about one game: how to build it, its shader tables, its runtime settings and patch tables, and what it was checked on. Kits are released
-here, apart from the app, so a game can get better the day its fix is reviewed. Mistel is the toolkit kits are made with: it reads your
-own dump, helps find what a game needs and exports the kit folder this repository holds.
+here, apart from the app, so a game can get better the day its fix is reviewed. Kits are made with Mistel: it reads your own dump, helps find what a game needs and exports the kit folder this repository holds
+([Make a kit](creators/README.md)).
 
 ## Players
 

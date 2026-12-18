@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="../images/peanuts-native.svg" width="126" height="126" alt="Peanuts Native">
+  <img src="../images/x.svg" width="56" height="126" alt="x">
+  <img src="../images/mistel.svg" width="126" height="126" alt="Mistel">
+</p>
+
 # Make a kit
 
 A kit is made from your own dump of a game you own, tested on a device, and sent as a pull request that changes one folder,

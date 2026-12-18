@@ -89,6 +89,7 @@ class Catalog(unittest.TestCase):
     def test_the_repository_is_in_step(self):
         self.assertEqual(catalog.problems(), [])
         self.assertEqual(catalog.PAGE.read_text(encoding='utf-8'), catalog.page())
+        self.assertEqual((catalog.ROOT / 'README.md').read_text(encoding='utf-8'), catalog.readme())
         for name, make in issue_forms.FILES.items():
             self.assertEqual((issue_forms.FORMS / name).read_text(encoding='utf-8'), issue_forms.render(make()), name)
 

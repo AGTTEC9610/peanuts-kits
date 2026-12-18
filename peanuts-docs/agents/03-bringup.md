@@ -1,4 +1,4 @@
-# 03 — Host bring-up
+# 03, Host bring-up
 
 ## The loop
 
@@ -25,7 +25,7 @@ python3 packer/patch_nso.py $W/data/v0/ExeFS/main $W/build/patched_v0 main   # a
 $W/run/boot.sh <log name> [seconds] [VAR=value ...]
 ```
 
-`boot.sh` runs `dmhost <patched dir>` with `DM_ROMFS`, `DM_SAVE`, `DM_TEMP`, `DM_MSL_DIR` set, under a perl `alarm` (a run that hits the time limit ends with `CRASH sig=14` — that is the alarm, not a crash). Logs go to `run/<name>.log`. Logs may contain non-UTF-8 bytes: use `grep -a` / `LC_ALL=C` when filtering.
+`boot.sh` runs `dmhost <patched dir>` with `DM_ROMFS`, `DM_SAVE`, `DM_TEMP`, `DM_MSL_DIR` set, under a perl `alarm` (a run that hits the time limit ends with `CRASH sig=14`, that is the alarm, not a crash). Logs go to `run/<name>.log`. Logs may contain non-UTF-8 bytes: use `grep -a` / `LC_ALL=C` when filtering.
 
 This is the Mac loop, the fastest for a new title. On Android the same host runs in the test app (`dev.nxnative.android.test.peanuts`, never the release app `dev.nxnative.android.peanuts`, always with a copied `DM_SAVE`): pack with `scripts/pack_android.py`, start the game with adb and read the log by stage ([peanuts-docs/development/android/TESTING.md, What the log says at each stage](../development/android/TESTING.md#what-the-log-says-at-each-stage)); the markers below are the same. Run each check on both the system driver and Turnip.
 
@@ -40,7 +40,7 @@ This is the Mac loop, the fastest for a new title. On Android the same host runs
 | `[longframe]` | A long frame, with submit / GPU / pipeline / upload breakdown |
 | `memory up to frame N: resident … GPU allocated …` | Memory report (RSS, Metal allocated size). Printed when memory moves; steady growth here is a leak. A watchdog exits at 24 GB. Also: memory pools and how many are resident (pools join the residency set on first GPU use), finalized pool buffers still alive, the storage-sharing texture table, and on iOS `headroom to the system memory limit` (`os_proc_available_memory`, how far the app is from being killed for memory) |
 | `CRASH sig=… pc=… lr=…` + registers + `bt:` + `stack scan` + thread dump | Crash report: see [05](05-debugging.md) |
-| `thread 0x10xx 'name' … waits:<state> addr=…` | Thread dump: what each guest thread waits on (`address` = address arbiter, `mutex` = mutex with holder, `condvar`, `sync object`, `running/not waiting` = running); a thread waiting in an SVC also gets a `guest stack:` line, the words on its guest stack that point into a module (its callers when the code keeps no frame pointers) and x19–x28 |
+| `thread 0x10xx 'name' … waits:<state> addr=…` | Thread dump: what each guest thread waits on (`address` = address arbiter, `mutex` = mutex with holder, `condvar`, `sync object`, `running/not waiting` = running); a thread waiting in an SVC also gets a `guest stack:` line, the words on its guest stack that point into a module (its callers when the code keeps no frame pointers) and x19-x28 |
 
 Useful switches: `DM_FS=1` (file opens, and not-found probes), `DM_SVC=1` (memory SVCs and other syscalls), `DM_THR=1` (thread SVCs), `DM_WATCH=<s>` (dump all threads after s seconds), `DM_WATCH_STALL=<s>` (dump when the frame loop stops progressing).
 
