@@ -1,0 +1,7 @@
+format = "pnk-cert/1"
+delegated_key_id = "29da62300376c669"
+delegated_pubkey = "DtcxKeMLuUbSP8B6be+9hGly4oHyeKG8p+ZcKmF8IRo="
+role = "trusted_ci"
+valid_from = "2026-12-18"
+expires_at = "2027-03-18"
+# mncf-signature: ed25519 4a264e92aec74b19 WNpdfkX6NUC8EdU26R/14k8LWiPOG03rzOqskmh6XwP++xgWrf6xj25cIFjn0d7Ka2TpClcS+2Ur4fgqKjUvAw==

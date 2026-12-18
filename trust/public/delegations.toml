@@ -1,0 +1,11 @@
+format = "pnk-delegations/1"
+serial = 1
+
+[[delegations]]
+key_id = "29da62300376c669"
+pubkey = "DtcxKeMLuUbSP8B6be+9hGly4oHyeKG8p+ZcKmF8IRo="
+role = "trusted_ci"
+valid_from = "2026-12-18"
+expires_at = "2027-03-18"
+note = "peanuts-kits release key, 2026-12-18"
+# mncf-signature: ed25519 4a264e92aec74b19 4spX9bZsikTIg2vChwqZz+0kyyUOfAldI94UQU7StT4gD+tbGtk5EZX68K93Z2UMZqpl9tPmrXv+/0qxXP/sDw==

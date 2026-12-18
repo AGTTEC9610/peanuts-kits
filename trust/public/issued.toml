@@ -1,0 +1,27 @@
+
+[[issued]]
+date = "2026-12-18"
+action = "signing"
+key_id = "29da62300376c669"
+name = "kits-ci"
+
+[[issued]]
+date = "2026-12-18"
+action = "delegation"
+key_id = "29da62300376c669"
+role = "trusted_ci"
+valid_from = "2026-12-18"
+expires_at = "2027-03-18"
+scope_title_ids = []
+signed_by = "4a264e92aec74b19"
+note = "peanuts-kits release key, 2026-12-18"
+
+[[issued]]
+date = "2026-12-18"
+action = "cert"
+key_id = "29da62300376c669"
+role = "trusted_ci"
+valid_from = "2026-12-18"
+expires_at = "2027-03-18"
+scope_title_ids = []
+signed_by = "4a264e92aec74b19"
