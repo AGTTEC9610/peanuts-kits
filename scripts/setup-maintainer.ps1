@@ -169,10 +169,12 @@ if ('Keys' -in $Only) {
         $archivePass = $rootPass = (Get-Content -LiteralPath $TestPassphraseFile -TotalCount 1)
     } elseif (-not $DryRun) {
         Write-Host ''
-        Write-Host '    Two passwords of the root key, from 1Password. Paste each with Ctrl+V (or a right click), then Enter; nothing is shown.' -ForegroundColor Yellow
-        $archivePass = Read-Secret '    1/2 ARCHIVE password of peanuts-root-SECRET.7z'
-        $rootPass = Read-Secret '    2/2 ROOT KEY passphrase (pnk-keys)'
-        if (-not $archivePass -or -not $rootPass) { throw 'An empty password: nothing was changed. Run again.' }
+        Write-Host '    The root key was made with two passwords: one for the 7-Zip archive, one for the key inside (pnk-keys). Most people' -ForegroundColor Yellow
+        Write-Host '    used the same for both. Paste with Ctrl+V (or a right click), then Enter; nothing is shown.' -ForegroundColor Yellow
+        $archivePass = Read-Secret '    1/2 password of the archive peanuts-root-SECRET.7z'
+        $rootPass = Read-Secret '    2/2 password of the root key (just Enter: the same as 1/2)'
+        if (-not $rootPass) { $rootPass = $archivePass }
+        if (-not $archivePass) { throw 'An empty password: nothing was changed. Run again.' }
     }
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ("pnk-ceremony-" + [guid]::NewGuid().ToString('N'))
     $trust = Join-Path $tmp 'trust'
@@ -186,7 +188,7 @@ if ('Keys' -in $Only) {
             New-Item -ItemType Directory -Force -Path $rootDir | Out-Null
             & $exe init $trust | Out-Null; Assert-Exit 'pnk-keys init'
             & $sevenZip x $RootArchive "-o$rootDir" -y "-p$archivePass" | Out-Null
-            Assert-Exit '7-Zip (wrong archive password? nothing was changed, run again)'
+            Assert-Exit '7-Zip: the archive password (1/2) is wrong. Nothing was changed; run again'
             Copy-Item -LiteralPath (Join-Path $rootDir "$RootName.key") -Destination (Join-Path $trust 'private')
             Copy-Item -LiteralPath (Join-Path $rootDir 'root_keys.toml') -Destination (Join-Path $trust 'public') -Force
             $want = Get-Content -LiteralPath $RootKeys -Raw
@@ -211,7 +213,7 @@ if ('Keys' -in $Only) {
             [IO.File]::WriteAllText($rootPassFile, $rootPass + "`n")
             $env:PNK_KEYS_PASSPHRASE_FILE = $rootPassFile   # the root key's passphrase, for delegate and cert
             & $exe delegate $trust --root $RootName --key $KeyName --role trusted_ci --all-titles --days $Days --note "peanuts-kits release key, $(Get-Date -Format 'yyyy-MM-dd')"
-            Assert-Exit 'pnk-keys delegate'
+            Assert-Exit 'pnk-keys delegate: the root key password (2/2) is likely wrong, the archive one was right. Nothing was changed on GitHub or in the repository; run again with the other password at 2/2'
             & $exe cert $trust --root $RootName --key $KeyName --role trusted_ci --days $Days --out $certFile; Assert-Exit 'pnk-keys cert'
             Remove-Item Env:\PNK_KEYS_PASSPHRASE_FILE -ErrorAction SilentlyContinue
             & $exe verify $trust; Assert-Exit 'pnk-keys verify'
