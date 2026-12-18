@@ -10,9 +10,10 @@
     1. Checks the tools: git, gh (signed in, admin of the repository), 7-Zip, cargo.
     2. Builds pnk-keys at the commit core.lock names.
     3. The key ceremony, in a temporary trust folder that is wiped at the end:
-         - opens the root archive (7-Zip asks for the ARCHIVE password) and checks its key id against trust/public/root_keys.toml;
+         - asks for the root archive's password and the root key's passphrase once, at the start (paste works);
+         - opens the root archive and checks its key id against trust/public/root_keys.toml;
          - makes a new release key kits-ci with a generated passphrase;
-         - delegates it as trusted_ci for 90 days and writes the root's certificate for it (pnk-keys asks for the ROOT KEY passphrase);
+         - delegates it as trusted_ci for 90 days and writes the root's certificate for it;
          - verifies the trust folder and exports its public files.
     4. Puts trust/public/* and trust/certs/kits-ci.cert into this checkout and commits them (a new branch and pull request when this
        checkout is on main; otherwise on the current branch), and pushes.
@@ -158,23 +159,34 @@ if ('Keys' -in $Only) {
         }
     }
 
+    # Both root secrets are asked here, once, by PowerShell (pasting works: Ctrl+V or a right click), and handed to 7-Zip and pnk-keys
+    # by the script, so no other tool asks. In test mode they come from the test file.
+    function Read-Secret([string]$Prompt) {
+        $s = Read-Host $Prompt -AsSecureString
+        [Net.NetworkCredential]::new('', $s).Password
+    }
+    if ($TestPassphraseFile) {
+        $archivePass = $rootPass = (Get-Content -LiteralPath $TestPassphraseFile -TotalCount 1)
+    } elseif (-not $DryRun) {
+        Write-Host ''
+        Write-Host '    Two passwords of the root key, from 1Password. Paste each with Ctrl+V (or a right click), then Enter; nothing is shown.' -ForegroundColor Yellow
+        $archivePass = Read-Secret '    1/2 ARCHIVE password of peanuts-root-SECRET.7z'
+        $rootPass = Read-Secret '    2/2 ROOT KEY passphrase (pnk-keys)'
+        if (-not $archivePass -or -not $rootPass) { throw 'An empty password: nothing was changed. Run again.' }
+    }
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ("pnk-ceremony-" + [guid]::NewGuid().ToString('N'))
     $trust = Join-Path $tmp 'trust'
     $rootDir = Join-Path $tmp 'root'
     $passFile = Join-Path $tmp 'pass'
+    $rootPassFile = Join-Path $tmp 'rootpass'
     Remove-Item Env:\PNK_KEYS_PASSPHRASE_FILE, Env:\PNK_KEYS_NEW_PASSPHRASE_FILE -ErrorAction SilentlyContinue
     try {
         Step 'Key ceremony'
         Run 'open the root archive, make kits-ci, delegate, certify, verify, export' {
             New-Item -ItemType Directory -Force -Path $rootDir | Out-Null
             & $exe init $trust | Out-Null; Assert-Exit 'pnk-keys init'
-            if ($TestPassphraseFile) {
-                & $sevenZip x $RootArchive "-o$rootDir" -y "-p$((Get-Content -LiteralPath $TestPassphraseFile -TotalCount 1))" | Out-Null
-            } else {
-                Write-Host '    7-Zip asks for the ARCHIVE password of the root archive.' -ForegroundColor Yellow
-                & $sevenZip x $RootArchive "-o$rootDir" -y
-            }
-            Assert-Exit '7-Zip (wrong archive password?)'
+            & $sevenZip x $RootArchive "-o$rootDir" -y "-p$archivePass" | Out-Null
+            Assert-Exit '7-Zip (wrong archive password? nothing was changed, run again)'
             Copy-Item -LiteralPath (Join-Path $rootDir "$RootName.key") -Destination (Join-Path $trust 'private')
             Copy-Item -LiteralPath (Join-Path $rootDir 'root_keys.toml') -Destination (Join-Path $trust 'public') -Force
             $want = Get-Content -LiteralPath $RootKeys -Raw
@@ -196,8 +208,8 @@ if ('Keys' -in $Only) {
             $script:fingerprint = ($out | Select-String -Pattern 'fingerprint:\s+(.+)$').Matches[0].Groups[1].Value.Trim()
             Note "release key $KeyName`: $($script:keyId)"
 
-            Write-Host '    pnk-keys asks for the ROOT KEY passphrase (not the archive password): once to delegate, once for the certificate.' -ForegroundColor Yellow
-            if ($TestPassphraseFile) { $env:PNK_KEYS_PASSPHRASE_FILE = (Resolve-Path -LiteralPath $TestPassphraseFile).Path }
+            [IO.File]::WriteAllText($rootPassFile, $rootPass + "`n")
+            $env:PNK_KEYS_PASSPHRASE_FILE = $rootPassFile   # the root key's passphrase, for delegate and cert
             & $exe delegate $trust --root $RootName --key $KeyName --role trusted_ci --all-titles --days $Days --note "peanuts-kits release key, $(Get-Date -Format 'yyyy-MM-dd')"
             Assert-Exit 'pnk-keys delegate'
             & $exe cert $trust --root $RootName --key $KeyName --role trusted_ci --days $Days --out $certFile; Assert-Exit 'pnk-keys cert'
@@ -211,7 +223,8 @@ if ('Keys' -in $Only) {
     }
     finally {
         Remove-Item Env:\PNK_KEYS_PASSPHRASE_FILE -ErrorAction SilentlyContinue
-        Wipe $tmp   # the root key file, the new key's passphrase file, the trust folder
+        Wipe $tmp   # the root key file, both passphrase files, the trust folder
+        $archivePass = $rootPass = $null
     }
 }
 
