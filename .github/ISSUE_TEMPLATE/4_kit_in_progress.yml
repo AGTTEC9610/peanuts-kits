@@ -1,0 +1,64 @@
+# Written by scripts/issue_forms.py: change that script, then run it.
+name: "Kit in progress"
+description: "Tell others you are making the kit of a game (a new game, another version, or a fix), so no one does the same work twice"
+labels: ["kit-in-progress"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for building one. This issue is a claim, not a request: it says who works on which kit, and is closed by the kit's pull request. Start from [Make a kit](https://github.com/davdxpx/peanuts-kits/blob/main/peanuts-docs/creators/README.md): it walks from your own dump to the pull request with Mistel and kitctl. Search the open **Kit in progress** issues first.
+        Never attach game files, keys, firmware or anything extracted from a game. Logs, saves and screenshots are fine. Write in English if you can; another language is fine too.
+  - type: input
+    id: game
+    attributes:
+      label: "Game"
+      description: "Its name and title ID."
+      placeholder: "Super Mario Odyssey, 0100000000010000"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: "Game versions"
+      description: "The versions the kit will cover (display version, and the build ID from a log if you have it)."
+      placeholder: "1.3.0 and 1.4.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: work
+    attributes:
+      label: "What it is"
+      options:
+        - "A new game (no kit yet)"
+        - "Another version of a game that has a kit"
+        - "A fix or improvement of an existing kit"
+        - "Better shaders or prewarm data for an existing kit"
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: "What you plan and how far you are"
+      description: "What works already, what you are on, what you need help with."
+    validations:
+      required: true
+  - type: dropdown
+    id: devices
+    attributes:
+      label: "Device you test on"
+      options:
+        - "AYN Thor"
+        - "Another Snapdragon handheld or phone"
+        - "A Mali or Xclipse device"
+        - "Several devices"
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: "Rules"
+      options:
+        - label: "I make the kit from a dump of a game I own, made with my own console."
+          required: true
+        - label: "The kit will hold no game files, keys or anything extracted from a game, only what the format allows."
+          required: true

@@ -1,0 +1,24 @@
+# The repository's labels (.github/workflows/labels.yml makes them, by name; a label not listed is left alone).
+# name, color (hex without #), description
+- {name: bug, color: d73a4a, description: "Something does not work"}
+- {name: triage, color: fbca04, description: "A maintainer has not looked yet"}
+- {name: "suspect: kit", color: 1d76db, description: "The answers point at the game's kit"}
+- {name: "suspect: app", color: 5319e7, description: "The answers point at the app; /app carries it to Peanuts Native"}
+- {name: "moved: app", color: 5319e7, description: "Carried to Peanuts Native"}
+- {name: regression, color: b60205, description: "It worked before"}
+- {name: "needs: log", color: e99695, description: "The log of the run is missing"}
+- {name: "outdated kit", color: c5def5, description: "The report is about an older kit version"}
+- {name: "unofficial kit", color: c5def5, description: "A creator's or an imported kit, not the official one"}
+- {name: game, color: bfdadc, description: "About one game"}
+- {name: build, color: bfdadc, description: "A build or Prepare problem"}
+- {name: kit-delivery, color: bfdadc, description: "Kit download, install, update or import"}
+- {name: kit-in-progress, color: 0e8a16, description: "Someone is making this kit"}
+- {name: host-gap, color: 5319e7, description: "A game needs a core fix, not a kit key"}
+- {name: kit-lane, color: 0e8a16, description: "A pull request that changes one kit and nothing else"}
+- {name: new-kit, color: 0e8a16, description: "A pull request that adds a kit"}
+- {name: many-kits, color: fef2c0, description: "A pull request that changes more than one kit"}
+- {name: code, color: fef2c0, description: "A kit's code in extra/ changes"}
+- {name: tooling, color: 0052cc, description: "kitctl, scripts, workflows or core.lock"}
+- {name: docs, color: 0075ca, description: "peanuts-docs or a root page"}
+- {name: catalog, color: 0075ca, description: "Which kits are released (catalog/)"}
+- {name: trust, color: b60205, description: "Keys, delegations, revocations or certificates"}

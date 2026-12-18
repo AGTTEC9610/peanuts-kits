@@ -1,6 +1,11 @@
-peanuts-kits - Canonical build-kit catalog for Peanuts Native (.pnk v1)
+peanuts-kits - the build kits (.pnk) of Peanuts Native, their tools and their documentation
 
-Copyright (C) 2026 davdxpx igawa6
+Copyright (C) 2026 igawa6, davdxpx and contributors
 
 Licensed under the GNU General Public License v3.0 only (GPL-3.0-only).
 See LICENSE for the full license text.
+
+The game profiles in kits/ came from Peanuts Native (https://github.com/igawa6/peanuts-native), under the same licence; each kit's
+NOTES.tsv and kit.toml name its authors. Pages under peanuts-docs/agents/, peanuts-docs/development/ and peanuts-docs/reference/ came
+from Peanuts Native's peanuts-docs. Some profiles carry the licence of what one of their tables was made from beside it (for example
+FPS-LICENSE.txt); that licence applies to that table.

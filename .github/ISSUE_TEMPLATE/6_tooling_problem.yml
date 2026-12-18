@@ -1,0 +1,80 @@
+# Written by scripts/issue_forms.py: change that script, then run it.
+name: "Kit tooling or docs problem"
+description: "kitctl, a check of this repository, a workflow, the release, or a page of peanuts-docs is wrong or fails"
+labels: ["tooling"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A problem with Mistel itself goes to [its own issues](https://github.com/davdxpx/mistel/issues). Give paths only as far as they matter. Write in English if you can; another language is fine too.
+  - type: dropdown
+    id: area
+    attributes:
+      label: "What it is about"
+      options:
+        - "kitctl (check, pack, import)"
+        - "A check on my pull request (Kit rules, Policy, Docs, Kit lane)"
+        - "The release, the feed or the index"
+        - "A page of peanuts-docs"
+        - "The issue forms or the labels"
+        - "Something else"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened"
+      description: "What you ran or read, and what happened."
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: "Where"
+      description: "The command, the check's name and pull request, or the page."
+      placeholder: "kitctl check 0100152000022000"
+  - type: input
+    id: version
+    attributes:
+      label: "Commit"
+      description: "git rev-parse --short HEAD, or the pull request."
+      placeholder: "79aa6e2"
+  - type: dropdown
+    id: os
+    attributes:
+      label: "Computer"
+      options:
+        - "Linux"
+        - "macOS"
+        - "Windows"
+        - "Windows with WSL"
+        - "Only on GitHub (a check or the release)"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: "The output"
+      description: "The whole output of the failing step, from its start."
+      value: |
+        <details>
+        <summary>Log (click to expand)</summary>
+
+        ```text
+        paste the log here, or delete this block when you attach the file
+        ```
+
+        </details>
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Anything else"
+      description: "What you tried, what you expected."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Before sending"
+      options:
+        - label: "I searched the open issues, and this is not one of them."

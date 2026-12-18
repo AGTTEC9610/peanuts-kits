@@ -1,0 +1,53 @@
+# The kit folder
+
+Every kit is one folder, `kits/<title ID>/` (16 upper-case hex digits; the cross-game fix kit is `kits/fixes/`). It holds the archive's
+files where the archive holds them, and three things that stay in this repository. `kitctl pack` makes the `.pnk` from it, the same bytes
+every time.
+
+| Path | In the .pnk | What it is |
+|---|---|---|
+| `kit.toml` | yes | The manifest (`pnk/1`): name, version, authors, `[abi]`, `[game]`, one `[builds."<version>"]` per game version, `[capabilities]`. No `[modules]`: `kitctl pack` writes it from the files. |
+| `profile/game.tsv` | yes | The game profile ([every key](../reference/game-profile.md)). The app's packer reads it. |
+| `profile/runtime.toml` | yes | `game.tsv` in pnk-profile's form (`pnk-runtime/1`), which the app compiles into `profile.bin`. Written by `kitctl runtime`; `kitctl check` refuses one that says something else than `game.tsv`. |
+| `profile/patches.tsv` and the files its rows name | yes | The patch tables ([game patches](../agents/game-patches.md)). |
+| `profile/smoke.tsv`, `profile/*.tsv`, licences | yes | The smoke route, the profile's other tables, and the licence of anything a table was made from. |
+| `shaders/base/` | yes | The shader chain's tables: `shader_map.tsv`, `shader_pairs.tsv`, `shader_facts.tsv`, `pso_*.tsv`, `bf_want.tsv`, `vk_delta.tsv` and the others. |
+| `compat.toml`, `compat/`, `display/`, `seeds/`, `ux/` | yes | Optional modules ([portable .pnk kits](../development/pnk-kits.md)): device reports, the fix table, screen fill, prewarm seeds, controller layouts. |
+| `README.md` | no | The game's notes: what it is, what works, what was checked and on what. |
+| `NOTES.tsv` | no | The kit's versions and what each changed ([below](#notes)). |
+| `extra/` | no | What no kit carries: code (`*.py`, which the app's own tools carry), `vk_prewarm.bin` and `vk_programs.bin` (a release's prewarm inputs), `pc_build.tsv` (the PC builder's), `mod_ports/`. |
+
+A profile of Peanuts Native (`games/<title ID>/`) became a kit folder by these rules (`kitctl import`): `README.md` stays, code and release
+inputs go to `extra/`, the shader chain's tables to `shaders/base/`, everything else to `profile/`. `kitctl verify-import` proves for every
+kit that each file of its profile is in its folder, byte for byte.
+
+## kit.toml
+
+Change by hand: `name`, `version`, `released` (the date of the version), `authors` (GitHub logins), `[game]`, `[builds]` (one table per game
+version: `main` and `sdk` build IDs from the log, `status` one of `verified`, `supported`, `experimental`, `untested`), `[capabilities]`.
+`[abi]` is the same for every kit and moves with [core.lock](../maintainers/core-lock.md): `kitctl check` refuses another.
+
+## Notes
+
+`NOTES.tsv` is the kit's history, newest first, in the words players read in the app and in the release notes. Columns are separated by
+one tab:
+
+```text
+# kit notes	format 1
+known	An issue players should know, for as long as it is true.
+version	1.4.1	2026-12-20	0.3.0
+fixed	Wheels on extra cup tracks no longer glow white.	your-login	123
+version	1.4.0	2026-12-09	0.2.0
+new	Play together on the same Wi-Fi.	login-a,login-b	1225,1226
+```
+
+- `version`: the version, its date, the app line it was made for.
+- Under each version, one row per change: its kind (`new`, `fixed`, `changed`, `shaders`, `game` for a new game version, `not` for something
+  taken out, `about`), the text for players, the authors (GitHub logins, comma-separated) and the pull requests (numbers, comma-separated).
+- `known`: a known issue, above the versions, for as long as it is true.
+
+## Versions
+
+Every change of a kit's files is a new version, `X.Y.Z`: Z for a fix, Y for something new (a feature, a game version, new shaders), X when
+the kit needs a newer app than before. The newest `version` row of `NOTES.tsv` and `kit.toml`'s `version` are the same. Kit rules refuses a
+released kit whose files changed while its version did not, and a release refuses a version that is not newer than the one released.

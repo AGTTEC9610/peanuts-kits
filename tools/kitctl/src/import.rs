@@ -166,8 +166,7 @@ pub fn import(repo: &Path, tree: &Path, only: &[String]) -> Res<bool> {
         fs::write(dest.join("NOTES.tsv"), &notes_text).map_err(|e| e.to_string())?;
         let family = match pnk_profile::convert_game_tsv(&id, game_tsv.as_bytes()) {
             Ok(c) => {
-                let rt = pnk_profile::serialize_runtime_toml(&c.runtime).map_err(|e| format!("{id}: {e}"))?;
-                fs::write(dest.join("profile/runtime.toml"), rt).map_err(|e| e.to_string())?;
+                fs::write(dest.join("profile/runtime.toml"), crate::kit::runtime_of(&id, game_tsv.as_bytes())?).map_err(|e| e.to_string())?;
                 c.runtime.engine.family.clone()
             }
             Err(e) => {
@@ -219,4 +218,21 @@ pub fn verify(repo: &Path, tree: &Path, only: &[String]) -> Res<bool> {
     }
     println!("{good} kits hold their profile byte for byte, {bad} do not");
     Ok(bad == 0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::place;
+
+    #[test]
+    fn each_profile_file_has_its_place() {
+        assert_eq!(place("README.md").as_deref(), Some("README.md"));
+        assert_eq!(place("game.tsv").as_deref(), Some("profile/game.tsv"));
+        assert_eq!(place("speedfix60/a.bin").as_deref(), Some("profile/speedfix60/a.bin"));
+        assert_eq!(place("shader_map.tsv").as_deref(), Some("shaders/base/shader_map.tsv"));
+        assert_eq!(place("patches.py").as_deref(), Some("extra/patches.py"));
+        assert_eq!(place("vk_prewarm.bin").as_deref(), Some("extra/vk_prewarm.bin"));
+        assert_eq!(place("mod_ports/ctgpdx.tsv").as_deref(), Some("extra/mod_ports/ctgpdx.tsv"));
+        assert_eq!(place("__pycache__/x.pyc"), None);
+    }
 }

@@ -1,0 +1,61 @@
+# Triage of issues made with the forms (scripts/triage.py): labels that say whether the kit or the app is suspected, a missing log, an
+# outdated or unofficial kit, and one comment that says so and, for a kit, asks its authors. A maintainer's /kit or /app comment moves an
+# issue; /app also links the issue's text as a new Peanuts Native issue. The issue's text is only read, as a file, never run.
+name: Triage
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  triage:
+    name: Triage
+    if: github.event_name == 'issues' || (github.event.issue.pull_request == null && startsWith(github.event.comment.body, '/') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Labels and the comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+          BODY: ${{ github.event.issue.body }}
+          COMMENT: ${{ github.event.comment.body }}
+          URL: ${{ github.event.issue.html_url }}
+          TITLE: ${{ github.event.issue.title }}
+          LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body"
+          if [ "${{ github.event_name }}" = issue_comment ]; then
+            printf '%s' "$COMMENT" > "$RUNNER_TEMP/comment"
+            python3 scripts/triage.py command "$RUNNER_TEMP/comment" "$RUNNER_TEMP/body" "$URL" "$TITLE" > "$RUNNER_TEMP/t.json"
+          else
+            python3 scripts/triage.py issue "$RUNNER_TEMP/body" --labels "$LABELS" > "$RUNNER_TEMP/t.json"
+          fi
+          jq -r '.add[]' "$RUNNER_TEMP/t.json" | while IFS= read -r l; do
+            gh issue edit "$N" --repo "$GITHUB_REPOSITORY" --add-label "$l" || echo "label $l: not added (run the Labels workflow once)"
+          done
+          jq -r '.remove[]' "$RUNNER_TEMP/t.json" | while IFS= read -r l; do gh issue edit "$N" --repo "$GITHUB_REPOSITORY" --remove-label "$l" || true; done
+          jq -r '.comment' "$RUNNER_TEMP/t.json" > "$RUNNER_TEMP/c.md"
+          [ -n "$(tr -d '[:space:]' < "$RUNNER_TEMP/c.md")" ] || exit 0
+          if [ "${{ github.event_name }}" = issues ]; then
+            old=$(gh api "repos/$GITHUB_REPOSITORY/issues/$N/comments" --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- peanuts-kits triage -->")))][0].id // empty')
+            if [ -n "$old" ]; then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$old" -F body=@"$RUNNER_TEMP/c.md" > /dev/null
+              exit 0
+            fi
+          fi
+          gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/c.md"

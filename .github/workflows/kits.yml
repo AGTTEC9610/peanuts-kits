@@ -1,0 +1,98 @@
+# Kit rules: every kit a change touches is checked, packed and handed back as unsigned .pnk files to try on a device; on main and every
+# night, every kit. kitctl (tools/kitctl) does the work with pnk-crates, the same reader the app has: a kit that passes here opens there.
+#   - a pull request: the kits it changes (all of them when it changes kitctl, core.lock or the catalog), checked against the latest
+#     release's index, so a changed kit without a new version is refused; the kits artifact holds the packed kits;
+#   - main and the nightly run: every kit, and kitctl's own tests.
+name: Kit rules
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kits-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+# Actions are pinned to commit SHAs (the tag in the comment).
+jobs:
+  kits:
+    name: Kit rules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # The registry, git dependencies and their build output; saved from pushes only, so a pull request cannot write a cache main reads
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: tools/kitctl -> target
+          save-if: ${{ github.event_name != 'pull_request' }}
+      - name: Build kitctl and run its tests
+        working-directory: tools/kitctl
+        run: |
+          cargo build --release --locked
+          cargo test --release --locked
+      - name: Which kits
+        id: which
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            changed=$(git diff --name-only "$BASE"...HEAD)
+            if printf '%s\n' "$changed" | grep -qE '^(tools/kitctl/|core\.lock$|catalog/)'; then
+              ids=""   # kitctl's own change, or a new core: every kit
+            else
+              ids=$(printf '%s\n' "$changed" | sed -nE 's,^kits/([0-9A-F]{16}|fixes)/.*,\1,p' | sort -u | while read -r i; do [ -d "kits/$i" ] && echo "$i"; done | tr '\n' ' ')
+              [ -n "$ids" ] || { echo "none=1" >> "$GITHUB_OUTPUT"; echo "No kit changed."; }
+            fi
+          else
+            ids=""
+          fi
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "Kits: ${ids:-all}"
+      - name: The latest release's index
+        if: steps.which.outputs.none != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern index.json --dir "$RUNNER_TEMP/latest" 2>/dev/null || echo "No release yet."
+      - name: kitctl check
+        if: steps.which.outputs.none != '1'
+        run: |
+          idx=()
+          [ -f "$RUNNER_TEMP/latest/index.json" ] && idx=(--index "$RUNNER_TEMP/latest/index.json")
+          # shellcheck disable=SC2086
+          tools/kitctl/target/release/kitctl check ${{ steps.which.outputs.ids }} "${idx[@]}" | tee "$RUNNER_TEMP/check.txt"
+      - name: kitctl pack (unsigned, to try on a device)
+        if: always() && steps.which.outputs.none != '1' && github.event_name == 'pull_request'
+        run: |
+          # shellcheck disable=SC2086
+          tools/kitctl/target/release/kitctl pack ${{ steps.which.outputs.ids }} --out dist | tee "$RUNNER_TEMP/pack.txt"
+          {
+            echo "### Kits of this pull request"
+            echo
+            echo "Unsigned .pnk files in the **kits** artifact: on a device, Library › Kits › Use a kit file."
+            echo
+            echo "| File | Bytes | SHA-256 |"
+            echo "|---|---|---|"
+            awk -F'\t' '{printf "| %s | %s | `%s` |\n", $1, $2, $3}' "$RUNNER_TEMP/pack.txt"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.which.outputs.none != '1' && github.event_name == 'pull_request'
+        with:
+          name: kits
+          path: dist/*.pnk
+          if-no-files-found: ignore
+          retention-days: 30

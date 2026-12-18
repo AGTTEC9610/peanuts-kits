@@ -1,0 +1,13 @@
+# Weekly updates of the workflows' actions and of kitctl's crates. The pnk crates are left out: they move with core.lock, in step with the app.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: /tools/kitctl
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "pnk*"

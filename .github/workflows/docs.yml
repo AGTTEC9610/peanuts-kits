@@ -1,0 +1,36 @@
+# Docs: the generated files are in step (the Supported games page, the issue forms), every relative link of peanuts-docs and the root
+# pages leads to a file, and the scripts' tests pass. Standard library Python only.
+name: Docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  docs:
+    name: Docs and scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Generated files in step
+        run: |
+          python3 scripts/catalog.py --check
+          python3 scripts/issue_forms.py --check
+      - name: Links
+        run: python3 scripts/check_links.py
+      - name: Script tests
+        run: python3 -m unittest discover -s tests -v

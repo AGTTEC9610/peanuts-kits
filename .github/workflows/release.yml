@@ -1,0 +1,108 @@
+# A release of the kits. Started by scripts/release.sh (a maintainer, on their own machine), which makes the draft release with the
+# maintainer's own gh and then this run; the environment kits-release holds the run until a maintainer approves it (Settings ›
+# Environments › kits-release › Required reviewers) and is the only place the release key exists.
+# The run: every released kit (catalog/games.tsv) is checked, packed and signed with the delegated release key (trusted_ci, a root
+# certificate in trust/certs/kits-ci.cert), verified to open as Official with the app's root keys, the feed (feed.json, its signature),
+# the index and the notes are written, and the kits that are new or changed are uploaded to the draft with them. Publishing the draft is
+# the maintainer's (scripts/release.sh asks): the app reads releases/latest, so nothing reaches a phone before that.
+# peanuts-docs/maintainers/releases.md has the whole procedure, keys.md the key ceremony.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'The draft release tag scripts/release.sh made (kits-YYYY.MM.DD)'
+        required: true
+      sha:
+        description: 'The commit of main it releases'
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    name: Release ${{ inputs.tag }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: kits-release
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: The draft is there and names this commit
+        env:
+          SHA: ${{ inputs.sha }}
+        run: |
+          [[ "$TAG" =~ ^kits-[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[0-9]+)?$ ]] || { echo "tag $TAG is not kits-YYYY.MM.DD[.n]"; exit 1; }
+          draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)
+          [ "$draft" = true ] || { echo "$TAG is not a draft release: scripts/release.sh makes one"; exit 1; }
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "sha must be a full commit id"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.sha }}
+      - name: The commit is on main
+        run: |
+          git fetch --no-tags --depth=200 origin main
+          git merge-base --is-ancestor HEAD FETCH_HEAD || { echo "${{ inputs.sha }} is not on main"; exit 1; }
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: tools/kitctl -> target
+          save-if: false
+      - name: Build kitctl
+        working-directory: tools/kitctl
+        run: cargo build --release --locked
+      - name: Check every released kit
+        run: |
+          python3 scripts/catalog.py --check
+          mkdir -p "$RUNNER_TEMP/prev"
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern index.json --dir "$RUNNER_TEMP/prev" 2>/dev/null || echo "The first release."
+          idx=()
+          [ -f "$RUNNER_TEMP/prev/index.json" ] && idx=(--index "$RUNNER_TEMP/prev/index.json")
+          # shellcheck disable=SC2046
+          tools/kitctl/target/release/kitctl check $(python3 scripts/catalog.py --released) "${idx[@]}"
+      - name: Pack, sign and verify
+        env:
+          KEY: ${{ secrets.KITS_CI_KEY }}
+          PASS: ${{ secrets.KITS_CI_PASSPHRASE }}
+        run: |
+          [ -n "$KEY" ] && [ -n "$PASS" ] || { echo "the environment kits-release has no KITS_CI_KEY and KITS_CI_PASSPHRASE"; exit 1; }
+          umask 077
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/kits-ci.key"
+          printf '%s\n' "$PASS" > "$RUNNER_TEMP/pass"
+          export PNK_KEYS_PASSPHRASE_FILE="$RUNNER_TEMP/pass"
+          k=tools/kitctl/target/release/kitctl
+          prev=()
+          [ -f "$RUNNER_TEMP/prev/index.json" ] && prev=(--previous "$RUNNER_TEMP/prev/index.json")
+          # shellcheck disable=SC2046
+          $k pack $(python3 scripts/catalog.py --released) --out dist --key "$RUNNER_TEMP/kits-ci.key" --cert trust/certs/kits-ci.cert > "$RUNNER_TEMP/pack.txt"
+          $k verify --dist dist --root-keys trust/public/root_keys.toml
+          $k feed --dist dist --tag "$TAG" --out out "${prev[@]}"
+          $k sign-feed out/feed.json --key "$RUNNER_TEMP/kits-ci.key"
+          $k notes --index out/index.json "${prev[@]}" > out/notes.md
+          shred -u "$RUNNER_TEMP/kits-ci.key" "$RUNNER_TEMP/pass"
+      - name: Upload to the draft
+        run: |
+          while IFS= read -r f; do
+            [ -n "$f" ] && gh release upload "$TAG" "dist/$f" --repo "$GITHUB_REPOSITORY" --clobber
+          done < out/upload.txt
+          gh release upload "$TAG" out/feed.json out/feed.json.sig out/index.json --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file out/notes.md
+          {
+            echo "### $TAG"
+            echo
+            echo "$(wc -l < out/upload.txt) kits new or updated, $(jq '.kits | length' out/index.json) in all. The draft waits for a maintainer to publish it."
+            echo
+            cat out/notes.md
+          } >> "$GITHUB_STEP_SUMMARY"

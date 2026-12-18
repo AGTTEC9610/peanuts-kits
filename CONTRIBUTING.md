@@ -1,47 +1,49 @@
 # Contributing to peanuts-kits
 
-Thank you for contributing a build kit to `peanuts-kits`. Every kit reviewed and merged here graduates into the official Tier-1 Peanuts Native release feed.
+Thanks for helping a game run better. Most contributions here are one kit: a new game, another version of one, or a fix. This page has the
+rules a pull request is held to; [Make a kit](peanuts-docs/creators/README.md) walks through the work itself.
 
-## Rules for Every Pull Request
+## Issues
 
-1. **One Title ID per PR:** Put all files for a game under `kits/<TITLE_ID>/`, where `<TITLE_ID>` is the 16-character uppercase hexadecimal Switch Title ID matching `title_id` in `kit.toml` (for synthetic examples, use `0100000000ABC000`).
-2. **Zero Game Data (Hard Gate):** Never commit game binaries, RomFS dumps, decryption keys (`prod.keys`, `title.keys`), `.nup`/`.nsp`/`.xci`/`.nca`/`.nso`/`.nro` files, `.spv` binaries, `dmsh_vk.lib`, `vk_prewarm.bin`, or any file over 10 MiB.
-3. **LF Line Endings & UTF-8:** All TOML, TSV, JSON, Python, and Markdown files must use Unix LF (`\n`) line endings.
-4. **No Private Keys or Forged Signatures:** Signing (`kit.sig`) is performed strictly offline by maintainers after PR approval. Never commit private keys or unsigned placeholder `.sig` files.
-5. **No Raw Code Cuts Without Justification:** Prefer typed `patch-ops/1` operations with exact `expect` bytes. If `[[raw_cut]]` is unavoidable, set `capabilities.raw_code_cuts = true` in `kit.toml` and explain why in `reason` and your PR description.
+Use a form ([New issue](https://github.com/davdxpx/peanuts-kits/issues/new/choose)): Game problem, Build problem, Kit download or install
+problem, Kit in progress, Core fix request, Kit tooling or docs problem, Question. Requests for new games are not accepted as issues.
+Problems of the app itself go to [Peanuts Native](https://github.com/igawa6/peanuts-native/issues/new/choose).
 
-## Required & Recommended Files
+## A new kit
 
-| Path | Required | Format | Purpose |
-|---|---|---|---|
-| `kit.toml` | Yes | `pnk/1` | Identity, `[abi]` (`core_api`, `min_app`, `engine_baseline`), `[builds]`, `[capabilities]`, `[modules]` |
-| `compat.toml` | Yes | `pnk-compat/1` | Overall status, feature matrix, `[[device_reports]]` telemetry, `[[known_issues]]` |
-| `profile/runtime.toml` | Recommended | `pnk-runtime/1` | Engine family/preset, memory facts, `[policies.*]`, `[driver_overrides.*]` |
-| `profile/patches.toml` | Optional | `patch-ops/1` | Typed patch operations (`[[op]]`) with mandatory hex `expect` bytes |
-| `display/screen.toml` | Optional | `pnk-display/1` | Aspect ratio and safe-area native screen-fill metadata |
-| `seeds/index.toml` | Optional | `pnk-seeds/1` | Prewarm seed index mapping GPU/driver families to `.seed` files |
-| `README.md` | Recommended | Markdown | Tested builds, hardware notes, and known caveats |
+- One pull request, one folder: `kits/<title ID>/`, nothing else (the `kit-lane`). The [new-kit form](.github/PULL_REQUEST_TEMPLATE/new-kit.md)
+  (`?template=new-kit.md` on the compare page) asks what scripts cannot check.
+- `kitctl check <title ID>` says the kit is good. Kit rules runs it again, against the latest release.
+- Played on a real device, with the log attached: minutes of play past the first scene on each driver that ran; title screens, menus,
+  cutscenes and loading do not count. A build that succeeds is not a game that plays.
+- `catalog/games.tsv` is left out: a maintainer adds the row when the kit is released.
+- The rules a profile is held to, from Peanuts Native: [profile rules](peanuts-docs/development/profile-rules.md) (the smoke route, the
+  standard set, the kit notes of a change) and the [new-game pull request](peanuts-docs/development/new-game-pr.md) (device evidence).
 
-## Tier-1 / Canary Device Telemetry Requirements
+## Changing a kit
 
-Kits claiming `confidence = "device-verified"` in `compat.toml` must include at least one `[[device_reports]]` entry measured on real hardware (using an isolated save copy on the test build) with all of the following fields:
+- A new version in `NOTES.tsv` and `kit.toml` for every change of its files ([versions](peanuts-docs/creators/kit-folder.md#versions)).
+- After a `profile/game.tsv` change, `kitctl runtime <title ID>`.
+- The [kit-update form](.github/PULL_REQUEST_TEMPLATE/kit-update.md); the kit's authors are asked to review.
 
-- `device`, `game_version`, `status`, `fps_avg`
-- `temp_c_avg` and `temp_c_peak` (Celsius)
-- `power_w_avg` (Watts)
-- `cpu_frame_ms` and `gpu_frame_ms` (Milliseconds)
-- `ram_peak_mb` and `ram_drift_mb_per_min` (Megabytes)
+## What a kit holds
 
-## Running Checks Before Opening a PR
+Data only, never the game, never keys, never code ([what a kit holds](peanuts-docs/creators/what-a-kit-holds.md)). Policy refuses the file
+types; reviewers refuse the rest. A game that only works with a kit key needs a fix in the app: open a Core fix request.
 
-```sh
-python scripts/validate_kits.py
-python -m unittest discover -s tests -v
-python scripts/build_feed.py --out dist/feed.v1.json
-```
+## Tooling and docs
 
-If you have `mistel-cli` installed locally, cross-check your kit with Mistel's Rust validator as well:
+`kitctl` (Rust, `tools/kitctl`), the scripts (Python 3.11+, standard library only) and the workflows: one topic per pull request, with
+its tests (`cargo test --release` in `tools/kitctl`, `python3 -m unittest discover -s tests`). Generated files (`peanuts-docs/players/supported-games.md`,
+`.github/ISSUE_TEMPLATE/<n>_*.yml`) change through their script. Pages follow [STYLE.md](peanuts-docs/STYLE.md); repository text is English.
 
-```sh
-python scripts/validate_kits.py --mistel-cli /path/to/mistel-cli
-```
+## Commits
+
+- LF line ends; kits' tables keep their bytes (they are hashed).
+- A commit carries the people who made it, nobody else: no AI tool as author, committer or co-author, no "generated with" lines, in commits,
+  pull requests or comments. Policy refuses such a commit. You may use any tool to prepare a change, but you are its author and answer for it.
+- No game data, keys or anything extracted from a game, in any commit, issue or comment.
+
+## Licence
+
+By contributing you agree that your contribution is licensed under GPL-3.0-only, as the rest of this repository.

@@ -270,6 +270,18 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
         }
         Err(e) => p.push(e),
     }
+    // runtime.toml is game.tsv in pnk-profile's form: the two never say different things (kitctl runtime writes it again).
+    if let (Some((_, tsv)), Some((_, rt))) =
+        (files.iter().find(|(f, _)| f == "profile/game.tsv"), files.iter().find(|(f, _)| f == "profile/runtime.toml"))
+    {
+        match runtime_of(id, tsv) {
+            Ok(want) if want.as_bytes() != rt.as_slice() => {
+                p.push(format!("profile/runtime.toml is not what profile/game.tsv converts to: run kitctl runtime {id}"))
+            }
+            Err(e) => p.push(e),
+            _ => {}
+        }
+    }
     match files.iter().find(|(f, _)| f == "profile/runtime.toml") {
         Some((_, b)) => match pnk_profile::parse_runtime_toml(b) {
             Ok(rt) => {
@@ -313,6 +325,60 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
     p
 }
 
+/// Every .pnk in `dist` opens at the Official tier with the root keys of `root_keys` (a pnk-keys root_keys.toml), today (UTC):
+/// what a phone with those keys concludes. A release checks this before anything is uploaded.
+pub fn verify_signed(dist: &Path, root_keys: &Path) -> Res<bool> {
+    let text = fs::read(root_keys).map_err(|e| format!("{}: {e}", root_keys.display()))?;
+    let roots = pnk_format::parse_root_keys_bytes(&text).map_err(|e| format!("{}: {e}", root_keys.display()))?;
+    let today = crate::feed::now_rfc3339()[..10].to_string();
+    let policy = TrustPolicy { root_keys: roots, now_utc_date: Some(today), ..TrustPolicy::default() };
+    let (mut good, mut bad) = (0, 0);
+    let mut names: Vec<_> = fs::read_dir(dist).map_err(|e| format!("{}: {e}", dist.display()))?.filter_map(|e| e.ok()).map(|e| e.path()).collect();
+    names.sort();
+    for p in names.iter().filter(|p| p.extension().is_some_and(|x| x == "pnk")) {
+        let bytes = fs::read(p).map_err(|e| format!("{}: {e}", p.display()))?;
+        match pnk::probe_kit_bytes(&bytes, &policy, None) {
+            Ok(r) if r.tier_level == 0 => good += 1,
+            Ok(r) => {
+                bad += 1;
+                println!("{}: opens as {} ({}), not Official", p.display(), r.tier, r.signature_state);
+            }
+            Err(e) => {
+                bad += 1;
+                println!("{}: {e}", p.display());
+            }
+        }
+    }
+    println!("{good} kits open as Official, {bad} do not");
+    Ok(bad == 0 && good > 0)
+}
+
+/// profile/runtime.toml as pnk-profile converts a game.tsv.
+pub fn runtime_of(id: &str, game_tsv: &[u8]) -> Res<String> {
+    let c = pnk_profile::convert_game_tsv(id, game_tsv).map_err(|e| format!("profile/game.tsv does not convert: {e}"))?;
+    pnk_profile::serialize_runtime_toml(&c.runtime).map_err(|e| format!("profile/runtime.toml: {e}"))
+}
+
+/// Writes each kit's profile/runtime.toml from its profile/game.tsv.
+pub fn write_runtime(repo: &Path, ids: &[String]) -> Res<bool> {
+    let mut ok = true;
+    for id in ids {
+        let dir = repo.join("kits").join(id).join("profile");
+        let tsv = fs::read(dir.join("game.tsv")).map_err(|e| format!("{id}/profile/game.tsv: {e}"))?;
+        match runtime_of(id, &tsv) {
+            Ok(rt) => {
+                fs::write(dir.join("runtime.toml"), rt).map_err(|e| e.to_string())?;
+                println!("{id}\tprofile/runtime.toml written");
+            }
+            Err(e) => {
+                ok = false;
+                println!("{id}: {e}");
+            }
+        }
+    }
+    Ok(ok)
+}
+
 /// A digest of the sealed kit.toml, which names every module's digest: the same for the same files, signed or not.
 pub fn payload_digest(sealed_toml: &str) -> String {
     sha256_hex(sealed_toml.as_bytes())
@@ -338,4 +404,28 @@ pub fn check_all(repo: &Path, ids: &[String], index: Option<&Index>) -> Res<bool
 
 fn mib(n: usize) -> String {
     format!("{:.1}", n as f64 / 1048576.0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn kit(text: &str) -> KitToml {
+        KitToml { text: text.into(), title_id: String::new(), name: String::new(), version: String::new(), abi: toml::Table::new() }
+    }
+
+    #[test]
+    fn modules_come_from_the_files_only() {
+        let files = vec![("profile/game.tsv".to_string(), b"name\tX\n".to_vec()), ("shaders/base/a.tsv".to_string(), b"1\n".to_vec())];
+        let sealed = sealed_toml(&kit("format = \"pnk/1\"\n"), &files).unwrap();
+        assert!(sealed.contains("[modules]\nprofile = { sha256 = \"") && sealed.contains("impact = \"code\""));
+        assert!(sealed.contains("shaders = { sha256 = \"") && sealed.contains("impact = \"shaders\""));
+        assert_eq!(sealed, sealed_toml(&kit("format = \"pnk/1\"\n"), &files).unwrap());
+        assert!(sealed_toml(&kit("format = \"pnk/1\"\n[modules]\n"), &files).is_err());
+    }
+
+    #[test]
+    fn title_ids_are_sixteen_upper_hex() {
+        assert!(is_title_id("0100152000022000") && !is_title_id("0100152000022000a") && !is_title_id("0100152000022o00"));
+    }
 }

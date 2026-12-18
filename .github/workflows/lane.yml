@@ -1,0 +1,50 @@
+# The kit lane (pull_request_target, a token that may label and comment): a pull request's labels by what it changes (scripts/lane.py:
+# kit-lane for one kit and nothing else, new-kit, many-kits, code, tooling, docs, catalog, trust), and one comment that asks the authors of
+# each changed kit (their kit.toml authors) to review. GitHub requests reviews only from accounts with access to the repository; a
+# mention reaches every account.
+# Nothing of the pull request is checked out or run: its file list comes from the API, lane.py and the kits' authors from the default branch,
+# whose copy of this file pull_request_target runs. Values reach the scripts as environment variables and files.
+name: Kit lane
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lane:
+    name: Kit lane
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false   # the default branch, never the pull request
+      - name: Labels and the review comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[] | "\(.status)\t\(.filename)"' > "$RUNNER_TEMP/files"
+          python3 scripts/lane.py "$RUNNER_TEMP/files" "$AUTHOR" > "$RUNNER_TEMP/lane.json"
+          jq -r '.labels[]' "$RUNNER_TEMP/lane.json" | while IFS= read -r l; do
+            gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label "$l" || echo "label $l: not added (run the Labels workflow once)"
+          done
+          jq -r '.comment' "$RUNNER_TEMP/lane.json" > "$RUNNER_TEMP/comment.md"
+          [ -n "$(tr -d '[:space:]' < "$RUNNER_TEMP/comment.md")" ] || exit 0
+          old=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- peanuts-kits lane -->")))][0].id // empty')
+          if [ -n "$old" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$old" -F body=@"$RUNNER_TEMP/comment.md" > /dev/null
+          else
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
+          fi

@@ -1,0 +1,64 @@
+# Core watch: once a week, what moved in Peanuts Native since core.lock. Game profile changes there (while profiles still live in its
+# games/) and a new pnk-crates pin of the app each need a pull request here; this keeps one open issue that lists them, and closes it when
+# nothing is left. It reads only public data of the app's repository and changes nothing but that issue.
+name: Core watch
+
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  watch:
+    name: Core watch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: 'Peanuts Native moved since core.lock'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare
+        run: |
+          lock() { python3 -c "import tomllib,sys; d=tomllib.load(open('core.lock','rb')); print(d[sys.argv[1]][sys.argv[2]])" "$1" "$2"; }
+          app=$(lock peanuts_native repository | sed 's,https://github.com/,,'); branch=$(lock peanuts_native branch)
+          commit=$(lock peanuts_native commit); pin=$(lock pnk_crates commit)
+          gh api "repos/$app/compare/$commit...$branch" --jq '.files[]?.filename' > "$RUNNER_TEMP/files" || : > "$RUNNER_TEMP/files"
+          grep -E '^(games/|kits/games/|kits/tables/)' "$RUNNER_TEMP/files" | sort -u > "$RUNNER_TEMP/games" || true
+          app_pin=$(gh api "repos/$app/contents/crates/Cargo.toml?ref=$branch" --jq .content 2>/dev/null | base64 -d 2>/dev/null \
+            | sed -nE 's/^pnk = .*rev = "([0-9a-f]{40})".*/\1/p' || true)
+          {
+            echo "Written by .github/workflows/core-watch.yml. core.lock: $app $branch at \`${commit:0:12}\`, pnk-crates \`${pin:0:12}\`."
+            echo
+            if [ -s "$RUNNER_TEMP/games" ]; then
+              echo "### $(wc -l < "$RUNNER_TEMP/games") game profile files changed on $branch"
+              echo
+              echo "Import them (\`kitctl import <peanuts-native checkout> --only <title ID>\`), check, and move core.lock's commit in the same pull request."
+              echo
+              sed 's/^/- `/; s/$/`/' "$RUNNER_TEMP/games" | head -200
+              echo
+            fi
+            if [ -n "$app_pin" ] && [ "$app_pin" != "$pin" ]; then
+              echo "### The app pins another pnk-crates"
+              echo
+              echo "The app's crates/Cargo.toml pins \`${app_pin:0:12}\`, core.lock and tools/kitctl/Cargo.toml \`${pin:0:12}\`: move both in one pull request and run kitctl check on every kit."
+            fi
+          } > "$RUNNER_TEMP/body.md"
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -s "$RUNNER_TEMP/games" ] || { [ -n "$app_pin" ] && [ "$app_pin" != "$pin" ]; }; then
+            if [ -n "$open" ]; then gh issue edit "$open" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body.md"
+            else gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --label tooling --body-file "$RUNNER_TEMP/body.md"; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "Nothing left: core.lock is in step."
+          fi

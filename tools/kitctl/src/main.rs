@@ -22,11 +22,14 @@ const USAGE: &str = "Usage (run from anywhere inside the repository):
   kitctl pack [<title ID>...] --out <dir> [--key <key file> --cert <kit.cert>]
                                                        write <title ID>-<version>.pnk files, signed when --key is given
                                                        (passphrase: PNK_KEYS_PASSPHRASE_FILE, else asked)
+  kitctl verify --dist <dir> --root-keys <root_keys.toml>
+                                                       every .pnk in <dir> opens as Official with these root keys, today
   kitctl feed --dist <dir> --tag <release tag> --out <dir> [--previous <index.json>] [--channel stable]
                                                        write feed.json, index.json and upload.txt for a release
   kitctl sign-feed <feed.json> --key <key file>        write <feed.json>.sig (Ed25519, hex)
   kitctl notes --index <index.json> [--previous <index.json>]
                                                        print the release notes (Markdown) of what changed
+  kitctl runtime [<title ID>...]                       write profile/runtime.toml from profile/game.tsv (after a game.tsv change)
   kitctl list                                          print every kit: title ID, version, name
   kitctl import <peanuts-native tree> [--only <title ID>...]
                                                        turn games/<title ID>/ profiles into kit folders
@@ -96,6 +99,11 @@ fn run(raw: &[String]) -> Res<bool> {
             };
             kit::pack_all(&repo, &ids_or_all(&repo, &args.pos)?, Path::new(args.need("out")?), signer.as_ref())
         }
+        "runtime" => {
+            let repo = repo_root()?;
+            kit::write_runtime(&repo, &ids_or_all(&repo, &args.pos)?)
+        }
+        "verify" => kit::verify_signed(Path::new(args.need("dist")?), Path::new(args.need("root-keys")?)),
         "feed" => feed::write_release(
             Path::new(args.need("dist")?),
             args.need("tag")?,

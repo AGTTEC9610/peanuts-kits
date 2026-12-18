@@ -1,0 +1,192 @@
+# Written by scripts/issue_forms.py: change that script, then run it.
+name: "Kit download or install problem"
+description: "A kit does not download, install or update, Library › Kits shows something wrong, or a .pnk file will not import"
+labels: ["bug", "kit-delivery", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Requests for new games are not accepted.** Issues are for problems with the games and versions a released kit covers (the [Supported games](https://github.com/davdxpx/peanuts-kits/blob/main/peanuts-docs/players/supported-games.md) list). An issue asking for a game, another version or DLC is closed. Making a kit yourself? Use **Kit in progress**.
+
+        For a game that misbehaves while you play, use **Game problem**; for a build that fails, **Build problem**.
+        Never attach game files, keys, firmware or anything extracted from a game. Logs, saves and screenshots are fine. Write in English if you can; another language is fine too.
+  - type: dropdown
+    id: area
+    attributes:
+      label: "What it is about"
+      options:
+        - "A kit does not download (Library › Kits, or while a game builds)"
+        - "A kit update is offered again and again, or never"
+        - "The app says a kit needs a newer app version"
+        - "A .pnk file I picked does not import (\"Not Supported Yet\" card or Library › Kits › Use a kit file)"
+        - "The kit's source (Official, a creator, unsigned) or its warning looks wrong"
+        - "Use previous version does not work"
+        - "The kit's notes or version in the app are wrong"
+        - "Something else"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened"
+      description: "What you did, step by step, and what you saw."
+    validations:
+      required: true
+  - type: input
+    id: message
+    attributes:
+      label: "The message the app shows"
+      description: "Word for word."
+      placeholder: "This kit needs Peanuts Native 0.3.1 or newer"
+  - type: dropdown
+    id: often
+    attributes:
+      label: "How often"
+      options:
+        - "Every time"
+        - "Sometimes"
+        - "Once so far"
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: "Game"
+      description: "Its name and title ID, as its card or sheet shows them."
+      placeholder: "Mario Kart 8 Deluxe, 0100152000022000"
+  - type: input
+    id: kit_version
+    attributes:
+      label: "Kit version"
+      description: "Library › Kits › the game shows it, with where it came from (Official, a creator, or a file you imported). Write the source too."
+      placeholder: "1.4.0, Official"
+    validations:
+      required: true
+  - type: input
+    id: pnk_file
+    attributes:
+      label: "The .pnk file, for an import"
+      description: "Where it came from (a pull request's artifact, a creator, Mistel) and its file name. Attach it only if it is your own kit."
+      placeholder: "kits-pr-123 artifact, 0100152000022000-1.4.1.pnk"
+  - type: dropdown
+    id: network
+    attributes:
+      label: "Network"
+      options:
+        - "Wi-Fi"
+        - "Mobile data"
+        - "No internet (offline)"
+        - "A VPN or private DNS"
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: "Peanuts Native version"
+      description: "Settings › About shows it. In an older version, please try the newest first: many problems are fixed there."
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: "Device"
+      options:
+        - "AYN Thor"
+        - "AYN Odin (2, 3 or another)"
+        - "Retroid Pocket Duo"
+        - "Retroid Pocket with the Dual Screen add-on"
+        - "Another Retroid Pocket"
+        - "AYANEO Pocket DS"
+        - "Another handheld"
+        - "Phone"
+        - "Foldable phone"
+        - "Tablet"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: "Model"
+      description: "The exact model, and for the Thor its variant (Base, Pro or Max)."
+      placeholder: "AYN Thor Max"
+    validations:
+      required: true
+  - type: dropdown
+    id: chip
+    attributes:
+      label: "Chip"
+      description: "The device's settings show it under About phone, or look the model up. The chip, not the GPU alone."
+      options:
+        - "Snapdragon 8 Elite Gen 5 (Adreno 840)"
+        - "Snapdragon 8 Elite (Adreno 830)"
+        - "Snapdragon 8s Gen 4 (Adreno 825)"
+        - "Snapdragon 8 Gen 3 (Adreno 750)"
+        - "Snapdragon 8s Gen 3 (Adreno 735)"
+        - "Snapdragon 8 Gen 2 (Adreno 740), as in the AYN Thor"
+        - "Snapdragon 8 Gen 1 or 8+ Gen 1 (Adreno 730)"
+        - "Snapdragon 888, 870 or 865 (Adreno 660 or 650)"
+        - "Snapdragon 7 series (for example 7+ Gen 2 or 7+ Gen 3)"
+        - "Snapdragon G series (G3x Gen 2, G3 Gen 3, ...)"
+        - "Qualcomm Dragonwing (as in the Retroid Pocket Duo)"
+        - "Snapdragon 6 or 4 series, or older"
+        - "MediaTek Dimensity or Helio (Mali GPU)"
+        - "Samsung Exynos (Xclipse or Mali GPU)"
+        - "Google Tensor"
+        - "Another chip, or I don't know"
+    validations:
+      required: true
+  - type: dropdown
+    id: ram
+    attributes:
+      label: "RAM"
+      options:
+        - "Less than 8 GB"
+        - "8 GB (Android may show 7.x GB)"
+        - "12 GB"
+        - "16 GB"
+        - "24 GB or more"
+    validations:
+      required: true
+  - type: dropdown
+    id: android
+    attributes:
+      label: "Android version"
+      options:
+        - "Android 12 or 12L"
+        - "Android 13"
+        - "Android 14"
+        - "Android 15"
+        - "Android 16"
+        - "Android 17"
+        - "Newer than Android 17"
+        - "Older than Android 12"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: "Log or screenshots"
+      description: "Settings › Help › **Share log** right after it happened, or a screenshot of Library › Kits."
+      placeholder: "Drag the log or screenshots here"
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Anything else"
+      description: "What you tried, anything that differs from a usual setup (a firewall, a custom ROM)."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Before sending"
+      options:
+        - label: "I searched the open issues, and this is not one of them."
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: "Rules"
+      description: "Posts that share, offer or ask for game files, keys or links are edited or removed."
+      options:
+        - label: "I play a dump of a game I own, made with my own console."
+          required: true
+        - label: "I am not attaching, offering or linking game files, keys or firmware."
+          required: true
