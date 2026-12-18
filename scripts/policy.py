@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 igawa6, davdxpx and contributors
+# Copyright (C) 2026 davdxpx
 """The repository's policy, over every tracked file and the commits of a pull request (.github/workflows/policy.yml):
 
   - no game data: no game, key, firmware or container file anywhere, no file larger than MAX_FILE;

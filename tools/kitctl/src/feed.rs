@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 igawa6, davdxpx and contributors
+// Copyright (C) 2026 davdxpx
 
 //! A release: `feed.json` (what the app reads, pnk-crates' `PnkFeedManifest`), its signature, `index.json` (this
 //! repository's record of every kit: file, size, digests, release tag) and `upload.txt` (the kits this release adds).

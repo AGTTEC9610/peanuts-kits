@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 igawa6, davdxpx and contributors
+# Copyright (C) 2026 davdxpx
 """The lanes of a pull request (.github/workflows/lane.yml runs it with pull_request_target): its labels, and the one comment that asks
 the authors of each kit it changes to review. Nothing of the pull request is checked out or run: its file list comes from the API and
 the kits' authors from the base branch.

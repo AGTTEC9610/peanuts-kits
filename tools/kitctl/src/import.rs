@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 igawa6, davdxpx and contributors
+// Copyright (C) 2026 davdxpx
 
 //! From a Peanuts Native game profile (`games/<title ID>/` and its kit notes `kits/games/<title ID>.tsv`) to a kit
 //! folder, and the proof that nothing was lost (`verify`).

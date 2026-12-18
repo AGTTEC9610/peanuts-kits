@@ -21,7 +21,8 @@ The app's reader ([pnk-crates](https://github.com/davdxpx/pnk-crates), the same 
 |---|---|
 | The `.pnk` file | 64 MiB |
 | All its files, unpacked | 256 MiB |
-| One `.tsv` or `.toml` | 16 MiB |
+| One shader table (`shaders/**.tsv`) | 64 MiB |
+| Any other `.tsv` or `.toml` | 16 MiB |
 | Files | 4096 |
 | A path | 512 bytes, `/` separated, no `..` |
 

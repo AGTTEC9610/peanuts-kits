@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 igawa6, davdxpx and contributors
+# Copyright (C) 2026 davdxpx
 """Every relative link of peanuts-docs, the root pages and .github's Markdown leads to a file or folder of this repository
 (.github/workflows/docs.yml). Links to other sites are not fetched. The kits' own README.md files are the games' notes, carried over
 from Peanuts Native as they were, and are not checked.

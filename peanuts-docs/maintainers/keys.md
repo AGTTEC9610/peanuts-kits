@@ -14,7 +14,14 @@ alone: the certificate verifies with the root key, the release key is `trusted_c
 
 ## The ceremony
 
-On an offline computer with the root's trust folder, once, and again every 90 days (pnk-keys `verify` warns 30 days ahead):
+`pwsh -File scripts/setup-maintainer.ps1` does all of it, once and again every 90 days: it opens the root archive (asking for its password),
+makes the release key with a generated passphrase, delegates and certifies it (asking for the root key's passphrase), commits the public
+files, sets the environment's secrets, and writes `1PASSWORD.txt` with what to store, then wipes it once stored. The root key file stays
+in a temporary folder that is wiped at the end.
+
+Run in one go, the root is opened on a computer that is online for the rest of the script. The strict way keeps it off any such computer:
+`-Only Keys -PnkKeysExe <a pnk-keys.exe built before> -OutDir <a USB drive>` on an offline computer, then `-Only Commit,GitHub -OutDir
+<the same drive>` online. By hand, the steps are:
 
 ```sh
 pnk-keys key new  <trust> --name kits-ci                     # a new release key (first time, or when rotating)
@@ -30,8 +37,8 @@ Then, from a computer that may go online:
 2. The environment's secrets: `KITS_CI_KEY` is the whole text of `private/kits-ci.key` (it is encrypted with its passphrase),
    `KITS_CI_PASSPHRASE` its passphrase. Nothing else holds them online.
 
-The private key files never enter this repository (`.gitignore` refuses `*.key` and `private/`), the root key never touches a computer
-that goes online, and no workflow sees the root.
+The private key files never enter this repository (`.gitignore` refuses `*.key` and `private/`), the root key is opened only for the
+ceremony and wiped after it, and no workflow sees the root.
 
 ## When a key is lost or exposed
 

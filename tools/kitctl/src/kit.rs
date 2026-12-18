@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 igawa6, davdxpx and contributors
+// Copyright (C) 2026 davdxpx
 
 //! A kit folder (`kits/<title ID>/`) and the `.pnk` made from it.
 //!
@@ -13,8 +13,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use pnk_format::{
-    MAX_ARCHIVE_BYTES, MAX_MANIFEST_BYTES, MAX_UNPACKED_BYTES, TrustPolicy, build_pnk_zip_with_cert,
-    canonical_tree_digest, module_for_path, parse_kit_manifest, sha256_hex, sign_kit_toml, validate_zero_game_data,
+    MAX_ARCHIVE_BYTES, MAX_MANIFEST_BYTES, MAX_TABLE_BYTES, MAX_UNPACKED_BYTES, TrustPolicy, build_pnk_zip_with_cert,
+    canonical_tree_digest, is_shader_table, module_for_path, parse_kit_manifest, sha256_hex, sign_kit_toml, validate_zero_game_data,
 };
 
 use crate::Res;
@@ -239,9 +239,9 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
         if path.ends_with(".py") {
             p.push(format!("{path}: code goes in extra/ (the app's own tools carry it), a kit holds data only"));
         }
-        let table = path.ends_with(".tsv") || path.ends_with(".toml");
-        if table && bytes.len() > MAX_MANIFEST_BYTES {
-            p.push(format!("{path}: {} MiB, a .pnk table may hold {} MiB", mib(bytes.len()), mib(MAX_MANIFEST_BYTES)));
+        let limit = if is_shader_table(path) { MAX_TABLE_BYTES } else { MAX_MANIFEST_BYTES };
+        if (path.ends_with(".tsv") || path.ends_with(".toml")) && bytes.len() > limit {
+            p.push(format!("{path}: {} MiB, the app takes {} MiB for this file", mib(bytes.len()), mib(limit)));
         }
     }
     if total > MAX_UNPACKED_BYTES {

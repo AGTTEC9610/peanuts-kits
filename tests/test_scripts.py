@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 igawa6, davdxpx and contributors
+# Copyright (C) 2026 davdxpx
 """The repository's Python scripts: triage, lanes, the catalog and the issue forms. Standard library only:
 python3 -m unittest discover -s tests -v"""
 from pathlib import Path

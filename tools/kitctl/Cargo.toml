@@ -4,17 +4,17 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 license = "GPL-3.0-only"
-authors = ["igawa6", "davdxpx"]
+authors = ["davdxpx"]
 description = "Builds, checks, signs and publishes the Peanuts Native build kits (.pnk) of peanuts-kits"
 publish = false
 
 # One pnk-crates commit for the app, Mistel and this catalog: the same reader decides a kit everywhere.
 # core.lock at the repository root names it too; kitctl refuses to run when the two differ.
 [dependencies]
-pnk = { git = "https://github.com/davdxpx/pnk-crates", rev = "f3b62453e2889fad043614701600bfdcd17b623e" }
-pnk-format = { git = "https://github.com/davdxpx/pnk-crates", rev = "f3b62453e2889fad043614701600bfdcd17b623e" }
-pnk-profile = { git = "https://github.com/davdxpx/pnk-crates", rev = "f3b62453e2889fad043614701600bfdcd17b623e" }
-pnk-keys = { git = "https://github.com/davdxpx/pnk-crates", rev = "f3b62453e2889fad043614701600bfdcd17b623e" }
+pnk = { git = "https://github.com/davdxpx/pnk-crates", rev = "f6727410fe8941876d72dade2e37ce3bfc1ff4c2" }
+pnk-format = { git = "https://github.com/davdxpx/pnk-crates", rev = "f6727410fe8941876d72dade2e37ce3bfc1ff4c2" }
+pnk-profile = { git = "https://github.com/davdxpx/pnk-crates", rev = "f6727410fe8941876d72dade2e37ce3bfc1ff4c2" }
+pnk-keys = { git = "https://github.com/davdxpx/pnk-crates", rev = "f6727410fe8941876d72dade2e37ce3bfc1ff4c2" }
 ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
 hex = "0.4"
 rpassword = "7"

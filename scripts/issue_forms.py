@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 igawa6, davdxpx and contributors
+# Copyright (C) 2026 davdxpx
 """Writes the GitHub issue forms (.github/ISSUE_TEMPLATE/<n>_*.yml) from one source, so the fields the forms share stay alike.
 
     python3 scripts/issue_forms.py          # write the forms
@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMS = ROOT / '.github/ISSUE_TEMPLATE'
 REPO = 'https://github.com/davdxpx/peanuts-kits'
 APP_REPO = 'https://github.com/igawa6/peanuts-native'
+DISCORD = 'https://discord.gg/r6vBWKAqCK'
 OTHER_VERSION = 'One of these games, but another update or the base game (say which below)'
 ANOTHER_GAME = 'Another game a kit exists for (say which below; not for requests)'
 NO_REQUESTS = ('**Requests for new games are not accepted.** Issues are for problems with the games and versions a released kit covers '
@@ -506,7 +507,7 @@ def question():
         'description': 'Ask how kits work, or discuss how to make, test or review one',
         'body': [
             md('For a problem, use one of the problem forms: their logs and details are what a problem is traced with. How a game runs on '
-               'your device fits best in Discussions › Show and tell; requests for new games are not accepted.\n'
+               f'your device fits best on the [Discord]({DISCORD}); requests for new games are not accepted.\n'
                '**No game files, keys, firmware or links to them**: don\'t share them, offer them or ask where to get them. Peanuts Native '
                f'works with your own dump of a game you own. Posts that break this are edited or removed. {LANGUAGE}\n'),
             pick('kind', 'What is this?', [

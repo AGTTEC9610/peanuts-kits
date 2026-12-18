@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 igawa6, davdxpx and contributors
+// Copyright (C) 2026 davdxpx
 
 //! kitctl: the one tool of peanuts-kits. It imports Peanuts Native game profiles as kit folders, checks kits, packs
 //! them into `.pnk` archives (unsigned for a pull request, signed for a release), and writes a release's feed, index

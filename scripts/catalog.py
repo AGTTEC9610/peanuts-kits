@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 igawa6, davdxpx and contributors
+# Copyright (C) 2026 davdxpx
 """The catalog: which kits are released, and the Supported games page (peanuts-docs/players/supported-games.md), from
 catalog/games.tsv (order, names, companion, contributors) and each kits/<title ID>/kit.toml (versions, kit version).
 

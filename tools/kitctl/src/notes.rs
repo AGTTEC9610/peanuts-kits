@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 igawa6, davdxpx and contributors
+// Copyright (C) 2026 davdxpx
 
 //! NOTES.tsv: a kit's versions, newest first, and what each changed, in the words players read in the app and in the
 //! release notes. The format is Peanuts Native's kit notes (`kits/games/<title ID>.tsv`, KitNotes), kept as it is:

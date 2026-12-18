@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 igawa6, davdxpx and contributors
+# Copyright (C) 2026 davdxpx
 """Triage of an issue made with one of the forms (.github/workflows/triage.yml runs it): which labels it gets and the one comment the bot
 keeps on it. Nothing of the issue is run; its body is only read.
 

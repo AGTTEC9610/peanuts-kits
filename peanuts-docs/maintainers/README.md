@@ -26,15 +26,18 @@ better, and was it played.
 
 ## Settings this repository needs
 
-Once, in the repository's settings (none of them is in a file):
+`pwsh -File scripts/setup-maintainer.ps1` makes all of them, with the key ceremony ([keys](keys.md)); `-Only GitHub` makes only the
+settings, `-DryRun` says what it would do. What it sets:
 
-- **Branch protection of main**: pull requests only, the checks *Kit rules*, *Policy* and *Docs and scripts* required, a review by a code
-  owner required, no force push.
+- **Rulesets** (`.github/rulesets/`, also importable under Settings › Rules › Rulesets): main only through pull requests, the checks
+  *Kit rules*, *Policy* and *Docs and scripts* required, a review by a code owner required (admins may merge a pull request without it),
+  linear history, no force push; release tags never moved or deleted.
 - **Environment `kits-release`**: required reviewers (the maintainers), only the `main` branch, secrets `KITS_CI_KEY` and
   `KITS_CI_PASSPHRASE` ([keys](keys.md)).
-- **Discussions** on, with the categories General, Ideas, Q&A and Show and tell (their forms are in `.github/DISCUSSION_TEMPLATE/`).
+- **Discussions** stay off: questions, ideas and device reports go to the Peanuts Native Discord.
 - **Actions › General › Workflow permissions**: the default read-only token; each workflow asks for the permissions it uses.
-- Run the **Labels** workflow once, so every label the bots set exists.
+- **Private vulnerability reporting** on ([SECURITY.md](../../SECURITY.md)).
+- Every label of `.github/labels.yml` (the **Labels** workflow does the same on main).
 
 ## Files the scripts write
 

@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 igawa6, davdxpx and contributors
+# Copyright (C) 2026 davdxpx
 # A release of the kits, by a maintainer on their own machine (peanuts-docs/maintainers/releases.md):
 #   1. makes the draft release kits-YYYY.MM.DD (.2, .3 for more on one day) on main's newest commit, with the maintainer's own gh;
 #   2. starts .github/workflows/release.yml for it, which waits for an approval of the environment kits-release, then checks, packs,

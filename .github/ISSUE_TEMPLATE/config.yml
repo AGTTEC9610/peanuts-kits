@@ -8,10 +8,10 @@ contact_links:
     about: "Everything that is not about one game's kit goes to Peanuts Native."
   - name: "Feature request for the app"
     url: https://github.com/igawa6/peanuts-native/issues/new/choose
-    about: "Ideas for the app go to Peanuts Native. Ideas for kits and this repository: Discussions › Ideas."
+    about: "Ideas for the app go to Peanuts Native. Ideas for kits and this repository: the Discord."
   - name: "Mistel (making kits on a computer)"
     url: https://github.com/davdxpx/mistel/issues
     about: "A problem with Mistel itself."
   - name: "Questions, ideas and device reports"
-    url: https://github.com/davdxpx/peanuts-kits/discussions
-    about: "Ask, suggest, or show how a game runs on your device."
+    url: https://discord.gg/r6vBWKAqCK
+    about: "Ask, suggest, or show how a game runs on your device: on the Peanuts Native Discord."
