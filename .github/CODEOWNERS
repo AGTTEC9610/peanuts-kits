@@ -1,13 +1,13 @@
-# Only these need a maintainer's review (davdxpx, then igawa6): what decides how kits are checked, signed and released.
+# Only these need a maintainer's review (davdxpx): what decides how kits are checked, signed and released.
 # Everything else, every kit above all, needs the checks only; the Kit lane workflow asks a kit's own authors (kit.toml authors).
-/.github/ @davdxpx @igawa6
-/tools/ @davdxpx @igawa6
-/scripts/ @davdxpx @igawa6
-/trust/ @davdxpx @igawa6
-/core.lock @davdxpx @igawa6
-/catalog/ @davdxpx @igawa6
-/LICENSE @davdxpx @igawa6
-/NOTICE @davdxpx @igawa6
-/SECURITY.md @davdxpx @igawa6
+/.github/ @davdxpx
+/tools/ @davdxpx
+/scripts/ @davdxpx
+/trust/ @davdxpx
+/core.lock @davdxpx
+/catalog/ @davdxpx
+/LICENSE @davdxpx
+/NOTICE @davdxpx
+/SECURITY.md @davdxpx
 # A kit's code (extra/*.py runs in the app's packer)
-/kits/*/extra/ @davdxpx @igawa6
+/kits/*/extra/ @davdxpx
