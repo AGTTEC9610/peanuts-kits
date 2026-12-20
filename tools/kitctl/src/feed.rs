@@ -161,6 +161,8 @@ pub fn write_release(dist: &Path, tag: &str, out: &Path, previous: Option<&Path>
                 sha256: e.sha256.clone(),
                 download_url: e.url.clone(),
                 min_app_version: Some(e.min_app.clone()),
+                size: Some(e.size),
+                notes: None,
             })
             .collect(),
     };

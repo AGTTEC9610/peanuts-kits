@@ -11,10 +11,10 @@ publish = false
 # One pnk-crates commit for the app, Mistel and this catalog: the same reader decides a kit everywhere.
 # core.lock at the repository root names it too; kitctl refuses to run when the two differ.
 [dependencies]
-pnk = { git = "https://github.com/davdxpx/pnk-crates", rev = "b4abba57b33275022ee63c7e8bbc15de81339eca" }
-pnk-format = { git = "https://github.com/davdxpx/pnk-crates", rev = "b4abba57b33275022ee63c7e8bbc15de81339eca" }
-pnk-profile = { git = "https://github.com/davdxpx/pnk-crates", rev = "b4abba57b33275022ee63c7e8bbc15de81339eca" }
-pnk-keys = { git = "https://github.com/davdxpx/pnk-crates", rev = "b4abba57b33275022ee63c7e8bbc15de81339eca" }
+pnk = { git = "https://github.com/davdxpx/pnk-crates", rev = "87744ae99017a0e04e63a0deedcc20247dfc5309" }
+pnk-format = { git = "https://github.com/davdxpx/pnk-crates", rev = "87744ae99017a0e04e63a0deedcc20247dfc5309" }
+pnk-profile = { git = "https://github.com/davdxpx/pnk-crates", rev = "87744ae99017a0e04e63a0deedcc20247dfc5309" }
+pnk-keys = { git = "https://github.com/davdxpx/pnk-crates", rev = "87744ae99017a0e04e63a0deedcc20247dfc5309" }
 ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
 hex = "0.4"
 rpassword = "7"
