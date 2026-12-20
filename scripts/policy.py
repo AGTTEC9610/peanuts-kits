@@ -47,6 +47,8 @@ def files_problems():
         if top not in TOP:
             out.append(f'{rel}: no such top-level entry in this repository ({", ".join(sorted(TOP))})')
         spv = p.suffix.lower() == '.spv' and not re.fullmatch(r'kits/[^/]+/compat/[^/]+\.spv', rel)   # a fix table's SPIR-V only (pnk-kits.md)
+        if re.fullmatch(r'kits/[^/]+/extra/vk_prewarm\.bin', rel):
+            out.append(f'{rel}: prewarm seeds belong in seeds/vk_prewarm.bin so kitctl packs them into the .pnk')
         if p.suffix.lower() in FORBIDDEN_EXT or name in FORBIDDEN_NAME or spv:
             out.append(f'{rel}: a game, key or binary file; this repository holds none (peanuts-docs/creators/what-a-kit-holds.md)')
         if not p.is_file():

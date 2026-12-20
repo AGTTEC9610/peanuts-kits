@@ -5,7 +5,7 @@
 //!
 //! The folder holds the archive's files as they are in the archive, plus files that stay in the repository:
 //! `README.md` (the game's notes), `NOTES.tsv` (the kit's versions and what each changed) and `extra/` (files the app
-//! release and the PC builder take, which no kit carries: code and the release's prewarm inputs). `kit.toml` in the
+//! release and the PC builder take, which no kit carries: code, `vk_programs.bin` and `pc_build.tsv`). `kit.toml` in the
 //! folder has no `[modules]` table; packing adds it from the files, so a digest is never edited by hand.
 
 use std::collections::BTreeMap;
@@ -25,8 +25,8 @@ use crate::notes::Notes;
 pub const FIXES_ID: &str = "fixes";
 /// Files and folders of a kit folder that never go into its archive.
 pub const REPO_ONLY: [&str; 3] = ["README.md", "NOTES.tsv", "extra"];
-/// What `extra/` may hold: code (the app's tools.zip carries it), the release's prewarm inputs and the PC builder's file.
-pub const EXTRA_FILES: [&str; 3] = ["vk_prewarm.bin", "vk_programs.bin", "pc_build.tsv"];
+/// What `extra/` may hold: code (the app's tools.zip carries it), `vk_programs.bin` and the PC builder's file.
+pub const EXTRA_FILES: [&str; 2] = ["vk_programs.bin", "pc_build.tsv"];
 
 pub fn is_title_id(s: &str) -> bool {
     s.len() == 16 && s.bytes().all(|b| b.is_ascii_digit() || (b'A'..=b'F').contains(&b))

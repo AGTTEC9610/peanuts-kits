@@ -6,7 +6,8 @@
 //!
 //! Where each profile file goes:
 //! - `README.md` stays `README.md` (repository only);
-//! - code (`*.py`), `vk_prewarm.bin`, `vk_programs.bin`, `pc_build.tsv` and `mod_ports/` go to `extra/` (repository
+//! - `vk_prewarm.bin` goes to `seeds/vk_prewarm.bin` (carried inside the `.pnk` archive);
+//! - code (`*.py`), `vk_programs.bin`, `pc_build.tsv` and `mod_ports/` go to `extra/` (repository
 //!   only: the app release and the PC builder take them, no kit carries them, as with the old build kits);
 //! - the shader chain's tables (SHADER_TABLES) go to `shaders/base/`;
 //! - everything else goes to `profile/`, sub-folders kept.
@@ -50,6 +51,8 @@ pub fn place(rel: &str) -> Option<String> {
     }
     Some(if rel == "README.md" {
         rel.to_string()
+    } else if rel == "vk_prewarm.bin" {
+        "seeds/vk_prewarm.bin".to_string()
     } else if rel.ends_with(".py") || EXTRA_FILES.contains(&rel) || rel.starts_with("mod_ports/") {
         format!("extra/{rel}")
     } else if SHADER_TABLES.contains(&rel) {
@@ -231,7 +234,7 @@ mod tests {
         assert_eq!(place("speedfix60/a.bin").as_deref(), Some("profile/speedfix60/a.bin"));
         assert_eq!(place("shader_map.tsv").as_deref(), Some("shaders/base/shader_map.tsv"));
         assert_eq!(place("patches.py").as_deref(), Some("extra/patches.py"));
-        assert_eq!(place("vk_prewarm.bin").as_deref(), Some("extra/vk_prewarm.bin"));
+        assert_eq!(place("vk_prewarm.bin").as_deref(), Some("seeds/vk_prewarm.bin"));
         assert_eq!(place("mod_ports/ctgpdx.tsv").as_deref(), Some("extra/mod_ports/ctgpdx.tsv"));
         assert_eq!(place("__pycache__/x.pyc"), None);
     }

@@ -15,10 +15,10 @@ every time.
 | `compat.toml`, `compat/`, `display/`, `seeds/`, `ux/` | yes | Optional modules ([portable .pnk kits](../development/pnk-kits.md)): device reports, the fix table, screen fill, prewarm seeds, controller layouts. |
 | `README.md` | no | The game's notes: what it is, what works, what was checked and on what. |
 | `NOTES.tsv` | no | The kit's versions and what each changed ([below](#notes)). |
-| `extra/` | no | What no kit carries: code (`*.py`, which the app's own tools carry), `vk_prewarm.bin` and `vk_programs.bin` (a release's prewarm inputs), `pc_build.tsv` (the PC builder's), `mod_ports/`. |
+| `extra/` | no | What no kit carries: code (`*.py`, which the app's own tools carry), `vk_programs.bin` (a release's prewarm input list), `pc_build.tsv` (the PC builder's), `mod_ports/`. |
 
-A profile of Peanuts Native (`games/<title ID>/`) became a kit folder by these rules (`kitctl import`): `README.md` stays, code and release
-inputs go to `extra/`, the shader chain's tables to `shaders/base/`, everything else to `profile/`. `kitctl verify-import` proves for every
+A profile of Peanuts Native (`games/<title ID>/`) became a kit folder by these rules (`kitctl import`): `README.md` stays, `vk_prewarm.bin` goes to
+`seeds/`, code and the remaining release inputs go to `extra/`, the shader chain's tables to `shaders/base/`, everything else to `profile/`. `kitctl verify-import` proves for every
 kit that each file of its profile is in its folder, byte for byte.
 
 ## kit.toml
