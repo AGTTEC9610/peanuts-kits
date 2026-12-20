@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/01006c300e9f0000"
 title_id = "01006C300E9F0000"
 name = "DRAGON QUEST XI S: Echoes of an Elusive Age – Definitive Edition"
-version = "1.0.1"
+version = "1.0.2"
 released = "2026-12-10"
 authors = ["igawa6"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006C300E9F000
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

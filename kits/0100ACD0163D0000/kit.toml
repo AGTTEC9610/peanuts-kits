@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/0100acd0163d0000"
 title_id = "0100ACD0163D0000"
 name = "Batman: Arkham Knight"
-version = "1.0.2"
+version = "1.0.3"
 released = "2026-12-09"
 authors = ["igawa6", "tapionallanaire"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ACD0163D000
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

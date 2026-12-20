@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/01003dc0144b6000"
 title_id = "01003DC0144B6000"
 name = "Outer Wilds"
-version = "1.1.0"
+version = "1.1.1"
 released = "2026-12-12"
 authors = ["RazredgeBR", "igawa6", "murizada1"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003DC0144B600
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

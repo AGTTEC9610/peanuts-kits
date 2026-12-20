@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/010086a022444000"
 title_id = "010086A022444000"
 name = "BALL x PIT"
-version = "1.0.2"
+version = "1.0.3"
 released = "2026-12-10"
 authors = ["igawa6", "rossmessing"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010086A02244400
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/0100b99019412000"
 title_id = "0100B99019412000"
 name = "Mario vs. Donkey Kong"
-version = "1.0.0"
+version = "1.0.1"
 released = "2026-12-10"
 authors = ["Filip722", "Kyss007"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B9901941200
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

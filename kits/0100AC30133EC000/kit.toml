@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/0100ac30133ec000"
 title_id = "0100AC30133EC000"
 name = "Picross S5"
-version = "1.0.1"
+version = "1.0.2"
 released = "2026-12-10"
 authors = ["zeedif"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100AC30133EC00
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

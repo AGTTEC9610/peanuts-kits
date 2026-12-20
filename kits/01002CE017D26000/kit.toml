@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/01002ce017d26000"
 title_id = "01002CE017D26000"
 name = "Picross S8"
-version = "1.0.1"
+version = "1.0.2"
 released = "2026-12-10"
 authors = ["zeedif"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01002CE017D2600
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

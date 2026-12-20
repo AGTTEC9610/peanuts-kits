@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/0100abf008968000"
 title_id = "0100ABF008968000"
 name = "Pokémon Sword"
-version = "1.2.2"
+version = "1.2.3"
 released = "2026-12-07"
 authors = ["Filip722", "igawa6"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ABF00896800
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/010013c00e930000"
 title_id = "010013C00E930000"
 name = "Hollow Knight: Silksong"
-version = "1.2.0"
+version = "1.2.1"
 released = "2026-12-15"
 authors = ["tapionallanaire", "ZahakJ", "igawa6", "rossmessing"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010013C00E93000
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

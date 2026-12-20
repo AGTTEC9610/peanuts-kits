@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/010057d006492000"
 title_id = "010057D006492000"
 name = "OCTOPATH TRAVELER"
-version = "1.1.5"
+version = "1.1.6"
 released = "2026-12-12"
 authors = ["Alliance-Sky", "igawa6"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010057D00649200
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

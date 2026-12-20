@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.1.2	2026-12-20	0.2.3
+changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.1.1	2026-12-10	0.2.0	fe243dba9b63f9b1d6d6cad307e63ebe0f8e5bac55b361657070b9c101a28ed7
 changed	A setting that only repeated the app's default is gone. Nothing changes in play.	igawa6	2349
 version	1.1.0	2026-12-07	0.2.0

@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/010093c0215b4000"
 title_id = "010093C0215B4000"
 name = "The Hundred Line -Last Defense Academy-"
-version = "1.0.1"
+version = "1.0.2"
 released = "2026-12-10"
 authors = ["buinghia98"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010093C0215B400
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

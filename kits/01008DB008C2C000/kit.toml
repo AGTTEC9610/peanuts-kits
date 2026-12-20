@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/01008db008c2c000"
 title_id = "01008DB008C2C000"
 name = "Pokémon Shield"
-version = "1.2.1"
+version = "1.2.2"
 released = "2026-12-10"
 authors = ["igawa6"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008DB008C2C00
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

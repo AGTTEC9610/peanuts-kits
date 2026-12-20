@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/0100dae01e4c8000"
 title_id = "0100DAE01E4C8000"
 name = "STORY OF SEASONS: Grand Bazaar"
-version = "1.0.3"
+version = "1.0.4"
 released = "2026-12-10"
 authors = ["igawa6", "intermission88"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100DAE01E4C800
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

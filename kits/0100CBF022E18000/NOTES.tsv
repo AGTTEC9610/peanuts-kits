@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.2.2	2026-12-20	0.2.3
+changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.2.1	2026-12-16	0.2.2	3e447530141fe4d51d8224362eae0500f9e76884684fb1fb6a9e8940d0648e49
 shaders	Union shader list for updates 1.03 and 1.10 so Prepare works on both versions.	tapionallanaire	3239
 version	1.2.0	2026-12-15	0.2.2

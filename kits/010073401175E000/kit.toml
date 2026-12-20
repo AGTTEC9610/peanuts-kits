@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/010073401175e000"
 title_id = "010073401175E000"
 name = "Crash Bandicoot 4: It's About Time"
-version = "1.0.0"
+version = "1.0.1"
 released = "2026-12-10"
 authors = ["aaron4567891-prog"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010073401175E00
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

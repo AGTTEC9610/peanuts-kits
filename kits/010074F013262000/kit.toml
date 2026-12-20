@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/010074f013262000"
 title_id = "010074F013262000"
 name = "Xenoblade Chronicles 3"
-version = "1.1.1"
+version = "1.1.2"
 released = "2026-12-10"
 authors = ["igawa6", "tapionallanaire"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010074F01326200
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

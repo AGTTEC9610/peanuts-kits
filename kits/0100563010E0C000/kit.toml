@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/0100563010e0c000"
 title_id = "0100563010E0C000"
 name = "WarioWare: Get It Together!"
-version = "1.0.1"
+version = "1.0.2"
 released = "2026-12-10"
 authors = ["intermission88"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100563010E0C00
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

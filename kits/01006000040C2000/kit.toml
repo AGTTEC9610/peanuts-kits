@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/01006000040c2000"
 title_id = "01006000040C2000"
 name = "Yoshi's Crafted World"
-version = "1.0.4"
+version = "1.0.5"
 released = "2026-12-07"
 authors = ["igawa6", "ts-miller", "999sian"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006000040C200
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

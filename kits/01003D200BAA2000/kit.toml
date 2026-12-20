@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/01003d200baa2000"
 title_id = "01003D200BAA2000"
 name = "Pokémon Mystery Dungeon: Rescue Team DX"
-version = "1.0.1"
+version = "1.0.2"
 released = "2026-12-07"
 authors = ["igawa6", "shamonj03"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003D200BAA200
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

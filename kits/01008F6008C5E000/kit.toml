@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/01008f6008c5e000"
 title_id = "01008F6008C5E000"
 name = "Pokémon Violet"
-version = "1.0.4"
+version = "1.0.5"
 released = "2026-12-10"
 authors = ["igawa6", "aaron4567891-prog"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008F6008C5E00
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

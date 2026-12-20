@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/01004d300c5ae000"
 title_id = "01004D300C5AE000"
 name = "Kirby and the Forgotten Land"
-version = "1.2.3"
+version = "1.2.4"
 released = "2026-12-10"
 authors = ["intermission88", "igawa6"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01004D300C5AE00
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

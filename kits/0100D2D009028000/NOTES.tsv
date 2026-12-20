@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.0.2	2026-12-20	0.2.3
+changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.0.1	2026-12-10	0.2.0	b9de6501d91b4dcc477844be6da261844a837a877890b58e7db9eb18b41cdc50
 fixed	The boot test route presses its buttons at the frames it was written for again, now that a phone counts each frame once.	igawa6	2479
 version	1.0.0	2026-12-10	0.2.0

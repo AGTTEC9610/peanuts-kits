@@ -2,7 +2,7 @@ format = "pnk/1"
 id = "peanuts/010051c0134f8000"
 title_id = "010051C0134F8000"
 name = "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET"
-version = "1.0.4"
+version = "1.0.5"
 released = "2026-12-10"
 authors = ["igawa6"]
 license = "GPL-3.0-only"
@@ -10,7 +10,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010051C0134F800
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 

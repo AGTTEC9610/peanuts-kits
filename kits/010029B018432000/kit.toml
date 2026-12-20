@@ -9,7 +9,7 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010029B01843200
 
 [abi]
 core_api = 2
-min_app = "0.3.0"
+min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
 
