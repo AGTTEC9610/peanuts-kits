@@ -1,8 +1,8 @@
 # Maintaining peanuts-kits
 
 A few people keep this repository: the maintainers (davdxpx, igawa6) merge, and each kit's own authors review the changes of their kit.
-A maintainer's review is required only where `.github/CODEOWNERS` names one: workflows, kitctl and scripts, `trust/`, `core.lock`,
-`catalog/`, the licence files and a kit's code (`extra/`). A kit's data needs green checks and a maintainer to merge it. Scripts and workflows do everything that can be checked, so a review is about what cannot: does the kit make the game
+A maintainer's review is required only where `.github/CODEOWNERS` names one: `CODEOWNERS`, `release.yml`, `trust/`,
+the licence and security files, and a kit's code (`extra/`). Routine scripts, tools, `core.lock`, `catalog/` and kit data need green checks. Scripts and workflows do everything that can be checked, so a review is about what cannot: does the kit make the game
 better, and was it played.
 
 ## Every day

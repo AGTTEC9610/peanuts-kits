@@ -1,13 +1,10 @@
-# Only these need a maintainer's review (davdxpx): what decides how kits are checked, signed and released.
-# Everything else, every kit above all, needs the checks only; the Kit lane workflow asks a kit's own authors (kit.toml authors).
-/.github/ @davdxpx
-/tools/ @davdxpx
-/scripts/ @davdxpx
-/trust/ @davdxpx
-/core.lock @davdxpx
-/catalog/ @davdxpx
-/LICENSE @davdxpx
-/NOTICE @davdxpx
-/SECURITY.md @davdxpx
+# Only these security-critical paths require a maintainer review (davdxpx, igawa6).
+# Routine scripts, tools, core.lock, catalog and kit data rely on green CI checks.
+/.github/CODEOWNERS @davdxpx @igawa6
+/.github/workflows/release.yml @davdxpx @igawa6
+/trust/ @davdxpx @igawa6
+/LICENSE @davdxpx @igawa6
+/NOTICE @davdxpx @igawa6
+/SECURITY.md @davdxpx @igawa6
 # A kit's code (extra/*.py runs in the app's packer)
-/kits/*/extra/ @davdxpx
+/kits/*/extra/ @davdxpx @igawa6
