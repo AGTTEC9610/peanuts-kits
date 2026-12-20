@@ -19,7 +19,7 @@ n=2
 while gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; do tag=kits-$day.$n; n=$((n + 1)); done
 echo "Release $tag of $sha ($(git log -1 --format=%s "$sha"))"
 [ "${1:-}" = --dry-run ] && exit 0
-gh release create "$tag" --repo "$REPO" --draft --target "$sha" --title "Peanuts Native Kits, $(date -u +'%d %b %Y')" \
+gh release create "$tag" --repo "$REPO" --draft --target "$sha" --title "Peanuts Native Kits, $(LC_ALL=C date -u +'%d %b %Y')" \
   --notes "The release run writes these notes."
 prev_run=$(gh run list --repo "$REPO" --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId // ""')
 gh workflow run release.yml --repo "$REPO" -f tag="$tag" -f sha="$sha"
