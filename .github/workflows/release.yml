@@ -94,9 +94,11 @@ jobs:
           shred -u "$RUNNER_TEMP/kits-ci.key" "$RUNNER_TEMP/pass"
       - name: Upload to the draft
         run: |
-          while IFS= read -r f; do
-            if [ -n "$f" ]; then gh release upload "$TAG" "dist/$f" --repo "$GITHUB_REPOSITORY" --clobber; fi
-          done < out/upload.txt
+          mapfile -t files < <(grep -v '^$' out/upload.txt || true)
+          for ((i = 0; i < ${#files[@]}; i += 30)); do
+            batch=("${files[@]:i:30}")
+            gh release upload "$TAG" "${batch[@]/#/dist/}" --repo "$GITHUB_REPOSITORY" --clobber
+          done
           gh release upload "$TAG" out/feed.json out/feed.json.sig out/index.json --repo "$GITHUB_REPOSITORY" --clobber
           # The root-signed trust lists, so a phone learns a new release key or a revoked one with the feed (rollback-checked by serial)
           for f in trust/public/delegations.toml trust/public/revocations.toml; do

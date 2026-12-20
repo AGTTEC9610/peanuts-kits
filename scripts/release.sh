@@ -9,6 +9,7 @@
 #     sh scripts/release.sh            # as above
 #     sh scripts/release.sh --dry-run  # only say what the tag and commit would be
 set -eu
+export GODEBUG=tlsmlkem=0
 REPO=davdxpx/peanuts-kits
 git fetch --quiet origin main
 sha=$(git rev-parse origin/main)
@@ -20,9 +21,15 @@ echo "Release $tag of $sha ($(git log -1 --format=%s "$sha"))"
 [ "${1:-}" = --dry-run ] && exit 0
 gh release create "$tag" --repo "$REPO" --draft --target "$sha" --title "Peanuts Native Kits, $(date -u +'%d %b %Y')" \
   --notes "The release run writes these notes."
+prev_run=$(gh run list --repo "$REPO" --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId // ""')
 gh workflow run release.yml --repo "$REPO" -f tag="$tag" -f sha="$sha"
-sleep 8
-run=$(gh run list --repo "$REPO" --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId')
+run=""
+for _ in 1 2 3 4 5 6; do
+  sleep 5
+  cand=$(gh run list --repo "$REPO" --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId // ""')
+  if [ -n "$cand" ] && [ "$cand" != "$prev_run" ]; then run="$cand"; break; fi
+done
+[ -n "$run" ] || { echo "Could not find the dispatched release.yml run for $tag" >&2; exit 1; }
 echo "Approve the run (environment kits-release): https://github.com/$REPO/actions/runs/$run"
 gh run watch "$run" --repo "$REPO" --exit-status
 gh release view "$tag" --repo "$REPO"
