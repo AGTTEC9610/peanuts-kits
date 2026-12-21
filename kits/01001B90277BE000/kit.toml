@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/01001b90277be000"
+title_id = "01001B90277BE000"
+name = "Woodo"
+version = "1.0.0"
+released = "2026-12-21"
+authors = ["marcinsz89"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01001B90277BE000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "01001B90277BE000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.1"]
+main = "df48375df95c38f818fef07c2ada9f2d"
+sdk = "5f92c62d545bd33edcc4fc1353350873"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

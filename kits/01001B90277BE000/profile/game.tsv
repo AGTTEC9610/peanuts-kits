@@ -1,0 +1,42 @@
+# Game profile of Woodo (Switch, update 1.1 = v131072).
+# Unity 6000.0.64f1 (IL2CPP) with FMOD, SDK 20.5.28, NVN; subsdk0 is NintendoSDK_movie.
+
+# ---- Identity ----
+title_id	01001B90277BE000
+program_id	01001B90277BE000
+
+# ---- App ----
+name	Woodo
+ipa	Woodo.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v131072	1.1	main=df48375df95c38f818fef07c2ada9f2d	subsdk0=78a16124d05e8a03d3bbda9d4eb29f41	sdk=5f92c62d545bd33edcc4fc1353350873
+package	v131072
+shader_versions	v131072
+baseline	3
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/globalgamemanagers
+zip_store	.assets:.bank:.bundle:.dat:.resource:.ress
+
+# ---- Memory ----
+# the NPDM declares 16 MB of system resource (virtual address memory) and main never sets a heap: a 5 GB block with a 4.375 GB alias region, where the game maps its memory itself
+mem_reserve	0x140000000
+mem_alias	0x118000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Graphics ----
+# Unity 6 sets NVN depth mode near=0 (as D3D / Metal) at startup
+depth_mode	zero
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Woodo 1.1 shaders
