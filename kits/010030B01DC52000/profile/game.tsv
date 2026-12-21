@@ -1,0 +1,47 @@
+# Game profile of Constance (Switch, update 1.1.2.18259 = v131072)
+# Unity 6000.0.61f1 (IL2CPP) with FMOD, SDK 20.5.27; subsdk0 is NintendoSDK_movie (H.264 + AAC cinematics).
+# Everything is in 60 Addressables bundles under Data/StreamingAssets/aa/Switch plus serialized Data files.
+
+# ---- Identity ----
+title_id	010030B01DC52000
+program_id	010030B01DC52000
+
+# ---- App ----
+name	Constance
+ipa	Constance.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v131072	1.1.2.18259	main=18c151eef21e659021e78c57c7316fee	subsdk0=6f60c52c0088abef05adc16d71cc1103	sdk=c3c9bfaa757a1a23dc892ea38ab032b5
+package	v131072
+shader_versions	v131072
+
+# ---- Files ----
+modules	main subsdk0 sdk
+romfs_marker	Data/globalgamemanagers
+zip_store	.assets:.bin:.bundle:.dat:.ress
+
+# ---- Memory ----
+# NPDM declares 16 MB of system resource (IsVirtualAddressMemoryEnabled = true) and 39-bit address space;
+# main never sets a heap (Unity 6 allocates directly in the alias region, with SDK AddressRegionManager 1 GB -> 62 MB cut).
+# Measured on AYN Thor Max (Turnip T31v2, 10.8 min play): alias mapped up to +2.26 GB, footprint peak 2525 MiB, GPU memory peak 1333 MiB.
+sys_resource	0x1000000
+mem_used	0x4000000
+mem_reserve	0x140000000
+mem_alias	0x118000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+address_space	39
+baseline	3
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Constance shaders (1.1.2.18259)
+# Game sets nvnDeviceSetDepthMode near=0 at startup ([nvn] depth mode near=0)
+depth_mode	zero
+
+# ---- Frame rate ----
+present_interval	display
+fps_limit	60
+fps_limit_max	120
+fps_limit_min	30

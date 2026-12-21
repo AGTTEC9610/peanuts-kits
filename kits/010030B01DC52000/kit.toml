@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/010030b01dc52000"
+title_id = "010030B01DC52000"
+name = "Constance"
+version = "1.0.0"
+released = "2026-12-21"
+authors = ["marcinsz89"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010030B01DC52000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "010030B01DC52000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.1.2.18259"]
+main = "18c151eef21e659021e78c57c7316fee"
+sdk = "c3c9bfaa757a1a23dc892ea38ab032b5"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
