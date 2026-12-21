@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/010046701b488000"
+title_id = "010046701B488000"
+name = "SHINOBI: Art of Vengeance"
+version = "1.0.0"
+released = "2026-12-21"
+authors = ["marcinsz89"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010046701B488000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "010046701B488000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/aa/Switch/menus_scenes_worldmap_13508ecc5fddf15e62defe663543585b.bundle"
+
+[builds."1.21"]
+main = "3f3a13a214350f46753ad9c286d7a19f"
+sdk = "6075151627016eef437c1312f2e3ed56"
+status = "experimental"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
