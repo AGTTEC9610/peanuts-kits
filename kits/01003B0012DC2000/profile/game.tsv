@@ -1,4 +1,4 @@
-# Shin Megami Tensei III Nocturne HD Remaster: provisional profile, not yet booted.
+# Shin Megami Tensei III Nocturne HD Remaster: plays on an AYN Thor (Turnip 27.0.0-R2).
 # SDK 10.4.1, Unity 2019.4.10f1 IL2CPP, FMOD. Update v196608.
 
 # ---- Identity ----
@@ -11,7 +11,7 @@ ipa	ShinMegamiTenseiIIINocturneHDRemaster.ipa
 app_category	public.app-category.role-playing-games
 
 # ---- Versions ----
-build	v196608	?	main=f8098979dbc7f34e8b79194345305ec4	subsdk0=84e50460493a12f26100e5150fbff271	sdk=d9add76fc264863d85fbbd1d70076c76
+build	v196608	1.0.3	main=f8098979dbc7f34e8b79194345305ec4	subsdk0=84e50460493a12f26100e5150fbff271	sdk=d9add76fc264863d85fbbd1d70076c76
 package	v196608
 shader_versions	v196608
 
@@ -22,10 +22,10 @@ romfs_marker	Data/StreamingAssets/movie/TITLE2.mp4
 zip_store	.assets:.dat:.mp4:.ress:.metallib
 
 # ---- Memory ----
-# not measured yet: the survey's 0x140000000 / 0x118000000 alias region is too small for this Unity 2019.4 / SDK 10 allocator on other games
+# measured: the game mapped up to +3.25 GB of this 12.38 GB alias region in a 12-minute run, no allocation refused (README, Memory)
 mem_reserve	0x3B0000000
 mem_alias	0x318000000
-# not measured yet: Horizon's own 2 GB stack region for a 39-bit address space (IL2CPP thread pools)
+# Horizon's own 2 GB stack region for a 39-bit address space (IL2CPP thread pools); reserved without commit
 mem_stack	0x80000000
 # the NPDM declares 16 MB of system resource
 sys_resource	0x1000000

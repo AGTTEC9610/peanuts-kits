@@ -87,7 +87,7 @@ package = "v196608"
 romfs_marker = "Data/StreamingAssets/movie/TITLE2.mp4"
 shader_note = "Shin Megami Tensei III Nocturne HD Remaster shaders (Unity Shader objects)"
 baseline = 0
-builds = ["v196608\t?\tmain=f8098979dbc7f34e8b79194345305ec4\tsubsdk0=84e50460493a12f26100e5150fbff271\tsdk=d9add76fc264863d85fbbd1d70076c76"]
+builds = ["v196608\t1.0.3\tmain=f8098979dbc7f34e8b79194345305ec4\tsubsdk0=84e50460493a12f26100e5150fbff271\tsdk=d9add76fc264863d85fbbd1d70076c76"]
 android_builds = []
 cheats = []
 devtools = []

@@ -1,19 +1,25 @@
 # Shin Megami Tensei III Nocturne HD Remaster (`01003B0012DC2000`)
-<!-- games table row: sdk=10.4.1 | engine=Unity 2019.4.10f1 IL2CPP, FMOD -->
+<!-- games table row: build=1.0.3 (v196608) | sdk=10.4.1 | engine=Unity 2019.4.10f1 IL2CPP, FMOD -->
 
 ## Status
 
-Provisional: packed, not yet booted on a device.
+Plays on an AYN Thor with Turnip 27.0.0-R2: 12 minutes from a fresh save, through the opening into free movement, no crash and
+no `[RED]` line. At the game's own 30 fps: 30.0 fps median (51 readings, 25.9 to 39.3), frame time p50 33.35 ms, p95 34.7 ms
+(median of 75 windows of 300 frames), game speed 100 %. 47 stutters over the run, most while new pipelines were made on a fresh cache.
 
 ## Tested on
 
-Nothing yet.
+| Device | Driver | Build | Run |
+|---|---|---|---|
+| AYN Thor (Adreno 740, Android 13) | Turnip 27.0.0-R2 (Mesa 27.0.0-devel git-2648b2059f) | 1.0.3 (v196608), build ID `F8098979DBC7F34E` | 12 min from a fresh cache, 2026-12-21 |
+
+Not run yet: Qualcomm's system driver.
 
 ## Builds
 
 | Version | Display | main build ID |
 |---|---|---|
-| v196608 | not confirmed | `f8098979dbc7f34e8b79194345305ec4` |
+| v196608 | 1.0.3 | `f8098979dbc7f34e8b79194345305ec4` |
 
 ## Shaders
 
@@ -22,14 +28,11 @@ Unity Shader objects in the RomFS's UnityFS bundles and assets, read by `shader_
 
 ## Memory
 
-`mem_reserve`, `mem_alias` and `mem_stack` are not measured on this game yet. The survey's smaller alias region is
-refused by the allocator of other Unity 2019.4 games on SDK 10, so the profile starts from the larger region and
-Horizon's own 2 GB stack region.
+`mem_reserve 0x3B0000000`, `mem_alias 0x318000000` (a 12.38 GB alias region) and `mem_stack 0x80000000` (2 GB, reserved without commit).
+In the 12-minute run the game mapped up to +3.25 GB of the alias region and no allocation was refused; the process's memory footprint
+peaked at 2,882 MiB, GPU memory at 565 MiB. The survey's smaller guess (`0x140000000` / `0x118000000`) was not tried.
 
 ## Open
 
-- First boot on the AYN Thor, system driver and Turnip.
-- The display version of v196608, from a log.
-- Memory peak and the alias region it maps.
-- Frame times and game speed at each cap.
-- Smoke route.
+- A run on Qualcomm's system driver.
+- Frame times past the first area.

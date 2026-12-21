@@ -4,6 +4,7 @@ title_id = "01003B0012DC2000"
 name = "Shin Megami Tensei III Nocturne HD Remaster"
 version = "1.0.0"
 released = "2026-12-21"
+authors = ["ydorb-design"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003B0012DC2000"
 
@@ -18,10 +19,10 @@ program_id = "01003B0012DC2000"
 engine = "unity"
 romfs_marker = "Data/StreamingAssets/movie/TITLE2.mp4"
 
-[builds."?"]
+[builds."1.0.3"]
 main = "f8098979dbc7f34e8b79194345305ec4"
 sdk = "d9add76fc264863d85fbbd1d70076c76"
-status = "untested"
+status = "supported"
 shaders = "base"
 
 [capabilities]
