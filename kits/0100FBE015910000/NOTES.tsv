@@ -1,0 +1,3 @@
+# kit notes	format 1
+known	Needs an app with the guest Vulkan fix for a game that makes a second Vulkan device (not in 0.2.3): without it the game crashes as it starts.
+version	1.0.0	2026-12-22	0.2.3
