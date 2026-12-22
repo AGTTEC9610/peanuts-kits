@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01000f1021fb0000"
+title_id = "01000F1021FB0000"
+name = "DRAGON QUEST MONSTERS: The Withered World"
+version = "1.0.0"
+released = "2026-12-22"
+authors = ["mrsnicoleahall"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01000F1021FB0000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01000F1021FB0000"
+engine = "ue4"
+romfs_marker = "Blossom/Content/Paks/pakchunk0-Switch.ucas"
+
+[builds."1.0.1"]
+main = "0ab1f8e1adfa54161a7e80b8c69feabb"
+sdk = "148394139d9d26ca8afd5c9ba5d30601"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

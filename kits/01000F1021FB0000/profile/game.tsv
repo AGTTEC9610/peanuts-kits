@@ -1,0 +1,50 @@
+# DRAGON QUEST MONSTERS: The Withered World (01000F1021FB0000), update 1.0.1 (v65536), with 20 add-on content titles (01000F1021FB1001 to 01000F1021FB1023).
+# Square Enix, Unreal Engine 5.6.1 (`SDK MW+EpicGames+UnrealEngine-5_6_1` in main), SDK 21.4.4, NVN, CRIWARE; see README.md
+# What each row was measured on, and which are still the survey's guesses, is in README.md (Status, Memory, Frame rate, Open)
+
+# ---- Identity ----
+title_id	01000F1021FB0000
+program_id	01000F1021FB0000
+
+# ---- App ----
+name	DRAGON QUEST MONSTERS: The Withered World
+ipa	DragonQuestMonstersTheWitheredWorld.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v65536	1.0.1	main=0ab1f8e1adfa54161a7e80b8c69feabb	subsdk0=fc537f0b21c880e89d6f247d22a150ca	sdk=148394139d9d26ca8afd5c9ba5d30601
+package	v65536
+shader_versions	v65536
+
+# ---- Files ----
+# every module main imports from (subsdk0 is NintendoSDK_movie)
+modules	main subsdk0 sdk
+romfs_marker	Blossom/Content/Paks/pakchunk0-Switch.ucas
+zip_store	.pak:.ttf:.txt:.ucas:.utoc
+
+# ---- Frame rate ----
+# the survey's guess: on Android the app passes DM_FPS_TARGET=0 with this profile's fps_limit_max, so the game keeps its own t.MaxFPS 30 and rhi.SyncInterval (README.md, Frame rate)
+fps_target	60
+
+# ---- Memory ----
+# The Switch's 64 GB alias region (the NPDM's 39-bit address space), as the survey's provisional profile gives: Unreal's nninitStartup reserves its 62 GB engine region in it
+# whole. A 4.375 GB block needs the SDK-wide node area cut (packer/sdk_patches.py), which matches no function in this sdk build (SDK 21.4.4,
+# 148394139d…): with it the game aborted in nninitStartup (nn::diag abort, sdk+0x14e4c0) right after the engine region was capped to 4.06 GB. Reserved without commit
+mem_reserve	0x1028000000
+mem_alias	0x1000000000
+mem_stack	0x10000000
+# the Switch's 3285 MB application pool (the survey's guess)
+app_pool	0xCD500000
+# the NPDM declares 20 MB of system resource
+sys_resource	0x1400000
+
+# ---- Shader split ----
+# the decoded shader code archives in the IoStore containers: the engine's global shaders and the game's material shaders
+shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
+shader_note	DRAGON QUEST MONSTERS: The Withered World shaders
+
+present_interval	display
+
+fps_limit	60
+
+fps_limit_max	120
