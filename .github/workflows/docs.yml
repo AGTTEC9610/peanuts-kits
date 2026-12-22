@@ -27,7 +27,13 @@ jobs:
         with:
           python-version: '3.13'
       - name: Generated files in step
+        # A kit's pull request leaves the lists in README.md and supported-games.md to its landing: two open kits would always conflict there.
+        # So a pull request is checked with them freshly written (a wrong row still fails); main and a release need them committed.
         run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            python3 scripts/catalog.py
+            git diff --quiet || echo "::warning::The game lists are written again when this lands (python3 scripts/catalog.py)"
+          fi
           python3 scripts/catalog.py --check
           python3 scripts/issue_forms.py --check
       - name: Links
