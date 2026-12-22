@@ -7,13 +7,13 @@ family = "custom"
 preset = "custom_v1"
 
 [memory]
-mem_reserve = 13958643712
-mem_alias = 13287555072
+mem_reserve = 5368709120
+mem_alias = 4697620480
 sys_resource = 16777216
 app_pool = 3444572160
 mem_stack = 268435456
 mem_used = 67108864
-address_space_bits = 36
+address_space_bits = 39
 stdalloc_cap = 0
 mem_map_limit = true
 
@@ -86,7 +86,7 @@ name = "Picross S7"
 package = "v131072"
 romfs_marker = "Data/sharedassets0.assets"
 shader_note = "Picross S7 shaders (provisional profile)"
-baseline = 0
+baseline = 3
 builds = ["v131072\t1.2.0\tmain=528b2e6d6d8a5c448471b84d4d54836f\tsubsdk0=c21e6cdb086c7734345cb677057749f0\tsdk=26dfae95ca29ae3c49dfd84d69f8b7fd"]
 android_builds = []
 cheats = []
