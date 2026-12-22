@@ -25,6 +25,9 @@ Not run yet: Qualcomm's system driver.
 
 Unity Shader objects in the RomFS's UnityFS bundles and assets, read by `shader_split.py`: 74,375 shaders
 (compute 54, geometry 5,121, pixel 34,481, vertex 34,719), all from `/Data/` except 10 in `main`.
+`shader_files.tsv` lists the 317 of 1,548 RomFS files a full split found shaders in, so Prepare scans only those: on a PC a
+targeted split of 1.0.3 gave the full split's `shader_map.tsv`, `shader_facts.tsv`, `shader_pairs.tsv` and `pso_pairs.tsv` byte for byte
+(full 33 s, targeted 29 s, both reading the `.nup`).
 
 ## Memory
 

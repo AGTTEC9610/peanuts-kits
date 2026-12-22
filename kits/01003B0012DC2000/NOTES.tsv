@@ -1,3 +1,5 @@
 # kit notes	format 1
+version	1.0.1	2026-12-23	0.2.3
+shaders	Preparing reads only the 317 game files that hold shaders instead of all 1,548.	ydorb-design
 version	1.0.0	2026-12-21	0.2.3
 new	Builds update 1.0.3 at the game's own 30 fps. Checked on an AYN Thor with Turnip.	ydorb-design
