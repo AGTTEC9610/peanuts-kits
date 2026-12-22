@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010045301b86c000"
+title_id = "010045301B86C000"
+name = "Romancing SaGa 2: Revenge of the Seven"
+version = "1.0.0"
+released = "2026-12-22"
+authors = ["ydorb-design"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010045301B86C000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010045301B86C000"
+engine = "ue4"
+romfs_marker = "Game/Content/Paks/pakchunk1-Switch.ucas"
+
+[builds."1.1.0"]
+main = "d7a32c718e9d63639fa1cc7ef29b836d"
+sdk = "a5cb2175cad2ca2afdd4c13577dbd079"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

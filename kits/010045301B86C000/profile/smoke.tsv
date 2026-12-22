@@ -1,0 +1,10 @@
+# From a save in the castle hall (the opening done, Gerard free to walk): A on Continue (the first item with a save) and through "The Story Thus Far" until
+# frame 1680 (a first start after an install loads more slowly), Gerard in control by about 25 s, a short walk on the left stick from frame 1980, then standing
+# for the frame times. A new game cannot get there: naming Gerard opens the software keyboard about 32 s in, which only DM_KBD answers, and a route cannot
+# set it. The save is a player's own and stays on the build machine (device_smoke.py --saves <folder>/010045301B86C000/castle/).
+android_save	castle
+android_keys	f600:A*10/120,f1980:LUp~1.5,f2100:LLeft~1,f2190:LRight~2,f2340:LDown~1.5
+android_secs	90
+android_reach	2400@60
+android_window	50	35
+android_shots	25,32,36,40,60,85

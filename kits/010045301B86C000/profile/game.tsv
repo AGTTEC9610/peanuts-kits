@@ -1,0 +1,37 @@
+# Game profile of Romancing SaGa 2: Revenge of the Seven (Switch, update v196608, 1.1.0)
+# Format: see dm/games/README.md
+# Square Enix, Unreal Engine 4.27.2 (IoStore containers and two version 11 paks, the shader archives in pakchunk0), SDK 16.2.6, NVN. Started from dm/games/profile_guess.py
+
+# ---- Identity ----
+title_id	010045301B86C000
+program_id	010045301B86C000
+
+# ---- App ----
+name	Romancing SaGa 2: Revenge of the Seven
+ipa	RomancingSaGa2RevengeOfTheSeven.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v196608	1.1.0	main=d7a32c718e9d63639fa1cc7ef29b836d	subsdk0=220d36873cbb6d5dc39a9a37127ea80d	sdk=a5cb2175cad2ca2afdd4c13577dbd079
+package	v196608
+shader_versions	v196608
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Game/Content/Paks/pakchunk1-Switch.ucas
+zip_store	.bk2:.pak:.ucas:.utoc
+
+# ---- Memory ----
+# DRAGON QUEST III HD-2D Remake's layout (01003E601E324000/game.tsv: Unreal Engine 4.27.2, the same sdk and subsdk0 builds), measured here on a device (README.md, What it needs):
+# in a 611 s Turnip run the alias region was mapped up to +1.50 GB of its 3.12 GB and Unreal's heap reached 1.01 GB, with no failed reservation or heap call.
+# Alias region = SDK node area + the engine region (2.81 GB) + 256 MB for regions made later; the stack and application pool rows are left at their defaults
+mem_reserve	0xF0000000
+mem_alias	0xC8000000
+# the NPDM declares 100 MB of system resource
+sys_resource	0x6400000
+
+# ---- Shader split ----
+# the decoded shader code archives: the engine's global shaders and the game's material shaders
+shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
+shader_note	Romancing SaGa 2: Revenge of the Seven shaders
