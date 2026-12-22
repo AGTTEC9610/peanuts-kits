@@ -43,5 +43,3 @@ depth_mode	zero
 # ---- Frame rate ----
 present_interval	display
 fps_limit	60
-fps_limit_max	120
-fps_limit_min	30
