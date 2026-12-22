@@ -1,7 +1,4 @@
 # kit notes	format 1
-version	1.0.3	2026-12-22	0.2.3
-changed	The game gets the 39-bit address space its files ask for, as on a Switch, in place of a fixed memory block.	zeedif
-changed	Textures and images follow the app's current defaults. Nothing changes in play.	zeedif
 version	1.0.2	2026-12-20	0.2.3
 changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.0.1	2026-12-10	0.2.0	7b5fae33b40f4d68a0343d4bcc427b256e17c0e6c7b4a93a82e69ac2ccd3ae3c

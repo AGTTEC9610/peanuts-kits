@@ -7,13 +7,13 @@ family = "custom"
 preset = "custom_v1"
 
 [memory]
-mem_reserve = 5368709120
-mem_alias = 4697620480
+mem_reserve = 13958643712
+mem_alias = 13287555072
 sys_resource = 16777216
 app_pool = 3444572160
 mem_stack = 268435456
 mem_used = 67108864
-address_space_bits = 39
+address_space_bits = 36
 stdalloc_cap = 0
 mem_map_limit = true
 
@@ -86,7 +86,7 @@ name = "Picross S9"
 package = "v0"
 romfs_marker = "Data/sharedassets0.assets"
 shader_note = "Picross S9 shaders (provisional profile)"
-baseline = 3
+baseline = 0
 builds = ["v0\t1.0.0\tmain=93d7947d262dc4468eb1ae92b53b11b4\tsubsdk0=c781dd63daf0ddcdb9975da50a198f93\tsdk=2aef2cffb104ee7c9e212fd2f4c731e9"]
 android_builds = []
 cheats = []
