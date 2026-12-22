@@ -1,0 +1,44 @@
+# Darkest Dungeon II (Red Hook Studios), Unity 2022.3.16f1 IL2CPP, SDK 17.5.3. Made from the survey of update v589824 (1.0.9) and checked on a device: README.md
+# ---- Identity ----
+title_id	0100E5E01C098000
+program_id	0100E5E01C098000
+
+# ---- App ----
+name	Darkest Dungeon II
+ipa	DarkestDungeon2.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v589824	1.0.9	main=a7ea593d3e486245a597d98310c65b0b	subsdk0=2f9e7f4ec017bb00e214af7c2fd70f4b	sdk=311deab1f062b504f3d646a49ddcd4e8
+package	v589824
+shader_versions	v589824
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/globalgamemanagers
+zip_store	.bank:.bundle:.dat:.json:.mo:.po:.ress:.metallib
+
+# ---- Memory ----
+# survey's guess: main sets a 5 GB heap block with a large alias region. Measured (README.md, Memory): the alias region is mapped up to 3.26 GB at most in 4 minutes of play, under the 4.38 GB here
+mem_reserve	0x140000000
+mem_alias	0x118000000
+# not measured: a 256 MB stack region, the layout of the same sdk build with Unity 2022.3; no stack fault in any run
+mem_stack	0x10000000
+# not measured: a 1 GB application pool for Unity's StandardAllocator; no out-of-memory line in any run
+app_pool	0x40000000
+# ---- Frame rate ----
+# The game asks for present interval 2 (30 fps) in play and steps by Unity's frame time; display presents every vsync.
+# Measured (Galaxy Tab S9 Ultra, Turnip 26.3.0-R1, 2026-12-22, DM_PRESENT_INTERVAL=display): 57.8 fps average over 4 minutes, combat held 60, game speed normal.
+# Caps from 30: lower caps not checked.
+present_interval	display
+fps_limit	60
+fps_limit_min	30
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Shader split ----
+shader_groups	_unitybuiltinshaders_=engine /Resources/=engine /StreamingAssets/=assets /Data/=data
+shader_note	Darkest Dungeon II shaders
