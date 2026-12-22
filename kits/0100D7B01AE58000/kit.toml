@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100d7b01ae58000"
+title_id = "0100D7B01AE58000"
+name = "Picross S＋"
+version = "1.0.0"
+released = "2026-12-22"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100D7B01AE58000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 2
+
+[game]
+program_id = "0100D7B01AE58000"
+engine = "custom"
+romfs_marker = "Data/sharedassets0.assets"
+
+[builds."1.0.1"]
+main = "5eb832c899625df5b6bbe8aea93d073c"
+sdk = "3053b22935e32ddf15ef81997603e5c2"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
