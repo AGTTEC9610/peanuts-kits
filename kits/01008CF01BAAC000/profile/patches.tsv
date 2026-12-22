@@ -1,0 +1,19 @@
+format	1
+# The Legend of Zelda: Echoes of Wisdom (01008CF01BAAC000): the rewriter's patches of this game's own builds. Peanuts Native's packer/patch_nso.py loads this file and applies the rows of a
+# module's NSO build ID.
+#
+# 1.1.0 (v196608) main. The game keeps its own reader/writer spinlock in each object's handle (a 64-bit state word at +0x10) and waits for it with YieldThread. Two of its threads take
+# the same two object locks in opposite order (AB-BA). The main thread (core 0), in main+0x281a970, holds CharaCtrlComp objects write-locked while it walks their listeners, and a
+# listener write-locks an enemy object. A worker thread (0x1033, core 2), in the loop at main+0x2708410, read-locks the enemy, then write-locks the same CharaCtrlComp. When each has its
+# first lock both spin indefinitely: the picture stops after minutes of play (GitHub issue #103; README.md, "Threads").
+# The gates take one guest lock (OBS_GUEST_LOCK = 38, lock 0, recursive) around both sections, so the two threads are never inside them at once
+# (engine/host/hle_thread.c guest_lock). Gate number 38 | 0 << 8 (0x26) enters, 38 | 1 << 8 (0x126) leaves.
+# Main's function: its first instruction, and the one before its only ret. The worker's loop: after its wake and its exit check, so it neither sleeps nor returns with the lock, and the
+# word where all four ways back to its sleep meet. The loop's first entry jumps past that word (main+0x27084a0 to +0x27084a8), so no leave runs without an enter.
+obs	9f221e1afa65ba5443e955158ab97da8	0x281a970	0x26	d103c3ff	object lock order (#103): main-thread actor update entry (sub sp, sp, #0xf0) takes guest lock 0
+obs	9f221e1afa65ba5443e955158ab97da8	0x281c05c	0x126	9103c3ff	object lock order (#103): main-thread actor update, before its one ret (add sp, sp, #0xf0), gives guest lock 0 back
+obs	9f221e1afa65ba5443e955158ab97da8	0x27084f4	0x26	f9401fe0	object lock order (#103): worker loop, after its wake and exit check, takes guest lock 0
+obs	9f221e1afa65ba5443e955158ab97da8	0x27084a4	0x126	f94013f3	object lock order (#103): worker loop, where every pass ends before it sleeps, gives guest lock 0 back
+#
+# How general each patch is and could be (Peanuts Native's packer/docs_patches.py, "Binding")
+binding	what=object lock order	now=build	goal=unreviewed	purpose=race	why=two of the game's threads take the same two object locks in opposite order

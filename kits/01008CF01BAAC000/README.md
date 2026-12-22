@@ -18,7 +18,7 @@ Playable on the Mac: title movie and logo, file selection, the opening autosave 
 | `depth_mode zero` | `game.tsv` | the game selects near-zero depth; offline pipeline bases must use the same vertex entry |
 | `fps_target 60` <!-- PEANUTS --> | `game.tsv` | the game's frame governor (static manager `main+0x34bd4b0`, enable byte `+0x3e4`) drops to 30 fps after one frame over 1/60 s and, measuring wall time at interval 2, never returns; the host turns it off at 60 or holds it at 30 (`hle_fpslock.c`, the "Grezzo frame governor enable" row) |
 
-No game-specific rewriter cuts, SDK cuts or host branches are needed for the tested route. Only update 1.1.0 is registered; the base build has not been brought up.
+One game-specific patch, four observation gates in [`profile/patches.tsv`](profile/patches.tsv), guards against a freeze in the game's own locking ([Threads](#threads)). No rewriter cuts, SDK cuts or host branches are needed for the tested route. Only update 1.1.0 is registered; the base build has not been brought up.
 
 ## Rendering and shaders
 
@@ -32,6 +32,17 @@ No game-specific rewriter cuts, SDK cuts or host branches are needed for the tes
 - 9,858 unique shaders: 5,268 vertex, 4,553 pixel and 37 compute; 7,495 variation pairs. The split finds 9,818 in RomFS containers and 40 in `main`. No unbuilt shader and no undecoded binding in the full Mac build.
 - **Current:** 281 prewarm entries in `pso_manifest.tsv`, recorded through the title, menus, save reload and opening corridor. The final Mac check loaded 144 shaders, 129 render pipelines and eight compute pipelines in 0.37 s of background work, with no unmatched shader keys.
 - Files: models and maps in `region_common/actor` and `region_common/map`, shared BNTX textures in `region_common/sharedtexture`, 96 `.bfsha` archives under `region_common/shader`, six `.ptcl` effect files, and SARC `.arc` UI archives. Nineteen WebM movies; NintendoWare sound in `region_common/audio/edward.bfsar` and `.bfstm` streams.
+
+## Threads
+
+**Patched, checked on one device and driver: the game freezes after minutes of play** (Android, 1.1.0, [GitHub issue #103](https://github.com/igawa6/peanuts-native/issues/103)).
+
+- **Symptom:** the picture stops indefinitely. Four freezes on an AYN Thor Pro (Turnip T31v2, Peanuts Native 0.2.2.1), after about 3, 75, 14.5 and 6 minutes, the second with `DM_MAIN_HANDOFF_NOTIFY=0`. Two threads sit in `YieldThread`, which `DM_STALL_DUMP` lists without their guest stack.
+- **Cause:** two of the game's own threads take the same two object locks in opposite order. The lock is the game's reader/writer spinlock, a 64-bit state word at `+0x10` of an object's handle with the last writing thread at `+0x18`. The main thread (`0x1001`, core 0), in `main+0x281a970`, holds `CharaCtrlComp` objects write-locked while it walks their listeners (loop at `main+0x281b9cc`), and a listener write-locks an enemy. Thread `0x1033` (core 2), in the loop at `main+0x2708410`, read-locks the enemy (`main+0x2709208`), then write-locks the same `CharaCtrlComp` (`main+0x27099a8`).
+- **Evidence:** both locks were read from the frozen game in the last two freezes. Each time the enemy (`Walltula`, then `RockSolid`) had one reader and one waiting writer, and the `CharaCtrlComp` one writer, which its owner field names as the main thread, and one waiting writer. That `0x1033` is the enemy's reader is inferred: the lock does not record its readers, but in the last freeze the two fields of its job that it takes its locks from held exactly these two handles, and the other game threads were in unrelated waits. The locks were not read in the first two freezes. Why a Switch does not show this is not known.
+- **Fix:** the four `obs` rows of [`profile/patches.tsv`](profile/patches.tsv) take one guest lock (`OBS_GUEST_LOCK`, the mechanism of [Two threads of a Unity NVN device](../../peanuts-docs/reference/threads.md#two-threads-of-a-unity-nvn-device)) around main's function and around each pass of the worker's loop, so the two are never inside at once.
+- **Checked:** about 4 hours of play in three sessions (88, 43 and 113 minutes) with the rows on the same device and driver: no freeze, no `[RED]` line, 60 fps median. That was Peanuts Native 0.2.2.1 with the rows added to its pack by hand, not this kit in a newer app.
+- **Not checked:** no other device or driver ran with the patch, Qualcomm's driver included. The guard would not help if main entered its function with an object lock already held; none was found on its stack in the one freeze looked at.
 
 ## Audio and memory
 
