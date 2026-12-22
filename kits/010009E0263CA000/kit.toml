@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010009e0263ca000"
+title_id = "010009E0263CA000"
+name = "Moomin: Midsummer Madness"
+version = "1.0.0"
+released = "2026-12-22"
+authors = ["marcinsz89"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010009E0263CA000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010009E0263CA000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.0.4"]
+main = "b1b50fe728e22995cd193eb7e01e25b7"
+sdk = "148394139d9d26ca8afd5c9ba5d30601"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

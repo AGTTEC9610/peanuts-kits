@@ -1,0 +1,42 @@
+# Game profile of Moomin: Midsummer Madness (Switch, update 1.0.4 = v262144)
+# Unity 6000.3.12f1 (IL2CPP) with FMOD, SDK 21.4.4, NVN; subsdk0 is NintendoSDK_movie.
+
+# ---- Identity ----
+title_id	010009E0263CA000
+program_id	010009E0263CA000
+
+# ---- App ----
+name	Moomin: Midsummer Madness
+ipa	MoominMidsummerMadness.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v262144	1.0.4	main=b1b50fe728e22995cd193eb7e01e25b7	subsdk0=fc537f0b21c880e89d6f247d22a150ca	sdk=148394139d9d26ca8afd5c9ba5d30601
+package	v262144
+shader_versions	v262144
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/globalgamemanagers
+zip_store	.assets:.bank:.bundle:.dat:.ress
+
+# ---- Memory ----
+# measured in 15 min AYN Thor Max (Turnip T31v2, Chapter 1 -> Chapter 2) run: footprint 1,022 / 1,511 / 1,870 MiB (min/med/peak), GPU memory 448 / 708 / 977 MiB
+mem_reserve	0x140000000
+# measured alias HWM +4.25 GB (0.27-1.28 GB mapped of 3.21 GB app_pool)
+mem_alias	0x118000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Graphics ----
+# Unity 6 sets NVN depth mode near=0 (as D3D / Metal) at startup
+depth_mode	zero
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Moomin: Midsummer Madness 1.0.4 (v262144) Unity 6000.3.12f1 shaders
