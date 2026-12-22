@@ -7,13 +7,13 @@ family = "custom"
 preset = "custom_v1"
 
 [memory]
-mem_reserve = 13958643712
-mem_alias = 13287555072
+mem_reserve = 5368709120
+mem_alias = 4697620480
 sys_resource = 16777216
 app_pool = 3444572160
 mem_stack = 268435456
 mem_used = 67108864
-address_space_bits = 36
+address_space_bits = 39
 stdalloc_cap = 0
 mem_map_limit = true
 
@@ -86,7 +86,7 @@ name = "Picross S GENESIS & Master System edition"
 package = "v65536"
 romfs_marker = "Data/sharedassets0.assets"
 shader_note = "Picross S GENESIS & Master System edition shaders (provisional profile)"
-baseline = 0
+baseline = 3
 builds = ["v65536\t1.1.0\tmain=3f6e693178118a4d9996a45cdc289a7a\tsubsdk0=84e50460493a12f26100e5150fbff271\tsdk=d9add76fc264863d85fbbd1d70076c76"]
 android_builds = []
 cheats = []
