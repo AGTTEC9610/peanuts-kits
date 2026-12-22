@@ -3,6 +3,10 @@
 Thanks for helping a game run better. Most contributions here are one kit: a new game, another version of one, or a fix. This page has the
 rules a pull request is held to; [Make a kit](peanuts-docs/creators/README.md) walks through the work itself.
 
+Pull requests go to **`dev`**, the default branch. A kit moves on to `main`, and from there into a release, once it has been built from its
+`.pnk` file and played on a device ([from dev to main](peanuts-docs/maintainers/releases.md#from-dev-to-main)). If you can try the `.pnk` of
+your pull request yourself, say so in it: that is the quickest way into a release.
+
 ## Issues
 
 Use a form ([New issue](https://github.com/davdxpx/peanuts-kits/issues/new/choose)): Game problem, Build problem, Kit download or install

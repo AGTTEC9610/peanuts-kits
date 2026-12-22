@@ -15,6 +15,24 @@ holds every kit that is new or changed since the release before, and three files
 The app reads `https://github.com/davdxpx/peanuts-kits/releases/latest/download/feed.json`: only the latest published release, never a
 draft. A kit says the oldest app it needs (`[abi] min_app`); an older app shows that instead of the kit.
 
+## From dev to main
+
+A new or changed kit goes from `dev` to `main` when someone has taken exactly this version as a `.pnk` file (the **kits** artifact of its pull
+request, or `kitctl pack`), built the game with it on a device and played past the first scene. A profile that ran in the app before it was
+a kit does not count, and neither do green checks: they say the kit is well formed, not that a phone can build it. Who, which device and driver,
+and how long, stands in the pull request.
+
+A kit is one folder, so each one moves by itself, with its author:
+
+```sh
+git switch -c release/<title ID> origin/main
+git log --oneline origin/main..origin/dev -- kits/<title ID>   # its commits
+git cherry-pick <commit>...                                     # the oldest first
+```
+
+A new game's row in `catalog/games.tsv` comes with it. Then a pull request to `main`. Tools, scripts and pages go to `main` the same way, once
+they have run on `dev`.
+
 ## Making one
 
 On a computer with gh signed in as a maintainer, in a checkout of this repository:

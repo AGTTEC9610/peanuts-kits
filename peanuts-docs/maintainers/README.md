@@ -14,6 +14,12 @@ better, and was it played.
   commit per kit change, the contributor as its author); tooling with **Rebase and merge**.
 - **Releases** when a change players are waiting for has landed, or once a week: [releases](releases.md).
 
+## Two branches
+
+- **`dev`** takes every pull request. Green checks and a look at the change are enough; nothing on it reaches a player.
+- **`main`** is what a release may be made of, at any time. A kit comes to it once it has been built from its `.pnk` file and played on a
+  device: [releases](releases.md#from-dev-to-main).
+
 ## The lanes
 
 | Label | What it is | Who reviews |
@@ -28,9 +34,9 @@ better, and was it played.
 ## Settings this repository needs
 
 `pwsh -File scripts/setup-maintainer.ps1` makes all of them, with the key ceremony ([keys](keys.md)); `-Only GitHub` makes only the
-settings, `-DryRun` says what it would do. What it sets:
+settings, `-DryRun` says what it would do. The default branch is `dev` (Settings › General), so a new pull request goes there. What it sets:
 
-- **Rulesets** (`.github/rulesets/`, also importable under Settings › Rules › Rulesets): main only through pull requests, the checks
+- **Rulesets** (`.github/rulesets/`, also importable under Settings › Rules › Rulesets): main and dev only through pull requests, the checks
   *Kit rules*, *Policy* and *Docs and scripts* required, a code owner's review only for the paths CODEOWNERS names (admins may merge a
   pull request without it), linear history, no force push; release tags never moved or deleted.
 - **Environment `kits-release`**: required reviewers (the maintainers), only the `main` branch, secrets `KITS_CI_KEY` and
