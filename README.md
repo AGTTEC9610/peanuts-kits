@@ -38,6 +38,9 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 
 ## Supported games
 
+> [!IMPORTANT]
+> This list is for Peanuts Native **0.2.3 or newer**. An older version plays only the games it came with, so it can call a game from this list "not supported".
+
 <!-- games:start -->
 210 games have a kit. Game update is the version of the game the kit is made for, Kit the kit's own version, Companion whether the game has a companion for the second screen, and Brought by who brought it to Peanuts Native.
 
