@@ -2,6 +2,7 @@
 version	1.1.6	2026-12-22	0.2.3
 fixed	Movement keeps its normal timing at frame rate caps between 30 and 60: you can climb off ladders, land once after a drop and keep moving after a roll.	siramok
 fixed	Camera shake and numbers that count up run at the same speed at every frame rate cap.	siramok
+changed	Frame times are more even: each frame is handed over as soon as it is ready.	siramok
 version	1.1.5	2026-12-20	0.2.3
 changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.1.4	2026-12-10	0.2.0	782466ffe833d70c6ae1a0794af7433a71c7514dbf54b29dc0e96c31ee931c81

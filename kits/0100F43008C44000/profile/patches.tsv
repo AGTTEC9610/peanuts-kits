@@ -1,0 +1,15 @@
+format	1
+# Pokemon Legends: Z-A 2.0.2 (0100F43008C44000), main b1f12fd9...
+#
+binding	what=frame order: the frame is submitted and presented before the wait for the previous one	now=build	goal=game	purpose=frame rate	why=the game's own end-of-frame functions; a function fingerprint could carry them over the game's updates
+#
+# Frame order. main+0x1813990 ends each frame: SyncWait on the window image and on the previous frame's fence (main+0x17fb59c), SubmitCommands (main+0x18b9f3c), then fence,
+# present and acquire (main+0x17fb5e0). Waiting before the submit leaves the GPU without work between two frames: on a Retroid Pocket 6 the frame took the replay's start-to-GPU-end
+# time plus 1.2 to 2.0 ms, with the GPU idle 21 to 25 % of the time, in seven of nine 5 s windows near 55 fps. Waiting between the submit and the present hands every frame over as
+# late as the previous one's end is seen. The order is now submit, present, acquire, wait, fence. The game keeps two frame contexts and still starts the next frame only after the
+# wait, so a context is reused no earlier than before. The fence stays after the wait: both frames use the one sync object. Both cuts belong together: the first makes one function
+# of the wait and the end of the frame, with the wait's two conditions kept (a window, two frames), and the second calls it after the submit. No branch from outside lands in either.
+# The present (main+0x18a46a0) also frees command memory retired two presents earlier, now before the wait: safe while a present waits for the one before to be replayed
+# (DM_VK_WORKER_FRAMES=1, the default), not with 2 or more.
+cut	b1f12fd919eae86ab8a978317677e64b	0x17fb59c	08004339e8010034fd7bbea9f30b00f9fd030091f30300aa001840f9e2031faa616203914dad0294601a40f961a20391e2031faaf30b40f9fd7bc2a847ad0214c0035fd6fd7bbda9f50b00f9f44f02a9fd030091f30300aa001840f97422039162a20391e10314aa23a30294601a40f975020391e10314aae20315aa22a40294684241b9e10315aa02050011601a40f93fa20294601a40f962620391e10315aadaa20294600a01b9f44f42a9f50b40f9fd7bc3a8c0035fd6	fd7bbda9f50b00f9f44f02a9fd030091f30300aa001840f97422039175020391e10314aae20315aa37a40294684241b9e10315aa02050011601a40f954a20294601a40f962620391e10315aaefa20294600a01b96802433988010034688a40f91f0900f123010054601a40f961620391e2031faa39ad0294601a40f961a20391e2031faa35ad0294601a40f9e10314aa62a2039118a30294f44f42a9f50b40f9fd7bc3a8c0035fd61f2003d51f2003d51f2003d51f2003d5	end of frame: present, present interval, acquire, then the wait for the previous frame and this frame's fence (was: the wait alone, and fence, present, acquire after it)
+cut	b1f12fd919eae86ab8a978317677e64b	0x1814724	600240f9088840f91f0900f1430000549a9bff9768a240b9614200916816088b003140f9fd950294600240f9a49bff97	68a240b9614200916816088b003140f902960294600240f9989bff971f2003d51f2003d51f2003d51f2003d51f2003d5	frame end: submit, then the end of frame above (was: wait, submit, then fence, present, acquire)

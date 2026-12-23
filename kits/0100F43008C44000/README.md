@@ -188,6 +188,30 @@ A cold launch processed all 221 seed records in 7.0 seconds before guest entry. 
 One shared 40-profile dev APK was used for all device runs. Its per-title test environment supplied the corrected first-frame timing value and the captured seed. The release asset merge reproduced the seed byte for byte, and the generated release catalog contained the corrected value and driver recommendation.
 <!-- PEANUTS end -->
 
+## Frame order
+
+The end-of-frame function (`main+0x1813990`) waits for the previous frame's fence, then submits the frame it just recorded
+and presents it. A finished frame is held back until the end of the previous one is seen, and that is sometimes seen late.
+[`patches.tsv`](profile/patches.tsv) changes the order to submit, present, acquire, wait, fence. The game still starts the next
+frame only after the wait, so its two frame contexts are reused no earlier than before.
+
+Measured on a Retroid Pocket 6 (Turnip, Mesa 27.0.0-devel `2648b2059f`), standing still at one spot, 12 s windows of the two
+orders by turns in one run (the old order made in the app by waiting for the previous frame before the present):
+
+| Cap | Order | Average | 95th percentile | 99th percentile | Frame to frame |
+|---|---|---:|---:|---:|---:|
+| 120 | old (3 windows) | 77.2 fps | 20.7 ms | 22.0 ms | 6.6 ms |
+| 120 | new (4 windows) | 78.1 fps | 15.4 ms | 17.3 ms | 1.7 ms |
+| 60 | old (3 windows) | 60.3 fps | 23.8 ms | 26.2 ms | 4.8 ms |
+| 60 | new (4 windows) | 60.4 fps | 17.6 ms | 18.6 ms | 0.8 ms |
+
+The refreshes each frame stayed on screen were the same with both orders at that spot.
+
+The game's present function (`main+0x18a46a0`) also frees command memory retired two presents earlier, which now happens before
+the wait for the previous frame. The app has replayed that frame by then, because a present waits until the one before it has
+left the replay thread (`DM_VK_WORKER_FRAMES=1`, the default). With 2 or more the replay could read freed command memory: do not
+raise it for this game.
+
 ## Build performance
 
 - **Resolved: a chain-only update rebuilt the offline pipeline archive.** The mechanism: [archive reuse across chains](../../peanuts-docs/reference/shaders.md#offline-pipeline-archive-rebuilt-after-a-chain-only-update).
