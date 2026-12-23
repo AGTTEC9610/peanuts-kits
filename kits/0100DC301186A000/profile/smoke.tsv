@@ -1,0 +1,11 @@
+# Android only: fresh save, A through the title into Episode 1 (storm dream, then the classroom).
+# Written from the attached 12 min 8 s video and its log (POCO F7, Turnip Gen8 V39, 2026-12-16): logos by about
+# 60 s at 30 game fps, storm-dream cutscene by about 180 s, classroom gameplay after that; the log ends at
+# frame 21660 with no crash. The route itself has not been run by the harness yet.
+android_save	new
+android_keys	30:A,45:A,60:A,90:A,120:A
+android_secs	240
+android_reach	1500@110
+android_window	80	20
+android_shots	60,120,200
+android_hang	20
