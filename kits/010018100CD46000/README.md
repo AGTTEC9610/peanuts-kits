@@ -53,14 +53,12 @@ and `sdk`. All three logs report main build
 
 ## Open
 
-- The logs establish sustained frame presentation. Player control and time
-  spent playing past the first scene still need confirmation.
 - Current dev needs a fresh Prepare and device runs on Turnip and the system
   driver. The Android smoke route starts with a fresh save, takes no input and sets a provisional boot threshold from the earlier
   Turnip log. Replay with cheats off still needs a device check. Cold launch
   with a prewarm seed is untested. The speed estimates use audio pacing. An in-game timing
   measurement and SurfaceFlinger FPS are pending.
-- NV12 cutscene colours still need a visual check.
+- The cutscenes are black without `movie_nv12_colorspace 2`. The core should not need the row: [#161](https://github.com/davdxpx/peanuts-kits/issues/161).
 - Companion availability and behavior are unverified.
 - Other game builds are untested.
 
@@ -68,4 +66,4 @@ and `sdk`. All three logs report main build
 
 The original profile and its evidence are in [peanuts-native #2335](https://github.com/igawa6/peanuts-native/pull/2335). On December 8, a test build based on dev `14a49846` with additional local changes ran on an AYN Thor (QCS8550, Adreno 740, 11 GiB visible RAM, Android 13), update 1.0.3, with cheats off. Turnip T30 (PurpleVK git-62ac221a33) played for about 11 minutes after the opening cutscene; Qualcomm system driver 69e13475cb played for about 5 minutes. The cutscene displayed with `movie_nv12_colorspace 2`; it was black without that setting. The logs recorded no crash or kill, peak process RSS of 1,988 MiB and 1,718 MiB respectively, and SurfaceFlinger at 59.2 fps over 5 seconds on both drivers. Turnip 27.0.0-R2 was not run.
 
-These are notes from the prior app build, not a test of this kit or of this source head alone. The original logs still need to be attached to the kit pull request. The smoke route and kit file need a device replay; the four memory layout rows remain survey estimates.
+These are notes from the prior app build, not a test of this kit or of this source head alone. The logs are in [this gist](https://gist.github.com/aldotms89/60066cc172c1c86a9068f430990f8755): about 15 minutes on Turnip and 8 on the system driver, both at 59 fps in the median, and one run without the colour row. The smoke route and kit file need a device replay; the four memory layout rows remain survey estimates.

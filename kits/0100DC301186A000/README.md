@@ -21,7 +21,7 @@ Provisional (2026-12-15). Profile created from the owner's own dump (base game, 
 
 ## Shaders
 
-The RomFS is six Unreal paks under `LIS/Content/Paks/` (`pakchunk0-Switch.pak` 6.8 GB, `pakchunk1-Switch.pak` 5.7 GB, `pakchunk2..5` small). `pakchunk0` is a version 8 pak (Zlib) with no shader code archives: the shaders are inline in the cooked packages plus `Engine/GlobalShaderCache-GLSL_SWITCH.bin`, as OCTOPATH TRAVELER II. The split of `pakchunk0` alone found 12,151 shaders (1,700 vertex, 10,043 pixel, 384 compute, 24 geometry; groups game 10,153, global 1,308, engine 690) and 1,700 variation pairs. Whether `pakchunk1` holds more shaders is open until a device run asks for one the library does not have.
+The RomFS is six Unreal paks under `LIS/Content/Paks/` (`pakchunk0-Switch.pak` 6.8 GB, `pakchunk1-Switch.pak` 5.7 GB, `pakchunk2..5` small). `pakchunk0` is a version 8 pak (Zlib) with no shader code archives: the shaders are inline in the cooked packages plus `Engine/GlobalShaderCache-GLSL_SWITCH.bin`, as OCTOPATH TRAVELER II. The split of `pakchunk0` alone found 12,151 shaders (1,700 vertex, 10,043 pixel, 384 compute, 24 geometry; groups game 10,153, global 1,308, engine 690) and 1,700 variation pairs. `shader_files.tsv` names that one file for all 12,151 shaders. Whether `pakchunk1` holds more is open until a device run asks for one the library does not have.
 
 ## Memory
 
@@ -34,5 +34,4 @@ The No More Heroes 3 keys for Unreal 4.26 / 4.27 with an 80 MB system resource (
 - Shaders in `pakchunk1`, loose movies, DLC (outfits are in the base paks on Switch).
 - Frame rate caps: the profile offers only the game's own 30 fps cap, confirmed locked on the POCO F7. No 60 fps cap is offered; it was not measured.
 - `smoke.tsv` is written from the 2026-12-16 clean video and log; the harness has not run it yet.
-- No `shader_files.tsv` (Fast Prepare): generating it needs a full split of the 6.8 GB `pakchunk0`, which the owner no longer has at hand; Prepare scans slower without it, as the runs above already did.
 - The Qualcomm system driver was not run; only Turnip Gen8 V39.
