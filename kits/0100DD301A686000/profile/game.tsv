@@ -1,0 +1,45 @@
+# Game profile of LOLLIPOP CHAINSAW RePOP (Switch, base game = v0)
+# Format: see dm/games/README.md
+# PEANUTS: a Peanuts Native profile (Banana Native has none for this title); whole file Peanuts' own
+# Unreal Engine 5.3.1 (project "lollipop"), NVN, Chaos physics, IoStore containers in lollipop/Content/Paks
+# (pakchunk0-Switch.utoc/.ucas + .pak, global.utoc/.ucas); no Wwise/FMOD, native UE audio.
+# Status: boots and plays on a POCO F7 (Turnip Gen8 V39); see README.md Status and Open.
+
+# ---- Identity ----
+title_id	0100DD301A686000
+program_id	0100DD301A686000
+
+# ---- App ----
+name	LOLLIPOP CHAINSAW RePOP
+ipa	LollipopChainsawRePOP.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v0	1.0.0	main=c40c13800dac7038bb5d994950dd8483	subsdk0=ff0149d0b5e882b87c2f06a981302b130	sdk=3053b22935e32ddf15ef81997603e5c2
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	lollipop/Content/Paks/pakchunk0-Switch.utoc
+zip_store	.pak:.ucas:.utoc
+
+# ---- Memory ----
+# Unreal 5.3 Android partition as Demon Slayer 2 (UE 5.3.2, IoStore); the NPDM declares 80 MB of system resource
+mem_reserve	0xF0000000
+mem_alias	0xC8000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x5000000
+
+
+# ---- Shader split ----
+shader_groups	ShaderArchive-=game
+shader_note	LOLLIPOP CHAINSAW RePOP shaders (Unreal Engine 5.3.1, base game)
+# ---- Frame rate ----
+# A 30 fps action game on the Switch; offer the game's own rate first
+fps_target	30
+present_interval	display
+fps_limit	30
+fps_limit_max	30

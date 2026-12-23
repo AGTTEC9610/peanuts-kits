@@ -1,0 +1,11 @@
+# Android only: fresh save, A through the title into Game Start and the first stage's gameplay (school street and parking lot).
+# Written from the attached 10 min 20 s video and its log (POCO F7, Turnip Gen8 V39, 2026-12-15): main menu by about 25 s
+# at 30 game fps, loading screen by about 45 s, gameplay after that; the log ends at frame 13597 with no crash. The route
+# itself has not been run by the harness yet.
+android_save	new
+android_keys	30:A,35:A,40:A,50:A,60:A
+android_secs	120
+android_reach	1500@110
+android_window	80	20
+android_shots	30,60,100
+android_hang	20
