@@ -19,6 +19,13 @@ Android, 2026-12-07: Retroid Pocket G2 (Snapdragon G2 Gen 2, Adreno 735, 8 GB, A
 - **Qualcomm's driver** (system, build `ae801e1e7c`): 6 minutes, a race: median 59.7 fps, 65 of 75 readings at 58 or more (the lowest 53.9), GPU busy p50 14.1 ms (p90 up to 19.4 ms), footprint peak 2,586 MiB, thermal status 0, 51 audio underruns in 186,000 callbacks.
 - On all three the only `[RED]` lines are the two `nvnDeviceGetInteger` items (0x60, 0x61) noted above for the Mac and a view of a format 0x27 image in a format its list lacks, viewed in its own format (once or twice a run).
 
+From the kit's own file, 2026-12-23: `010029B0118E8000-1.0.0.pnk` (SHA-256 `2ca9727675db57c6d46481903f6bbae065bce69793d1978c7a20c03c05a76112`), picked by hand in a local test build of Peanuts Native `dev` `a046ee3ef` with igawa6/peanuts-native#3132 merged, and the game built on the same Retroid Pocket G2 in 35 s from the `.nup`, no shader missing. Turnip 27.0.0-R2, 1920x1080, the setting `performance_mode` at 2, no Advanced setting.
+
+- 16.8 minutes, about 13 of them from the first race to the last with the loads between: races as a racer and as the police, in sunshine and in thunderstorms. All 202 five-second readings at 58.8 fps or more (mean 60.0), also at up to 4,695 draws a frame; 10 of 60,872 frames dropped; GPU busy p90 at most 15 ms.
+- No crash; the only `[RED]` lines are the two `nvnDeviceGetInteger` items above. 295 audio underruns in 504,000 callbacks (361 ms zero-padded), not heard by the player. Footprint 3,135 MiB at most, 2,360 MiB at the end.
+- The room was at about 30 °C, Android's thermal status 0 in every reading, the battery at 38 °C at the end.
+- The file differs from this folder only in the `new` line of `NOTES.tsv`, added after the run.
+
 ## What it needs
 
 | Setting | Where | Why |
