@@ -5,7 +5,7 @@ Base game 1.0.0 (v0), no update. SDK 14.3.0, the same `sdk` build as Batman: Ark
 
 ## Status
 
-Plays on a Retroid Pocket G2 on Turnip 27.0.0-R2 and on Qualcomm's driver, the picture as on the Switch, its cutscenes with their sound: 30 minutes of continuous play per driver from a new game and an empty pipeline cache, no crash ([Tested on](#tested-on)). It needs two open pull requests to be prepared on `dev`: #2129 (the Oodle worker, the issue #2013) and #1773 (two-part vertex shaders) ([What it needs](#what-it-needs)). Caps of 30 (the default), 40 and 60 fps; 60 holds only in light areas on this device, and much better with the replay changes of #2307 ([Frame rate](#frame-rate)).
+Plays on a Retroid Pocket G2 on Turnip 27.0.0-R2 and on Qualcomm's driver, the picture as on the Switch, its cutscenes with their sound: 30 minutes of continuous play per driver from a new game and an empty pipeline cache, no crash ([Tested on](#tested-on)). It needs two open pull requests to be prepared on `dev`: #2129 (the Oodle worker, the issue #2013) and #1773 (two-part vertex shaders) ([What it needs](#what-it-needs)). Caps of 30 (the default), 40 and 60 fps; 60 holds only in light areas on this device, and much better with the replay changes of #2307, which the kit takes with `baseline 3` from 1.0.2 on ([Frame rate](#frame-rate)).
 
 ## Tested on
 
@@ -20,6 +20,11 @@ Plays on a Retroid Pocket G2 on Turnip 27.0.0-R2 and on Qualcomm's driver, the p
   | Turnip 27.0.0-R2 | 60, 1280×720 | play to Killer Croc's cell | 17,940 / 6.0 min | 19 of 72 (mean 49.5 fps) | 22.85 / 25.61 ms in the cell | light areas at 58.5 to 59.7 fps; Killer Croc's cell at 41 to 46 fps, the replay recording 14.7 ms a frame |
   | Turnip 27.0.0-R2, the device's performance mode | 60, 1280×720 | the same | 19,233 / 6.3 min | 27 of 75 (mean 51.1 fps) | 23.06 / 24.49 ms in the cell | Killer Croc's cell at 45.9 fps (41.9 to 50.0) |
   | Turnip 27.0.0-R2, performance mode, with #2307 | 60, 1280×720 | the same | 19,782 / 6.0 min | 36 of 71 (mean 55.5 fps) | 17.59 / 18.94 ms in the cell | Killer Croc's cell at 57.0 fps (55.4 to 59.6): the recording 8.2 ms, GPU busy p90 10.8 ms (20.4 ms without #2307) |
+
+- 2026-12-22, the same Retroid Pocket G2 (its setting `performance_mode` at 2), Turnip 27.0.0-R2, 1280x720, the 60 fps cap, no Advanced setting: a test build of Peanuts Native `dev` `9b666185a` with this profile and `baseline 3` built in (not this kit's `.pnk`), on a pack the app 0.2.2.1 made. The log has no `[gate]` line, so all six default gates up to epoch 3 were on.
+  - From a new game to Killer Croc's first appearance, 5.0 min, 4.2 in play: mean 57.6 fps, slowest 5 s window 51.1.
+  - From there into the outdoor part of the asylum, 19.0 min, 17.1 in play, with combat, the grapnel gun, indoor and outdoor areas, the way back over ground already passed, a death and its reload: mean 58.7 fps, median 59.3, slowest 5 s window 53.1 (1,988 draws); footprint 2.16 GiB at most, close to flat after the first 2 minutes.
+  - No wrong texture seen, no `[RED]` line, no shader missing, no crash. `DM_VK_REUP_SAME` skipped more than 131,000 uploads (7.5 GB) in the long run; `DM_VK_IMG_DEAD` and `DM_VK_IMG_DECL_REMAKE` left no line, so they found nothing to do.
 
   The game opens two audio outputs: `nn::audio`'s renderer (Bink's movies) and FMOD's 6-channel `AudioOut`; the underruns above are the renderer's.
 
@@ -56,6 +61,7 @@ No `patches.py` and no `shader_key_skip`: no shader was missing from the library
 
 - 30 (the default, the game's own), 40 and 60. `UGameEngine::GetMaxTickRate` (`main+0x71f104`) returns the float at `GEngine` + `0x758` (`GEngine`: `main+0x249f530`), and the game steps by the time that really passed, cut to `MaxDeltaTime` at `+0x760`: the host writes the limit's rate to the first (`fps_memory … target_f32`) and `4.4 / (fps + 60)` s to the second (49 ms at 30, 44 ms at 40, 37 ms at 60, above each cap's frame time), and presents a frame at each display tick (`present_interval display`: the game asks for interval 2). Since a step is the time that passed, a frame under the cap is shorter on screen, not slower in the game.
 - On the Retroid Pocket G2 ([Tested on](#tested-on)): 40 holds at 720p, Killer Croc's cell included. 60 holds in light areas (58.5 to 59.7 fps) and falls to 41 to 46 fps in Killer Croc's cell, in the standard and in the performance mode alike: the replay records 14 to 15 ms a frame there at 1,300 draws, and the GPU p90 stays near 20 ms. With #2307 (incremental uniform-buffer shadows, same-bytes texture re-uploads skipped, the host's query writes announced) the cell runs at 52 fps in the standard mode and 57 fps in the performance mode. A faster phone should hold 60 more often.
+- `baseline 3` ([`game.tsv`](profile/game.tsv)) takes the default gates that brought igawa6/peanuts-native#2307's changes. Without it the game ran with `DM_VK_UB_INC=0` and `DM_VK_REUP_SAME=0` (the `[gate]` lines of the log). Changed live on 2026-12-22 on the Retroid Pocket G2 (Turnip 27.0.0-R2, the device setting performance_mode 2, 720p, the 60 fps cap, the start of Intensive Treatment, camera still, about 2,180 draws, 12 s a step): both off 45.6 fps and 13.0 ms of recording a frame, `DM_VK_UB_INC=1` 53.1 fps and 8.9 ms, both on 53.5 fps and 8.9 ms, both off again 44.8 fps and 13.1 ms. GPU busy was 10.0 to 10.2 ms in all of them.
 - At 1080p the GPU is the limit (busy p90 up to 25 ms at 30 fps), so 40 and 60 are for 720p on this device.
 
 ## Memory

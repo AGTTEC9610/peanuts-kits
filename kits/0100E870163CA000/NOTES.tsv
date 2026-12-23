@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.0.2	2026-12-22	0.2.3
+changed	It takes the app's newer defaults, which cost the phone's processor less in rooms with many objects, so the 60 fps cap holds better there.	murizada1
 version	1.0.1	2026-12-20	0.2.3
 changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.0.0	2026-12-10	0.2.0	62b5815bcbadd430ce36f107f2a3df55cdf6d0c29b4157f20be9438726aa8e3a

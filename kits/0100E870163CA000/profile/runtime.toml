@@ -90,7 +90,7 @@ name = "Batman: Arkham Asylum"
 package = "v0"
 romfs_marker = "BmGame/CookedSwitch/Textures.tfc"
 shader_note = "Batman: Arkham Asylum shaders (Unreal Engine 3 global shader cache and the shaders inside the cooked packages)"
-baseline = 0
+baseline = 3
 builds = ["v0\t1.0.0\tmain=adc8fed84d846ee84f174351c9584d52\tsdk=2aef2cffb104ee7c9e212fd2f4c731e9"]
 android_builds = []
 cheats = []
