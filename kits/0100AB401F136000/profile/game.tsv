@@ -1,0 +1,43 @@
+# Game profile of Guilty Gear -Strive- (Switch, update 1.08 = v524288)
+# Format: see dm/games/README.md
+# Arc System Works / Unreal Engine 4.25.0 (project RED), SDK 14.3.0, NVN; subsdk0 is NintendoSDK_movie.
+
+# ---- Identity ----
+title_id	0100AB401F136000
+program_id	0100AB401F136000
+
+# ---- App ----
+name	Guilty Gear -Strive-
+ipa	GuiltyGearStrive.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v524288	1.08	main=2167621035d65f3ef051134f64a9fec5	subsdk0=c781dd63daf0ddcdb9975da50a198f93	sdk=2aef2cffb104ee7c9e212fd2f4c731e9
+package	v524288
+shader_versions	v524288
+baseline	1
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	RED/Content/Paks/pakchunk0-Switch.pak
+zip_store	.nro:.pak:.ttf
+
+# ---- Memory ----
+# Unreal: nninitStartup reserves a 62 GB address region and FMallocBinned3 takes 37 GB of it; the rewriter trims the allocator (ue_malloc.py) and sizes the region to the alias region (ue_region.py). Verified on Android (6 GB RAM): peak game footprint 1822 MiB, GPU memory 1300 MiB, MemAvailable ~872 MiB in battle.
+mem_reserve	0x1028000000
+mem_alias	0x1000000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 80 MB of system resource
+sys_resource	0x5000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+# Android: in battle and during Overdrive cinematics the game creates and finalizes temporary shader-code pools rapidly. File-backed and synchronous (the default), give-backs and placements caused 504 give-back stalls up to 278.4 ms and 190-197 ms Tyrant Rave hitches; off + async eliminated all give-back stalls (0 >= 5 ms) and cut Tyrant Rave worst frame to 46.6 ms (0 frames > 50 ms). Samsung Galaxy S20 FE, Turnip T30, 2026-12-10.
+mem_fileback	off
+pool_giveback	async
+
+# ---- Shader split ----
+# inline shaders in pakchunk0-Switch.pak: GlobalShaderCache-GLSL_SWITCH.bin and cooked .uexp packages
+shader_groups	GlobalShaderCache=global #Engine/=engine #RED/=game
+shader_note	Guilty Gear -Strive- shaders (Unreal Engine 4.25, update 1.08)

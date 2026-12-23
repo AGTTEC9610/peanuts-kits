@@ -1,0 +1,7 @@
+# Android: fresh save to the title screen, A passes "Press Any Button", two offline network notices, and the first-run Quick Start guide into the Main Menu (Samsung Galaxy S20 FE, Turnip T30, 2026-12-11).
+android_save	new
+android_keys	18:A,26:A,34:A,40:A
+android_secs	60
+android_reach	2100@50
+android_window	42	15
+android_shots	20,52
