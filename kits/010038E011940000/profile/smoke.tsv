@@ -1,0 +1,8 @@
+# Thor: from a fresh save through startup into the title or the attract demo.
+# f450 preserves the input timing recorded before Android counted presented frames once (#2479).
+android_save	new
+android_keys	f450:A
+android_secs	60
+android_reach	2400@55
+android_window	35	15
+android_shots	24,50
