@@ -1,2 +1,4 @@
 # kit notes	format 1
+version	1.1.0	2026-12-23	0.2.3
+new	Add a 60 fps option for 2.0.0 and let Prepare use the shaders available in each update.	Filip722
 version	1.0.0	2026-12-18	0.3.0
