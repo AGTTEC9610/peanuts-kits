@@ -32,7 +32,8 @@ shader_groups	/Data/=data
 shader_note	Shin chan: Me and the Professor on Summer Vacation shaders
 
 # ---- Frame rate ----
-# display pacing, measured on Tab S9+ 2026-12-16: 60 fps default, 120 offered (see README)
+# display pacing, measured on Tab S9+ 2026-12-16: 60 fps default. Experimental: the game speed was not timed (see README)
 present_interval	display
 fps_limit	60
-fps_limit_max	120
+fps_limit_max	60
+fps_limit_present	1

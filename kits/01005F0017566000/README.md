@@ -5,7 +5,7 @@
 
 Two Android runs on the head build, continuing the test app's save, reached the opening Earth intro and the station opening scene. One ran on the Qualcomm system driver and one on Turnip v26.3.0-R6-OneUI; each started from a fresh shader cache. Neither run showed a CRASH, a `[RED]` line, a missing shader or a visibly wrong picture in the scenes reached. The author also played manually on the same Tab S9+ (Turnip v26.3.0-R6-OneUI) for 13.7 minutes (24,600 frames) at a locked 30.0 fps with no dropped frames and no crash; GPU busy p50 was 4.3 ms per frame.
 
-Display pacing (`present_interval display`, `fps_limit 60`, `fps_limit_max 120`): 60 fps by default, measured on the Tab S9+ on 2026-12-16; Game owned keeps the game's own 30 fps (present interval 2). The Turnip session report measured 30.0 fps average and 22 fps 1% low over 1 minute (2 stutters, SoC peak 58 C). The system-driver run ended before a session report was written; its 300-frame windows measured a 30 fps median (minimum 25.8 fps) over 0.8 minute. These windows include loading and opening sequences; they are not a gameplay measurement.
+Display pacing (`present_interval display`, `fps_limit 60`, `fps_limit_max 60`, experimental): 60 fps by default, measured on the Tab S9+ on 2026-12-16; Game owned keeps the game's own 30 fps (present interval 2). The Turnip session report measured 30.0 fps average and 22 fps 1% low over 1 minute (2 stutters, SoC peak 58 C). The system-driver run ended before a session report was written; its 300-frame windows measured a 30 fps median (minimum 25.8 fps) over 0.8 minute. These windows include loading and opening sequences; they are not a gameplay measurement.
 
 ## Tested on
 
@@ -24,10 +24,10 @@ Only the base game was supplied; no update or add-on package is in the dump. The
 
 ## Frame rate
 
-Display pacing: `present_interval display`, `fps_limit 60` (the default), `fps_limit_max 120`. The game asks for present interval 2 (its own 30 fps); `DM_FPS_TARGET=60` alone did not apply (no frame step and no engine limit the host writes), so the host paces presents on the display tick and the frame limiter holds the cap. Measured by the author on the Tab S9+ (120 Hz panel, Turnip v26.3.0-R6-OneUI) on 2026-12-16 with `DM_PRESENT_INTERVAL=display` and `DM_FPS_LIMIT` in `env-01005F0017566000.txt`, before the rows were added:
+Display pacing: `present_interval display`, `fps_limit 60` (the default), `fps_limit_max 60`, `fps_limit_present 1` (experimental, as the game speed was not timed). The game asks for present interval 2 (its own 30 fps); `DM_FPS_TARGET=60` alone did not apply (no frame step and no engine limit the host writes), so the host paces presents on the display tick and the frame limiter holds the cap. Measured by the author on the Tab S9+ (120 Hz panel, Turnip v26.3.0-R6-OneUI) on 2026-12-16 with `DM_PRESENT_INTERVAL=display` and `DM_FPS_LIMIT` in `env-01005F0017566000.txt`, before the rows were added:
 
 - 60 fps cap: 59.8-60.1 fps, 16.7 ms frame time, GPU busy p50 5.9 ms, GPU at 295/719 MHz, thermal headroom 0.59. The author reported smooth play, a 48 fps low with no visible stutter, and normal dialogue timing. A timed walk test for game speed was not measured.
-- 120 fps cap (with `DM_PRESENT_HZ=120` and `DM_VSYNC_HZ=120`; without them the present tick stayed at 60 Hz and the rate held at 60): 119.5-120.2 fps, 8.3 ms frame time, GPU busy p50 4.0 ms, but the GPU clock floor sat at 100 % (719/719 MHz), thermal headroom rose to 0.78, and the author measured about 11 W. In one scripted dialogue the wait before the next line ran long while the idle animations kept playing, which the 60 fps run did not show; 120 is offered as the maximum, not the default.
+- 120 fps cap (with `DM_PRESENT_HZ=120` and `DM_VSYNC_HZ=120`; without them the present tick stayed at 60 Hz and the rate held at 60): 119.5-120.2 fps, 8.3 ms frame time, GPU busy p50 4.0 ms, but the GPU clock floor sat at 100 % (719/719 MHz), thermal headroom rose to 0.78, and the author measured about 11 W. In one scripted dialogue the wait before the next line ran long while the idle animations kept playing, which the 60 fps run did not show; 120 is not offered until that is explained.
 
 The bring-up runs below used the game's own 30 fps.
 
