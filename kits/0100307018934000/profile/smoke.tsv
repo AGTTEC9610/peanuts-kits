@@ -1,0 +1,6 @@
+# Android boot to the frame loop on a fresh save. Launch-only check pending replay.
+android_save	new
+android_secs	65
+android_reach	600@60
+android_window	35	15
+android_shots	30,55

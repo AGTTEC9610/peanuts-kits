@@ -1,0 +1,33 @@
+# SIGNALIS, Switch update 1.4 (v262144). Unity 2020.3.36f1 IL2CPP, SDK 14.3.0, NVN.
+
+# ---- Identity ----
+title_id	0100307018934000
+program_id	0100307018934000
+
+# ---- App ----
+name	SIGNALIS
+
+# ---- Versions ----
+build	v262144	1.4	main=c32a27e10515b7b8c25465b4eacf1b45	subsdk0=c781dd63daf0ddcdb9975da50a198f93	sdk=2aef2cffb104ee7c9e212fd2f4c731e9
+package	v262144
+shader_versions	v262144
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/resources.assets.resS
+
+# ---- Memory ----
+# AYN Thor, Turnip T31: guest AS +0x1028000000, alias mappings through +6.76 GiB.
+# State the observed 39-bit layout: 256 MiB front, 64 GiB alias, 256 MiB stack, 128 MiB heap.
+mem_reserve	0x1028000000
+mem_alias	0x1000000000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+
+# ---- Renderer ----
+baseline	2
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Unity Shader and ComputeShader objects in loose Data files and the Unity player GLSLC outputs in main
