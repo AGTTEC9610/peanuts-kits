@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100d810170d0000"
+title_id = "0100D810170D0000"
+name = "Nine Sols"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["Hu4uTa"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100D810170D0000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100D810170D0000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/aa/Switch/defaultlocalgroup_assets_all_d02486a12686c23aa0b410df74d4eb20.bundle"
+
+[builds."1.5"]
+main = "0240741fc426c6c48310950073596c90"
+sdk = "f118ae1c2e7728471aaf1a0d58484968"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,45 @@
+# Game profile of Nine Sols (Switch, update 1.5 = v327680). Packed from the update; tested on a Xiaomi 25053PC47G with Turnip T31v2 (README.md)
+# Format: see games/README.md
+# Unity 2022.3.33f1 IL2CPP with FMOD and Wwise, SDK 18.3.2, NVN. The shaders are Unity's Shader and ComputeShader objects in the player's serialized
+# files and the StreamingAssets bundles, read through unityfs.py, and the player's 11 GLSLC outputs in main.
+# Update 1.5 differs from 1.4 only in exefs/main.npdm (the same main, sdk and subsdk0 build IDs, the same 1,017 RomFS files by size and SHA-256).
+
+# ---- Identity ----
+title_id	0100D810170D0000
+program_id	0100D810170D0000
+
+# ---- App ----
+name	Nine Sols
+ipa	NineSols.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v327680	1.5	main=0240741fc426c6c48310950073596c90	subsdk0=ca1378cdd05a63438ef12ee7fbd5ca9c	sdk=f118ae1c2e7728471aaf1a0d58484968
+package	v327680
+shader_versions	v327680
+
+# ---- Files ----
+# every module main imports from (subsdk0 is NintendoSDK_movie)
+modules	main subsdk0 sdk
+romfs_marker	Data/StreamingAssets/aa/Switch/defaultlocalgroup_assets_all_d02486a12686c23aa0b410df74d4eb20.bundle
+zip_store	.assets:.bnk:.bundle:.dat:.resource:.ress:.wem
+
+# ---- Memory ----
+# guess: the NPDM declares 8 MB of system resource (virtual address memory) and main sets a heap: a 5 GB block with a large alias region;
+# the heap check did not run (no Mac host on the packing machine)
+mem_reserve	0x140000000
+# guess
+mem_alias	0x118000000
+# the NPDM declares 8 MB of system resource
+sys_resource	0x800000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Graphics ----
+# README.md "Graphics": the Qualcomm system driver draws small visual artifacts; Turnip T31v2 is the driver
+# the longer session ran on. driver.id is the phone's own (system) driver, so the row recommends Turnip there.
+recommend	driver.id=8	driver=18
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Nine Sols shaders

@@ -1,0 +1,9 @@
+# Fresh save: the Red Candle logo and the intro movie (about 95 s), the title's New Game menus, the opening
+# cutscene, the opening campfire dialogue and the village with its save. The presses start as the movie ends and
+# go on through the menus; the game then plays its opening on its own.
+save	new
+keys	f5300:A*70/30
+secs	300
+reach	15000@280
+window	250	20
+shots	260,290
