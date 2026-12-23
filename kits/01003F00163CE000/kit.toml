@@ -2,8 +2,9 @@ format = "pnk/1"
 id = "peanuts/01003f00163ce000"
 title_id = "01003F00163CE000"
 name = "Batman: Arkham City"
-version = "1.0.0"
-released = "2026-12-18"
+version = "1.0.1"
+released = "2026-12-23"
+authors = ["murizada1"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003F00163CE000"
 
@@ -12,6 +13,7 @@ core_api = 2
 min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
+engine_baseline = 3
 
 [game]
 program_id = "01003F00163CE000"
