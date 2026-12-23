@@ -13,7 +13,10 @@ holds every kit that is new or changed since the release before, and three files
   against: a kit whose files changed but whose version did not is refused.
 
 The app reads `https://github.com/davdxpx/peanuts-kits/releases/latest/download/feed.json`: only the latest published release, never a
-draft. A kit says the oldest app it needs (`[abi] min_app`); an older app shows that instead of the kit.
+draft. When the newest version of a kit needs something an app does not have (`[abi] needs`), that app takes the newest version it can use: the
+feed keeps such versions under `older`, with the address of the release that carried them, and the last three versions of every kit, so a player
+can go back. So a published release is never deleted. An entry
+also says what its last five versions changed, from `NOTES.tsv`.
 
 ## From dev to main
 
