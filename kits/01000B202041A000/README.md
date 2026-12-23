@@ -3,9 +3,20 @@
 
 ## Status
 
-The v131072 build (update 1.0.3) reached its frame loop on a Samsung Galaxy S23 (SM-S911B, 8 GB RAM, Android 16) with the Qualcomm system driver and with Turnip 27.0.0-R2. The longest sessions were about 35 minutes on Turnip (render scale 0.5, SGSR1, RAM saver off) and about 31 minutes on the system driver (render scale 0.5, RAM saver, native upscaler), both stopped by the player. Runs that ended when Android's low-memory killer ended the game process: the phone has 8 GB, below the README's 12 GB recommendation, and the game's PSS grew to 4.33 GB (system soak), about 4.70 GB (Turnip, 35 minutes: it plateaued) and 5.75 GB (Turnip, a shorter run) with up to 1.16 GB in swap. The game itself reported no crash; the digests show readiness PASS and no unexpected `[RED]` groups (13 expected Android stubs).
+With `baseline 3`, built from this kit's `.pnk`, it plays at the game's own 30 fps on an 8 GB phone at the default settings (1x resolution, no RAM saver): 31.4 minutes on the Qualcomm system driver and 10.2 minutes on Turnip 27.0.0-R2 on 2026-12-23, each from a new save, no crash and nothing wrong in the picture. Before `baseline 3` the same phone needed the 0.5 render scale for a long session; those settings are still a way out if a phone runs out of memory.
+
+The runs before `baseline 3`: the v131072 build (update 1.0.3) reached its frame loop on a Samsung Galaxy S23 (SM-S911B, 8 GB RAM, Android 16) with the Qualcomm system driver and with Turnip 27.0.0-R2. The longest sessions were about 35 minutes on Turnip (render scale 0.5, SGSR1, RAM saver off) and about 31 minutes on the system driver (render scale 0.5, RAM saver, native upscaler), both stopped by the player. Runs that ended when Android's low-memory killer ended the game process: the phone has 8 GB, below the README's 12 GB recommendation, and the game's PSS grew to 4.33 GB (system soak), about 4.70 GB (Turnip, 35 minutes: it plateaued) and 5.75 GB (Turnip, a shorter run) with up to 1.16 GB in swap. The game itself reported no crash; the digests show readiness PASS and no unexpected `[RED]` groups (13 expected Android stubs).
 
 ## Tested on
+
+With `baseline 3`, 2026-12-23: Samsung Galaxy S23 (SM-S911B, 8 GB, Android 17), Peanuts Native `dev` `23a3e5f384d3`, built on the phone from the `.pnk`, default settings.
+
+| Driver | Played | Frame rate | Frame time p50 / p95 | Dropped | Footprint peak | GPU memory peak |
+|---|---|---|---|---|---|---|
+| Qualcomm system driver | 31.4 min | 30 fps median | 33.34 / 35.45 ms | 980 of 51,990 | 1,519 MiB | 1,616 MiB |
+| Turnip 27.0.0-R2 | 10.2 min | 30 fps median | 33.35 / 35.36 ms | 257 of 16,937 | 2,153 MiB | 1,546 MiB |
+
+The rest of this section, Frame rate and Found on this game are from the runs before `baseline 3`:
 
 - Device: Samsung Galaxy S23 (SM-S911B), Snapdragon 8 Gen 2 / Adreno 740, 8 GB RAM, Android 16 (SDK 36).
 - Drivers: Qualcomm Adreno Vulkan Driver (system), Driver Build `3df4c357f0 / I515341007c`, Vulkan 1.3.128; and Turnip (Mesa 27.0.0-devel, `git-2648b2059f`), Vulkan 1.4.367, driver ID 18, through `DM_VK_DRIVER=Turnip_27.0.0-R2`.
@@ -35,7 +46,7 @@ The v131072 build (update 1.0.3) reached its frame loop on a Samsung Galaxy S23 
 
 ## Found on this game
 
-- The 8 GB phone, not the game, is the limit: with the default 1x render scale and SGSR1 the game was ended by the low-memory killer after about 8.5 minutes (system driver) and 4 minutes (Turnip). At 0.5 render scale the system driver ran 31 minutes (RAM saver, native upscaler) and Turnip 35 minutes (SGSR1, RAM saver off); Turnip's PSS was the higher of the two.
+- Before `baseline 3` the 8 GB phone, not the game, was the limit: with the default 1x render scale and SGSR1 the game was ended by the low-memory killer after about 8.5 minutes (system driver) and 4 minutes (Turnip). At 0.5 render scale the system driver ran 31 minutes (RAM saver, native upscaler) and Turnip 35 minutes (SGSR1, RAM saver off); Turnip's PSS was the higher of the two.
 - No graphics bug was seen in these runs.
 
 ## Open
