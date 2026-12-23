@@ -4,7 +4,7 @@ title_id = "0100DCD01525A000"
 name = "Persona 3 Portable"
 version = "1.0.0"
 released = "2026-12-23"
-authors = ["ydorb-design"]
+authors = ["ydorb-design", "Gh107"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100DCD01525A000"
 
