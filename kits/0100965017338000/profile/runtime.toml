@@ -83,11 +83,14 @@ thermal_cap_30fps = false
 title_id = "0100965017338000"
 program_id = "0100965017338000"
 name = "Super Mario Party Jamboree"
-package = "v458752"
+package = "v524288"
 romfs_marker = "boot.nbinit"
 shader_note = "Super Mario Party Jamboree shaders"
 baseline = 2
-builds = ["v458752\t2.3.0\tmain=d70ce1726c979e45ed4200e9c2b23b2a\tsubsdk0=ff2b1a8f14147dc58034940e78a104ef\tsdk=fcd139127b9c99988c2613230db18e26"]
+builds = [
+    "v458752\t2.3.0\tmain=d70ce1726c979e45ed4200e9c2b23b2a\tsubsdk0=ff2b1a8f14147dc58034940e78a104ef\tsdk=fcd139127b9c99988c2613230db18e26",
+    "v524288\t2.4.0\tmain=37c6625dd50f7c9d22f61aafe7d3f030\tsubsdk0=ff2b1a8f14147dc58034940e78a104ef\tsdk=fcd139127b9c99988c2613230db18e26",
+]
 android_builds = []
 cheats = []
 devtools = []
