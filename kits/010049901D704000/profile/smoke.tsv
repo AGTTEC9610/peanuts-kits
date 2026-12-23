@@ -1,0 +1,10 @@
+# Phone route from an empty save: A on the language, on the voice, on the title and on New Game, up to the first line of the opening dialogue.
+# Written from the video and the log of the fresh-save recording of 2026-12-16 (Tab S9+, Turnip v26.3.0-R6-OneUI): the presses at about frames 790,
+# 1105, 1465 and 1855, the dialogue from about frame 2410, 83 s after the start. The route itself has not been replayed yet.
+android_save	new
+android_keys	f790:A,f1105:A,f1465:A,f1855:A
+android_secs	130
+android_reach	2700@120
+android_window	105	15
+android_shots	110,125
+android_hang	20
