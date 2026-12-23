@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/0100cf5010fec000"
+title_id = "0100CF5010FEC000"
+name = "Bayonetta Origins: Cereza and the Lost Demon"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["Filip722"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CF5010FEC000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "0100CF5010FEC000"
+engine = "custom"
+romfs_marker = "movie/event/eve000.bk2"
+
+[builds."1.0.0"]
+main = "a1ce2940d813acaba84073fdcc103d09"
+sdk = "357efc198e728cb5d55265aff304f03c"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
