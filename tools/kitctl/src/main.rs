@@ -105,6 +105,7 @@ fn run(raw: &[String]) -> Res<bool> {
         }
         "verify" => kit::verify_signed(Path::new(args.need("dist")?), Path::new(args.need("root-keys")?)),
         "feed" => feed::write_release(
+            &repo_root()?,
             Path::new(args.need("dist")?),
             args.need("tag")?,
             Path::new(args.need("out")?),

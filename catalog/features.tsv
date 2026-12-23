@@ -1,0 +1,9 @@
+# What a kit can ask of the app in kit.toml's [abi] needs (peanuts-docs/creators/kit-folder.md). The app's own list is FEATURES in
+# crates/android-pack-jni/src/lib.rs of Peanuts Native: a name comes here when it is there, and stays. Columns, tab-separated:
+#   name     the feature's: lower-case words joined by . - or _
+#   app      the first release that has it: the min_app of a kit that needs it
+#   keys     the game.tsv keys that work only with it, comma-separated: a kit with one of them must name the feature
+#   what     what it is, for people
+# A kit names no feature of the first app that reads kits (core.lock's min_app): every app has those.
+kit.options	0.2.3	option,option_group,option_patch	A signed kit's own switches
+kit.recommend	0.2.3	recommend	A kit's recommended settings
