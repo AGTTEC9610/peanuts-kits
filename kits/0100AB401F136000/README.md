@@ -37,9 +37,9 @@ When `DM_OODLE_OOZ` is not set, 4 particle `.uasset` files (`bkn_kakusei_slash.u
 
 | Setting | Where | Why |
 |---|---|---|
-| `mem_fileback off` | [`game.tsv`](game.tsv) | Temporary shader-code pools created in battle and during Overdrive cinematics caused page-fault and placement stalls when file-backed (327 placements >= 5 ms down to 106, peak RAM footprint unchanged/lower at 1822 MiB vs 1875 MiB on 6 GB RAM) |
-| `pool_giveback async` | [`game.tsv`](game.tsv) | Eliminates synchronous render-thread pool give-back hitches during battle and Overdrives (504 give-backs >= 5 ms up to 278.4 ms reduced to 0; Tyrant Rave worst frame 197.2 ms -> 46.6 ms) |
-| `baseline 1` | [`game.tsv`](game.tsv) | Verified at default-gate epoch 1 |
+| `mem_fileback off` | [`game.tsv`](profile/game.tsv) | Temporary shader-code pools created in battle and during Overdrive cinematics caused page-fault and placement stalls when file-backed (327 placements >= 5 ms down to 106, peak RAM footprint unchanged/lower at 1822 MiB vs 1875 MiB on 6 GB RAM) |
+| `pool_giveback async` | [`game.tsv`](profile/game.tsv) | Eliminates synchronous render-thread pool give-back hitches during battle and Overdrives (504 give-backs >= 5 ms up to 278.4 ms reduced to 0; Tyrant Rave worst frame 197.2 ms -> 46.6 ms) |
+| `baseline 1` | [`game.tsv`](profile/game.tsv) | Verified at default-gate epoch 1 |
 
 On a 6 GB RAM device (`5.5 GiB` usable), live VS/Training battle uses ~1.5-1.8 GiB log footprint (`~1.1-1.4 GiB` GPU memory, `~2.0-2.85 GiB` `:game` PSS) with `~800-1000 MiB` `MemAvailable` and zero `lmkd` kills.
 
