@@ -11,7 +11,7 @@
 <!-- badges:start -->
 <p align="center">
   <img alt="games" src="https://img.shields.io/badge/games-204-1E5B3A">
-  <img alt="coming next" src="https://img.shields.io/badge/coming_next-109-F2B705">
+  <img alt="coming next" src="https://img.shields.io/badge/coming_next-117-F2B705">
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">
 </p>
 <!-- badges:end -->
@@ -266,6 +266,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Ace Attorney Investigations Collection | `010005501E68C000` | 1.0.0.2 |
 | AI: THE SOMNIUM FILES | `010089B00D09C000` | 1.0.1 |
 | ANIMAL WELL | `010020D01AD24000` | 1.0.10 |
+| Atelier Ayesha: The Alchemist of Dusk DX | `0100D9D00EE8C000` | 1.0.0 |
 | Atelier Ryza 2: Lost Legends & the Secret Fairy DX (Asia) | `01005E9023A14000` | 1.1.0 |
 | Atelier Ryza: Ever Darkness & the Secret Hideout DX | `0100199023B2E000` | 1.2.0 |
 | Atelier Ryza: Ever Darkness & the Secret Hideout DX (Asia) | `01003B7023A12000` | 1.2.0 |
@@ -290,6 +291,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Disney Dreamlight Valley | `0100D39012C1A000` | 1.25.3 |
 | DOOM Eternal | `0100B1A00D8CE000` | 1.15 |
 | DRAGON QUEST MONSTERS: The Withered World | `01000F1021FB0000` | 1.0.1 |
+| Dreadout | `01000B202041A000` | 1.0.3 |
 | Dying Light Platinum Edition | `01008C8012920000` | 1.0.5 |
 | FINAL FANTASY CRYSTAL CHRONICLES Remastered Edition | `0100CE4010AAC000` | 1.0.3 |
 | FINAL FANTASY X/X-2 HD Remaster | `0100BC300CB48000` | 1.0.0 |
@@ -311,6 +313,8 @@ These games have a kit here that is still being worked on and tested. They are n
 | Moving Out | `0100C4C00E73E000` | 1.0.6 |
 | NEO: The World Ends with You | `010043B013C5C000` | 1.03 |
 | NieR:Automata The End of YoRHa Edition | `010056B015FE8000` | 1.0.3, 1.0.2 |
+| Nine Sols | `0100D810170D0000` | 1.5 |
+| NINJA GAIDEN: Ragebound | `0100781020710000` | 1.0.7 |
 | Paper Mario: The Origami King | `0100A3900C3E2000` | 1.0.1 |
 | Patrick's Parabox | `0100E44016C22000` | 1.0.1 |
 | PAW Patrol Dino World | `010091B022A8A000` | 1.0.3 |
@@ -335,8 +339,11 @@ These games have a kit here that is still being worked on and tested. They are n
 | SHINOBI: Art of Vengeance | `010046701B488000` | 1.21 |
 | SIGNALIS | `0100307018934000` | 1.4 |
 | Silver Pines | `0100D5B026844000` | 1.0.0 |
+| Sonic Frontiers | `01004AD014BF0000` | 1.4.1 |
+| Sonic Racing CrossWorlds | `01006E001823C000` | 2.00 |
 | SpongeBob SquarePants: The Cosmic Shake | `01009FB0172F4000` | 1.0.7 |
 | SpongeBob SquarePants: Titans of the Tide | `0100A0902789A000` | 1.4.0 |
+| Spyro Reignited Trilogy | `010077B00E046000` | 1.01 |
 | Stardew Valley | `0100E65002BB8000` | 1.6.15.13 |
 | SteamWorld Dig | `01009320084A4000` | 1.12.0 |
 | SteamWorld Dig 2 | `0100CA9002322000` | 4.1.1 |
@@ -361,6 +368,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | The Stretchers | `0100AA400A238000` | 1.0.0 |
 | The Walking Dead: The Complete First Season | `010029200B6AA000` | 1.0.1 |
 | The Witcher 3: Wild Hunt | `0100E67012924000` | 4.04b |
+| Tomb Raider: Definitive Edition | `0100092021C80000` | 1.0.1 |
 | Tools Up! Ultimate Edition | `010075001CDAA000` | 1.0.1 |
 | Trails in the Sky 1st Chapter (Asia) | `01001E9023920000` | 1.0.6.1 |
 | Trails in the Sky 2nd Chapter (Asia) | `0100E8B028B54000` | 1.0.3a |
