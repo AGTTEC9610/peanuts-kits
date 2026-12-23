@@ -1,7 +1,7 @@
 # Super Mario Party Jamboree (`0100965017338000`)
 <!-- games table row: sdk=17.5.9 | engine=NintendoWare Bezel Engine 2.9 -->
 
-Update 2.3.0 (`v458752`), SDK 17.5.9. NintendoWare Bezel Engine 2.9 on NVN, by NDcube. Modules `main`, `subsdk0` (NintendoSDK_movie) and `sdk`; the boards, minigames and modes are 139 NROs (`nro/NX_Release/*.nro`, registered by one NRR) that the game loads with `ro::LoadModule`. No `patches.py`: the standard rewriter covers `main`, `sdk` and every NRO.
+Updates 2.3.0 (`v458752`) and 2.4.0 (`v524288`), SDK 17.5.9. NintendoWare Bezel Engine 2.9 on NVN, by NDcube. Modules `main`, `subsdk0` (NintendoSDK_movie) and `sdk`; the boards, minigames and modes are 139 NROs (`nro/NX_Release/*.nro`, registered by one NRR) that the game loads with `ro::LoadModule`. No `patches.py`: the standard rewriter covers `main`, `sdk` and every NRO.
 
 ## Status
 
@@ -11,6 +11,7 @@ Update 2.3.0 (`v458752`), SDK 17.5.9. NintendoWare Bezel Engine 2.9 on NVN, by N
 ## Tested on
 
 - **AYN Thor** (Snapdragon 8 Gen 2, Adreno 740, 14.9 GiB RAM, Android 13 SDK 33), `Turnip_Gen8_V39` (`Mesa 27.0.0-devel git-2648b2059f`, driver ID 18, `0x6863063`), default settings: 14.6 min continuous play (51,825 frames, 59.4 fps median, 2,976 MiB peak footprint, 914 MiB peak GPU memory, thermal 0) covering Mario Party board turns and minigames from a fresh pipeline cache, plus an initial 7.6 min run from fresh save through the opening movie, title screen, Party Plaza, board, and minigame.
+- **AYN Odin 3 Portal** (Adreno 830, 16 GB RAM, Android 15), `Turnip_Gen8_V41` (`Mesa 27.0.0-devel git-da3f9ea9b1`), update 2.4.0, app 0.2.2.1 with an unsigned kit of the same profile rows: 19 min (68,100 frames, median frame time 16.68 ms, 54 dropped frames, 3,297 MiB peak footprint, no crash) on one board (`bd01`) and three minigames (`mg0203`, `mg0204`, `mg0306`).
 - **Mac** (headless, docked): see Status above.
 
 ## Builds
@@ -18,6 +19,9 @@ Update 2.3.0 (`v458752`), SDK 17.5.9. NintendoWare Bezel Engine 2.9 on NVN, by N
 | version | display | `main` | `subsdk0` | `sdk` |
 |---|---|---|---|---|
 | `v458752` | `2.3.0` | `d70ce1726c979e45ed4200e9c2b23b2a` | `ff2b1a8f14147dc58034940e78a104ef` | `fcd139127b9c99988c2613230db18e26` |
+| `v524288` | `2.4.0` | `37c6625dd50f7c9d22f61aafe7d3f030` | `ff2b1a8f14147dc58034940e78a104ef` | `fcd139127b9c99988c2613230db18e26` |
+
+Only `main` differs between the two; `subsdk0` and `sdk` are the same. A full shader split of 2.4.0 gave the rows of the registered tables (25,693 shaders, 20,541 pairs), so both versions share them.
 
 ## What it needs
 
@@ -71,5 +75,6 @@ General changes first needed here; each applies to every game:
 
 - Qualcomm system Vulkan driver run on Android (Turnip tested; Qualcomm system driver not yet tested).
 - Only one board and one minigame were played; the other boards, modes (Koopathlon, Bowser Kaboom Squad, Rhythm Kitchen, ...) and most minigame NROs were not loaded. Motion minigames were turned off at the prompt.
-- Only the 2.3.0 build (`v458752`) is registered.
+- Only the 2.3.0 (`v458752`) and 2.4.0 (`v524288`) builds are registered.
+- The 3D scene looks low resolution in docked mode on the Odin 3 (2.4.0): about 800x450 measured on a screenshot, while the HUD is sharp. `DM_RES_SCALE=1.5` scaled 0 images in a 19-minute run. Cause not known; 2.3.0 not compared.
 - iPhone: not built, not installed, not tested.

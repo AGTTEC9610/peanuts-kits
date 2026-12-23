@@ -1,4 +1,4 @@
-# Game profile of Super Mario Party Jamboree (Switch, update 2.3.0). Plays on the Mac
+# Game profile of Super Mario Party Jamboree (Switch, updates 2.3.0 and 2.4.0). Plays on the Mac
 # Format: see dm/games/README.md
 # NintendoWare Bezel Engine 2.9, SDK 17.5.9: nearly all of RomFS is in Bezel Engine archives (.bea, the 2.9 form with inline entries; zstd entries); the shaders are BNSH in their
 # .fshb / .bfsha / .bnsh entries and in main (shader_split.py bea_members). The minigames, boards and modes are 139 NROs (nro/NX_Release, one NRR), loaded with ro::LoadModule
@@ -16,8 +16,9 @@ app_category	public.app-category.board-games
 
 # ---- Versions ----
 build	v458752	2.3.0	main=d70ce1726c979e45ed4200e9c2b23b2a	subsdk0=ff2b1a8f14147dc58034940e78a104ef	sdk=fcd139127b9c99988c2613230db18e26
-package	v458752
-shader_versions	v458752
+build	v524288	2.4.0	main=37c6625dd50f7c9d22f61aafe7d3f030	subsdk0=ff2b1a8f14147dc58034940e78a104ef	sdk=fcd139127b9c99988c2613230db18e26
+package	v524288
+shader_versions	v458752 v524288
 
 # ---- Files ----
 # load order as on Horizon: main, subsdk*, sdk (subsdk0 = NintendoSDK_movie)

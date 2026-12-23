@@ -332,7 +332,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Suikoden I&II HD Remaster | `01004BD017080000` | 1.0.3 |
 | Super Mario Galaxy | `010099C022B96000` | 1.3.1 |
 | Super Mario Galaxy 2 | `0100FD8022DAA000` | 1.4.0 |
-| Super Mario Party Jamboree | `0100965017338000` | 2.3.0 |
+| Super Mario Party Jamboree | `0100965017338000` | 2.3.0, 2.4.0 |
 | Super Monkey Ball Banana Rumble | `010031F019294000` | 2.20 |
 | SUPER ROBOT WARS Y | `010063301BD50000` | 1.4.1 |
 | Taiko Risshiden V DX | `0100346017304000` | 1.1.1 |
