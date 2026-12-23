@@ -23,6 +23,11 @@ Plays on a Retroid Pocket G2 on Turnip 27.0.0-R2 and on Qualcomm's driver at the
 
   The smoke route (`smoke.tsv`) passed 3 of 3 runs on Turnip 27.0.0-R2 with `device_smoke.py` (2026-12-07); it does not run on Qualcomm's driver, where the app's control door refuses Play with "Turnip recommended" (the dialog a player passes with "Play anyway").
 
+- 2026-12-23, the same device, from the kit's own file: `0100BD400DC52000-1.0.0.pnk` (SHA-256 `7ece41bfcd0876271e5f51973d8eedc05e3db85897c0326866cd3b70f60d423c`), picked by hand in a local test build of Peanuts Native `dev` `a046ee3ef` with igawa6/peanuts-native#3132 merged, and the game built on the device in 1 min 23 s from the `.nup`, no shader missing. Turnip 27.0.0-R2, 1920x1080, the setting `performance_mode` at 2, no Advanced setting.
+  - 12.3 min from a new game, 11.8 of them after the first load: mean 59.9 fps, 136 of 141 five-second windows at 59.5 fps or more, the slowest 52.9 (a load); 40 of 43,782 frames dropped, GPU busy p90 at most 7.9 ms.
+  - No crash, no `[RED]` line, 0 audio underruns, footprint 2,755 MiB at most. The room was at about 30 °C, Android's thermal status 0 in every reading, the battery at 38 °C at the end.
+  - The file differs from this folder only in `authors` and the `new` line of `NOTES.tsv`, both added after the run.
+
 ## Builds
 
 | Version | Display | `main` build ID | `subsdk0` build ID | `sdk` build ID |
@@ -44,5 +49,5 @@ Plays on a Retroid Pocket G2 on Turnip 27.0.0-R2 and on Qualcomm's driver at the
 ## Open
 
 - Longer play (past the first islands) on both drivers.
-- The app's own import and Prepare of the two NSPs (the runs used a pack made on a PC from the same tree).
+- The app's own import of the two NSPs (the runs used a `.nup` made on a PC).
 - The game's frame rate (its quality settings and `Time.fixedDeltaTime`), before any cap other than its own is offered.
