@@ -11,7 +11,7 @@
 <!-- badges:start -->
 <p align="center">
   <img alt="games" src="https://img.shields.io/badge/games-204-1E5B3A">
-  <img alt="coming next" src="https://img.shields.io/badge/coming_next-117-F2B705">
+  <img alt="coming next" src="https://img.shields.io/badge/coming_next-120-F2B705">
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">
 </p>
 <!-- badges:end -->
@@ -297,12 +297,14 @@ These games have a kit here that is still being worked on and tested. They are n
 | FINAL FANTASY X/X-2 HD Remaster | `0100BC300CB48000` | 1.0.0 |
 | Ghost Trick: Phantom Detective | `010029B018432000` | 1.0.0 |
 | Good Job! | `0100B0500FE4E000` | 1.0.0 |
+| Guilty Gear -Strive- | `0100AB401F136000` | 1.08 |
 | Hotline Miami | `0100D0E00E51E001` | 2.03 |
 | Hotline Miami 2: Wrong Number | `0100D0E00E51E002` | 2.03 |
 | Hyrule Warriors: Definitive Edition | `0100AE00096EA000` | 1.0.1 |
 | Japanese Rural Life Adventure | `0100ECB027316000` | 1.2.0 |
 | Kingdom Hearts Birth by Sleep Final Mix | `010090C022978004` | 1.0.0 |
 | LEGO Bricktales | `0100B12017F0A000` | 1.8.73 |
+| Life is Strange Remastered | `0100DC301186A000` | 1.0.0 |
 | LOLLIPOP CHAINSAW RePOP | `0100DD301A686000` | 1.0.0 |
 | Mario + Rabbids® Sparks of Hope | `0100317013770000` | 1.6.2225577 |
 | Mario Party Superstars | `01006FE013472000` | 1.1.1 |
@@ -329,6 +331,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Prince of Persia: The Lost Crown | `0100210019428000` | 1.4.2 |
 | Puyo Puyo Tetris 2 | `010038E011940000` | 1.3.2 |
 | Raging Loop | `010020400E1C2000` | 1.0.0 |
+| Resident Evil 5 | `010018100CD46000` | 1.0.3 |
 | Return of the Obra Dinn | `010032E00E6E2000` | 1.0.1 |
 | ROMANCE OF THE THREE KINGDOMS 8 REMAKE | `0100C2A01A730000` | 1.1.3 |
 | Romance of the Three Kingdoms XIV with Power Up Kit (KR) | `01006C5012DCE000` | 1.0.8 |
