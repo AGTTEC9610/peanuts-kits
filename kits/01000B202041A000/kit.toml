@@ -12,6 +12,7 @@ core_api = 2
 min_app = "0.2.3"
 profile_schema = 8
 shader_chain = 2
+engine_baseline = 3
 
 [game]
 program_id = "01000B202041A000"
