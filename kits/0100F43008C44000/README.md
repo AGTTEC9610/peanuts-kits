@@ -1,6 +1,12 @@
 # Pokémon Legends: Z-A (`0100F43008C44000`)
 <!-- games table row: sdk=19.3.11 | engine=Game Freak's Trinity engine | graphics=NVN · [AYN Thor](#peanuts-native-on-android) | comment=PEANUTS -->
 
+## Status
+
+Ladders, landings and rolls work at every fps cap from 20 to 120 on the Retroid Pocket 6. The default is 30 fps.
+
+## Builds
+
 Update 2.0.2 (v393216) over the base game, SDK 19.3.11 (NVN 55). Game Freak's Trinity engine with Havok 2022.2 on NVN. Modules `main` and `sdk`. Started from the provisional profile the NSP script wrote from its survey (`games/profile_guess.py`). Playable on the iPhone at 30 fps with a memory footprint of about 2 GB; on the Mac brought up through the language select, character creation, the opening and the first minutes of play in Lumiose City at a steady 30 fps.
 
 ## What it needs
@@ -78,7 +84,87 @@ The x86-64 Linux builder can pack update 2.0.2 with Mega Dimension (add-on 2). T
 
 The targeted split reads packs of the resource types recorded in the shader map. Some packs pair shaders whose first appearance was in another pack. Selecting only first appearances missed these pairs. On 2.0.2 the targeted scan read 2,472 of 13,181 packs and reproduced the full scan’s tables, including all 26,051 variation pairs, and all shader package hashes. With eight workers the full split took 19.7 seconds and the targeted split took 13.2 seconds. Fresh builds from the same NUP took 540.2 seconds with the full split and 528.9 seconds through the normal targeted PC route. An incremental rebuild took 1.85 seconds. Both fresh builds produced the same per-file hashes for the runtime pack, including the Vulkan library. Only the two rewriter progress logs differed.
 
-For main build `b1f12fd919eae86ab8a978317677e64b`, the frame controller at `main+0x1b296d8` selects an index in a table of five nanosecond periods. The optional FPS plan redirects its six table readers to a private copy. It measures time between updates with the SDK tick and stores that duration in the first entry. The other four entries keep the stock periods. The host’s selected cap supplies the initial period, and a long pause is bounded at the stock 83.3 ms maximum. Game owned runs the original controller. The build ID, original instructions and the two upstream 2.0.2 timing variants were checked against the executable. [FPSLocker Warehouse](https://github.com/masagrator/FPSLocker-Warehouse/blob/main/OTHER_WAYS.md) · [Fl4sh’s timing mods](https://github.com/Fl4sh9174/Switch-Emulator-Ultrawide-FPS-Mods)
+### Frame rate cap
+
+On main build `b1f12fd919eae86ab8a978317677e64b` the frame controller (`main+0x1b29660`) hands eleven clock channels a
+period from a table of five. The action clock (`main+0x13b0c8`) then reads channel 0's duration and rounds it up to a
+class, 60, 30, 20, 15 or 12 fps, which it keeps in `main+0x3f27fa0` and `main+0x3eef758`. Action states add 1 or 2 ticks
+an update by that class. Movement and UI timelines scale by a table of the five rates. A few lengths are 15 or 30 frames.
+
+These agree with the clock only at 16.7 and 33.3 ms. At a 40 cap each 25 ms update counted as 33.3 ms, so 32 ticks,
+about the length of the state at `main+0x5556a4` (by its phases and offsets a climb), took 400 ms instead of 533, and
+356 ms at 45. Alternating one and two ticks fixes the lengths, but the event at `main+0xdb2b74` compares its counter
+with 0x56 exactly and is stepped over in half of the starting phases. All of this follows from the class, so the plan of
+kit 1.1.5 ([#1247](https://github.com/igawa6/peanuts-native/pull/1247)), which gave the clock channels the right period,
+still ran these parts at the wrong speed.
+
+The plan keeps one steady period per cap, in all five entries of a private copy of the table. The action clock now stores
+the ticks really owed, with the remainder carried, and the real rate. The counters, rate tables, frame lengths and three
+timeline players read those, and the two exact comparisons fire on the update that reaches or passes them. The animation
+step at `main+0x1015374` divides by the 30 fps period its data is authored at, so it reads the stock table. At 60 and 30
+the values are the game's own, apart from the landing check and, at 60, the fixed steps below. Game owned runs the
+original controller.
+
+A landing (`main+0xdb2dfc`) is played again, once, if the animation still reports the falling pose `ed_jumpdown_loop` 6
+ticks after touchdown (`main+0xdb2e90`). On the Retroid Pocket 6 landings repeated when those 6 ticks took less than 100
+ms, which fits a pose that blends out over about 100 ms. Ticks are whole numbers, so at a 45 cap the count can reach 6
+after 88.9 ms, in a third of the starting phases. The plan checks at 7, so more than 6 real ticks have always passed. At
+30 and 60 fps the check runs one update later than in the game.
+
+Some code never looks at the frame rate at all and takes one fixed step per update, sized for 30 fps, so it ran twice as
+fast at 60 and 1.5 times as fast at 45. The plan gives these the real step; at 30 they are unchanged:
+
+| Where | What | Step per update |
+|---|---|---|
+| `main+0xc2b1fc`, `main+0x6726f8` | two camera shake updates (a third, `main+0x55c120`, already used real time) | 1/30 s |
+| `main+0x21a688`, `main+0x21a91c` | a timer in Pokémon movement, one second on and one off; its end test allowed for a 1/30 s step only | 1/30 s |
+| `main+0x26c1b54` | the correction of a thrown object's start velocity for its first step | 1/30 s |
+| `main+0x64da6c`, `main+0x64db00` | a gauge in the UI | 1/30 s |
+| `main+0xa75708`, `main+0x2d273f4`, `main+0x2d274bc` | numbers that count up or down; they still end on the exact value | 1 frame |
+| `main+0x2d38794`, `main+0x2d38b1c` | a wait for a UI animation | 1 frame |
+| `main+0xaf868c`, `main+0x2d6ab64` | a wait of 10 updates in four menus | 1 update |
+| `main+0x25e998` | how long an object must stand still to count as stopped (2 or 4 updates, by the class) | 1 update |
+
+The last two never wait for fewer updates than in the game, so below 30 fps they last longer than 1/3 and 1/15 of a second.
+
+In the 60 fps class an AI move also starts 5 or 6 updates later than in the 30 fps class (`main+0x8b5154`). That delay
+is now scaled to the cap, about 83 or 100 ms as at 60.
+
+About a dozen yes/no branches still read the class, through `main+0x9d3d94`, `main+0x9d3da8` and `main+0x1e75be4` or
+directly (`main+0x308928`, `main+0x8b4ef8`, `main+0x5557c8`). Between 30 and 60 fps they now take the game's 60 fps
+side, where kit 1.1.5 took the 30 fps side. Apart from the AI delay, none was found that counts updates. `main+0x5557c8`
+picks the end count of the state at `main+0x5556a4`: 32 or 38 ticks at 30 fps and 34 or 40 at 60, so between them it now
+runs 2 ticks (33 ms) longer than at 30. Five adjust a time by about a frame (`main+0xde15e4`, `+0xde1b5c`, `+0xde20a4`,
+`+0x1dfab34`, `+0x1dfac04`).
+
+The search covered every reader of the class, every use of a 30 or 60 fps constant and every field that is stepped by a
+constant once per update, found by static analysis, so code reached in an unusual way can still be missing. The physics
+steps already use the real duration. One countdown is left as it is because its start value was not found
+(`main+0x960c48`, near the trade code). The game's Lua scripts add up real seconds in their timed waits, and both calls that
+ask for the class (`main+0x2953320`) ignore the answer. One event, the lab warp, waits 15 updates behind a fade to black;
+that is in the game's data and stays.
+
+The controller and period table hooks build on the timing variants of [FPSLocker Warehouse](https://github.com/masagrator/FPSLocker-Warehouse/blob/main/OTHER_WAYS.md)
+and [Fl4sh's timing mods](https://github.com/Fl4sh9174/Switch-Emulator-Ultrawide-FPS-Mods), checked against the executable.
+
+Checked by running the stock and patched instructions of the patched sites in a CPU emulator. At 30 and 60 fps they
+agree, apart from the landing check, one constant (0.016666 against 1/60) and, at 60, the fixed steps above. Those were
+run at 12 caps from 20 to 144 fps: real time at each from 30 up, and no change at 30. From 36 to 144 fps 32 ticks take
+520 to 556 ms, both events fire once from every starting phase tried, and 20 seconds count 1,199 or 1,200 ticks.
+
+## Tested on
+
+### Retroid Pocket 6, Adreno 740, Android 17, Turnip Peanuts P1-Fix
+
+Before this change the player reached the last rung at a 45 fps cap and fell back down. At 40 a second soft landing
+played about 0.25 to 0.5 seconds after touchdown, even on a drop without a climb. An earlier version of the plan, with whole
+ticks while climbing and alternating steps at 40, fixed both but left rolls unreliable at 40.
+
+With this plan ladders and rolls worked and drops landed once at every cap, in one run of 8.5 minutes: 45 (2 minutes),
+40 (35 seconds), 30 (2 minutes), 20 (75 seconds), then 60 and up to 120 (2 minutes together, at 55 to 63 rendered fps).
+Frame generation was off and the player's visual mods were on. The log selects all 402 plan words and has no `[RED]` line.
+The AYN Thor timings below predate this work.
+
 ### AYN Thor, Peanuts Native 0.1.6
 
 Turnip v26.2.0 R5 on the Adreno 740 (Vulkan 1.4.352) rendered character creation, the opening and Lumiose Station. The player walked along the train, approached an NPC with the Talk prompt and continued the station autosave after relaunch. The game reported downloadable content ready at the title screen and mounted Mega Dimension at add-on index 2. The DLC story was outside this route. Stereo audio opened and a 2,000-callback station sample recorded zero underruns. The Thor's Qualcomm system driver (`0x802a4035`) aborted in the opening, so the Android profile recommends Turnip on that GPU and driver.
