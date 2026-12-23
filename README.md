@@ -11,7 +11,7 @@
 <!-- badges:start -->
 <p align="center">
   <img alt="games" src="https://img.shields.io/badge/games-202-1E5B3A">
-  <img alt="coming next" src="https://img.shields.io/badge/coming_next-92-F2B705">
+  <img alt="coming next" src="https://img.shields.io/badge/coming_next-111-F2B705">
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">
 </p>
 <!-- badges:end -->
@@ -54,7 +54,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | ASTLIBRA Revision | `0100F8D01A06E000` | 1.1.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F8D01A06E000) | No | <a href="https://github.com/ydorb-design"><img src="https://img.shields.io/badge/ydorb--design-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="ydorb-design"></a> |
 | Astral Chain | `01007300020FA000` | 1.0.1 | [1.1.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01007300020FA000) | No |  |
 | BALL x PIT | `010086A022444000` | 1.308, 1.293 | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010086A022444000) | No | <a href="https://github.com/rossmessing"><img src="https://img.shields.io/badge/rossmessing-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="rossmessing"></a> |
-| Batman: Arkham Asylum | `0100E870163CA000` | 1.0.0 | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E870163CA000) | No | <a href="https://github.com/murizada1"><img src="https://img.shields.io/badge/murizada1-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="murizada1"></a> |
+| Batman: Arkham Asylum | `0100E870163CA000` | 1.0.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E870163CA000) | No | <a href="https://github.com/murizada1"><img src="https://img.shields.io/badge/murizada1-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="murizada1"></a> |
 | Batman: Arkham Knight | `0100ACD0163D0000` | 1.0.5 | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ACD0163D0000) | No | <a href="https://github.com/tapionallanaire"><img src="https://img.shields.io/badge/tapionallanaire-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="tapionallanaire"></a> |
 | Battle Brothers | `0100C5000F294000` | 1.14.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100C5000F294000) | No | <a href="https://github.com/marojiro"><img src="https://img.shields.io/badge/marojiro-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="marojiro"></a> |
 | Bayonetta | `010076F0049A2000` | 1.1 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010076F0049A2000) | No |  |
@@ -181,13 +181,13 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | PICROSS S8 | `01002CE017D26000` | 1.0.0 | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01002CE017D26000) | No | <a href="https://github.com/zeedif"><img src="https://img.shields.io/badge/zeedif-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="zeedif"></a> |
 | PICROSS S9 | `010021A0197BA000` | 1.0.0 | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010021A0197BA000) | No | <a href="https://github.com/zeedif"><img src="https://img.shields.io/badge/zeedif-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="zeedif"></a> |
 | Pokémon Brilliant Diamond | `0100000011D90000` | 1.3.0 | [1.3.4](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100000011D90000) | Yes |  |
-| Pokémon Legends: Arceus | `01001F5010DFA000` | 1.1.1 | [1.2.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01001F5010DFA000) | Yes |  |
-| Pokémon Legends: Z-A | `0100F43008C44000` | 2.0.2 | [1.1.5](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F43008C44000) | Yes |  |
+| Pokémon Legends: Arceus | `01001F5010DFA000` | 1.1.1 | [1.2.4](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01001F5010DFA000) | Yes |  |
+| Pokémon Legends: Z-A | `0100F43008C44000` | 2.0.2 | [1.1.6](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F43008C44000) | Yes |  |
 | Pokémon Mystery Dungeon: Rescue Team DX | `01003D200BAA2000` | 1.0.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003D200BAA2000) | Yes | <a href="https://github.com/shamonj03"><img src="https://img.shields.io/badge/shamonj03-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="shamonj03"></a> |
 | Pokémon Scarlet | `0100A3D008C5C000` | 1.0.0, 4.0.0 | [1.1.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100A3D008C5C000) | No |  |
 | Pokémon Shield | `01008DB008C2C000` | 1.3.2 | [1.2.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008DB008C2C000) | Yes |  |
 | Pokémon Shining Pearl | `010018E011D92000` | 1.3.0 | [1.2.4](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010018E011D92000) | Yes |  |
-| Pokémon Sword | `0100ABF008968000` | 1.3.2 | [1.2.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ABF008968000) | Yes |  |
+| Pokémon Sword | `0100ABF008968000` | 1.3.2 | [1.2.4](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ABF008968000) | Yes |  |
 | Pokémon Violet | `01008F6008C5E000` | 1.0.0, 4.0.0 | [1.0.5](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008F6008C5E000) | No |  |
 | Pokémon: Let's Go, Eevee! | `0100187003A36000` | 1.0.2 | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100187003A36000) | No | <a href="https://github.com/fireworksordie"><img src="https://img.shields.io/badge/fireworksordie-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="fireworksordie"></a> |
 | Pokémon: Let's Go, Pikachu! | `010003F003A34000` | 1.0.2 | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010003F003A34000) | No | <a href="https://github.com/fireworksordie"><img src="https://img.shields.io/badge/fireworksordie-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="fireworksordie"></a> |
@@ -210,7 +210,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | STORY OF SEASONS: Grand Bazaar | `0100DAE01E4C8000` | ? | [1.0.4](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100DAE01E4C8000) | No | <a href="https://github.com/intermission88"><img src="https://img.shields.io/badge/intermission88-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="intermission88"></a> |
 | Stray | `010075101EF84000` | 1.0.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010075101EF84000) | No | <a href="https://github.com/dnyan007"><img src="https://img.shields.io/badge/dnyan007-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="dnyan007"></a> |
 | Super Mario 3D World + Bowser's Fury | `010028600EBDA000` | 1.2.2 | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010028600EBDA000) | No | <a href="https://github.com/intermission88"><img src="https://img.shields.io/badge/intermission88-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="intermission88"></a> |
-| Super Mario Bros. Wonder | `010015100B514000` | 1.0.0, 1.0.1, 1.2.0, 1.2.1 | [2.2.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010015100B514000) | Yes |  |
+| Super Mario Bros. Wonder | `010015100B514000` | 1.0.0, 1.0.1, 1.2.0, 1.2.1 | [2.2.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010015100B514000) | Yes |  |
 | Super Mario Odyssey | `0100000000010000` | 1.3.0, 1.4.1 | [1.2.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100000000010000) | Yes |  |
 | Super Mario RPG | `0100BC0018138000` | 1.0.1 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100BC0018138000) | No | <a href="https://github.com/intermission88"><img src="https://img.shields.io/badge/intermission88-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="intermission88"></a> |
 | Super Smash Bros. Ultimate | `01006A800016E000` | 13.0.5 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006A800016E000) | No | <a href="https://github.com/bryan-era24"><img src="https://img.shields.io/badge/bryan--era24-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="bryan-era24"></a> |
@@ -271,6 +271,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Balatro | `0100CD801CE5E000` | 1.1.3 |
 | Bastion | `010038600B27E000` | 1.0.0 |
 | Batman: Arkham City | `01003F00163CE000` | 1.0.1 |
+| Bayonetta Origins: Cereza and the Lost Demon | `0100CF5010FEC000` | 1.0.0 |
 | Big Brain Academy: Brain vs. Brain | `0100620012D6E000` | 1.2.0 |
 | Blasphemous | `0100698009C6E000` | 1.0.8 |
 | Blasphemous 2 | `010040801A4C8000` | 1.0.8 |
@@ -297,14 +298,23 @@ These games have a kit here that is still being worked on and tested. They are n
 | Hyrule Warriors: Definitive Edition | `0100AE00096EA000` | 1.0.1 |
 | Japanese Rural Life Adventure | `0100ECB027316000` | 1.2.0 |
 | Kingdom Hearts Birth by Sleep Final Mix | `010090C022978004` | 1.0.0 |
+| LEGO Bricktales | `0100B12017F0A000` | 1.8.73 |
+| LOLLIPOP CHAINSAW RePOP | `0100DD301A686000` | 1.0.0 |
 | Mario + Rabbids® Sparks of Hope | `0100317013770000` | 1.6.2225577 |
 | Mario Party Superstars | `01006FE013472000` | 1.1.1 |
+| Marvel Ultimate Alliance 3: The Black Order | `010060700AC50000` | 4.0.1 |
+| Minecraft Dungeons | `01006C100EC08000` | 1.17.0.0 |
+| Minecraft: Story Mode - Season Two | `01003EF007ABA000` | 1.0.0 |
 | Monster Train 2 | `010051701FB46000` | 1.1.1 |
+| Moving Out | `0100C4C00E73E000` | 1.0.6 |
 | Need For Speed™ Hot Pursuit Remastered | `010029B0118E8000` | 1.0.3 |
 | NEO: The World Ends with You | `010043B013C5C000` | 1.03 |
 | NieR:Automata The End of YoRHa Edition | `010056B015FE8000` | 1.0.3, 1.0.2 |
 | Paper Mario: The Origami King | `0100A3900C3E2000` | 1.0.1 |
 | Patrick's Parabox | `0100E44016C22000` | 1.0.1 |
+| PAW Patrol Dino World | `010091B022A8A000` | 1.0.3 |
+| PAW Patrol World | `0100273018D70000` | 1.0.2 |
+| Persona 3 Portable | `0100DCD01525A000` | 1.0.2 |
 | Persona 5 Royal (Asia) | `01004B10157F2000` | 1.0.2 |
 | PICROSS S NAMCO LEGENDARY edition | `010015101DEF8000` | 1.0.2 |
 | Picross S＋ | `0100D7B01AE58000` | 1.0.1 |
@@ -312,14 +322,20 @@ These games have a kit here that is still being worked on and tested. They are n
 | Portal | `01007BB017812000` | 1.0.3 |
 | Portal 2 | `0100ABD01785C000` | 1.0.3 |
 | Prince of Persia: The Lost Crown | `0100210019428000` | 1.4.2 |
+| Puyo Puyo Tetris 2 | `010038E011940000` | 1.3.2 |
 | Raging Loop | `010020400E1C2000` | 1.0.0 |
 | Return of the Obra Dinn | `010032E00E6E2000` | 1.0.1 |
 | ROMANCE OF THE THREE KINGDOMS 8 REMAKE | `0100C2A01A730000` | 1.1.3 |
 | Romance of the Three Kingdoms XIV with Power Up Kit (KR) | `01006C5012DCE000` | 1.0.8 |
+| Romancing SaGa 2: Revenge of the Seven | `010045301B86C000` | 1.1.0 |
+| Shin chan: Me and the Professor on Summer Vacation -The Endless Seven-Day Journey- | `01005F0017566000` | 1.0.0 |
+| Shin chan: Shiro and the Coal Town | `010049901D704000` | 1.0.1 |
 | Shin Megami Tensei III Nocturne HD Remaster | `01003B0012DC2000` | 1.0.3 |
 | SHINOBI: Art of Vengeance | `010046701B488000` | 1.21 |
+| SIGNALIS | `0100307018934000` | 1.4 |
 | Silver Pines | `0100D5B026844000` | 1.0.0 |
 | Spiritfarer | `0100BD400DC52000` | 1.14 |
+| SpongeBob SquarePants: The Cosmic Shake | `01009FB0172F4000` | 1.0.7 |
 | SpongeBob SquarePants: Titans of the Tide | `0100A0902789A000` | 1.4.0 |
 | Stardew Valley | `0100E65002BB8000` | 1.6.15.13 |
 | SteamWorld Dig | `01009320084A4000` | 1.12.0 |
@@ -336,9 +352,12 @@ These games have a kit here that is still being worked on and tested. They are n
 | Super Monkey Ball Banana Rumble | `010031F019294000` | 2.20 |
 | SUPER ROBOT WARS Y | `010063301BD50000` | 1.4.1 |
 | Taiko Risshiden V DX | `0100346017304000` | 1.1.1 |
+| Tales of Vesperia: Definitive Edition | `01002C0008E52000` | 1.0.2 |
 | Team Sonic Racing | `010092B0091D0000` | 1.0.3 |
 | Teenage Mutant Ninja Turtles: Shredder's Revenge | `0100BB8017F24000` | 1.0.0 |
 | The Great Ace Attorney Chronicles | `010036E00FB20000` | 1.0.0 |
+| The Legend of Heroes: Trails from Zero | `01001920156C2000` | 1.5.8 |
+| The Legend of Heroes: Trails to Azure | `0100FBE015910000` | 1.2.8 |
 | The Stretchers | `0100AA400A238000` | 1.0.0 |
 | The Walking Dead: The Complete First Season | `010029200B6AA000` | 1.0.1 |
 | The Witcher 3: Wild Hunt | `0100E67012924000` | 4.04b |
