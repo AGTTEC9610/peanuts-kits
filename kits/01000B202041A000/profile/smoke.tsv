@@ -1,0 +1,11 @@
+# Fresh save: boot, splash, menu and into the first playable scene.
+# The presses are the buttons the player used on a fresh save, taken from the joystick capture of
+# run 01000B202041A000-20261208-154214 (BTN_EAST maps to A, BTN_GAMEPAD to B, BTN_TL to L under the
+# launcher's button map). Frames are approximate: frame = 30 x (50 s + capture seconds), the capture
+# having started about 50 s after the game process; a Mac smoke run records them exactly.
+# reach: the run averaged about 27.6 presented frames a second, so 1,200 at 60 s is conservative.
+save	new
+keys	f1824:A,f2040:A,f2157:A,f2193:A,f2487:A,f2550:A,f2724:A,f2757:A,f2805:A,f2826:B,f2859:A,f2889:A,f2916:A,f3600:A,f4023:L,f4440:L,f4500:A,f4560:A,f4641:A,f5319:L,f5358:A,f5382:L,f5940:L,f5967:A,f5994:L
+secs	210
+reach	1200@60
+window	45	15
