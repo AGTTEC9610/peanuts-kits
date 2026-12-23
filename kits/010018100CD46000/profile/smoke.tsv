@@ -1,0 +1,5 @@
+# Android boot and frame presentation with a fresh save.
+# The earlier Turnip log passed frame 1500 by 31 s. Replay on current dev is pending.
+android_save	new
+android_secs	50
+android_reach	1500@45

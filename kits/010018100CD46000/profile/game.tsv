@@ -1,0 +1,38 @@
+# Resident Evil 5 Android profile for update 1.0.3.
+
+# ---- Identity ----
+title_id	010018100CD46000
+program_id	010018100CD46000
+
+# ---- App ----
+name	Resident Evil 5
+
+# ---- Versions ----
+build	v196608	1.0.3	main=4e46401bf2fe53a44b69cc07fd951fe6	subsdk0=b9c00c0216af9b5b7f958ddbd25271c8	sdk=b2872a7bcc589969fb7afb8e372414e4
+package	v196608
+shader_versions	v196608
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	nativeNXx64/movie/op_b.mp4
+zip_store	.arc:.mfx:.mp4
+
+# ---- Memory ----
+# guess: survey address-space reservation.
+mem_reserve	0x100000000
+# guess: survey alias region.
+mem_alias	0x10000000
+# guess: survey stack region.
+mem_stack	0x10000000
+# guess: survey application pool. main leaves 64 MiB outside the 3328 MiB heap region.
+app_pool	0xCD500000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon (Big Brain Academy: Brain vs. Brain sets a heap only then)
+sys_resource	0x0
+
+# ---- Shader split ----
+shader_groups	/nativeNXx64/=nativenxx64
+shader_note	MT Framework NVN shaders from ARC v7 archives in update 1.0.3
+
+# The logo and in-game cutscenes are black without the SDK colour space value 2 (BT.709 limited H.264 streams; the player reads nv12-colorspace as its YUV-to-RGB matrix).
+movie_nv12_colorspace	2

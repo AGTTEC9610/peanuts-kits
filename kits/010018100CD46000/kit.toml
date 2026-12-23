@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010018100cd46000"
+title_id = "010018100CD46000"
+name = "Resident Evil 5"
+version = "1.0.0"
+released = "2026-12-22"
+authors = ["aldotms89"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010018100CD46000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010018100CD46000"
+engine = "custom"
+romfs_marker = "nativeNXx64/movie/op_b.mp4"
+
+[builds."1.0.3"]
+main = "4e46401bf2fe53a44b69cc07fd951fe6"
+sdk = "b2872a7bcc589969fb7afb8e372414e4"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
