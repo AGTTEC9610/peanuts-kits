@@ -28,6 +28,11 @@ sys_resource	0x1000000
 # ---- Renderer ----
 baseline	2
 
+# ---- Recommended settings ----
+# Background pipelines off (AYN Thor Max, Turnip T31v2 and Qualcomm 676.53, 2026-12-23): with them on, the Block A6 Service Hatch Key
+# puzzle's ULTRAUGE SL-4 ultrasound screen stayed blank static on a cold or still-prewarming cache when its draw was skipped.
+recommend	any	pso_async=off
+
 # ---- Shader split ----
 shader_groups	/Data/=data
 shader_note	Unity Shader and ComputeShader objects in loose Data files and the Unity player GLSLC outputs in main

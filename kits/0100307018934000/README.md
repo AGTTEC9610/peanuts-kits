@@ -7,6 +7,8 @@ Switch update 1.4 uses Unity 2020.3.36f1 IL2CPP, Nintendo SDK 14.3.0, NVN and FM
 
 The bring-up build reached the opening ship room on the AYN Thor. The character, room lighting, pause screen and inventory were visible. The test covered the game-owned 30 fps cadence. The profile keeps game-owned pacing pending a game-speed measurement.
 
+**Background pipelines off** (`recommend any pso_async=off` in `game.tsv`): on a cold or still-prewarming pipeline cache with background pipelines on, the Block A6 Service Hatch Key puzzle's ULTRAUGE SL-4 ultrasound screen rendered blank static until the puzzle was re-opened after pipelines finished compiling. With background pipelines off by default, the draw is not skipped.
+
 ## Tested on
 
 AYN Thor Max, Snapdragon 8 Gen 2 (QCS8550), Adreno 740, 16 GB RAM, Android 13. On the bring-up candidate based on `dev` at `b430c1697b70`, the Mac-built pack reached the opening ship room and accepted movement on PurpleVK Turnip T31 (`27.0.0-T31-1.4.368`, `git-4679de8e41`) and Qualcomm's system driver (`69e13475cb`). Both produced about 30 fps in the opening-room samples.
