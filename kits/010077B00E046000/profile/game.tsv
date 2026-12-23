@@ -1,0 +1,50 @@
+# PEANUTS: Spyro Reignited Trilogy (Switch update 1.01, v65536, over the base game 1.0, v0), SDK 6.4.0, Unreal Engine 4.20 (version 7 paks, version 1 shader code archives).
+# PEANUTS: The update's RomFS is a patch (BKTR) over the base's, so the game is imported from both NSPs; the base game alone is not registered.
+
+# ---- Identity ----
+title_id	010077B00E046000
+program_id	010077B00E046000
+
+# ---- App ----
+name	Spyro Reignited Trilogy
+ipa	SpyroReignitedTrilogy.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v65536	1.01	main=d2775fafcf4835cbd8f3742fed923e8b	subsdk0=b2bfdeddd143de2d821031fe668d097b	sdk=e29be8ad6778527aa248310d0c71a8a5
+package	v65536
+shader_versions	v65536
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Falcon/Content/Paks/pakchunk1-Switch.pak
+zip_store	.mp4:.pak
+
+# ---- Memory ----
+# Unreal: nninitStartup reserves a 62 GB address region and its FMallocBinned3 takes 37 GB of it, so a 64 GB alias region for the bring-up on the Mac. The rewriter cuts the allocator in any Unreal 4 / 5 main (dm/tools/ue_malloc.py) and gives the region what the alias region has room for (dm/tools/ue_region.py), so an iPhone takes a smaller guest block, as Octopath Traveler 0's profile (docs/reference/memory.md)
+# PEANUTS: the survey's Unreal preset; main imports AllocateAddressRegion, IsVirtualAddressMemoryEnabled and SetMemoryHeapSize, as the other Unreal games with this preset
+mem_reserve	0x1028000000
+mem_alias	0x1000000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+
+# ---- Frame rate ----
+# PEANUTS: FPSLocker Warehouse v4, 010077B00E046000/D2775FAFCF4835CB.yaml (rows from Filip722, #1312). Game owned (its own 30 fps) by default.
+# At a picked cap the rows turn off the frame smoothing and fixed steps and set the dynamic resolution budget to the whole frame time. AYN Thor, Turnip 27.0.0-R2: 29.95 fps at 30, 59.53 fps over 30 min at 60; the game clock kept real time at both (README.md, Frame rate)
+fps_limit	30
+fps_owned_default	1
+fps_limit_min	30
+fps_limit_max	60
+fps_modes	30,60
+fpslocker	d2775fafcf4835cbd8f3742fed923e8b	constant_i32	0x69da1a8/0x778	1	7:1
+fpslocker	d2775fafcf4835cbd8f3742fed923e8b	frame_ms_f32	0x69b6780	2	0
+fpslocker	d2775fafcf4835cbd8f3742fed923e8b	target_f32	0x69dac78	2	0
+
+# ---- Shader split ----
+# the decoded shader code archives: the engine's global shaders and the game's material shaders
+# PEANUTS: ShaderArchive-Global-GLSL_SWITCH.ushaderbytecode and ShaderArchive-Falcon-GLSL_SWITCH.ushaderbytecode in pakchunk0-Switch.pak (README.md, Shaders)
+shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
+shader_note	Spyro Reignited Trilogy shaders (provisional profile)

@@ -1,0 +1,6 @@
+# kit notes	format 1
+known	The title screen stays black after the logo movies until the app has a movie fix that no release has yet.
+known	Use Turnip 27.0.0-R2: Qualcomm's own driver crashed after 15 minutes and draws a doubled motion blur.
+version	1.0.0	2026-12-23	0.2.3
+new	Builds update 1.01, with a first profile; plays at the game's own 30 fps.	aaron4567891-prog
+new	Frame rate caps of 30 and 60 fps.	Filip722

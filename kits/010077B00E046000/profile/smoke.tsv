@@ -1,0 +1,8 @@
+# Android: from a save, Continue at the title screen, then A on the game select (Spyro the Dragon), into the level the save is in. A is pressed every 400 frames from f1900: the first
+# two presses are the two menus (one press later each if the title screen comes up late), and in the level A jumps.
+android_save	continue
+android_keys	f1900:A~.19*6/400
+android_secs	150
+android_reach	3300@120
+android_window	105	30
+android_shots	100,140

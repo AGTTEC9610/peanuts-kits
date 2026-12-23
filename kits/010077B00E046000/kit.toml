@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010077b00e046000"
+title_id = "010077B00E046000"
+name = "Spyro Reignited Trilogy"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["aaron4567891-prog"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010077B00E046000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010077B00E046000"
+engine = "custom"
+romfs_marker = "Falcon/Content/Paks/pakchunk1-Switch.pak"
+
+[builds."1.01"]
+main = "d2775fafcf4835cbd8f3742fed923e8b"
+sdk = "e29be8ad6778527aa248310d0c71a8a5"
+status = "experimental"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
