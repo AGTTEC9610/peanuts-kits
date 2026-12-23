@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.2.4	2026-12-23	0.2.3
+fixed	Let Dynamax finish in Max Raids at 60 fps in 1.3.2.	Filip722
 version	1.2.3	2026-12-20	0.2.3
 changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.2.2	2026-12-07	0.2.0	9f6bcebb592012a3e65c3f45f005d9453da27568001dcbf76f08f7d030b80cc4

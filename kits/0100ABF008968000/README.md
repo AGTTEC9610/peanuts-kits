@@ -12,6 +12,7 @@ Update 1.3.2 (`v458752`) over the base game, SDK 7.3.2. Game Freak's engine befo
 | `pad_layout full` | `game.tsv` | the 3D gamepad layout: the camera is on the right stick |
 | Node area cut and 2 MB alignment of large regions (SDK 20's) | `packer/sdk_patches.py` SDK-wide rules, `sdk` build `fcf93a41…` | DRAGON QUEST XI S's build, cut by the SDK-wide rules; this game has no virtual address memory |
 | Opening crowd at 60 fps | [`patches.tsv`](patches.tsv) | Hold the authored texture-atlas samples for the four affected tracks in Sword 1.3.2 |
+| Dynamax in Max Raids | [`patches.tsv`](patches.tsv) | Give the appearance task 16 seconds at both 30 and 60 fps. |
 
 ## Performance and memory
 
@@ -71,6 +72,12 @@ General host changes first needed here; each applies to every game:
 - **The Poké Ball Plus answered as absent** (`hle_hid.c`), **play statistics as never played** (`hle_offline.c`), `err::ShowNetworkServiceError`, `nvnDeviceGetWindowOriginMode` / `nvnDeviceGetDepthMode`: [Poké Ball Plus (Palma)](../../peanuts-docs/reference/services.md#poké-ball-plus-palma), [Account, friends, play data and Nintendo Account calls](../../peanuts-docs/reference/services.md#account-friends-play-data-and-nintendo-account-calls), [System applets opened by `Show…` calls](../../peanuts-docs/reference/services.md#system-applets-opened-by-show-calls), [Device getters that were red stubs](../../peanuts-docs/reference/nvn-objects.md#device-getters-that-were-red-stubs).
 - **The GFPAK reader** (`gfpak_members`) and **`.tfxo` streams in `main`** (`tfxo_streams`, `tfxo_shaders`): [BNSH entries of GFPAK archives](../../peanuts-docs/reference/shaders.md#bnsh-entries-of-gfpak-archives), [Shaders in a zlib stream in main (YEBIS .tfxo)](../../peanuts-docs/reference/shaders.md#shaders-in-a-zlib-stream-in-main-yebis-tfxo), [01, Compressed RomFS content](../../peanuts-docs/agents/01-extract.md#compressed-romfs-content).
 - **A mixed float / integer pixel shader entry point** (`fs_uint`, `main0_m`, `uint_mask_m`, `pso_mixed_uint`), **cube views counted in cubes** (`tex_by_id`) and **packaged textures whose shared edge pages are written but whose own bytes are not, protected again instead of re-uploaded** (`pkg_edges_take`, `pkg_edges_clean`; `t_nvn` 6c1): same section.
+
+## Dynamax in Max Raids
+
+On Sword 1.3.2 the Pokémon appearance task starts with a 480-frame timeout. That gives it 16 seconds at 30 fps but only 8 at 60. [KM Editor's timing notes](https://github.com/kotmatrosk1n/km-editor/wiki/60FPS-Patch) and [appearance patch](https://github.com/kotmatrosk1n/km-editor/blob/79d71b0a58c97042f2d81f0ff5c20b4cd1aba2f1/src/KM.SwSh/FpsPatch/SwShFpsClockPatches.cs#L69-L70) pointed to this timer. The checked branch at `main+0x9b7654` reads the interval-2 period from the engine table below at task creation. Only the 60 fps value (16,666,666 ns) selects 960 frames. The other caps keep 480. Switching caps mid-animation does not reset an existing timer.
+
+On AYN Thor (Adreno 740, Android 13, Turnip 27.0.0-R2), a solo four-star Galvantula raid from the [#2830 save](https://github.com/igawa6/peanuts-native/issues/2830) stalled at 504/504 HP after Rayquaza used Dynamax. At 60 fps without the change the arena was still moving 41 seconds after move selection. Replaying the same den at 60 with the change showed Max Airstream at 17 seconds and reached the next turn. At 30 the move also hit and the allies acted. NPC allies varied. Shield and other builds were not tested.
 
 ## Engine frame-limit row (`fps_lock`)
 
