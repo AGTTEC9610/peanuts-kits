@@ -1,0 +1,39 @@
+# Game profile of Tomb Raider: Definitive Edition (Switch, update 1.0.1 / v65536), Crystal Dynamics Foundation engine, SDK 19, NVN.
+# Format: see dm/games/README.md
+
+# ---- Identity ----
+title_id	0100092021C80000
+program_id	0100092021C80000
+
+# ---- App ----
+name	Tomb Raider: Definitive Edition
+ipa	TombRaiderDE.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v65536	1.0.1	main=2a4a71e176daa3566d7551d8165473c7	subsdk1=df7a3960c74c3a4803f826c587153252
+package	v65536
+shader_versions	v65536
+
+# ---- Files ----
+# not loaded, main takes nothing from them the host does not supply: subsdk0 (GLSLC), subsdk2 (?)
+modules	main subsdk1
+romfs_marker	Priority0.001.tiger
+zip_store	.bik:.bk2:.nro:.tiger
+
+# ---- Memory ----
+# the NPDM declares 80 MB of system resource (virtual address memory) and main never sets a heap: a 5 GB block with a 4.375 GB alias region, where the game maps its memory itself
+mem_reserve	0x140000000
+mem_alias	0x118000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 80 MB of system resource
+sys_resource	0x5000000
+
+# ---- Rendering ----
+push_desc_qcom_old	off
+
+# ---- Shader split ----
+depth_mode	zero
+shader_groups	/movies/=movies /.nrr/=nrr /nro/=nro
+shader_note	Tomb Raider: Definitive Edition shaders

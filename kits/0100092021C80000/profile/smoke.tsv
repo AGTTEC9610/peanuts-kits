@@ -1,0 +1,8 @@
+# Fresh save through EULA, brightness, and title screen into opening gameplay.
+android_save	new
+android_keys	15:A,18:A,21:Down~20,43:A*8/2
+android_secs	90
+android_reach	1500@60
+android_window	65	20
+android_shots	55,80
+android_hang	20
