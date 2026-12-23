@@ -10,8 +10,8 @@
 
 <!-- badges:start -->
 <p align="center">
-  <img alt="games" src="https://img.shields.io/badge/games-202-1E5B3A">
-  <img alt="coming next" src="https://img.shields.io/badge/coming_next-84-F2B705">
+  <img alt="games" src="https://img.shields.io/badge/games-204-1E5B3A">
+  <img alt="coming next" src="https://img.shields.io/badge/coming_next-82-F2B705">
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">
 </p>
 <!-- badges:end -->
@@ -42,7 +42,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 > This list is for Peanuts Native **0.2.3 or newer**. An older version plays only the games it came with, so it can call a game from this list "not supported".
 
 <!-- games:start -->
-202 games have a kit. Game update is the version of the game the kit is made for, Kit the kit's own version, Companion whether the game has a companion for the second screen, and Brought by who brought it to Peanuts Native.
+204 games have a kit. Game update is the version of the game the kit is made for, Kit the kit's own version, Companion whether the game has a companion for the second screen, and Brought by who brought it to Peanuts Native.
 
 | Game | Title ID | Game update | Kit | Companion | Brought by |
 |---|---|---|---|---|---|
@@ -54,7 +54,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | ASTLIBRA Revision | `0100F8D01A06E000` | 1.1.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F8D01A06E000) | No | <a href="https://github.com/ydorb-design"><img src="https://img.shields.io/badge/ydorb--design-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="ydorb-design"></a> |
 | Astral Chain | `01007300020FA000` | 1.0.1 | [1.1.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01007300020FA000) | No |  |
 | BALL x PIT | `010086A022444000` | 1.308, 1.293 | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010086A022444000) | No | <a href="https://github.com/rossmessing"><img src="https://img.shields.io/badge/rossmessing-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="rossmessing"></a> |
-| Batman: Arkham Asylum | `0100E870163CA000` | 1.0.0 | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E870163CA000) | No | <a href="https://github.com/murizada1"><img src="https://img.shields.io/badge/murizada1-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="murizada1"></a> |
+| Batman: Arkham Asylum | `0100E870163CA000` | 1.0.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E870163CA000) | No | <a href="https://github.com/murizada1"><img src="https://img.shields.io/badge/murizada1-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="murizada1"></a> |
 | Batman: Arkham Knight | `0100ACD0163D0000` | 1.0.5 | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ACD0163D0000) | No | <a href="https://github.com/tapionallanaire"><img src="https://img.shields.io/badge/tapionallanaire-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="tapionallanaire"></a> |
 | Battle Brothers | `0100C5000F294000` | 1.14.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100C5000F294000) | No | <a href="https://github.com/marojiro"><img src="https://img.shields.io/badge/marojiro-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="marojiro"></a> |
 | Bayonetta | `010076F0049A2000` | 1.1 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010076F0049A2000) | No |  |
@@ -154,6 +154,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS | `01005A20190A6000` | 1.70 | [1.1.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01005A20190A6000) | No | <a href="https://github.com/tapionallanaire"><img src="https://img.shields.io/badge/tapionallanaire-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="tapionallanaire"></a> |
 | NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS (US release) | `0100D2D0190A4000` | 1.70 | [1.1.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100D2D0190A4000) | No | <a href="https://github.com/tapionallanaire"><img src="https://img.shields.io/badge/tapionallanaire-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="tapionallanaire"></a> |
 | NBA 2K26 | `0100CBF022E18000` | 1.03, 1.10 | [1.2.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CBF022E18000) | No |  |
+| Need for Speed: Hot Pursuit Remastered | `010029B0118E8000` | 1.0.3 | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010029B0118E8000) | No |  |
 | New Pokémon Snap | `0100F4300BF2C000` | ? | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F4300BF2C000) | No | <a href="https://github.com/ssv0225"><img src="https://img.shields.io/badge/ssv0225-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="ssv0225"></a> |
 | NieR:Automata The End of YoRHa Edition (Asian release) | `0100B8E016F76000` | 1.0.3 | [1.0.6](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B8E016F76000) | No |  |
 | No More Heroes 3 | `01007C600EB42000` | 1.1.1 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01007C600EB42000) | No |  |
@@ -200,6 +201,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | SHIN MEGAMI TENSEI V: Vengeance | `010069C01AB82000` | 1.0.3 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010069C01AB82000) | No |  |
 | SONIC X SHADOW GENERATIONS | `01005EA01C0FC000` | 1.1.0 | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01005EA01C0FC000) | No |  |
 | SONIC X SHADOW GENERATIONS - Sonic Generations | `01005EA01C0FC001` | 1.1.0 | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01005EA01C0FC001) | No |  |
+| Spiritfarer | `0100BD400DC52000` | 1.14 | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100BD400DC52000) | No | <a href="https://github.com/murizada1"><img src="https://img.shields.io/badge/murizada1-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="murizada1"></a> |
 | SPY×ANYA: Operation Memories | `010089B01AB44000` | 1.0.1 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010089B01AB44000) | No | <a href="https://github.com/nomnomab"><img src="https://img.shields.io/badge/nomnomab-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="nomnomab"></a> |
 | Star Ocean The Second Story R | `010065301A2E0000` | 1.1.0 | [1.0.4](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010065301A2E0000) | Yes |  |
 | STEINS;GATE RE:BOOT | `01008BC024FDE000` | 1.0.3, 1.0.4 | [1.1.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008BC024FDE000) | No | <a href="https://github.com/skyhong2002"><img src="https://img.shields.io/badge/skyhong2002-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="skyhong2002"></a> |
@@ -297,7 +299,6 @@ These games have a kit here that is still being worked on and tested. They are n
 | Mario + Rabbids® Sparks of Hope | `0100317013770000` | 1.6.2225577 |
 | Mario Party Superstars | `01006FE013472000` | 1.1.1 |
 | Monster Train 2 | `010051701FB46000` | 1.1.1 |
-| Need For Speed™ Hot Pursuit Remastered | `010029B0118E8000` | 1.0.3 |
 | NEO: The World Ends with You | `010043B013C5C000` | 1.03 |
 | NieR:Automata The End of YoRHa Edition | `010056B015FE8000` | 1.0.3, 1.0.2 |
 | Paper Mario: The Origami King | `0100A3900C3E2000` | 1.0.1 |
@@ -312,7 +313,6 @@ These games have a kit here that is still being worked on and tested. They are n
 | ROMANCE OF THE THREE KINGDOMS 8 REMAKE | `0100C2A01A730000` | 1.1.3 |
 | Romance of the Three Kingdoms XIV with Power Up Kit (KR) | `01006C5012DCE000` | 1.0.8 |
 | Silver Pines | `0100D5B026844000` | 1.0.0 |
-| Spiritfarer | `0100BD400DC52000` | 1.14 |
 | SpongeBob SquarePants: Titans of the Tide | `0100A0902789A000` | 1.4.0 |
 | Stardew Valley | `0100E65002BB8000` | 1.6.15.13 |
 | SteamWorld Dig | `01009320084A4000` | 1.12.0 |
