@@ -2,7 +2,7 @@
 
 <!-- Written by scripts/catalog.py from catalog/games.tsv and the kits. Edit catalog/games.tsv or a kit, not this page. -->
 
-peanuts-kits releases a build kit for 204 games. Game update shows the versions a kit builds; Kit is the kit's version (the app shows it under Library › Kits); Companion whether the game is in the Eden Duo Companions catalog; Brought by the community members who brought the game to Peanuts Native.
+peanuts-kits releases a build kit for 206 games. Game update shows the versions a kit builds; Kit is the kit's version (the app shows it under Library › Kits); Companion whether the game is in the Eden Duo Companions catalog; Brought by the community members who brought the game to Peanuts Native.
 
 | Game | Title ID | Game update | Kit | Companion | Brought by |
 |---|---|---|---|---|---|
@@ -15,6 +15,7 @@ peanuts-kits releases a build kit for 204 games. Game update shows the versions 
 | Astral Chain | `01007300020FA000` | 1.0.1 | [1.1.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01007300020FA000) | No |  |
 | BALL x PIT | `010086A022444000` | 1.308, 1.293 | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010086A022444000) | No | <a href="https://github.com/rossmessing"><img src="https://img.shields.io/badge/rossmessing-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="rossmessing"></a> |
 | Batman: Arkham Asylum | `0100E870163CA000` | 1.0.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E870163CA000) | No | <a href="https://github.com/murizada1"><img src="https://img.shields.io/badge/murizada1-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="murizada1"></a> |
+| Batman: Arkham City | `01003F00163CE000` | 1.0.1 | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003F00163CE000) | No | <a href="https://github.com/murizada1"><img src="https://img.shields.io/badge/murizada1-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="murizada1"></a> |
 | Batman: Arkham Knight | `0100ACD0163D0000` | 1.0.5 | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ACD0163D0000) | No | <a href="https://github.com/tapionallanaire"><img src="https://img.shields.io/badge/tapionallanaire-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="tapionallanaire"></a> |
 | Battle Brothers | `0100C5000F294000` | 1.14.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100C5000F294000) | No | <a href="https://github.com/marojiro"><img src="https://img.shields.io/badge/marojiro-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="marojiro"></a> |
 | Bayonetta | `010076F0049A2000` | 1.1 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010076F0049A2000) | No |  |
@@ -56,6 +57,7 @@ peanuts-kits releases a build kit for 204 games. Game update shows the versions 
 | DRAGON QUEST III HD-2D Remake | `01003E601E324000` | 1.1.2 | [1.2.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003E601E324000) | Yes |  |
 | DRAGON QUEST VII Reimagined | `0100A9D01C446000` | 1.0.0, 1.1.0, 1.2.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100A9D01C446000) | No | <a href="https://github.com/tapionallanaire"><img src="https://img.shields.io/badge/tapionallanaire-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="tapionallanaire"></a> |
 | DRAGON QUEST XI S | `01006C300E9F0000` | 1.0.4 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006C300E9F0000) | No |  |
+| DreadOut | `01000B202041A000` | 1.0.3 | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01000B202041A000) | No | <a href="https://github.com/ridhanwara"><img src="https://img.shields.io/badge/ridhanwara-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="ridhanwara"></a> |
 | DreadOut 2 | `010032B01C6F2000` | 0.7 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010032B01C6F2000) | No | <a href="https://github.com/ridhanwara"><img src="https://img.shields.io/badge/ridhanwara-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="ridhanwara"></a> |
 | EA Sports FC 27 | `0100C49025D3E000` | 1.8d.6523, 1.8d.f570, 1.8f.2caf | [1.5.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100C49025D3E000) | No | <a href="https://github.com/intermission88"><img src="https://img.shields.io/badge/intermission88-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="intermission88"></a> |
 | Europa | `0100C8E01DD16000` | 1.4.0 | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100C8E01DD16000) | No |  |
