@@ -1,0 +1,39 @@
+# Game profile of Tales of Vesperia: Definitive Edition (Switch).
+
+# ---- Identity ----
+title_id	01002C0008E52000
+program_id	01002C0008E52000
+
+# ---- App ----
+name	Tales of Vesperia: Definitive Edition
+ipa	01002c0008e52000.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v131072	1.0.2	main=f244b656b1cafe524a99994655970c3e	sdk=26ffb122262ca25e4c016c0af2f92a29
+package	v131072
+shader_versions	v131072
+
+# ---- Files ----
+# every module main imports from
+modules	main sdk
+romfs_marker	chara.svo
+zip_store	.awb:.dat:.dav:.nub:.so:.svo:.swf:.txv
+
+# ---- Memory ----
+# heap check fits (heap 2.81 GB): the NPDM declares 16 MB of system resource (virtual address memory) and main sets a heap: a 5 GB block with a large alias region; the heap check sizes the heap region from the heap the game asks for
+mem_reserve	0x140000000
+# the game asks for a 2.81 GB heap (SetHeapSize 0xb4000000 on an Odin 3 run): a 2.875 GB heap region
+mem_alias	0x68000000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Compatibility ----
+# checked with the newest default gates (DM_VK_IMG_DECL_REMAKE at epoch 1, DM_VK_IMG_DEAD and DM_VK_TEX_LINGER_FRESH at epoch 2, DM_VK_IMG_GPU_ONCE at epoch 3): the note's Status
+baseline	3
+
+# ---- Shader split ----
+shader_groups	/chat_swf/=chatswf /snd/=snd /DLC/=dlc /language/=language /UI/=ui /movie/=movie /stream/=stream /lib_data/=libdata /txtest/=txtest
+shader_note	Tales of Vesperia: Definitive Edition shaders
