@@ -1,0 +1,8 @@
+# Android: from a save, A every 15 frames from frame 1 to frame 6001: through the logos and the title screen, then the menus' first choices into a Grand Prix's
+# first race (E-Stadium, its load at about 40 s, GO at about 60 s); the presses drive the kart on from there. About 6,500 frames by 120 s at the 60 cap
+android_save	continue
+android_keys	f1:A~.12*400/15
+android_secs	150
+android_reach	6000@120
+android_window	105	30
+android_shots	60,100,140

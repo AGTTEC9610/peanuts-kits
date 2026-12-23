@@ -1,0 +1,59 @@
+# Game profile of Sonic Racing CrossWorlds (Switch, update 2.00 = v786432, SDK 18.3.1), Unreal Engine 4, CRIWARE, NVN.
+# Format: see dm/games/README.md
+
+# ---- Identity ----
+title_id	01006E001823C000
+program_id	01006E001823C000
+
+# ---- App ----
+name	Sonic Racing CrossWorlds
+ipa	SonicRacingCrossWorlds.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+# 2.00: the update's own UNION/Config/Switch/SwitchEngine.ini (ApplicationVersion=12, ApplicationVersionString=2.00)
+build	v786432	2.00	main=d2b8094093ce27ae8c624765c054360f	subsdk0=98be7d979f987d444eed189dee9c3b4e	sdk=ad9ee4518b1d8ca811fbdf35fc4f26d5
+package	v786432
+shader_versions	v786432
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	UNION/Content/Paks/pakchunk0-Switch.pak
+zip_store	.nro:.pak:.txt
+
+# ---- Memory ----
+# measured on an AYN Thor (README.md, Memory): nninitStartup reserves a 62.00 GB address region at alias +0.06 GB, so the alias region is the Switch's 64 GB; the game maps
+# at most 1.90 GB of it and never sets a heap
+mem_reserve	0x1028000000
+mem_alias	0x1000000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 20 MB of system resource
+sys_resource	0x1400000
+
+
+# ---- Shader split ----
+# the decoded shader code archives: the engine's global shaders and the game's material shaders
+shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
+shader_note	Sonic Racing CrossWorlds shaders
+
+# ---- Frame rate ----
+# 30 fps on the Switch, by bUseFixedFrameRate / FixedFrameRate=30 in SwitchEngine.ini, not t.MaxFPS. The game has a table of frame rate modes at main+0x5ec3c4c (README.md,
+# Frame rate): the plan rows give entry 2 (30 fps) the four words of the game's own 60 fps entry, each checked against the 30 fps word, and the two fpslocker rows keep
+# GEngine->FixedFrameRate at the cap and the present interval at 60 / cap. 60 only: the table has no mode above it, and a 30 cap would pair a 30 fps step with the 1/60 entry
+fps_target	60
+present_interval	display
+fps_modes	60
+fps_limit	60
+fpslocker	d2b8094093ce27ae8c624765c054360f	target_f32	0x98ad1a0/0xaa8	1	0
+fpslocker	d2b8094093ce27ae8c624765c054360f	vsync_u32	0x98f2db0/0x234	1	0
+fpslocker_plan	d2b8094093ce27ae8c624765c054360f	m0x5ec3c8c	1e000000	3c000000
+fpslocker_plan	d2b8094093ce27ae8c624765c054360f	m0x5ec3c98	02000000	01000000
+fpslocker_plan	d2b8094093ce27ae8c624765c054360f	m0x5ec3c9c	8988083d	8988883c
+fpslocker_plan	d2b8094093ce27ae8c624765c054360f	m0x5ec3ca8	01000000	03000000
+
+# ---- Default gates ----
+# the newest default gates: DM_VK_IMG_DECL_REMAKE (epoch 1), DM_VK_IMG_DEAD and DM_VK_TEX_LINGER_FRESH (epoch 2), DM_VK_IMG_GPU_ONCE (epoch 3).
+# The build c8d9c22a1 runs in README.md were made with them
+baseline	3
