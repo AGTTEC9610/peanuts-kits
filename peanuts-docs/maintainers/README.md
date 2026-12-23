@@ -34,7 +34,8 @@ better, and was it played.
 ## Settings this repository needs
 
 `pwsh -File scripts/setup-maintainer.ps1` makes all of them, with the key ceremony ([keys](keys.md)); `-Only GitHub` makes only the
-settings, `-DryRun` says what it would do. The default branch is `dev` (Settings › General), so a new pull request goes there. What it sets:
+settings, `-DryRun` says what it would do. The default branch is `main`, as in Peanuts Native; a pull request opened
+against it is pointed at `dev` (Edit, next to its title). What it sets:
 
 - **Rulesets** (`.github/rulesets/`, also importable under Settings › Rules › Rulesets): main and dev only through pull requests, the checks
   *Kit rules*, *Policy* and *Docs and scripts* required, a code owner's review only for the paths CODEOWNERS names (admins may merge a
