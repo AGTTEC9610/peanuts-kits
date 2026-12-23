@@ -1,3 +1,4 @@
 # kit notes	format 1
+known	Needs three fixes in the app that no release has yet: without them the game can crash as it starts or in the intro movie, and characters can draw black.
 version	1.0.0	2026-12-23	0.2.3
 new	Atelier Ayesha: The Alchemist of Dusk DX (base 1.0.0) plays through the title and intro into 3D gameplay.	mushishixian	1988
