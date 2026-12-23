@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/01000b202041a000"
+title_id = "01000B202041A000"
+name = "Dreadout"
+version = "1.0.0"
+released = "2026-12-23"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01000B202041A000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01000B202041A000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/aa/Switch/defaultlocalgroup_assets_all_c679628f648675b823c7b3f9c9866825.bundle"
+
+[builds."1.0.3"]
+main = "1c0da03a066f5b51e297e52372a4bd90"
+sdk = "38873c89d24e5d11020e8d0aafe51cab"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
