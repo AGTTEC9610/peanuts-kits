@@ -17,6 +17,11 @@ build	v0	1.0.0	main=adc8fed84d846ee84f174351c9584d52	sdk=2aef2cffb104ee7c9e212fd
 package	v0
 shader_versions	v0
 
+# ---- Compatibility ----
+# The default gates up to epoch 3. The game makes about 3,500 inline uniform updates a frame, and DM_VK_UB_INC (epoch 3) keeps the replay from walking the whole list of pending
+# writes for each uniform buffer drawn with: 45 -> 53 fps at the start of Intensive Treatment on a Retroid Pocket G2, 2026-12-22 (README.md, Frame rate)
+baseline	3
+
 # ---- Files ----
 # every module main imports from
 modules	main sdk
