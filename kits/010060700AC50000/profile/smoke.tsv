@@ -1,0 +1,12 @@
+# Boot smoke route for scripts/regress.py (peanuts-docs/development/development.md, The regression harness): key <TAB> value
+# A phone's route: the Mac has not run this title. Fresh save through the 3-page "Version 1.0.1 Patch Notes" (Y, about 40 s), the title (PLUS), the save file
+# and its "Okay to save to this file?" confirm, the difficulty (Left to FRIENDLY), then the opening movie plays out; the level loads about 290 s in and the
+# Guardians stand in the Kree ship interior's first hall from about 295 s, at 30 fps. Measured on an AYN Thor (Turnip 27.0.0-R2, 2026-12-13), twice: frame
+# 8964 at 301.2 s and frame 9851 at 330.9 s in the log's [longframe] lines, 29.9 fps and interval 2 100 % in the window, no crash to the end. Screenshots on
+# the way: the save confirm at 60 s, the difficulty screen at 90 s, the ship's cabin movie at 120 s, the hall at 300 s and still there at 420 s.
+android_save	new
+android_keys	f1200:Y,f1500:Plus,f1650:A,f1950:Left,f2100:A,f2400:A,f2700:Left,f2850:A,f3150:A
+android_secs	420
+android_reach	9000@330
+android_window	340	15
+android_shots	340,400

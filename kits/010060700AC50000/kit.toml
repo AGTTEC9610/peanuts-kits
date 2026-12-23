@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/010060700ac50000"
+title_id = "010060700AC50000"
+name = "Marvel Ultimate Alliance 3: The Black Order"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["zerosparrows"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010060700AC50000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 2
+
+[game]
+program_id = "010060700AC50000"
+engine = "custom"
+romfs_marker = "SOUND/Stream_Voice.ktsl2stbin"
+
+[builds."4.0.1"]
+main = "e853c44fdf18b88f435925ba22ead115"
+sdk = "b2872a7bcc589969fb7afb8e372414e4"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

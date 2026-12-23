@@ -1,0 +1,68 @@
+# Game profile of Marvel Ultimate Alliance 3: The Black Order (Switch, 4.0.1 = v524288)
+# Format: see dm/games/README.md
+# a Peanuts Native profile (Banana Native has none for this title); whole file Peanuts' own
+
+# ---- Identity ----
+title_id	010060700AC50000
+program_id	010060700AC50000
+
+# ---- App ----
+name	Marvel Ultimate Alliance 3: The Black Order
+ipa	MarvelUltimateAlliance3TheBlackOrder.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v524288	4.0.1	main=e853c44fdf18b88f435925ba22ead115	subsdk0=b9c00c0216af9b5b7f958ddbd25271c8	subsdk1=8d073b25b9abda677e6967cef9ef6070	sdk=b2872a7bcc589969fb7afb8e372414e4
+package	v524288
+shader_versions	v524288
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 subsdk1 sdk
+romfs_marker	SOUND/Stream_Voice.ktsl2stbin
+zip_store	.decal:.g1n:.g1t:.grass:.ktsl2asbin:.ktsl2stbin:.mp4:.pefc:.zl_
+
+# ---- Memory ----
+# Main requests pool − 65 MiB; its 0x6e00000 module image needs a larger reported used-memory value.
+mem_used	0x7400000
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon (Big Brain Academy: Brain vs. Brain sets a heap only then)
+sys_resource	0x0
+
+# ---- Default gates ----
+# The runs in README.md, "Tested on", were made with the epoch 2 defaults on (DM_VK_IMG_DEAD and DM_VK_TEX_LINGER_FRESH, the 0.2.1 Vulkan replay defaults) and
+# showed neither the dark screen nor the black flash. The memory keys above are profile_guess.py's rules, not a heap measurement (README.md)
+baseline	2
+
+# ---- Graphics / Vulkan / Turnip ----
+# The characters, NPCs and mansion draw inside SetRenderEnableConditional blocks whose counters the game's own GPU work writes; the replay decides those at record time, before the write, and leaves the G-buffer empty (black characters and mansion, correct depth). DM_VK_RC_GPU=1 decides them on the GPU, but needs VK_EXT_conditional_rendering, which the system Qualcomm driver does not have, so the profile evaluates no condition at all (AYN Thor, Android 13, Turnip 27.0.0-R2 and the system driver).
+render_cond	off
+
+# ---- Frame rate ----
+# The game's own 60 fps mode as four reviewed FPSLocker rows of this exact main: 60.0 as a float at main+0x45a71f0, 1 at +0x45a7410 and
+# +0x45a7414, and 1 behind [main+0x3d4e5b0]+0x90 -> +0xf14. They are the four writes the community 60 FPS cheat for build
+# E853C44FDF18B88F makes, so a 60 fps run needs no cheat file. The rows carry the rate (the cap is the float target_f32 writes), and the
+# launcher passes DM_FPSLOCKER_INTERVAL=1 with a profile's FPSLocker rows, which stops the game setting nvnWindowSetPresentInterval(2) about
+# 0.6 s in: a cheat file cannot supply that, and it is why the cheat alone stays at 30. Game settings offers Game owned and 60 fps
+# (fps_modes 60) and starts at 60. Measured numbers, both drivers: README.md, Frame rate
+#
+# Game owned (the frame limit list's other choice) is the game as shipped: it calls nvnWindowSetPresentInterval(2) at startup and its own
+# 30 fps limiter holds it there, so the host follows the game and each frame stays two display refreshes. No present_interval row: on the
+# plain game display pacing holds frames two refreshes and then three in turn, judder for no fps gain (README.md, Frame rate).
+fps_limit	60
+fps_modes	60
+fpslocker	e853c44fdf18b88f435925ba22ead115	target_f32	@0x45a71f0	1	0
+fpslocker	e853c44fdf18b88f435925ba22ead115	constant_i32	@0x45a7410	1	1:1
+fpslocker	e853c44fdf18b88f435925ba22ead115	constant_i32	@0x45a7414	1	1:1
+fpslocker	e853c44fdf18b88f435925ba22ead115	constant_i32	0x3d4e5b0/0x90/0xf14	1	1:1
+
+# ---- Recommended settings ----
+# the same save draws the same picture on both drivers with render_cond off, and Turnip runs it far lighter (AYN Thor, Android 13, 2026-12-12): GPU busy p50 17.1-17.5 ms against 31.6 ms on the system driver, 30 fps and no dropped frames on both. README.md, Tested on
+recommend	driver.id=8	driver=18
+
+# ---- Shader split ----
+shader_groups	/UI/=ui /ACTION/=action /STAGE/=stage /SCENARIO/=scenario /AI/=ai /Effect/=effect /STAGE_GADGET/=stagegadget /SHADER/=shader /SOUND/=sound /EVENT/=event /MOVIE/=movie /DATA/=data /FONT/=font /glslc_capture/=runtime
+shader_note	Marvel Ultimate Alliance 3: The Black Order shaders (provisional profile)
