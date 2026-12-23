@@ -1,0 +1,42 @@
+# Game profile of Atelier Ayesha: The Alchemist of Dusk DX (Switch, base v0 = 1.0.0)
+# Format: see dm/games/README.md
+# Gust's engine on Koei Tecmo's KTGL, on NVN, SDK 8.2.1. Modules main + subsdk0 (NintendoSDK_movie) + sdk.
+
+# ---- Identity ----
+title_id	0100D9D00EE8C000
+program_id	0100D9D00EE8C000
+
+# ---- App ----
+name	Atelier Ayesha: The Alchemist of Dusk DX
+ipa	AtelierAyeshaTheAlchemistOfDuskDx.ipa
+app_category	public.app-category.role-playing-games
+
+# ---- Versions ----
+build	v0	1.0.0	main=b9146e1cad9e36ba61c7dad612156f04	subsdk0=60c6edbbfcebd4176cc301d5d9cb5a6f	sdk=5fd4f531c1195e9e5510c9e73f22cd39
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Res/NX/sound/bgm/dlc_pack00.g1l
+zip_store	.fp:.g1l:.mp4:.otf:.png:.pssg:.ttf:.wbd
+
+# ---- Memory ----
+# main sets a heap of at most the pool − 64 MB: a 3328 MB heap region
+mem_reserve	0x100000000
+mem_alias	0x10000000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon (Big Brain Academy: Brain vs. Brain sets a heap only then)
+sys_resource	0x0
+
+# ---- Frame rate ----
+present_interval	display
+fps_limit	60
+
+# ---- Compatibility ----
+# checked with the newest default gates (epoch 3): the note's Status
+baseline	3
+
+# ---- Shader split ----
+shader_groups	/Event/=event /Res/=res /Script/=script /DLC/=dlc /Saves/=saves
+shader_note	Atelier Ayesha: The Alchemist of Dusk DX shaders

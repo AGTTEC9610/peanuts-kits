@@ -1,0 +1,7 @@
+# Fresh title screen into New Game intro on Android.
+android_save	new
+android_keys	f350:A~.2,f500:A~.2,f650:A~.2,f800:A~.2
+android_reach	1200@55
+android_secs	65
+android_window	35	15
+android_shots	45,55
