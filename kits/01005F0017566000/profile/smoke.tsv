@@ -1,0 +1,8 @@
+# Fresh save, default language, A through language select, title and start into the opening sequences.
+# Written from the manual system and Turnip bring-up runs on a Galaxy Tab S9+; not yet replayed by device_smoke.py.
+android_save	new
+android_keys	f900:A*24/45
+android_secs	120
+android_reach	2400@90
+android_window	45	30
+android_shots	30,50,70,90

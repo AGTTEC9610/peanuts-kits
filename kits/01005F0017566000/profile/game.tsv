@@ -1,0 +1,38 @@
+# Shin chan: Me and the Professor on Summer Vacation -The Endless Seven-Day Journey-, base game v0 (1.0.0), SDK 11.4.3 and NVN.
+# Unity 2019.4.24f1 IL2CPP with FMOD. The sdk build 2d369d99... has the SDK node-area cuts in dm/tools/sdk_patches.tsv.
+title_id	01005F0017566000
+program_id	01005F0017566000
+name	Shin chan: Me and the Professor on Summer Vacation -The Endless Seven-Day Journey-
+ipa	ShinChanMeAndTheProfessorOnSummerVacation.ipa
+app_category	public.app-category.adventure-games
+baseline	3
+
+build	v0	1.0.0	main=cd0c53533d6c8642a64d6bc08f01942a	subsdk0=507f19d1240d09d00992248e8a0fd77e	sdk=2d369d9999e3e10e665106f840ffff9b
+package	v0
+shader_versions	v0
+
+modules	main subsdk0 sdk
+romfs_marker	Data/StreamingAssets/aa/Switch/simplifiedvoice_assets_all_e93d8c7d505bb75a3c268abc712487d9.bundle
+zip_store	.assets:.bundle:.dat:.json:.ress
+
+# ---- Memory ----
+# guess: the NPDM declares 16 MB of system resource (virtual address memory) and main sets a heap; the heap check did not run on Windows.
+mem_reserve	0x140000000
+# guess
+mem_alias	0x118000000
+# guess: the default 3.21 GB pool leaves too little alias space for a Unity 2019.4 game on this sdk; this 2 GB pool is not measured on this game.
+app_pool	0x80000000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Shin chan: Me and the Professor on Summer Vacation shaders
+
+# ---- Frame rate ----
+# display pacing, measured on Tab S9+ 2026-12-16: 60 fps default, 120 offered (see README)
+present_interval	display
+fps_limit	60
+fps_limit_max	120
