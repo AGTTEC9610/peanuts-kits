@@ -90,7 +90,7 @@ name = "Batman: Arkham City"
 package = "v65536"
 romfs_marker = "BmGame/CookedSwitch/Textures.tfc"
 shader_note = "Batman: Arkham City shaders (Unreal Engine 3 packages and the global shader cache)"
-baseline = 0
+baseline = 3
 builds = ["v65536\t1.0.1\tmain=e7e57340fb0313d12013749cf5f6770f\tsdk=2aef2cffb104ee7c9e212fd2f4c731e9"]
 android_builds = []
 cheats = []

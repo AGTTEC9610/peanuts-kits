@@ -14,6 +14,11 @@ build	v65536	1.0.1	main=e7e57340fb0313d12013749cf5f6770f	sdk=2aef2cffb104ee7c9e2
 package	v65536
 shader_versions	v65536
 
+# ---- Compatibility ----
+# The default gates up to epoch 3, as Batman: Arkham Asylum's. The game makes up to about 2,800 inline uniform updates a frame (Retroid Pocket G2, 2026-12-08), and
+# DM_VK_UB_INC (epoch 3) keeps the replay from walking the whole list of pending writes for each uniform buffer drawn with
+baseline	3
+
 # ---- Files ----
 # every module main imports from
 modules	main sdk

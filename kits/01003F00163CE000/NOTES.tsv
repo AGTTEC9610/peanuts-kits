@@ -1,2 +1,5 @@
 # kit notes	format 1
+version	1.0.1	2026-12-23	0.2.3
+new	Builds version 1.0.1 and plays at the game's own 30 fps, or with a 40 or 60 fps cap.	murizada1
+changed	It takes the app's newer defaults, which cost the phone's processor less in places with many objects, so the 60 fps cap holds better there.	murizada1
 version	1.0.0	2026-12-18	0.3.0
