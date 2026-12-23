@@ -86,7 +86,7 @@ name = "Dreadout"
 package = "v131072"
 romfs_marker = "Data/StreamingAssets/aa/Switch/defaultlocalgroup_assets_all_c679628f648675b823c7b3f9c9866825.bundle"
 shader_note = "Dreadout shaders"
-baseline = 0
+baseline = 3
 builds = ["v131072\t1.0.3\tmain=1c0da03a066f5b51e297e52372a4bd90\tsubsdk0=540b08ec046f39a50014ed6cd9117eb9\tsdk=38873c89d24e5d11020e8d0aafe51cab"]
 android_builds = []
 cheats = []

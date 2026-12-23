@@ -33,6 +33,10 @@ sys_resource	0x1000000
 # the NPDM declares a 39-bit address space: the host gives the alias region the Switch's 64 GB, reserved without commit
 address_space	39
 
+# ---- Graphics ----
+# Default gates (peanuts-docs/development/development.md): baseline 3 (epochs 1-3)
+baseline	3
+
 # ---- Shader split ----
 shader_groups	/Data/=data
 shader_note	Dreadout shaders
