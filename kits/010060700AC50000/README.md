@@ -37,6 +37,8 @@ With 0.2.0's default (`render_cond` on for every game) the playable characters, 
 
 The switch needs `VK_EXT_conditional_rendering` on the device (`vka_dev.c` checks for it and the `conditionalRendering` feature; without either, the condition is decided at record time as before, with one `[RED]` line saying so). Turnip 27.0.0-R2 has it. The system Qualcomm driver (Adreno Vulkan 1.3.128, driver version 512.676.53) does not: on it the same save drew the player characters, the NPCs, the mansion and the leaf details on the ground black, and the readiness check still passed. So the profile sets `render_cond off` (no condition evaluated, everything drawn), the only route that covers that driver; with it the same save draws correctly there, at 29.9 fps and no dropped frames, and the extra draws cost no measurable GPU time against the broken run. On Turnip the row draws the same picture and runs the save at GPU busy p50 17.1–17.5 ms (29.9 fps, no dropped frames), against 31.6 ms on the system driver, so the profile recommends Turnip on phones whose own driver is Qualcomm's.
 
+The cause is in the app, and the key goes once it is fixed there: [#147](https://github.com/davdxpx/peanuts-kits/issues/147).
+
 `render_cond off` can only be tried from a rebuilt host: on Android the profile is compiled into it, so an env line does not reach the replay.
 
 ## Frame rate: 60 fps by default, the game's own 60 mode

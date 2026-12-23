@@ -38,7 +38,7 @@ sys_resource	0x0
 baseline	2
 
 # ---- Graphics / Vulkan / Turnip ----
-# The characters, NPCs and mansion draw inside SetRenderEnableConditional blocks whose counters the game's own GPU work writes; the replay decides those at record time, before the write, and leaves the G-buffer empty (black characters and mansion, correct depth). DM_VK_RC_GPU=1 decides them on the GPU, but needs VK_EXT_conditional_rendering, which the system Qualcomm driver does not have, so the profile evaluates no condition at all (AYN Thor, Android 13, Turnip 27.0.0-R2 and the system driver).
+# The characters, NPCs and mansion draw inside SetRenderEnableConditional blocks whose counters the game's own GPU work writes; the replay decides those at record time, before the write, and leaves the G-buffer empty (black characters and mansion, correct depth). DM_VK_RC_GPU=1 decides them on the GPU, but needs VK_EXT_conditional_rendering, which the system Qualcomm driver does not have, so the profile evaluates no condition at all (AYN Thor, Android 13, Turnip 27.0.0-R2 and the system driver). The app should decide it right by itself: https://github.com/davdxpx/peanuts-kits/issues/147
 render_cond	off
 
 # ---- Frame rate ----
@@ -54,6 +54,8 @@ render_cond	off
 # plain game display pacing holds frames two refreshes and then three in turn, judder for no fps gain (README.md, Frame rate).
 fps_limit	60
 fps_modes	60
+# experimental: the game speed at 60 was not timed (README.md, Open)
+fps_limit_present	1
 fpslocker	e853c44fdf18b88f435925ba22ead115	target_f32	@0x45a71f0	1	0
 fpslocker	e853c44fdf18b88f435925ba22ead115	constant_i32	@0x45a7410	1	1:1
 fpslocker	e853c44fdf18b88f435925ba22ead115	constant_i32	@0x45a7414	1	1:1
