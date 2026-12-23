@@ -1,7 +1,8 @@
 # What this catalog is checked against. A core bump (.github/workflows/core-bump.yml) moves all of it in one pull request.
 # peanuts_native: the app commit whose game profiles were imported and whose rules the kits follow.
 # pnk_crates: the .pnk reader of that app; tools/kitctl/Cargo.toml pins the same commit (kitctl check refuses a mismatch).
-# abi: what every kit.toml names in [abi]; kitctl check refuses a kit that names anything else.
+# abi: what every kit.toml names in [abi]; kitctl check refuses a kit that names anything else. min_app is the first app that reads kits: a
+# kit that needs a later feature of the app (catalog/features.tsv) names it in `needs`, and its min_app is that feature's release.
 
 [peanuts_native]
 repository = "https://github.com/igawa6/peanuts-native"
@@ -10,7 +11,7 @@ commit = "a5962daf2253d2517cb44fbdf72f39f71643c5d9"
 
 [pnk_crates]
 repository = "https://github.com/davdxpx/pnk-crates"
-commit = "87744ae99017a0e04e63a0deedcc20247dfc5309"
+commit = "16a0e99d68e48da024253c357395c63582b197c6"
 
 [abi]
 core_api = 2

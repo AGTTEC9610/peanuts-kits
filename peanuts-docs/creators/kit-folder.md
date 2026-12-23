@@ -25,7 +25,24 @@ kit that each file of its profile is in its folder, byte for byte.
 
 Change by hand: `name`, `version`, `released` (the date of the version), `authors` (GitHub logins), `[game]`, `[builds]` (one table per game
 version: `main` and `sdk` build IDs from the log, `status` one of `verified`, `supported`, `experimental`, `untested`), `[capabilities]`.
-`[abi]` is the same for every kit and moves with [core.lock](../maintainers/core-lock.md): `kitctl check` refuses another.
+`core_api`, `profile_schema` and `shader_chain` of `[abi]` are the same for every kit and move with
+[core.lock](../maintainers/core-lock.md). `engine_baseline` is the `baseline` of `game.tsv` (left out without one). `kitctl check` refuses
+another.
+
+A kit that does not work without something newer than the first app that reads kits names it:
+
+```toml
+[abi]
+min_app = "0.2.4"
+needs = ["fix.some-name"]
+```
+
+- `needs`: names from [catalog/features.tsv](../../catalog/features.tsv). The app has its own list and takes the kit when it has them all,
+  whatever its version is called. So a kit runs in a build from source that already has the fix. Name only what the game does not start or
+  play right without. A `game.tsv` key that an older app does not know must be named, and `kitctl check` says which.
+- `min_app`: the first release with all of them, from the same table: words for the player. Without `needs` it is `core.lock`'s.
+
+A player whose app lacks something keeps the newest version of the kit that works there, and the app says which one waits for its update.
 
 ## Notes
 
