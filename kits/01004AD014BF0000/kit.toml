@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01004ad014bf0000"
+title_id = "01004AD014BF0000"
+name = "Sonic Frontiers"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["aaron4567891-prog"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01004AD014BF0000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01004AD014BF0000"
+engine = "custom"
+romfs_marker = "raw/sound/bgm.awb"
+
+[builds."1.4.1"]
+main = "d7a05d106ff46fc0c09605c54dc8fbbd"
+sdk = "357efc198e728cb5d55265aff304f03c"
+status = "experimental"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

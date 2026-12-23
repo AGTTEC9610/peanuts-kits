@@ -1,0 +1,8 @@
+# Android: from a save, A every 15 frames from frame 1 to frame 1906: through the logos and the title screen, Continue, and the load into the open zone the save is in
+# (Kronos Island). The presses end before Sonic stands in the zone
+android_save	continue
+android_keys	f1:A~.12*128/15
+android_secs	150
+android_reach	3300@120
+android_window	105	30
+android_shots	100,140

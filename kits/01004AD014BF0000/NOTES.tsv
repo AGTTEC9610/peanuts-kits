@@ -1,0 +1,5 @@
+# kit notes	format 1
+known	Everything out of direct sun draws black until the app has a lighting fix that no release has yet.
+known	Use Turnip 27.0.0-R2: Turnip T30 hangs in the open zone, and Qualcomm's own driver leaves the terrain out.
+version	1.0.0	2026-12-23	0.2.3
+new	Builds update 1.4.1, with a first profile; plays at the game's own 30 fps.	aaron4567891-prog
