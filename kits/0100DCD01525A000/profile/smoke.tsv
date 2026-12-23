@@ -1,0 +1,9 @@
+# Fresh save: boot, the opening movie and the first story scenes, with the presses recorded on an AYN Thor (DM_REC, Turnip 27.0.0-R2).
+# The route stays inside the first two minutes of the opening.
+save	new
+keys	f206:A~f8,f245:A~f5,f279:A~f6,f333:A~f8,f375:A~f9,f450:A~f7,f492:A~f8,f570:A~f6,f651:A~f6,f798:A~f5,f825:A~f5,f850:A~f6,f884:A~f7,f914:A~f7,f937:A~f5,f954:A~f6,f972:A~f6,f1023:A~f5,f1058:A~f7,f1080:A~f7,f1174:A~f5,f1208:A~f6,f1242:A~f6,f1276:A~f6,f1294:A~f5,f1312:A~f4,f1431:A~f5,f1526:Plus~f10,f1605:Plus~f7,f1661:A~f6,f1681:A~f6,f1699:Minus~f8,f1727:A~f6,f1792:A~f7,f1866:B~f2,f1868:A+B+X~f1,f1869:A+B+X+Y~f9,f1878:A+B+X~f2,f1880:X~f1,f1895:X~f1,f1896:B+X+Y~f8,f1904:X+Y~f1,f1905:X~f4,f1918:Plus~f12,f1956:Plus~f9,f2017:A~f8,f2064:A~f7,f2088:B~f7,f2483:Plus~f7,f2497:Plus~f9,f2510:Plus~f10,f2524:Plus~f11,f2562:Plus~f5,f2600:A~f11,f2614:B~f6,f2621:A~f13,f2634:B~f9,f2775:A~f6,f2865:A~f8,f2881:A~f8,f2903:B~f8,f2924:Y~f8,f2943:X~f1,f2944:A+X~f5,f2949:A+B+X~f8,f2957:A+X~f2,f2959:X~f1,f3006:B~f3,f3009:A+B~f1,f3010:A+B+X~f9,f3019:A+X~f1,f3020:X~f3,f3088:Minus~f11,f3116:Plus~f8,f3136:Plus~f9,f3154:Plus~f12,f3186:Plus~f9,f3345:Plus~f40,f3392:Plus~f8,f3414:A~f7,f3427:A~f7,f3441:B~f6,f3454:Y~f6,f3496:A~f5,f5438:A~f8,f5731:A~f7,f5812:A~f11,f5893:A~f8,f5976:A~f11,f6067:A~f9,f6168:A~f10,f6214:A~f7,f6254:A~f9,f6299:A~f10,f6363:A~f10,f6393:A~f8,f6415:A~f11,f6452:A~f9,f6515:A~f9,f6630:A~f9,f7061:A~f9,f7186:A~f9
+secs	150
+reach	6600@140
+window	100	20
+shots	120,145
+hang	20
