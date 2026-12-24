@@ -86,11 +86,14 @@ thermal_cap_30fps = false
 title_id = "0100E95004038000"
 program_id = "0100E95004038000"
 name = "Xenoblade Chronicles 2"
-package = "v983040"
+package = "v1114112"
 romfs_marker = "bf2.ard"
 shader_note = "Xenoblade Chronicles 2 shaders"
 baseline = 0
-builds = ["v983040\t2.1.0\tmain=f77f1559371c0ec6d50e78774ac59d95\tsubsdk0=2201bb705408ef610e9aac23195011d1\tsdk=867b345248124ef3d70e3202e221e978"]
+builds = [
+    "v983040\t2.1.0\tmain=f77f1559371c0ec6d50e78774ac59d95\tsubsdk0=2201bb705408ef610e9aac23195011d1\tsdk=867b345248124ef3d70e3202e221e978",
+    "v1114112\t3.0.1\tmain=4f5c96e2d97f45ac288bc67613ebef0a\tsubsdk0=2201bb705408ef610e9aac23195011d1\tsdk=867b345248124ef3d70e3202e221e978",
+]
 android_builds = []
 cheats = []
 devtools = []

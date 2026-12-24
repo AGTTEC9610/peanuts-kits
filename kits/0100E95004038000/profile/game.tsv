@@ -1,4 +1,4 @@
-# Xenoblade Chronicles 2 2.1.0 (SDK 3.5.0, Monolith engine, NVN).
+# Xenoblade Chronicles 2 2.1.0 and 3.0.1 (SDK 3.5.0, Monolith engine, NVN).
 # See README.md for the measured bring-up status.
 
 # ---- Identity ----
@@ -13,7 +13,8 @@ pad_layout	full
 
 # ---- Versions ----
 build	v983040	2.1.0	main=f77f1559371c0ec6d50e78774ac59d95	subsdk0=2201bb705408ef610e9aac23195011d1	sdk=867b345248124ef3d70e3202e221e978
-package	v983040
+build	v1114112	3.0.1	main=4f5c96e2d97f45ac288bc67613ebef0a	subsdk0=2201bb705408ef610e9aac23195011d1	sdk=867b345248124ef3d70e3202e221e978
+package	v1114112
 shader_versions	v983040
 
 # ---- Files ----
@@ -71,3 +72,76 @@ fpslocker_plan	f77f1559371c0ec6d50e78774ac59d95	m0x6aa14c	086940f9	p8:0x4
 fpslocker_plan	f77f1559371c0ec6d50e78774ac59d95	m0x6aa150	00013fd6	000540bd
 fpslocker_plan	f77f1559371c0ec6d50e78774ac59d95	d0x0	-	8988083d
 fpslocker_plan	f77f1559371c0ec6d50e78774ac59d95	d0x4	-	8988883c
+
+# Reviewed FPSLocker Warehouse 3.0.1 (4F5C96E2D97F45AC) 60 fps support. Every address below was read out of this build's main before it was written
+# here: the vsync pair main+0xb75c40 is what the pointer at main+0xb8cb70 holds and what the game itself stores through it; the cutscene flag
+# main+0xbd8f40 is +0x10 of the object the pointer at main+0xb83928 holds, the byte the sequence setup clears with str xzr; the dynamicSpeed cave's two
+# objects are the pointers at main+0xb900d0 and main+0xc232c8, named by the slots main+0xb83450 and main+0xb84720 the game reads them through.
+# The time step's ceiling is the Warehouse's max_delta, 2 / FPS_TARGET, written for this profile's default 30 fps cap: a frame slower than 1/30 s still
+# advances the game by the time it really took, so a dip to the low 20s runs at the right speed instead of in slow motion. The floor stays 1 / cap.
+fpslocker	4f5c96e2d97f45ac288bc67613ebef0a	vsync_u32	@0xb75c40	2	0
+fpslocker	4f5c96e2d97f45ac288bc67613ebef0a	time_ratio_f32	%0x0	1	1:0.0666666666
+# The simulation step: main+0xea538c, the float 13 call sites read as "how long a frame lasts". main+0x328fc4 captures it ONCE at startup from
+# main+0x6a36bc, which returns (1/60) * the vsync target, so without this row the game advances a fixed 1/cap per frame and runs in slow motion
+# whenever it misses the cap. Writing the measured frame time here is what makes a dip run at the right speed. At the cap the floor 1/cap keeps
+# the original value, so nothing changes while the game holds its frame rate.
+fpslocker	4f5c96e2d97f45ac288bc67613ebef0a	time_ratio_f32	@0xea538c	1	1:0.0666666666
+fpslocker	4f5c96e2d97f45ac288bc67613ebef0a	flag_cap_u8	@0xbd8f40	1	1:30
+# dynamicSpeed cave hooked at main+0x7009e4: load host-computed game_speed from aux+0x0, write [main+0xb900d0]+0x78/+0x7c and [main+0xc232c8]+0x80
+# (null-guarded), run mov w8,#0x21a0, ret. 3.0.1 moved both pointers one page up from 2.1.0's main+0xb8f0d0 and main+0xc222c8. This cave is not what
+# sets game speed on this build: +0x78 and +0x7c have no readers here, and only +0x80 is read, by six effect-scale call sites. The row above,
+# time_ratio_f32 @0xea538c, is what the simulation reads. The cave is kept as the Warehouse entry writes it.
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x0	-	p8:0x0
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x4	-	000140bd
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x8	-	q8:0xb90000
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0xc	-	086940f9
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x10	-	680000b4
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x14	-	007900bd
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x18	-	007d00bd
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x1c	-	q8:0xc23000
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x20	-	086541f9
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x24	-	480000b4
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x28	-	008100bd
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x2c	-	08348452
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x30	-	c0035fd6
+# The Warehouse entry's effectSpeed patch is deliberately left out, so the cave page starts at c0x48. It would replace the layer speed the effect
+# system is fed once a frame with the float at [x20,#4] times 30, but this build's own code never reads [x20,#4] -- ldr w8,[x20,#8] at main+0x17794c is
+# the only use of that parameter in the function -- so there is nothing here to confirm it holds a frame time. It is also the only one of the entry's
+# new patches that runs during ordinary field play, and it tracks a repeating crash: three crashes in seven sessions with it, all
+# sig=11 addr=0x4 pc=main+0x8a5724, against none in 25 unbroken minutes without it and none in 25 minutes of Game owned. Game speed does not depend on
+# it; the time_ratio_f32 @0xea538c row above is what corrects that.
+# menuWaitFrames cave: a menu sequence's "wait" step counts frames, so divide the count in w8 by frame time * 30 and round. Returns w0 = 0, the
+# instruction the hook displaces. Used by both quest log sequences below.
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x48	-	p0:0x0
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x4c	-	000040bd
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x50	-	02d0271e
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x54	-	0008221e
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x58	-	0101231e
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x5c	-	2118201e
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x60	-	02102c1e
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x64	-	2128221e
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x68	-	2800391e
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x6c	-	e0031f2a
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	c0x70	-	c0035fd6
+# dynamicSpeed hook: mov w8,#0x21a0 right before the frame is pushed
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x7009e4	08348452	l0x0
+# Wind speed (main+0x748658): read game_speed from aux+0x0 in place of the constant at main+0x9b5148
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x748658	681300b0	p8:0x0
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x74865c	064941bd	060140bd
+# Dynamic resolution base frame time (main+0x6aaabc): read (1/60)*0.96 (0x3c83126f) from aux+0x4 in place of a call through [x8,#0xd0]
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x6aaabc	086940f9	p8:0x4
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x6aaac0	00013fd6	000540bd
+# Quest log wait, first sequence (main+0x46e1d4, quest title / "Received" / completed): the bl takes the str's slot and the three instructions after it
+# shift down one; the leading ldr w8,[x19,#392] and the trailing strb stay where they are.
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x46e1d8	68b603b9	l0x48
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x46e1dc	e8030032	68b603b9
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x46e1e0	e0031f2a	e8030032
+# Quest log wait, second sequence (main+0x46e100): the same template instance on fields 264 / 644 / 640
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x46e104	688602b9	l0x48
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x46e108	e8030032	688602b9
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x46e10c	e0031f2a	e8030032
+# QTE rings (main+0x1d0c4): the speed factor already carries frame time * 30 and the menu multiplies by frame time again, so pin it to 1.0
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	m0x1d0c4	0808211e	08102e1e
+# aux data: +0x0 game_speed, seeded at 1/30 until the first time_ratio_f32 tick; +0x4 the dynamic resolution target, constant at every cap
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	d0x0	-	8988083d
+fpslocker_plan	4f5c96e2d97f45ac288bc67613ebef0a	d0x4	-	6f12833c

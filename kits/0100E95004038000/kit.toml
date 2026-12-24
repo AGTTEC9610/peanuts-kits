@@ -2,8 +2,8 @@ format = "pnk/1"
 id = "peanuts/0100e95004038000"
 title_id = "0100E95004038000"
 name = "Xenoblade Chronicles 2"
-version = "1.1.1"
-released = "2026-12-07"
+version = "1.2.0"
+released = "2026-12-23"
 authors = ["tapionallanaire"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E95004038000"
@@ -21,6 +21,12 @@ romfs_marker = "bf2.ard"
 
 [builds."2.1.0"]
 main = "f77f1559371c0ec6d50e78774ac59d95"
+sdk = "867b345248124ef3d70e3202e221e978"
+status = "supported"
+shaders = "base"
+
+[builds."3.0.1"]
+main = "4f5c96e2d97f45ac288bc67613ebef0a"
 sdk = "867b345248124ef3d70e3202e221e978"
 status = "supported"
 shaders = "base"

@@ -49,6 +49,104 @@ for later runs).
 - **Verified gameplay (10+ min active Argentum Central Exchange / Bazaar run, stock `DM_VK_TEX_TRACK=1`):** SurfaceFlinger 2-minute windows measured `58.95`, `47.77`, `58.62`, `58.17`, and `57.92 fps` on the Thor's 59.52 Hz panel (`med=16.80 ms`, `p95=16.80-16.81 ms`, 0 gameplay frames >= 100 ms; down from 341 frames >= 100 ms up to 450 ms on 0.1.10 baseline). Live cap toggle verified: `60 -> 30` (`30.64 fps`, `med=33.60 ms`) and `30 -> 60` (`58.71 fps`, `med=16.80 ms`, 0 frames > 35 ms). Chairman Bana cutscene dropped cleanly to 30.0 fps with synchronized voice audio and returned to 59.5 fps on gameplay resume.
 - **Audio & memory:** 25 audren catch-ups across 144,000 rendered audio frames (mean render time 0.19 ms, 0 underruns). Image VRAM stayed flat at `1,004 MiB` (`2,853` images, `3,017 MiB` total Vulkan) with >8,192 overwritten CPU-filled compressed streaming textures evicted on pool reuse (preventing the minute-6 OOM kill). Launch-1 shader parts built `12,028/12,028` programs in `26.9 s` for `near=-w (gl)` with 0 discarded.
 
+
+## Android, update 3.0.1 (AYN Odin 2 Portal, Turnip T30, 2026-12-24)
+
+Update 3.0.1 (`v1114112`, main `4f5c96e2d97f45ac288bc67613ebef0a`) builds and plays beside
+2.1.0. Every address in its rows was read out of this build's main before it was written,
+since 3.0.1 moved most of them; the caves and patch sites come from the Warehouse
+entry `4F5C96E2D97F45AC`, which is more complete than 2.1.0's, minus its effectSpeed patch
+(see below).
+
+Device: AYN Odin 2 Portal (QTI QCS8550, Snapdragon 8 Gen 2, Adreno 740), 7.0 GiB RAM,
+Android 13. Driver: Turnip T30, `26.3.0-T30-1.4.359`. App: 0.2.2.1 with these rows compiled
+into the APK's own profile, since the 0.2.3 this kit asks for is not released yet. Pack
+rebuild 7 min, no missing shaders. Played from a save in Gormott (Garanti Plain), a heavy
+open field where the scene goes from about 500 to about 5,000 draws a frame.
+
+### The simulation step: what the dynamicSpeed cave alone does not reach
+
+On this device the game misses both caps in that field, so game speed could be measured
+instead of assumed. The game's clock was read off the minimap at the start and the end of a
+five-minute automated walk along the same route, against a reference run standing still at a
+flat 30.1 fps, where a `1/30 s` step is correct by definition.
+
+| Run | Mean fps | World speed | A fixed `1/cap` step would give |
+|---|---|---|---|
+| Standing still, 30 cap (reference) | 30.10 | 100.0 % | 100 % |
+| 30 cap, Game owned | 24.53 | 79.9 % | 81.5 % |
+| 30 cap, rows without `@0xea538c` | 28.68 | 94.8 % | 95.3 % |
+| 60 cap, rows without `@0xea538c` | 39.77 | **65.3 %** | 66.3 % |
+| **30 cap, with `@0xea538c`** | 29.25 | **98.9 %** | 97.2 % |
+| **30 cap, with it, 15 min** | 29.77 | **99.6 %** | 98.9 % |
+| **60 cap, with `@0xea538c`** | 47.24 | **97.8 %** | 78.7 % |
+| **60 cap, with it, repeat** | 50.21 | **97.7 %** | 83.7 % |
+
+The first four rows track `fps / cap` to within 1.6 points: the game was advancing a fixed
+step per frame and running in slow motion whenever it missed the cap. The last four do not
+track it at all. The two 60 cap repeats are the control: their mean frame rates differ by
+6 %, which a fixed step would turn into a 6 % difference in world speed, and they came out
+0.1 points apart. The dynamicSpeed cave
+did not change that, because the fields it writes, `+0x78` and `+0x7c` of the object at
+`main+0xb900d0`, have no readers in this build; only `+0x80` of the object at
+`main+0xc232c8` is read, by six effect-scale call sites.
+
+The step the simulation actually uses is the float at **`main+0xea538c`**. `main+0x328fc4`
+captures it once at startup from `main+0x6a36bc`, which returns `(1 / 60) * the vsync
+target`, and thirteen call sites read it as how long a frame lasts. Writing the measured
+frame time there each tick (`time_ratio_f32 @0xea538c 1 1:0.0666666666`) is what the last two
+rows add. The 60 cap case settles it: 97.8 % measured against the 78.7 % a fixed step
+predicts. The ceiling is the Warehouse's `max_delta`, `2 / FPS_TARGET` at the default cap, so
+a dip as far as 15 fps still advances by the time it really took; the floor, `1 / cap`, keeps
+the original value whenever the game is holding its frame rate, so nothing changes there.
+
+**This is worth checking on 2.1.0 as well.** Its rows have no equivalent, and the 60 fps
+bring-up above was measured on a Thor that held 58-59 fps, where the shortfall could not
+show.
+
+### What this does not do
+
+It does not raise the frame rate. In that field the game sits at 22-30 fps under the 30 cap
+because the work is real, and the port only makes those frames run at the right speed.
+
+### Why the Warehouse entry's effectSpeed patch is left out
+
+Three of the first seven sessions ended in the same crash, `sig=11 addr=0x4
+pc=main+0x8a5724 lr=main+0x8a56d4`: `ldr w9,[x8,w28,sxtw #2]` with the array pointer at
+`[x19+0x1c0]` null, which reads like an animation track walk over a table that was never
+filled. One of them happened before the `@0xea538c` row existed, so that row is not it, and
+all three had the code plan on.
+
+Of the three patches the 3.0.1 entry adds over 2.1.0, only effectSpeed runs during ordinary
+field play: the quest log waits only fire inside that menu and the QTE rings only in battle,
+and neither was opened in these runs. effectSpeed is also the one patch whose operand could
+not be confirmed. It reads `[x20,#4]` as a frame time, but `ldr w8,[x20,#8]` at
+`main+0x17794c` is the only use of that parameter anywhere in its function, so this build
+offers nothing to check the claim against. The nearby QTE site does read `+0x4` of *its*
+object as a frame-time float, which is presumably where the entry's author got it, but that
+is a different function and a different object.
+
+Unbroken 25-minute field walks settled it:
+
+| | Crashes | Mean fps | World speed |
+|---|---|---|---|
+| Plan with effectSpeed | 3 in 7 sessions, one at ~3 min | - | - |
+| **Plan without effectSpeed, run 1** | **0 in 25 min** | 29.51 | **99.7 %** |
+| **Plan without effectSpeed, run 2** | **0 in 25 min** | 28.88 | **99.2 %** |
+| Game owned, no plan at all | 0 in 25 min | - | - |
+
+So it is dropped, and the cave page starts at `c0x48`. Nothing is lost on game speed, which
+comes from the `@0xea538c` row, not from this patch. Fifty clean minutes is not proof that
+effectSpeed is the cause, and it is not ruled out that the synthetic input these runs used
+contributes; what is established is that the profile as shipped here ran 50 minutes clean
+across two sessions, where the profile with effectSpeed crashed three times in seven.
+
+### Stability of what is shipped
+
+Two 25-minute walks, 50 minutes in all, no crash in either. Run 1: mean 29.51 fps, median
+30.0, worst sample 21.7, 1,509 game minutes in 1,508 s. Run 2: mean 28.88, median 30.0,
+worst sample 17.2, `thermal 0` on all 321 samples, 1,502 game minutes in 1,508 s.
+
 ## Open
 
 - Qualcomm proprietary system driver skips launch-1 shader parts (no fast-linking `VK_EXT_graphics_pipeline_library`, and `< 512.800` disables `DM_VK_PREWARM`). DLC gameplay remains unvalidated.
