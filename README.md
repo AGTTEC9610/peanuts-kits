@@ -281,7 +281,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | Super Mario Galaxy | `010099C022B96000` | 1.3.1 | Untested | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010099C022B96000) | No |  |
 | Super Mario Galaxy 2 | `0100FD8022DAA000` | 1.4.0 | Untested | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100FD8022DAA000) | No |  |
 | Super Mario Odyssey | `0100000000010000` | 1.3.0, 1.4.1 | 1.3.0: Untested, 1.4.1: Supported | [1.2.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100000000010000) | Yes |  |
-| Super Mario Party Jamboree | `0100965017338000` | 2.3.0, 2.4.0 | 2.3.0: Supported, 2.4.0: Untested | [1.1.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100965017338000) | No | <a href="https://github.com/SennNova"><img src="https://img.shields.io/badge/SennNova-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="SennNova"></a> |
+| Super Mario Party Jamboree | `0100965017338000` | 2.3.0, 2.4.0 | Supported | [1.1.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100965017338000) | No | <a href="https://github.com/SennNova"><img src="https://img.shields.io/badge/SennNova-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="SennNova"></a> |
 | Super Mario RPG | `0100BC0018138000` | 1.0.1 | Supported | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100BC0018138000) | No | <a href="https://github.com/intermission88"><img src="https://img.shields.io/badge/intermission88-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="intermission88"></a> |
 | Super Monkey Ball Banana Rumble | `010031F019294000` | 2.20 | Untested | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010031F019294000) | No |  |
 | SUPER ROBOT WARS Y | `010063301BD50000` | 1.4.1 | Supported | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010063301BD50000) | No |  |
@@ -386,8 +386,11 @@ These games have a kit here that is still being worked on and tested. They are n
 Open a report with the [form](https://github.com/davdxpx/peanuts-kits/issues/new/choose): **Game problem** if something goes wrong while
 you play, **Build problem** if adding the game fails. The form asks which kit version you have and whether the one before it works too;
 that sends your report straight to the people who can fix it. A problem with the app itself (keys, firmware, your library, drivers) goes to
-[Peanuts Native](https://github.com/igawa6/peanuts-native/issues/new/choose). Questions and how a game runs on your device: the
+[Peanuts Native](https://github.com/igawa6/peanuts-native/issues/new/choose). Questions: the
 [Discord](https://discord.gg/r6vBWKAqCK).
+
+It runs well, or not at all? A **Test report** tells everyone with the same GPU before they build the game. It takes a few minutes and needs no git:
+[Report a test](peanuts-docs/players/report-a-test.md).
 
 Requests for new games are not taken as issues. Never attach game files, keys or firmware; logs, saves and screenshots are fine.
 

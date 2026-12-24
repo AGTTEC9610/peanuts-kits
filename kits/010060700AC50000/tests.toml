@@ -1,0 +1,20 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676.53"
+game_version = "4.0.1"
+status = "playable"
+tested_on = "2026-12-17"
+notes = "From README.md: Draws correctly with render_cond off. At 60 fps mode it is GPU-bound at about 34 fps; 30 fps mode holds well."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "4.0.1"
+status = "playable"
+minutes = 11
+tested_on = "2026-12-21"
+notes = "From README.md: Played far into the story, to Chapter 10, at 29.9 fps with no crash. Needs the render_cond off setting."

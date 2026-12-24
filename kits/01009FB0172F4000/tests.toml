@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.7"
+status = "playable"
+notes = "From README.md: Plays with the Costume Pack and reaches Bikini Bottom. First launch may show black silhouettes. (GPU by the device.)"

@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor MAX"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+status = "playable"
+minutes = 31.1
+notes = "From README.md: 43 puzzles solved at 60 fps, short hitches when puzzles open or close."
+
+[[device_reports]]
+device = "AYN Thor MAX"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.1"
+status = "playable"
+minutes = 31.1
+notes = "From README.md: 43 puzzles solved at 60 fps, short hitches when puzzles open or close."

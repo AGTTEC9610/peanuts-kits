@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.6"
+status = "playable"
+notes = "From README.md: A full level completed and both add-ons mounted. The optional 60 fps cap crashed. (GPU by the device.)"

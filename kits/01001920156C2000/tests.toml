@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.5.8"
+status = "playable"
+minutes = 10.5
+tested_on = "2026-12-15"
+notes = "From README.md: Opening, field and about five battles at 60 fps, saving works, no crash."

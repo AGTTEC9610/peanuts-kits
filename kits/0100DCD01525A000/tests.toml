@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.2"
+status = "playable"
+minutes = 12
+notes = "From README.md: Opening story, free movement at 60 fps, about 9 minutes in control, no crash."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.53"
+game_version = "1.0.2"
+status = "playable"
+minutes = 10
+notes = "From README.md: Story scenes, free movement and a battle at 60 fps, no crash."
