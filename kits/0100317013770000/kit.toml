@@ -4,6 +4,7 @@ title_id = "0100317013770000"
 name = "Mario + Rabbids® Sparks of Hope"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100317013770000"
 
@@ -21,7 +22,7 @@ romfs_marker = "moria/sdf/nx/data/sdf_A_0000.sdfdata"
 [builds."1.6.2225577"]
 main = "5b76a43b231e0640521ac66203f7c178"
 sdk = "43211771ed39e7fcef03d88e27091831"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

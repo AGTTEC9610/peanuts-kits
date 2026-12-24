@@ -4,6 +4,7 @@ title_id = "0100ECB027316000"
 name = "Japanese Rural Life Adventure"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["mooneyes299"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ECB027316000"
 

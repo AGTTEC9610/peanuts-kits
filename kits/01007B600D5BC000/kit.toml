@@ -4,6 +4,7 @@ title_id = "01007B600D5BC000"
 name = "Devil May Cry 3 Special Edition"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["Sed-El"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01007B600D5BC000"
 
@@ -21,13 +22,13 @@ romfs_marker = "data/dmc3/dmc3-0.nbz"
 [builds."1.0.0"]
 main = "010bcee657eafedfbe822470e3e02749"
 sdk = "3ae34e689d7a35f13cbf42bfd672af8b"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [builds."1.0.1"]
 main = "258d8ba560cfa34c3f2250230d8d8483"
 sdk = "3ae34e689d7a35f13cbf42bfd672af8b"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

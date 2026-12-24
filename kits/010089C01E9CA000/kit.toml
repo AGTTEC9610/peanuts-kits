@@ -4,6 +4,7 @@ title_id = "010089C01E9CA000"
 name = "SteamWorld Heist II"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010089C01E9CA000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Core/Movies/intro.webm"
 [builds."1.5.1"]
 main = "c05f42851f168030c15689cdbfac742c"
 sdk = "38873c89d24e5d11020e8d0aafe51cab"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

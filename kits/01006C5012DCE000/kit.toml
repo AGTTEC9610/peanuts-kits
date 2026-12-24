@@ -4,6 +4,7 @@ title_id = "01006C5012DCE000"
 name = "Romance of the Three Kingdoms XIV with Power Up Kit (KR)"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["ysw7499"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006C5012DCE000"
 

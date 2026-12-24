@@ -4,6 +4,7 @@ title_id = "010036E00FB20000"
 name = "The Great Ace Attorney Chronicles"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010036E00FB20000"
 
@@ -21,7 +22,7 @@ romfs_marker = "nativeNXx64/sa/NX_64/root.arc"
 [builds."1.0.0"]
 main = "1da748fc9499882f24dfca9f583c5574"
 sdk = "d9add76fc264863d85fbbd1d70076c76"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

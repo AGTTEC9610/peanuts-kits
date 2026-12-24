@@ -4,6 +4,7 @@ title_id = "0100D5B026844000"
 name = "Silver Pines"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100D5B026844000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Data/StreamingAssets/Master.assets.bank"
 [builds."1.0.0"]
 main = "91046036f8850de3ec306056fcc6ba12"
 sdk = "ab3835b2a37b1916e296f27e82dd4e36"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

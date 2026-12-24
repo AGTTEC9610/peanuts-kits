@@ -4,6 +4,7 @@ title_id = "01008C8012920000"
 name = "Dying Light Platinum Edition"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008C8012920000"
 
@@ -21,7 +22,7 @@ romfs_marker = "DW/Data/music_2.csb"
 [builds."1.0.5"]
 main = "8c93b930348c978708ae9e6bc0c9cca9"
 sdk = "dfa12b7019fffbe725fa4b4f1335988c"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

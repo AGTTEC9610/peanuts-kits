@@ -4,6 +4,7 @@ title_id = "01006C5015E84000"
 name = "Disco Elysium - The Final Cut"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006C5015E84000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Data/AmplifyTexture/0d06445cc08e1d1a9a28ab04e56a8e48.vtc2_nx"
 [builds."?"]
 main = "7c463c12553bab2d98dd6d579d60af07"
 sdk = "5bb30f7980902b19b8babdc891061ef2"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

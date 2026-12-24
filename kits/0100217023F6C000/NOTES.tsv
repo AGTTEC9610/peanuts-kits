@@ -1,2 +1,4 @@
 # kit notes	format 1
+known	There is no picture yet: the game draws with OpenGL, which the app cannot show so far.
 version	1.0.0	2026-12-18	0.3.0
+new	Builds version 1.0.0.	igawa6

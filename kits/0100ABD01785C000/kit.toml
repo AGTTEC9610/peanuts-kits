@@ -4,6 +4,7 @@ title_id = "0100ABD01785C000"
 name = "Portal 2"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ABD01785C000"
 
@@ -21,7 +22,7 @@ romfs_marker = "game.zip"
 [builds."1.0.3"]
 main = "b3ad5072371479730d49baebd0c4ec82"
 sdk = "2bf3519216f5b9d3e8ce26863c2e98b6"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]
