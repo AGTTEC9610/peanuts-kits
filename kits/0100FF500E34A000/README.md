@@ -70,6 +70,67 @@ first fights, the road into Colony 9 and the Commercial District, day to evening
   the cause in the driver is not found.
 <!-- PEANUTS end -->
 
+
+<!-- PEANUTS begin: Android 2.0.0 -->
+## Android, update 2.0.0 (AYN Odin 2 Portal, Turnip T30, 2026-12-23)
+
+Update 2.0.0 (`v262144`, main `7e1df8e08d60544bbdca1e333c153c97`) builds and plays, with
+the same four frame-rate rows 1.1.2 has and one more piece 1.1.2 does not need.
+
+Device: AYN Odin 2 Portal (QTI QCS8550, Snapdragon 8 Gen 2, Adreno 740), 7.0 GiB RAM,
+Android 13 (SDK 33). Driver: Turnip T30 by Mr_Purple_666, `26.3.0-T30-1.4.359`. App:
+0.2.2.1 plus #2663, with these rows compiled into the APK's own profile, since the 0.2.3
+this kit asks for is not released yet. Build: 19 min 10 s, 4 of 10,681 runtime shaders
+missing from the pack. Played from a save in Colony 9.
+
+Status, per cap, in field play:
+
+| Cap | Frame times p50 / p95 / max | 1 % low | GPU | Temp |
+|---|---|---|---|---|
+| 30 fps | 33.24 / 33.29 / 33.54 ms | 28 | 27 % @ 615 MHz (5.3 ms) | 53 °C |
+| 60 fps | 16.67 / 16.71 / 17.53 ms | 57 | 87 % @ 680 MHz (8.6 ms) | 77 °C |
+
+`window 60 fps, panel 60.00 Hz`, `thermal 0` at both. Peak memory 2.9 GB for the game,
+5.4 of 7.0 GB in use. Power +1.5 W at 30, +2.7 W at 60.
+
+Game speed, the cutscene cap: the Event Theatre scene "Shulk and Reyn" (main story,
+chapter 1), timed twice per setting by watching for the list's header to come back
+(±0.2 s):
+
+| | Duration |
+|---|---|
+| 30 fps cap | 82.4 s (82.5, 82.3) |
+| 60 fps cap, before the `flag_cap_u8` rows | 70.0 s (70.7, 69.2) |
+| 60 fps cap, with them | 77.3 s |
+
+With the rows, the pacing log over that scene reads 60 fps, then **twelve consecutive
+samples at `window 30 fps`**, then 60 again: the cap goes on when the scene starts and off
+when it ends, as it does on 1.1.2. The 5 s still missing against the 30 fps cap is the
+run-in and run-out, where the flag is not set yet. The title screen also presents at 30,
+being a scripted scene; field play stays at 60.
+
+The log says `reviewed FPS memory rows: 4 reviewed memory rows` and `reviewed FPS code
+plan: 5 words; selected`, with no `[RED]` lines.
+
+### Builds
+
+- 1.1.2 (`v196608`): as before.
+- 2.0.0 (`v262144`): this section. `subsdk0` and `sdk` are unchanged from 1.1.2; only
+  `main` differs.
+
+### Open, for 2.0.0
+
+- The `updateArriveImpl` frame step is ported and checked against the binary, but it did
+  not run: 0.2.2.1 only applies frame steps when the profile also has an `fps_steps` or a
+  non-zero `fps_target` row, and this profile has neither. Same state as 1.1.2, where the
+  stub is also untried on a device.
+- Ten minutes of uninterrupted field play on this build: not done. The field numbers above
+  come from shorter runs in Colony 9.
+- The warp timers in `PcAiOperator::checkEmergencyWarp` are frame-counted on this build
+  too, and are not changed; its 2.0.0 address was not pinned down.
+- Qualcomm's own driver: not tried on 2.0.0.
+<!-- PEANUTS end: Android 2.0.0 -->
+
 ## Memory
 
 The NPDM declares no system resource. The 4 GB guest reservation,

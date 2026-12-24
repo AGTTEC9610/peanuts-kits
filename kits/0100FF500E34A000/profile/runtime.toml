@@ -108,11 +108,14 @@ scope = "restart"
 title_id = "0100FF500E34A000"
 program_id = "0100FF500E34A000"
 name = "Xenoblade Chronicles: Definitive Edition"
-package = "v196608"
+package = "v262144"
 romfs_marker = "sound/jp.pck"
 shader_note = "Xenoblade Chronicles: Definitive Edition shaders"
 baseline = 0
-builds = ["v196608\t1.1.2\tmain=92c78bb3dcbbc3f7a3caf601d7b85f7a\tsubsdk0=5a7ada8dd7447c10aa244944f64d0aff\tsdk=ad3fdfbd62a5f4b082d385ffe420d440"]
+builds = [
+    "v196608\t1.1.2\tmain=92c78bb3dcbbc3f7a3caf601d7b85f7a\tsubsdk0=5a7ada8dd7447c10aa244944f64d0aff\tsdk=ad3fdfbd62a5f4b082d385ffe420d440",
+    "v262144\t2.0.0\tmain=7e1df8e08d60544bbdca1e333c153c97\tsubsdk0=5a7ada8dd7447c10aa244944f64d0aff\tsdk=ad3fdfbd62a5f4b082d385ffe420d440",
+]
 android_builds = []
 cheats = []
 devtools = []

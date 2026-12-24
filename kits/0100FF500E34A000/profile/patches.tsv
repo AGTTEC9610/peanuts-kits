@@ -11,4 +11,18 @@ step_word	92c78bb3dcbbc3f7a3caf601d7b85f7a	1e2e1004	fmov s4, #1.0
 step_word	92c78bb3dcbbc3f7a3caf601d7b85f7a	1e233883	fsub s3, s4, s3 (1 - 3*dt, was the 0.9 literal)
 step_b	92c78bb3dcbbc3f7a3caf601d7b85f7a	0x4b38bc	return to CharacterController::updateArriveImpl+0x52c
 step_put	92c78bb3dcbbc3f7a3caf601d7b85f7a	0x4b38b8	b:arrive_cap	CharacterController::updateArriveImpl: per-frame speed-cut cap 1 - 3*dt instead of 0.9
+# PEANUTS: the same cap in 2.0.0 (v262144), main 7e1df8e08d60544bbdca1e333c153c97. CharacterController::updateArriveImpl
+# starts at main+0x42b650 and loads the 0.9 at main+0x42bb78, +0x528 into the function, the same
+# distance as in 1.1.2 (0x4b38b8 - 0x4b3390). The site is ldr s3,[x9,#0x9f4]; main+0x9d39f4 holds
+# 0x3F666666, and fminnm s0,s0,s3 right after is the per-frame cut. s4 is not read again before the
+# function returns at main+0x42bc28, and s1 is the frame time loaded at main+0x42ba88 from
+# [x19,#0x44], so the 1.1.2 stub carries over word for word.
+step_site	7e1df8e08d60544bbdca1e333c153c97	0x42bb78	23f549bd
+step_label	7e1df8e08d60544bbdca1e333c153c97	arrive_cap
+step_word	7e1df8e08d60544bbdca1e333c153c97	1e211003	fmov s3, #3.0
+step_word	7e1df8e08d60544bbdca1e333c153c97	1e210863	fmul s3, s3, s1 (3*dt)
+step_word	7e1df8e08d60544bbdca1e333c153c97	1e2e1004	fmov s4, #1.0
+step_word	7e1df8e08d60544bbdca1e333c153c97	1e233883	fsub s3, s4, s3 (1 - 3*dt, was the 0.9 literal)
+step_b	7e1df8e08d60544bbdca1e333c153c97	0x42bb7c	return to CharacterController::updateArriveImpl+0x52c
+step_put	7e1df8e08d60544bbdca1e333c153c97	0x42bb78	b:arrive_cap	CharacterController::updateArriveImpl: per-frame speed-cut cap 1 - 3*dt instead of 0.9
 binding	what=party follow above 30 fps: arrive speed-cut cap	now=build	goal=game	purpose=frame rate	why=CharacterController::updateArriveImpl applies a per-frame 0.9 speed cut tuned for 30 fps	blocked=frame-step stubs have no function-matched form yet

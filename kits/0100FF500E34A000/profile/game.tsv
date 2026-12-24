@@ -24,6 +24,31 @@ fpslocker	92c78bb3dcbbc3f7a3caf601d7b85f7a	inverse_f32	0x14016d8/0x70	1	1:1
 # RtmEvtManager::s_global -> Document -> applet -> GameController. Field play, battle, Visions and menus leave both at 0
 fpslocker	92c78bb3dcbbc3f7a3caf601d7b85f7a	flag_cap_u8	0x1b35ec0/0x39e8	1	1:30
 fpslocker	92c78bb3dcbbc3f7a3caf601d7b85f7a	flag_cap_u8	0x1408980/0x8/0x0/0x680/0x1b8	1	1:30
+# Reviewed FPSLocker Warehouse 2.0.0 (7E1DF8E08D60544B) 60 fps support: the same two writes as
+# 1.1.2 at this build's offsets, plus an asm_a64 patch 1.1.2 did not need
+fpslocker	7e1df8e08d60544bbdca1e333c153c97	vsync_u32	@0xb67ff8	1	0
+fpslocker	7e1df8e08d60544bbdca1e333c153c97	inverse_f32	0xba1240/0x70	1	1:1
+# PEANUTS: 2.0.0 reads the frame time step through a function pointer instead of a plain write.
+# The Warehouse replaces that call with a getDrTarget() helper returning (1 / FPS_TARGET) /
+# VSYNC_TARGET in s0; with vsync_u32 the host vsync is 60/fps, so the value is 1/60 at every cap,
+# a constant, hence the d-row. main+0x5bcad8 holds 00 01 3f d6 (blr x8) right after
+# 08 69 40 f9 (ldr x8,[x8,#0xd0]), as the Warehouse note describes
+fpslocker_plan	7e1df8e08d60544bbdca1e333c153c97	d0x0	-	8988883c
+fpslocker_plan	7e1df8e08d60544bbdca1e333c153c97	c0x0	-	p8:0x0
+fpslocker_plan	7e1df8e08d60544bbdca1e333c153c97	c0x4	-	000140bd
+fpslocker_plan	7e1df8e08d60544bbdca1e333c153c97	c0x8	-	c0035fd6
+fpslocker_plan	7e1df8e08d60544bbdca1e333c153c97	m0x5bcad8	00013fd6	l0x0
+# PEANUTS: the same two cutscene rows as 1.1.2, at this build's roots. Row 1: the singleton the
+# getter at main+0x62e300 returns, kept in the GOT slot main+0xb93ea8 (= main+0x12d3210); the setter
+# at main+0x61c610 does strb w8,[x0,#0x39e8] with the bool, the same field offset as 1.1.2, and its
+# only callers are the onEnter/onLeave pairs of two sibling vtables whose getName rows point at the
+# "SeqCsEvent" and "SeqScriptEvent" strings (main+0x9c382a, main+0x9c3755). Row 2: the SeqFieldTalk
+# talk count, a u16 the adder at main+0xe7d80 keeps at +0xf8 of the object main+0x592a30 returns as
+# [[[root]+0x8]+0x0]+0x680 plus 0xc0, so 0xc0 + 0xf8 = 0x1b8, the same offset and the same chain
+# shape as 1.1.2; the root is the GOT slot main+0xb90f40 (= main+0xba83d0), set by a method of the
+# vtable whose getName points at "RtmEvtManager" (main+0x9c1e11)
+fpslocker	7e1df8e08d60544bbdca1e333c153c97	flag_cap_u8	0x12d3210/0x39e8	1	1:30
+fpslocker	7e1df8e08d60544bbdca1e333c153c97	flag_cap_u8	0xba83d0/0x8/0x0/0x680/0x1b8	1	1:30
 option	DM_VK_TU_FLUSHALL	GPU hang fix	Flushes the GPU's caches after every draw, so the game does not stop with "the GPU driver stopped responding". Turnip only. Restart the game to apply.	restart
 # PEANUTS: on an Adreno 840 with Turnip Gen8 V39-patched (driverVersion 0x06863063) the GPU stops in a late part of a normal field frame and the
 # device is lost, at 30 and at 60 fps, after 2 to 36 min (README.md, "GPU hang on the Adreno 840"); TU_DEBUG=flushall played past it at the same
@@ -36,7 +61,8 @@ core_preempt	lock
 
 # ---- Versions ----
 build	v196608	1.1.2	main=92c78bb3dcbbc3f7a3caf601d7b85f7a	subsdk0=5a7ada8dd7447c10aa244944f64d0aff	sdk=ad3fdfbd62a5f4b082d385ffe420d440
-package	v196608
+build	v262144	2.0.0	main=7e1df8e08d60544bbdca1e333c153c97	subsdk0=5a7ada8dd7447c10aa244944f64d0aff	sdk=ad3fdfbd62a5f4b082d385ffe420d440
+package	v262144
 shader_versions	v196608
 
 # ---- Files ----

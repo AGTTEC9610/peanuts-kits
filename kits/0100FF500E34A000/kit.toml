@@ -2,8 +2,8 @@ format = "pnk/1"
 id = "peanuts/0100ff500e34a000"
 title_id = "0100FF500E34A000"
 name = "Xenoblade Chronicles: Definitive Edition"
-version = "1.1.5"
-released = "2026-12-15"
+version = "1.2.0"
+released = "2026-12-23"
 authors = ["tapionallanaire"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100FF500E34A000"
@@ -21,6 +21,12 @@ romfs_marker = "sound/jp.pck"
 
 [builds."1.1.2"]
 main = "92c78bb3dcbbc3f7a3caf601d7b85f7a"
+sdk = "ad3fdfbd62a5f4b082d385ffe420d440"
+status = "supported"
+shaders = "base"
+
+[builds."2.0.0"]
+main = "7e1df8e08d60544bbdca1e333c153c97"
 sdk = "ad3fdfbd62a5f4b082d385ffe420d440"
 status = "supported"
 shaders = "base"
