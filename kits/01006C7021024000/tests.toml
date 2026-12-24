@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy S23"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.4"
+status = "playable"
+minutes = 16.6
+tested_on = "2026-11-27"
+notes = "From README.md: Career, Grand Prix and on track play at 30 fps on an 8 GB phone, no crash."

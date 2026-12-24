@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 3"
+gpu = "Adreno 830"
+driver = "Turnip"
+game_version = "?"
+status = "menus"
+tested_on = "2026-12-04"
+notes = "From README.md: Reported run without log: first room of the game world at 60 fps; audio and long play unchecked."
+
+[[device_reports]]
+device = "AYN Odin 3"
+gpu = "Adreno 830"
+driver = "Qualcomm"
+game_version = "?"
+status = "menus"
+tested_on = "2026-12-04"
+notes = "From README.md: Reported run without log: main menu only."

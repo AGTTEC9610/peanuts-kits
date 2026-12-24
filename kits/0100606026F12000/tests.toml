@@ -1,0 +1,8 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Not named"
+driver = "Turnip"
+game_version = "1.0.1"
+status = "menus"
+notes = "From README.md: First battlefield area and menus, about 100 seconds without a crash. Device not named."

@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor MAX"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.3.2"
+status = "playable"
+minutes = 10.6
+notes = "From README.md: 10 puzzles solved by script at 60 fps. About 1 start in 10 hangs on a black screen."
+
+[[device_reports]]
+device = "AYN Thor MAX"
+gpu = "Adreno 740"
+driver = "Qualcomm build 69e13475cb"
+game_version = "1.3.2"
+status = "playable"
+minutes = 10.5
+notes = "From README.md: 10 puzzles solved by script at 60 fps. About 1 start in 10 hangs on a black screen."

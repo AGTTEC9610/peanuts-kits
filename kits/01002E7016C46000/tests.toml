@@ -1,0 +1,18 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip PurpleVK 26.3.0-devel"
+game_version = "1.5.28"
+status = "ingame"
+minutes = 8.5
+notes = "From README.md: Plays at 60 fps. Inventory menu is garbled on PurpleVK; Turnip 27.0.0-R2 draws it right."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.5.28"
+status = "menus"
+notes = "From README.md: Inventory menu draws right on the system driver; progress not stated."

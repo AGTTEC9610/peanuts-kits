@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Xiaomi Pad 8"
+gpu = "Adreno 825"
+driver = "Turnip Gen8 V39"
+game_version = "?"
+app_version = "0.2.2.1"
+status = "ingame"
+notes = "From igawa6/peanuts-native#3318: Matches run between 15 and 30 fps, the menus at full speed."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "?"
+status = "menus"
+tested_on = "2026-11-30"
+notes = "From README.md: Title, story opening and tutorial match played; match runs at 30 fps; play past tutorial untested. (GPU by the device.)"

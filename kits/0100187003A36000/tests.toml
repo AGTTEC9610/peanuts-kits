@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.2"
+status = "menus"
+notes = "From README.md: Intro only at 30 fps, characters draw correctly; nothing past the intro."

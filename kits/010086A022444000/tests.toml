@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.308"
+status = "playable"
+minutes = 19.5
+notes = "From README.md: First stage and most of its boss at 60 fps, no crash."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "1.308"
+status = "ingame"
+minutes = 1.2
+notes = "From README.md: Reaches a dive at 60 fps, but a moving grid of black or stale square blocks covers the picture."

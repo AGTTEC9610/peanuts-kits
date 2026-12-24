@@ -1,0 +1,34 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2 Portal"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "16.0.2"
+status = "broken"
+notes = "From README.md: The Qualcomm system driver hangs in this game. Use Turnip. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "16.0.2"
+status = "playable"
+notes = "From README.md: Field play at 30 and 60 fps. At 60 the device heats up and throttles."
+
+[[device_reports]]
+device = "POCO F7"
+gpu = "Adreno 825"
+game_version = "16.0.2"
+status = "boots"
+notes = "From README.md: Only power draw is reported for this phone; how far the sessions went is not said. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Odin 2 Portal"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "16.0.2"
+status = "playable"
+minutes = 41
+tested_on = "2026-12-03"
+notes = "From README.md: About 41 minutes at a stable 60 fps, no crash. Hunts and Sunbreak not tried. (GPU by the device.)"

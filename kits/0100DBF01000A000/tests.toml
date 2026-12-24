@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Turnip T30"
+game_version = "1.0.0"
+status = "ingame"
+minutes = 9
+tested_on = "2026-12-06"
+notes = "From README.md: Races run at 60 fps; game aborts after the intro movie if the user has no profile picture."

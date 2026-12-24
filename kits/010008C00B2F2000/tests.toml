@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.2"
+status = "playable"
+minutes = 12
+tested_on = "2026-12-06"
+notes = "From README.md: Played to a Beach City battle and level-up at 60 fps; one 876 ms hitch."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.2"
+status = "playable"
+minutes = 12
+tested_on = "2026-12-06"
+notes = "From README.md: Played to a boardwalk battle at 60 fps; target selection stuck once after a remote A press."

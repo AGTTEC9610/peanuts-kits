@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+status = "playable"
+notes = "From README.md: Prologue, docks battle and tutorial played, saving and reload work, 30 and 60 fps. Later chapters unchecked."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 69e13475cb"
+game_version = "1.0.1"
+status = "playable"
+notes = "From README.md: Short check at 30 fps: checkpoint loads, draws and saves. 60 fps unchecked."

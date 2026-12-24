@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.2"
+status = "playable"
+tested_on = "2026-11-25"
+notes = "From README.md: Opening, first battle and free walking at about 58 fps; first battle hitches."

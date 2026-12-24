@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYANEO Pocket FIT"
+gpu = "Adreno 750"
+driver = "Qualcomm 43c70540de"
+game_version = "1.4.1"
+status = "ingame"
+notes = "From igawa6/peanuts-native#3379: Reached a map with control of the units and saved. Loading was not checked."
+
+[[device_reports]]
+device = "AYANEO Pocket FIT"
+gpu = "Adreno 750"
+driver = "Turnip v32"
+game_version = "1.4.1"
+status = "menus"
+notes = "From igawa6/peanuts-native#3379: Runs and finds the save. How far it was played is not said."

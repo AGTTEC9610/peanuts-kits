@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "OPPO OPD2409"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 V39-patched"
+game_version = "1.0.2"
+status = "playable"
+tested_on = "2026-12-14"
+notes = "From README.md: Six missions played without a crash. Some cutscenes drop to 90 fps at the 120 cap."

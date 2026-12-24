@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket 5"
+driver = "Turnip Z 0.4.0"
+game_version = "1.2.2"
+app_version = "0.1.9"
+status = "ingame"
+notes = "From igawa6/peanuts-native#1041: Played for a while. It sometimes froze while saving after a level."

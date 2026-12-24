@@ -1,0 +1,13 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor Max"
+gpu = "Adreno 740"
+driver = "Turnip T31v2 (Mesa 27.0.0-devel)"
+game_version = "1.1"
+kit_version = "1.0.0"
+status = "playable"
+minutes = 13.8
+tested_on = "2026-12-21"
+log = "https://github.com/user-attachments/files/36674283/Woodo-01001B90277BE000-Turnip-T31v2-evidence.zip"
+notes = "From the opening to the end of the first proper level."

@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.3.0.0"
+status = "playable"
+notes = "From README.md: Save in Forsaken City plays at 59.5 fps. Later chapters not run."

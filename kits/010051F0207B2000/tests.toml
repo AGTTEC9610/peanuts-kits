@@ -1,0 +1,31 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip v26.2.0 R5"
+game_version = "1.0.4"
+status = "playable"
+notes = "From README.md: Town and Mii faces draw correctly; boot crash fixed. Game keeps 30 fps. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor Max"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.4"
+status = "menus"
+notes = "From README.md: Mii model empty in the creator before a fix; not retested on this device. (GPU by the device.)"
+
+[[device_reports]]
+device = "Odin 3"
+game_version = "1.0.4"
+status = "boots"
+notes = "From README.md: At a 60 fps cap the game ran double speed; that cap was removed."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.4"
+status = "menus"
+notes = "From README.md: Start dialogs draw and the boot crash is gone. Gameplay not described. (GPU by the device.)"

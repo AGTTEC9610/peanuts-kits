@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 3"
+gpu = "Adreno 830"
+driver = "Qualcomm 800.72"
+game_version = "1.1.0"
+status = "playable"
+notes = "From README.md: Reported run without log: career and time attack races at 60 fps."
+
+[[device_reports]]
+device = "AYN Odin 3"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 V39"
+game_version = "1.1.0"
+status = "playable"
+notes = "From README.md: Reported run without log: one race at 60 fps."

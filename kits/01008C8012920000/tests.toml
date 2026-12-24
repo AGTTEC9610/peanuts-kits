@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 3"
+gpu = "Adreno 830"
+driver = "Turnip"
+game_version = "1.0.5"
+status = "menus"
+notes = "From README.md: Reported run without log: reaches the Tower's first room at 60 fps."

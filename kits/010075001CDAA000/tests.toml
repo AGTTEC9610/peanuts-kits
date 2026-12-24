@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+status = "playable"
+notes = "From README.md: Party Mode stages played; no level cleared; campaign elevator route not yet entered a stage. (GPU by the device.)"

@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.0"
+status = "playable"
+minutes = 18
+tested_on = "2026-11-30"
+notes = "From README.md: Dive to the Heart fights work, no crash; game speed not measured on this driver."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.0"
+status = "playable"
+minutes = 28
+tested_on = "2026-12-01"
+notes = "From README.md: Dive to the Heart at full speed, no crash; frame cap does nothing."

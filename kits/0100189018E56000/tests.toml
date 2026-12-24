@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.0"
+status = "playable"
+minutes = 5
+tested_on = "2026-11-29"
+notes = "From README.md: Intro and first level with sound at 60 fps, no crash."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip Gen8 V39-patched"
+game_version = "1.0.0"
+status = "playable"
+minutes = 15.8
+tested_on = "2026-12-01"
+notes = "From README.md: 13 minutes of play from the first level at 60 fps, no crash."

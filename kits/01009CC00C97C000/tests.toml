@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Motorola signature"
+gpu = "Adreno 829"
+driver = "Qualcomm 512.842.43"
+game_version = "1.0.6"
+status = "playable"
+minutes = 10
+tested_on = "2026-11-30"
+notes = "From README.md: Plays at 30 fps. Memory grows to 4.5 GB in 10 minutes. Freeze patch not run here."
+
+[[device_reports]]
+device = "Motorola signature"
+gpu = "Adreno 829"
+driver = "Turnip Gen8 V39"
+game_version = "1.0.6"
+status = "playable"
+minutes = 28
+tested_on = "2026-12-05"
+notes = "From README.md: Plays at 30 fps with some stutter. Turnip 27.0.0-R2 draws broken images on this phone."

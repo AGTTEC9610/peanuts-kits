@@ -1,0 +1,27 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.9.0"
+status = "playable"
+minutes = 1
+notes = "From README.md: Outdoor gameplay from a save works, 60-second routes at about 56 fps. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.53"
+game_version = "1.6.0"
+status = "ingame"
+notes = "From README.md: Reaches the outdoor world, but terrain and models are dark and six compute pipelines fail. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip Gen8 v39"
+game_version = "1.6.0"
+status = "playable"
+tested_on = "2026-11-21"
+notes = "From README.md: Outdoor movement from a save, 55 to 60 fps at the 120 cap, no crash. Only a short movement and camera test. (GPU by the device.)"

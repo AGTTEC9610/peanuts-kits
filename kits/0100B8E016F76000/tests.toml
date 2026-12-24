@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 26.2.0-R5"
+game_version = "1.0.3"
+status = "playable"
+tested_on = "2026-11-20"
+notes = "From README.md: Opening cinematic and ocean flight with combat at 60 fps, save and reload worked, no crash."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.3"
+status = "playable"
+tested_on = "2026-11-20"
+notes = "From README.md: Same scenes draw right; formation cinematic only 36 to 39 fps."

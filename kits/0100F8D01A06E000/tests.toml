@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip Gen8 V39-patched"
+game_version = "1.1.0"
+status = "playable"
+tested_on = "2026-11-29"
+notes = "From README.md: Opening areas and a fight at 60 fps; later scenes may miss shaders."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.1.0"
+status = "playable"
+tested_on = "2026-11-29"
+notes = "From README.md: Opening areas and a fight at 60 fps; later scenes may miss shaders."

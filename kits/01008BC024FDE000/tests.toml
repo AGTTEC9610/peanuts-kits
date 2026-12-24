@@ -1,0 +1,7 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Pixel 10"
+game_version = "1.0.4"
+status = "menus"
+notes = "From README.md: Reached the title screen at about 60 fps on the system driver. No gameplay recorded."

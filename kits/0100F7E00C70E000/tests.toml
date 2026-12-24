@@ -1,0 +1,53 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip Gen8 V38"
+game_version = "1.0.5"
+status = "playable"
+notes = "From README.md: Title, character select and save gameplay at 30 fps."
+
+[[device_reports]]
+device = "ASUS ROG Phone 9 FE"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.5"
+status = "playable"
+minutes = 12.9
+notes = "From README.md: Hogsmeade walk near 60 fps after stutter fix, no multi-second freezes."
+
+[[device_reports]]
+device = "Galaxy S24 Ultra"
+gpu = "Adreno 750"
+driver = "Turnip Gen8 V39"
+game_version = "1.0.5"
+status = "playable"
+minutes = 2
+notes = "From README.md: Handheld held 30 fps in Hogsmeade. Docked froze repeatedly; 12 GB phones now start handheld."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.5"
+status = "broken"
+notes = "From README.md: World is black and the game faulted a few seconds into gameplay."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.5"
+status = "playable"
+tested_on = "2026-11-22"
+notes = "From README.md: Reaches free play after the intro, autosave continues. Creator preview white, sea mist missing. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.5"
+status = "broken"
+minutes = 3
+tested_on = "2026-11-22"
+notes = "From README.md: HUD draws over a black world; no crash in about three minutes. (GPU by the device.)"

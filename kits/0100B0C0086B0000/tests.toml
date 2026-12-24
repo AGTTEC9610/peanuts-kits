@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+status = "playable"
+minutes = 7
+tested_on = "2026-11-30"
+notes = "From README.md: Up to Block Man's stage at 59 fps, no crash; keep 60 fps, lower caps run slow."

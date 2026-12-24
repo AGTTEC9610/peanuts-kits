@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "2.1.0"
+status = "playable"
+minutes = 30
+notes = "From README.md: New game through forest, Rasheans and world map battles at 60 fps, no crash."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "2.1.0"
+status = "playable"
+minutes = 26
+notes = "From README.md: Played to world map at 60 fps with push descriptors off; with them on, a sprite draws as atlas tiles."

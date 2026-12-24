@@ -1,0 +1,20 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "OnePlus 13R"
+gpu = "Adreno 750"
+driver = "Turnip T30"
+game_version = "3.0.60151"
+status = "playable"
+minutes = 20
+tested_on = "2026-11-27"
+notes = "From README.md: Played through intro, battles and town at 60 fps; brief dips on loading screens."
+
+[[device_reports]]
+device = "OnePlus 13R"
+gpu = "Adreno 750"
+driver = "Qualcomm 512.762.41"
+game_version = "3.0.60151"
+status = "playable"
+tested_on = "2026-11-27"
+notes = "From README.md: Runs at 30 to 60 fps with push descriptors off; without that, broken graphics and GPU hang earlier."
