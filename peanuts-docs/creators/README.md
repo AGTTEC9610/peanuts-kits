@@ -33,7 +33,7 @@ A kit is made from your own dump of a game you own, tested on a device, and sent
 4. **Try it on the device.** `kitctl pack <title ID> --out dist` writes `dist/<title ID>-<version>.pnk`. Copy it to the device and pick it
    under Library › Kits › Use a kit file (or on the game's Not Supported Yet card). An unsigned kit is a local one: the app shows what it may
    change before it takes it. Build the game and play it; the [new-kit checklist](../../.github/PULL_REQUEST_TEMPLATE/new-kit.md) says what a
-   reviewer wants to know.
+   reviewer wants to know. Put how it went into `tests.toml`: [how far tested](how-far-tested.md).
 5. **Send the pull request** to `dev`, with the [new-kit form](../../.github/PULL_REQUEST_TEMPLATE/new-kit.md): add `?template=new-kit.md` to the
    compare page's address. Its checks build the kit again; the run's **kits** artifact is the kit as a phone would get it, for anyone who
    wants to try it.

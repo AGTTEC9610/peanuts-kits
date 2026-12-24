@@ -7,11 +7,11 @@
 [peanuts_native]
 repository = "https://github.com/igawa6/peanuts-native"
 branch = "dev"
-commit = "a5962daf2253d2517cb44fbdf72f39f71643c5d9"
+commit = "3194b7cdfab9c880b611fb271adf2dd1004b9236"
 
 [pnk_crates]
 repository = "https://github.com/davdxpx/pnk-crates"
-commit = "16a0e99d68e48da024253c357395c63582b197c6"
+commit = "093ee326a8871569bec8cc9a83b7e6d9f576a301"
 
 [abi]
 core_api = 2

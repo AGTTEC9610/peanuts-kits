@@ -4,7 +4,7 @@
 //! A kit folder (`kits/<title ID>/`) and the `.pnk` made from it.
 //!
 //! The folder holds the archive's files as they are in the archive, plus files that stay in the repository:
-//! `README.md` (the game's notes), `NOTES.tsv` (the kit's versions and what each changed) and `extra/` (files the app
+//! `README.md` (the game's notes), `NOTES.tsv` (the kit's versions and what each changed), `tests.toml` (who played it, on what) and `extra/` (files the app
 //! release and the PC builder take, which no kit carries: code, `vk_programs.bin` and `pc_build.tsv`). `kit.toml` in the
 //! folder has no `[modules]` table; packing adds it from the files, so a digest is never edited by hand.
 
@@ -13,18 +13,19 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use pnk_format::{
-    MAX_ARCHIVE_BYTES, MAX_MANIFEST_BYTES, MAX_TABLE_BYTES, MAX_UNPACKED_BYTES, TrustPolicy, build_pnk_zip_with_cert,
-    canonical_tree_digest, check_needs, is_feature_name, is_shader_table, module_for_path, parse_kit_manifest, sha256_hex, sign_kit_toml, validate_zero_game_data,
+    MAX_ARCHIVE_BYTES, MAX_UNPACKED_BYTES, TrustPolicy, build_pnk_zip_with_cert,
+    canonical_tree_digest, check_needs, is_feature_name, max_entry_bytes, module_for_path, parse_kit_manifest, sha256_hex, sign_kit_toml, unknown_words, validate_zero_game_data,
 };
 
 use crate::Res;
 use crate::feed::Index;
 use crate::notes::{Notes, newer, semver};
+use crate::reports;
 
 /// The cross-game fix kit's folder name (pnk-kits.md, "Fix table").
 pub const FIXES_ID: &str = "fixes";
 /// Files and folders of a kit folder that never go into its archive.
-pub const REPO_ONLY: [&str; 3] = ["README.md", "NOTES.tsv", "extra"];
+pub const REPO_ONLY: [&str; 4] = ["README.md", "NOTES.tsv", "extra", crate::reports::FILE];
 /// What `extra/` may hold: code (the app's tools.zip carries it), `vk_programs.bin` and the PC builder's file.
 pub const EXTRA_FILES: [&str; 2] = ["vk_programs.bin", "pc_build.tsv"];
 
@@ -308,7 +309,7 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
         if path.ends_with(".py") {
             p.push(format!("{path}: code goes in extra/ (the app's own tools carry it), a kit holds data only"));
         }
-        let limit = if is_shader_table(path) { MAX_TABLE_BYTES } else { MAX_MANIFEST_BYTES };
+        let limit = max_entry_bytes(path);
         if (path.ends_with(".tsv") || path.ends_with(".toml")) && bytes.len() > limit {
             p.push(format!("{path}: {} MiB, the app takes {} MiB for this file", mib(bytes.len()), mib(limit)));
         }
@@ -375,10 +376,24 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
                 p.push(format!("the .pnk is {} MiB, the app takes {} MiB", mib(zip.len()), mib(MAX_ARCHIVE_BYTES)));
             }
             let sealed = sealed_toml(&kit, &files).unwrap_or_default();
-            if let Err(e) = parse_kit_manifest(sealed.as_bytes()) {
-                p.push(format!("kit.toml: {e}"));
-            } else if let Err(e) = pnk::probe_kit_bytes(&zip, &TrustPolicy::default(), None) {
-                p.push(format!("the .pnk does not open: {e}"));
+            match parse_kit_manifest(sealed.as_bytes()) {
+                Err(e) => p.push(format!("kit.toml: {e}")),
+                Ok(m) => {
+                    if let Err(e) = pnk::probe_kit_bytes(&zip, &TrustPolicy::default(), None) {
+                        p.push(format!("the .pnk does not open: {e}"));
+                    }
+                    // The app reads a word it does not know; a kit is written with the ones there are.
+                    p.extend(unknown_words(sealed.as_bytes(), files.iter().find(|(f, _)| f == "compat.toml").map(|(_, b)| b.as_slice())));
+                    for b in m.builds.values().filter(|b| reports::only_from_reports(b.status)) {
+                        p.push(format!(
+                            "kit.toml: {} is {:?}, which only {} can say: write supported, experimental or untested (peanuts-docs/creators/how-far-tested.md)",
+                            b.version,
+                            b.status.as_str(),
+                            reports::FILE
+                        ));
+                    }
+                    p.extend(reports::problems(&dir, &m.version, &m.build_order, &pnk_keys::today_utc()));
+                }
             }
             if let Some(entry) = index.and_then(|i| i.kits.get(id)) {
                 if entry.version == kit.version && entry.payload_sha256 != payload_digest(&sealed) {
@@ -400,7 +415,8 @@ pub fn verify_signed(dist: &Path, root_keys: &Path) -> Res<bool> {
     let text = fs::read(root_keys).map_err(|e| format!("{}: {e}", root_keys.display()))?;
     let roots = pnk_format::parse_root_keys_bytes(&text).map_err(|e| format!("{}: {e}", root_keys.display()))?;
     let today = crate::feed::now_rfc3339()[..10].to_string();
-    let policy = TrustPolicy { root_keys: roots, now_utc_date: Some(today), ..TrustPolicy::default() };
+    let mut policy = TrustPolicy::default();
+    (policy.root_keys, policy.now_utc_date) = (roots, Some(today));
     let (mut good, mut bad) = (0, 0);
     let mut names: Vec<_> = fs::read_dir(dist).map_err(|e| format!("{}: {e}", dist.display()))?.filter_map(|e| e.ok()).map(|e| e.path()).collect();
     names.sort();

@@ -24,7 +24,7 @@ def fake_repo(d):
     k = Path(d) / 'kits' / '0100152000022000'
     k.mkdir(parents=True)
     (k / 'kit.toml').write_text('name = "Mario Kart 8 Deluxe"\nversion = "1.4.0"\nauthors = ["davdxpx", "igawa6"]\n'
-                                '[builds."4.0.0"]\nmain = "aa"\n[builds."4.0.1"]\nmain = "bb"\n', encoding='utf-8')
+                                '[builds."4.0.0"]\nmain = "aa"\nstatus = "untested"\n[builds."4.0.1"]\nmain = "bb"\nstatus = "supported"\n', encoding='utf-8')
     (Path(d) / 'catalog').mkdir()
     (Path(d) / 'catalog/games.tsv').write_text('# head\n0100152000022000\tMario Kart 8 Deluxe\t\tyes\t\tblocker-3\tMK8D\n', encoding='utf-8')
     return Path(d)
@@ -55,6 +55,37 @@ class Triage(unittest.TestCase):
         self.assertIn('outdated kit', r['add'])
         self.assertIn('unofficial kit', r['add'])
 
+    def test_a_test_report_becomes_a_block_for_the_kit(self):
+        import tomllib
+        answers = {'Report from the app': '_No response_', 'Game and version': 'Mario Kart 8 Deluxe 4.0.1 (0100152000022000)', 'How far did it go': next(iter(issue_forms.HOW_FAR)),
+                   'Minutes played': 'about 25', 'Device': 'AYN "Thor"', 'GPU': 'Adreno 740', 'GPU driver': 'Turnip 27.0.0-R2',
+                   'Kit version': '1.4.0, Official', 'Peanuts Native version': '0.2.3', 'Day': '2026-12-24',
+                   'What you saw': 'Fine.\n```\n@everyone', 'Log of the run': '[a.zip](https://github.com/user-attachments/files/1/a.zip)'}
+        with tempfile.TemporaryDirectory() as d:
+            c = triage.triage(form(**answers), root=fake_repo(d))['comment']
+        self.assertIn('kits/0100152000022000/tests.toml', c)
+        self.assertEqual(c.count('```'), 2)
+        r = tomllib.loads(c.split('```')[1].removeprefix('toml'))['device_reports'][0]
+        self.assertEqual((r['device'], r['status'], r['minutes'], r['kit_version'], r['game_version']), ('AYN "Thor"', 'playable', 25, '1.4.0', '4.0.1'))
+        self.assertEqual(r['log'], 'https://github.com/user-attachments/files/1/a.zip')
+
+    def test_the_apps_block_is_taken_with_the_words_and_the_log_beside_it(self):
+        import tomllib
+        block = ('# Mario Kart 8 Deluxe (0100152000022000)\n[[device_reports]]\ndevice = "AYN Thor"\ngpu = "Adreno 740"\ndriver = "Turnip 27.0.0-R2"\n'
+                 'game_version = "4.0.1"\nkit_version = "1.4.0"\napp_version = "0.2.3"\nstatus = "playable"\nminutes = 25\ntested_on = "2026-12-24"\n'
+                 'evil = "x"\nlog = ""\nnotes = ""\n')
+        with tempfile.TemporaryDirectory() as d:
+            root = fake_repo(d)
+            for text in (block, f'```toml\n{block}```'):
+                body = form(**{'Report from the app': text, 'What you saw': 'Two cups.', 'Log of the run': '_No response_', 'Game and version': '_No response_'})
+                p = triage.add(body, root)
+            rows = tomllib.loads(p.read_text(encoding='utf-8'))['device_reports']
+            self.assertIn('0100152000022000/tests.toml', triage.triage(body, root=root)['comment'])
+            self.assertIn('by hand', triage.triage(form(**{'Report from the app': 'nonsense ['}), root=root)['comment'])
+        self.assertEqual(len(rows), 2)
+        self.assertEqual((rows[1]['notes'], rows[1]['minutes']), ('Two cups.', 25))
+        self.assertFalse({'log', 'evil'} & set(rows[1]))
+
     def test_no_response_is_empty_and_commands_need_their_word(self):
         self.assertEqual(triage.sections('### Kit version\n\n_No response_\n')['Kit version'], '')
         self.assertEqual(triage.command('/kit please', '', '', '')['add'], [triage.KIT])
@@ -83,8 +114,21 @@ class Catalog(unittest.TestCase):
             root = fake_repo(d)
             self.assertEqual(catalog.game_options(root), ['Mario Kart 8 Deluxe 4.0.1 (0100152000022000)',
                                                           'Mario Kart 8 Deluxe 4.0.0 (0100152000022000)'])
-            self.assertIn('| 4.0.0, 4.0.1 | [1.4.0]', catalog.page(root))
+            self.assertIn('| 4.0.0, 4.0.1 | 4.0.0: Untested, 4.0.1: Supported | [1.4.0]', catalog.page(root))
             self.assertEqual(catalog.problems(root), [])
+
+    def test_reports_say_how_far_a_game_was_tried(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = fake_repo(d)
+            row = '[[device_reports]]\ndevice = "D"\ngpu = "Adreno 740"\ndriver = "Turnip 27"\n'
+            (root / 'kits/0100152000022000/tests.toml').write_text(
+                'format = "pnk-tests/1"\n'
+                + row + 'game_version = "4.0.0"\nstatus = "playable"\ntested_on = "2026-12-01"\n'
+                + row + 'game_version = "4.0.0"\nstatus = "broken"\ntested_on = "2026-12-20"\n'
+                + row + 'game_version = "4.0.1"\nstatus = "ingame"\nkit_version = "1.4.0"\nminutes = 12\nlog = "https://x.example/l"\n', encoding='utf-8')
+            self.assertIn('| 4.0.0: Broken, 4.0.1: Verified |', catalog.page(root))
+            (root / 'kits/0100152000022000/tests.toml').write_text('format = "pnk-tests/1"\n', encoding='utf-8')
+            self.assertIn('| 4.0.0, 4.0.1 | Untested |', catalog.page(root))
 
     def test_the_repository_is_in_step(self):
         self.assertEqual(catalog.problems(), [])

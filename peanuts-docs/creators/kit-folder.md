@@ -15,6 +15,7 @@ every time.
 | `compat.toml`, `compat/`, `display/`, `seeds/`, `ux/` | yes | Optional modules ([portable .pnk kits](../development/pnk-kits.md)): device reports, the fix table, screen fill, prewarm seeds, controller layouts. |
 | `README.md` | no | The game's notes: what it is, what works, what was checked and on what. |
 | `NOTES.tsv` | no | The kit's versions and what each changed ([below](#notes)). |
+| `tests.toml` | no | Who played the game with the kit, on what, and how far: [how far tested](how-far-tested.md). |
 | `extra/` | no | What no kit carries: code (`*.py`, which the app's own tools carry), `vk_programs.bin` (a release's prewarm input list), `pc_build.tsv` (the PC builder's), `mod_ports/`. |
 
 A profile of Peanuts Native (`games/<title ID>/`) became a kit folder by these rules (`kitctl import`): `README.md` stays, `vk_prewarm.bin` goes to
@@ -24,7 +25,7 @@ kit that each file of its profile is in its folder, byte for byte.
 ## kit.toml
 
 Change by hand: `name`, `version`, `released` (the date of the version), `authors` (GitHub logins), `[game]`, `[builds]` (one table per game
-version: `main` and `sdk` build IDs from the log, `status` one of `verified`, `supported`, `experimental`, `untested`), `[capabilities]`.
+version: `main` and `sdk` build IDs from the log, `status` one of `supported`, `experimental`, `untested`: [how far tested](how-far-tested.md#status-in-kittoml)), `[capabilities]`.
 `core_api`, `profile_schema` and `shader_chain` of `[abi]` are the same for every kit and move with
 [core.lock](../maintainers/core-lock.md). `engine_baseline` is the `baseline` of `game.tsv` (left out without one). `kitctl check` refuses
 another.

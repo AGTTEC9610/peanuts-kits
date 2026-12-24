@@ -7,6 +7,7 @@ keeps on it. Nothing of the issue is run; its body is only read.
     python3 scripts/triage.py issue <body file> [--labels a,b]          # -> JSON {"add": [...], "remove": [...], "comment": "..."}
     python3 scripts/triage.py command <comment file> <issue body file> <issue URL> <issue title>
                                                                          # a maintainer's /app or /kit comment -> the same JSON
+    python3 scripts/triage.py add <issue body file>                      # puts a Test report into its kit's tests.toml
 
 Kit or app: a game here is the app and the game's kit together. The forms ask two things that tell them apart in most reports:
   - Did it work before? "before a kit update (the app stayed the same)" points at the kit; "in an older app version, with the same kit"
@@ -21,6 +22,8 @@ import re
 import sys
 import tomllib
 import urllib.parse
+
+from issue_forms import HOW_FAR
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_REPO = 'https://github.com/igawa6/peanuts-native'
@@ -53,8 +56,69 @@ def newer(a, b):
         return False
 
 
+REPORT_KEYS = ['device', 'gpu', 'driver', 'game_version', 'kit_version', 'app_version', 'status', 'minutes', 'tested_on', 'log', 'notes']
+
+
+def reported(s, root=ROOT):
+    """A Test report's title ID and its row: the app's block, or the answers without one. (None, {}) when it names no game"""
+    block = s.get('Report from the app', '')
+    if block.strip():
+        m = re.search(r'\b([0-9A-F]{16})\b', block)
+        try:
+            row = tomllib.loads(re.sub(r'(?m)^```.*$', '', block))['device_reports'][0]
+        except (tomllib.TOMLDecodeError, KeyError, IndexError, TypeError):
+            return None, {}
+        title = m and m[1]
+    else:
+        m = re.match(r'.* (\S+) \(([0-9A-F]{16})\)$', s.get('Game and version', ''))
+        title, shown = (m[2], m[1]) if m else (None, None)
+        builds = (kit_info(title, root) or {}).get('builds', {}) if title else {}
+        minutes, kit_version = re.search(r'\d+', s.get('Minutes played', '')), re.search(r'\d+\.\d+\.\d+', s.get('Kit version', ''))
+        row = {'device': s.get('Device'), 'gpu': s.get('GPU'), 'driver': s.get('GPU driver'),
+               # the list names a version as catalog.versions does; the report has kit.toml's own key
+               'game_version': next((v for v in builds if shown in (v, v.split(' (')[0], v.strip('()'))), shown),
+               'kit_version': kit_version and kit_version[0], 'app_version': s.get('Peanuts Native version'),
+               'status': HOW_FAR.get(s.get('How far did it go', '')), 'minutes': minutes and int(minutes[0]), 'tested_on': s.get('Day')}
+    log = re.search(r'https://github\.com/user-attachments/files/[^\s)>"\]]+', s.get('Log of the run', ''))
+    row['log'] = log[0] if log else row.get('log')
+    row['notes'] = s.get('What you saw') or row.get('notes')
+    return title, {k: row[k] for k in REPORT_KEYS if isinstance(row.get(k), (str, int, float)) and row[k] != ''}
+
+
+def as_toml(row):
+    """A report for tests.toml. One line each: json's escapes are TOML's too. No backtick, so the text stays inside a comment's block"""
+    said = lambda v: json.dumps(' '.join(v.split())[:300].replace('`', "'"), ensure_ascii=False) if isinstance(v, str) else v
+    return '[[device_reports]]\n' + ''.join(f'{k} = {said(v)}\n' for k, v in row.items())
+
+
+def test_report(s, root=ROOT):
+    """The bot's answer to a Test report: the block for the kit's tests.toml. A maintainer reads it, and kitctl check judges it"""
+    title, row = reported(s, root)
+    k = kit_info(title, root) if title else None
+    if not k or not row.get('status'):
+        return {'add': [], 'remove': [], 'comment': f'{MARK}\nThank you. The game or how far it went is not clear from the answers, so a maintainer '
+                                                    'reads this one by hand.\n'}
+    return {'add': [], 'remove': [], 'comment': (
+        f'{MARK}\nThank you. For a maintainer: this goes to the end of `kits/{title}/tests.toml` ({k["name"]}), with a look at the text first '
+        f'(`python3 scripts/triage.py add <file with this issue\'s text>` does it). `kitctl check {title}` says whether a word is off.\n\n'
+        f'```toml\n{as_toml(row)}```\n')}
+
+
+def add(body, root=ROOT):
+    """Puts a Test report at the end of its kit's tests.toml; the file's path"""
+    title, row = reported(sections(body), root)
+    if not title or not kit_info(title, root):
+        raise SystemExit('the report names no game with a kit')
+    p = root / 'kits' / title / 'tests.toml'
+    old = p.read_text(encoding='utf-8') if p.is_file() else 'format = "pnk-tests/1"\n'
+    p.write_text(old.rstrip('\n') + '\n\n' + as_toml(row), encoding='utf-8', newline='\n')
+    return p
+
+
 def triage(body, labels=(), root=ROOT):
     s = sections(body)
+    if 'Report from the app' in s:
+        return test_report(s, root)
     add, remove, notes = set(), set(), []
     regression = s.get('Did it work before?', '')
     previous = s.get('With the previous kit version', '')
@@ -123,6 +187,9 @@ def main(argv):
         return 0
     if argv[:1] == ['command'] and len(argv) == 5:
         print(json.dumps(command(Path(argv[1]).read_text(encoding='utf-8'), Path(argv[2]).read_text(encoding='utf-8'), argv[3], argv[4])))
+        return 0
+    if argv[:1] == ['add'] and len(argv) == 2:
+        print(add(Path(argv[1]).read_text(encoding='utf-8')))
         return 0
     print(__doc__)
     return 2
