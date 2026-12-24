@@ -25,3 +25,6 @@ sys_resource	0x1000000
 
 shader_groups	/asset/=asset /pac/=pac /system_nx/=systemnx
 shader_note	Trails through Daybreak II 1.0.0 NVN shaders
+
+# PEANUTS: Turnip ends the D16 shadow pass after the shadow-cache stitch, the same key as Trails in the Sky 1st Chapter's (a key in vka_draw.c before)
+d16_pass_end	e356305a9fe7e4de
