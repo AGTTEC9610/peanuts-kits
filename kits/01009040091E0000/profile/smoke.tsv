@@ -1,0 +1,9 @@
+# Android: a fresh save, no input, from boot through the title screen. Reach from the logged run on the OPPO Pad 4 Pro
+# (OPPO OPD2409, Turnip Gen8 V39-patched, 2026-12-18, 30 fps): the run's frame lines show frame 2163 at 78.23 s and
+# 3510 at 123.11 s, so frame 3000 by 115 s leaves room. The presses into the game were not recorded with DM_KEYS, so
+# the route checks the boot and the presentation, not the menus.
+android_save	new
+android_secs	130
+android_reach	3000@115
+android_window	60	20
+android_shots	40,90

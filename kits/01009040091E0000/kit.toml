@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01009040091e0000"
+title_id = "01009040091E0000"
+name = "Wolfenstein II: The New Colossus"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["GJR787878"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01009040091E0000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01009040091E0000"
+engine = "custom"
+romfs_marker = "base/gameresources.texdb"
+
+[builds."1.2"]
+main = "f2fe5ef877839f4f9334388d278366b2"
+sdk = "9de92bad67c4150268943ab4843ace65"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

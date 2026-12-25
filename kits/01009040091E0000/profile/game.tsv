@@ -1,0 +1,45 @@
+# Game profile of Wolfenstein II: The New Colossus (Switch, update 1.2 = v131072)
+# id Tech 6 (GLSLC) on NVN, SDK 4.4.0; modules main + sdk. Profile started from the profile_guess survey, shaders from IDCL v12 .resources archives (Kraken/Oodle, packer/shader_split.py).
+
+# ---- Identity ----
+title_id	01009040091E0000
+program_id	01009040091E0000
+
+# ---- App ----
+name	Wolfenstein II: The New Colossus
+ipa	Wolfenstein2.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v131072	1.2	main=f2fe5ef877839f4f9334388d278366b2	sdk=9de92bad67c4150268943ab4843ace65
+package	v131072
+shader_versions	v131072
+
+# ---- Files ----
+# every module main imports from
+modules	main sdk
+romfs_marker	base/gameresources.texdb
+zip_store	.bin:.bk2:.pack:.pages:.resources:.texdb
+
+# ---- Memory ----
+# guess: main sets a heap of at most the pool − 64 MB: a 3328 MB heap region
+mem_reserve	0x100000000
+# guess
+mem_alias	0x10000000
+# the game sizes its heap as app_pool - used memory (0xc9400000 with the default 64 MB reported); its modules are 0x7800000 (120 MiB),
+# so SetHeapSize failed (ResultLimitReached) and nn::mem::StandardAllocator stayed null -> Sys_Alloc null read (sdk+0x89e78). 128 MiB -> heap 0xc5400000.
+mem_used	0x8000000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon (Big Brain Academy: Brain vs. Brain sets a heap only then)
+sys_resource	0x0
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Shader split ----
+shader_groups	/base/=base /virtualtextures/=virtualtextures
+shader_note	id Tech 6 GLSLC shaders in Oodle Kraken IDCL v12 .resources archives (base/gameresources.resources, patch_1.resources, patch_2.resources)
+
+# ---- Frame rate ----
+# Only 30 fps is normal speed. The game sets NVN present interval 2 at startup and steps its world 30 Hz a presented frame
+# (phone logs 2026-12-18: display pacing at 60 fps runs the game 2x, at 120 fps 4x). Its own interval is kept (no
+# present_interval row, no caps): 30 fps, normal speed, menus included (as on the Switch). True 60 fps needs the game's
+# fixed 30 Hz frame step patched; a host cap cannot do it.
