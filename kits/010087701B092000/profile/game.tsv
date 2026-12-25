@@ -1,0 +1,30 @@
+# Persona 5 Tactica (Switch, update 1.1.0 = v262144), SDK 16.2.0, Unity 2021.3.23f1 IL2CPP, NVN.
+title_id	010087701B092000
+program_id	010087701B092000
+
+name	Persona 5 Tactica
+
+build	v262144	1.1.0	main=b6333790be11542c03ff0ae1d550f34b	subsdk0=ff0149d0b5e882b87c2f06a981302b13	sdk=3053b22935e32ddf15ef81997603e5c2
+package	v262144
+shader_versions	v262144
+
+modules	main subsdk0 sdk
+romfs_marker	Data/globalgamemanagers
+zip_store	.assets:.resS:.resource:.usm:.acb:.awb
+
+# Android VA headroom for Unity 2021 + SDK 16.2.0 (zero extra physical RAM via MAP_NORESERVE).
+mem_reserve	0x498000000
+mem_alias	0x400000000
+mem_stack	0x80000000
+app_pool	0xCD500000
+# 16 MiB, as main.npdm declares
+sys_resource	0x1000000
+
+# Unity 2021.3.23f1 delta-time game (FPSLocker Warehouse 1.1.0 circle: no patch needed beyond NVN present interval).
+present_interval	display
+fps_limit	30
+fps_limit_min	30
+fps_modes	30,60
+
+shader_groups	/Data/StreamingAssets/=streaming /Data/=data
+shader_note	Persona 5 Tactica 1.1.0 Unity shaders
