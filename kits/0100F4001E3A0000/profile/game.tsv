@@ -1,0 +1,31 @@
+# Ys Memoire: The Oath in Felghana (Nihon Falcom, SDK 15.3.2, NVN), update 1.0.1.
+
+# ---- Identity ----
+title_id	0100F4001E3A0000
+program_id	0100F4001E3A0000
+
+# ---- App ----
+name	Ys Memoire: The Oath in Felghana
+ipa	YsMemoireTheOathInFelghana.ipa
+app_category	public.app-category.role-playing-games
+
+# ---- Versions ----
+build	v65536	1.0.1	main=109b5f2fd26e1a2b46ce8dff22a928f5	subsdk0=368f01d5cb42f06cd125dc739d036719	sdk=8618895246b420329b77746b960a66ab
+package	v65536
+shader_versions	v65536
+
+# ---- Files ----
+modules	main subsdk0 sdk
+romfs_marker	data/movie/im03a.mp4
+zip_store	.it3:.itf:.mp4:.png
+
+# ---- Memory ----
+mem_reserve	0x100000000
+mem_alias	0x10000000
+sys_resource	0x0
+address_space	39
+
+# ---- Shader split ----
+shader_groups	/nx_shader/=nxshader
+shader_note	Ys Memoire: The Oath in Felghana shaders
+baseline	3

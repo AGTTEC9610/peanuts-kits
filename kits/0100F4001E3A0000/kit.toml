@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100f4001e3a0000"
+title_id = "0100F4001E3A0000"
+name = "Ys Memoire: The Oath in Felghana"
+version = "1.0.0"
+released = "2026-12-24"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F4001E3A0000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "0100F4001E3A0000"
+engine = "custom"
+romfs_marker = "data/movie/im03a.mp4"
+
+[builds."1.0.1"]
+main = "109b5f2fd26e1a2b46ce8dff22a928f5"
+sdk = "8618895246b420329b77746b960a66ab"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
