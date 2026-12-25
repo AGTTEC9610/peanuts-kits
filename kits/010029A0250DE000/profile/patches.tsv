@@ -1,0 +1,17 @@
+format	1
+# Dark Auction (010029A0250DE000) 1.0.7 (v458752) main: two savings of CPU and GPU work. The game runs without them.
+#
+# Decals: URP's DecalRendererFeature adds its passes, and asks for a DepthNormals prepass of the whole scene, in every room, while only a few rooms hold a decal.
+# The cuts run both only when a decal chunk of the feature's entity manager has a live decal (README.md, Status).
+cut	4881cbbe41130eab1f9d74181a93e69a	0x470c148	a00100541f0d0071c00200541f09007181000054730300b495220391e0ffff17	01010054883a40f9093140b9080940f9080940f908810091120000141f2003d5	DecalRendererFeature.AddRenderPasses: the passes are added only when a decal chunk holds a live decal (first half of the check)
+cut	4881cbbe41130eab1f9d74181a93e69a	0x470c1a8	f50314aaa80e4ef8c80000b4817a40f900610491018d00f98058fc9613f9ffb5	09feff340a8540f84a1140b9290500518affff34f0ffff171f2003d51f2003d5	DecalRendererFeature.AddRenderPasses: the loop over the decal chunks' counts
+cut	4881cbbe41130eab1f9d74181a93e69a	0x470b0e8	00614039	b8030014	DecalRendererFeature.RequireRenderingLayers: branch to the same check at main+0x470bfc8
+cut	4881cbbe41130eab1f9d74181a93e69a	0x470bfa0	41010054	01040054	the branch that skipped to the code below now goes to its end
+cut	4881cbbe41130eab1f9d74181a93e69a	0x470bfc8	806e40f9800300b4616240f9e2031faaf63aff97804a40f9e00200b4e1031faa4a26ff97883a40b91f0d0071c00000541f09007121010054806a40f9	00614039883a40f9e888ffb4093140b9080940f9080940f908810091c90000340a8540f84a1140b9290500518affff343dfcff17e0031f2a3bfcff17	RequireRenderingLayers' check: without a live decal the feature asks for no DepthNormals prepass
+#
+# Lip sync: uLipSync's low-pass filter multiplies and adds one sample at a time.
+cut	4881cbbe41130eab1f9d74181a93e69a	0x684d18	1e000014	1b000014	uLipSync low-pass filter: branch to the vector loop's set-up
+cut	4881cbbe41130eab1f9d74181a93e69a	0x684d84	e207c03d1f0317ebc00100540003221e0038221e2808201e0041201e7cc7ff97e28741ad4008201ee207c03d0018281e807a38bc18070091ff0218eb81feff5455030034e8031faae90317cbea0313aa05000014080500914a1100911f0115eb400200540cf57ed3eb031faaed0314aa050000146b0500d1ad1100913f010beba0feff541f010bab64ffff54a00140bd41796bbc0008211ec16a6cbc2028201ec06a2cbcf4ffff17	1f0317eba0010054e207c03d0003221e0038221e2808201e0041201e7cc7ff97e28741ad4008201e0018281e807a38bc18070091f3ffff1795030034ed0314aaa04540bce90316aaea0313aaae120071030100544105c13c2301c03d2190804f63d4214e2305813cce11007142ffff54ce11003100010054414540bc230140bd0108211e6328211e234500bcce05007141ffff54d6120091b5060051f7060071a41a407ae1fcff54	uLipSync low-pass filter: four samples at a time with NEON, the same sums in the same order
+#
+binding	what=URP decal passes and DepthNormals prepass only with a live decal	now=build	goal=unreviewed	purpose=power	why=the feature runs for every camera whether or not a decal exists; the code is URP 14's, compiled into this main by IL2CPP
+binding	what=uLipSync low-pass filter four samples at a time	now=build	goal=unreviewed	purpose=power	why=a scalar loop over the voice samples in the uLipSync plugin, compiled into this main

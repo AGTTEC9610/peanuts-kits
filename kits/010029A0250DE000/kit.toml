@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/010029a0250de000"
+title_id = "010029A0250DE000"
+name = "Dark Auction"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["patheticaesthetic94"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010029A0250DE000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "010029A0250DE000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/aa/Switch/32741e93af9c6c5cff620b4fa4c7da12.bundle"
+
+[builds."1.0.7"]
+main = "4881cbbe41130eab1f9d74181a93e69a"
+sdk = "8af286d7bfb124125a15e96a39cb1ab7"
+status = "experimental"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
