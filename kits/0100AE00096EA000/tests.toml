@@ -15,3 +15,16 @@ driver = "Qualcomm 69e13475cb"
 game_version = "1.0.1"
 status = "ingame"
 notes = "From README.md: Reaches combat, but crashed about 15 minutes after launch. Use Turnip."
+
+[[device_reports]]
+device = "samsung SM-S938N"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 V39 (Vulkan 1.4.367)"
+game_version = "1.0.1"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 28
+tested_on = "2026-12-25"
+by = "ZeStupendous"
+notes = "It plays really well, although I noticed an instant of enemies being replaced by black rectangles for a second"

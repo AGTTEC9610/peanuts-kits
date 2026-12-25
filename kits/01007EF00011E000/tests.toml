@@ -25,3 +25,41 @@ game_version = "1.6.0"
 status = "playable"
 tested_on = "2026-11-21"
 notes = "From README.md: Outdoor movement from a save, 55 to 60 fps at the 120 cap, no crash. Only a short movement and camera test. (GPU by the device.)"
+
+[[device_reports]]
+device = "samsung SM-F971Q"
+gpu = "Adreno 840"
+driver = "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)"
+game_version = "1.9.0"
+app_version = "0.2.3"
+status = "ingame"
+minutes = 4
+tested_on = "2026-12-25"
+log = "https://github.com/user-attachments/files/36829964/01007EF00011E000-20261225-120021.log"
+by = "Lma333Prog"
+notes = "Runs well but blue and green visual glitches"
+
+[[device_reports]]
+device = "samsung SM-S938N"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 V39 (Vulkan 1.4.367)"
+game_version = "1.9.0"
+kit_version = "1.3.9"
+app_version = "0.2.3"
+status = "playable"
+minutes = 11
+tested_on = "2026-12-22"
+by = "ZeStupendous"
+
+[[device_reports]]
+device = "nubia NP05J"
+gpu = "Adreno 830"
+driver = "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)"
+game_version = "1.9.0"
+kit_version = "1.3.9"
+app_version = "0.2.3"
+status = "playable"
+minutes = 2
+tested_on = "2026-12-25"
+by = "tmoroll911-crypto"
+notes = "Redmagic Astra Res x1,5 Fsr1 Max 60fps stable Great!!!"

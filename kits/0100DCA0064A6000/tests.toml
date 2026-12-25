@@ -7,3 +7,14 @@ driver = "Turnip 27.0.0-R2-Oneui"
 game_version = "1.4.0"
 status = "playable"
 notes = "From README.md: Playable lobby reached; flashlight and window light faults fixed. Later floors not confirmed."
+
+[[device_reports]]
+device = "Infinix X6873"
+gpu = "Mali-G615"
+driver = "PanVK faux123 universal v2.0.0 (26.3.0-devel)"
+game_version = "1.4.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 5
+tested_on = "2026-12-25"
+by = "lucienveyr1-wq"

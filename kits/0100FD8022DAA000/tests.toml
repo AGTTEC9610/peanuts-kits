@@ -1,1 +1,14 @@
 format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Xiaomi 25053PC47I"
+gpu = "Adreno 825"
+driver = "Turnip_A8xx_P1-Fix (Vulkan 1.4.370)"
+game_version = "1.4.0"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "broken"
+tested_on = "2026-12-25"
+log = "https://github.com/user-attachments/files/36843236/0100FD8022DAA000-20261225-185545.log"
+by = "Thudham"
+notes = "Crashing on start <img width=\"1280\" height=\"2772\" alt=\"Screenshot_2026-12-25-18-57-34-515_dev nxnative android peanuts\" src=\"https://github.com/user-attachments/assets/0c3ffc5b-ac1f-4682-93f2-6f1fc0e6617c\" />"

@@ -15,3 +15,17 @@ driver = "Qualcomm"
 game_version = "1.17.0.0"
 status = "broken"
 notes = "From README.md: Crashes on reaching Squid Coast; a workaround setting draws the player and scenery wrong. Use Turnip."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip Balemuni Apex v2 ULTIMATE (SD 8 Gen 2 · Adreno 6xx/7xx/8xx · Android 13+) [b9a2bf3] (26.3.0-devel-kgsl-apex-v2-b9a2bf3)"
+game_version = "1.17.0.0"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 71
+tested_on = "2026-12-25"
+log = "https://github.com/user-attachments/files/36835172/01006C100EC08000-20261224-234521.log"
+by = "Shyolet"
+notes = "Worked great, but enemy outlines weren't visible"

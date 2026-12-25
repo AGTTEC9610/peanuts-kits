@@ -32,3 +32,17 @@ status = "playable"
 minutes = 41
 tested_on = "2026-12-03"
 notes = "From README.md: About 41 minutes at a stable 60 fps, no crash. Hunts and Sunbreak not tried. (GPU by the device.)"
+
+[[device_reports]]
+device = "Xiaomi M2012K11AG"
+gpu = "Adreno 650"
+driver = "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)"
+game_version = "16.0.2"
+kit_version = "1.0.2"
+app_version = "0.2.3"
+status = "broken"
+minutes = 2
+tested_on = "2026-12-25"
+log = "https://github.com/user-attachments/files/36844028/DOC-20261225-WA0031.txt"
+by = "DARKBR23"
+notes = "GPU hang (vkWaitSemaphores -4, device lost) right when entering the 3D title screen. With DM_VK_HANG_EXIT=0 I loaded my save blindly by audio and the game runs at 60 FPS in Kamura Village, but the screen stays black because shaders (d34641bcd0cfed07, e518cc4bb621d34e, e979ea498d821808) bind a 0xa000"

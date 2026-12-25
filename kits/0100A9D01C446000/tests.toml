@@ -8,3 +8,14 @@ game_version = "1.2.0"
 app_version = "0.1.10"
 status = "ingame"
 notes = "From igawa6/peanuts-native#1566: Runs well at its own 30 fps, no crash and no wrong picture. How far it was played is not said."
+
+[[device_reports]]
+device = "nubia NX809J"
+gpu = "Adreno 840"
+driver = "Turnip Rutabaga-26.10.10 (26.3.0-devel-b00479181d)"
+game_version = "1.2.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 8
+tested_on = "2026-12-25"
+by = "KohaPE"
