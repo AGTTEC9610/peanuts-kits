@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.3"
+status = "playable"
+notes = "From README.md: Canyon to camp and waterfall played. Turn background pipelines off, or the first canyon stays white. (GPU by the device.)"

@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "OPPO OPD2409"
+gpu = "Adreno 830"
+driver = "Turnip V39"
+game_version = "1.4.0"
+status = "playable"
+tested_on = "2026-12-15"
+notes = "From README.md: Player control for 23 minutes, no problem reported; 120 fps cap not held in open levels."

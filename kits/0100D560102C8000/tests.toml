@@ -1,0 +1,18 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy S24 Ultra"
+gpu = "Adreno 750"
+driver = "Turnip Gen8 V39"
+game_version = "1.0.1"
+status = "ingame"
+minutes = 12
+notes = "From README.md: Plays cleanly at 30 fps into the lighthouse, but 1 to 2 of 5 starts hang before the title."
+
+[[device_reports]]
+device = "Samsung Galaxy S24 Ultra"
+gpu = "Adreno 750"
+driver = "Qualcomm 0x802fa001"
+game_version = "1.0.1"
+status = "broken"
+notes = "From README.md: Title renders, then crashes when gameplay starts. Use Turnip."

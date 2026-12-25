@@ -4,6 +4,7 @@ title_id = "01006FE013472000"
 name = "Mario Party Superstars"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006FE013472000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Archive/Resident.nx.bea"
 [builds."1.1.1"]
 main = "2841e26d7fb8aa1783afd4b6c116d4f9"
 sdk = "2d369d9999e3e10e665106f840ffff9b"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

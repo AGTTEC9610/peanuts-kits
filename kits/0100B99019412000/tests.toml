@@ -1,0 +1,34 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.0"
+status = "playable"
+minutes = 31
+notes = "From README.md: Cleared 1-1 to 1-3 and reached 1-4. Later worlds, boss and escort stage not reached. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm build 69e13475cb"
+game_version = "1.0.0"
+status = "playable"
+notes = "From README.md: Reached level 1-2. No long run on this driver. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+status = "menus"
+notes = "From README.md: Updated game shows its opening. No 1.0.1 gameplay recorded on this device. (GPU by the device.)"
+
+[[device_reports]]
+device = "Retroid Pocket Duo"
+gpu = "Adreno 722"
+driver = "Turnip Duo v5.1"
+game_version = "1.0.1"
+status = "playable"
+notes = "From README.md: Opening through gameplay at 60 fps with sound, no error lines."

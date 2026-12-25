@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin3 Portal"
+gpu = "Adreno 830"
+driver = "Turnip T30 26.3.0"
+game_version = "1.0.0"
+status = "playable"
+minutes = 13.2
+notes = "From README.md: Several rhythm games played at 60 fps, on-beat, no visual glitches."
+
+[[device_reports]]
+device = "AYN Odin3 Portal"
+gpu = "Adreno 830"
+driver = "Qualcomm"
+game_version = "1.0.0"
+status = "playable"
+minutes = 6.9
+notes = "From README.md: No crash, reached Brolly Good Show selection with one medal."

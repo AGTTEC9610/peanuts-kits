@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip Gen8 V39"
+game_version = "2.7.7.92380"
+status = "playable"
+notes = "From README.md: Act I road reached, up to 119 fps with the 120 cap. Game speed at higher caps unverified. (GPU by the device.)"

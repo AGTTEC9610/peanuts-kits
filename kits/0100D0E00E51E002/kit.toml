@@ -4,6 +4,7 @@ title_id = "0100D0E00E51E002"
 name = "Hotline Miami 2: Wrong Number"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["rossmessing"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100D0E00E51E002"
 

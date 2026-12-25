@@ -1,0 +1,29 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+status = "playable"
+notes = "From README.md: Prologue, docks battle and tutorial played, saving and reload work, 30 and 60 fps. Later chapters unchecked."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 69e13475cb"
+game_version = "1.0.1"
+status = "playable"
+notes = "From README.md: Short check at 30 fps: checkpoint loads, draws and saves. 60 fps unchecked."
+
+[[device_reports]]
+device = "Xiaomi 22081212UG"
+gpu = "Adreno 730"
+driver = "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)"
+game_version = "1.0.1"
+kit_version = "1.0.2"
+app_version = "0.2.3"
+status = "playable"
+tested_on = "2026-12-24"
+by = "benitorellenitoybonito777-code"
+notes = "This Game has a problem of GPU Hang, but, i discovered that The driver Turnip v27.0.0 R4-Patched of StevenMXZ or Turnip Peanuts A6xx-7xx fixes it, with a very Good Performance at 60 FPS option."

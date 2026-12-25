@@ -1,0 +1,23 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Qualcomm"
+game_version = "1.0.3"
+status = "playable"
+minutes = 6
+tested_on = "2026-12-07"
+notes = "From README.md: One race, median 59.7 fps, no glitch seen."
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.3"
+kit_version = "1.0.0"
+status = "playable"
+minutes = 13
+tested_on = "2026-12-23"
+log = "https://github.com/user-attachments/files/36761576/hot-pursuit-kit-1.0.0-from-pnk.txt"
+notes = "Several races as a racer and as the police."

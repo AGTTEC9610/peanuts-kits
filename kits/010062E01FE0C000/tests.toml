@@ -1,0 +1,20 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.53"
+game_version = "1.2.2"
+status = "ingame"
+tested_on = "2026-11-20"
+notes = "From README.md: Characters draw as black silhouettes and it runs at 16 to 24 fps. Use Turnip. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0 R2"
+game_version = "1.2.2"
+status = "playable"
+minutes = 40
+tested_on = "2026-12-08"
+notes = "From README.md: Streets and battles draw right; a 40 minute session without a stop or crash. (GPU by the device.)"

@@ -1,0 +1,40 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.15"
+status = "playable"
+minutes = 21
+notes = "From README.md: Level 1 for 21 minutes without crash. Heavy cathedral views run 18 to 28 fps."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.15"
+status = "broken"
+notes = "From README.md: Not playable: Level 1 runs about 9.5 fps and some shaders fail to compile."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.15"
+status = "ingame"
+minutes = 21
+tested_on = "2026-12-12"
+notes = "From README.md: Level 1 plays; newer build drew menu and HUD text blank. Heavy views drop to 7-12 fps."
+
+[[device_reports]]
+device = "Xiaomi 2410CRP4CG"
+gpu = "Adreno 732"
+driver = "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)"
+game_version = "1.15"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "ingame"
+tested_on = "2026-12-25"
+by = "saeidselfjoor"
+notes = "just green color https://github.com/user-attachments/assets/6995d071-5d85-4544-a69c-2839cdd51afe"

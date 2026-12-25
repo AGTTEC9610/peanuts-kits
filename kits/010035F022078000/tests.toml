@@ -1,0 +1,57 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Xiaomi 25053PC47I"
+gpu = "Adreno 825"
+driver = "Turnip T30"
+game_version = "1.0.0"
+status = "playable"
+notes = "From README.md: Battles play at 60 fps with sound and saves. Ground around arenas can render dark."
+
+[[device_reports]]
+device = "Xiaomi 25053PC47I"
+gpu = "Adreno 825"
+driver = "Qualcomm"
+game_version = "1.0.0"
+status = "playable"
+notes = "From README.md: Battles play at 60 fps with sound and saves. Ground around arenas can render dark."
+
+[[device_reports]]
+device = "AYN Odin 2 Portal"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "2.0.76"
+status = "playable"
+notes = "From README.md: Full matches with add-on fighters, about 60 fps with the 60 cap."
+
+[[device_reports]]
+device = "AYN Odin 2 Portal"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.0"
+status = "playable"
+notes = "From README.md: Tutorial reached at about 60 fps and progress persisted after restart."
+
+[[device_reports]]
+device = "AYN Odin 2 Portal"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.53"
+game_version = "2.0.76"
+status = "broken"
+notes = "From README.md: Fighters render black and the match crashes in the driver. Use Turnip."
+
+[[device_reports]]
+device = "AYN Odin 2 Portal"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.53"
+game_version = "1.0.0"
+status = "broken"
+notes = "From README.md: Crashes before combat. Use Turnip."
+
+[[device_reports]]
+device = "Xiaomi 25053RT47C"
+gpu = "Adreno 825"
+driver = "Turnip 26.3.0-T30"
+game_version = "1.0.0"
+status = "playable"
+notes = "From README.md: Battle at 60 fps with correct clock speed and no audio underruns."

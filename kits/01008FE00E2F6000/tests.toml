@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "POCO Pad X1"
+gpu = "Adreno 735"
+driver = "Turnip Gen8 V39"
+game_version = "1.0.0"
+status = "playable"
+notes = "From README.md: Gameplay and saving work; audio crackling needs extra settings."
+
+[[device_reports]]
+device = "POCO Pad X1"
+gpu = "Adreno 735"
+driver = "Turnip Gen8 V39"
+game_version = "1.8.7"
+status = "playable"
+notes = "From README.md: Gameplay, saving and DLC character in combat work; audio crackling needs extra settings."

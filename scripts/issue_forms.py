@@ -507,7 +507,7 @@ def question():
         'description': 'Ask how kits work, or discuss how to make, test or review one',
         'body': [
             md('For a problem, use one of the problem forms: their logs and details are what a problem is traced with. How a game runs on '
-               f'your device fits best on the [Discord]({DISCORD}); requests for new games are not accepted.\n'
+               f'your device goes into a **Test report**, a chat about it on the [Discord]({DISCORD}); requests for new games are not accepted.\n'
                '**No game files, keys, firmware or links to them**: don\'t share them, offer them or ask where to get them. Peanuts Native '
                f'works with your own dump of a game you own. Posts that break this are edited or removed. {LANGUAGE}\n'),
             pick('kind', 'What is this?', [
@@ -522,6 +522,49 @@ def question():
                  'Deluxe kit 1.4.0'),
             text('links', 'Logs, screenshots or links', 'Anything that goes with the post.'),
             checks('rules', 'Rules', [("My post has no game files, keys, firmware or links to them, and doesn't ask for any.", True)]),
+        ],
+    }
+
+
+# What a test report can say (kits/<title ID>/tests.toml): the answer, and the status it stands for. scripts/triage.py reads the answers.
+HOW_FAR = {
+    'I played on, past the first scene, and nothing serious was wrong': 'playable',
+    'I played on, past the first scene, but something serious was wrong (say what below)': 'ingame',
+    'It reached its title screen, a menu or the opening, no further': 'menus',
+    'It showed something and stopped before that': 'boots',
+    'It does not run, or cannot be played (say what happens below)': 'broken',
+}
+
+
+def test_report():
+    return {
+        'name': 'Test report',
+        'description': 'Tell others how a game runs on your device, good or bad. No git, no files to edit',
+        'labels': ['test-report'],
+        'body': [
+            md('Thank you! Your report is what the app shows to players with the same GPU before they build a game. Good news counts as much '
+               'as bad news.\n'
+               'Want a problem fixed? Use **Game problem** instead, it asks for what a fix needs.\n'
+               f'{NO_FILES} {LANGUAGE}\n'),
+            # The app opens this form with the box filled in (?template=8_test_report.yml&report=...): its name and the id "report" stay.
+            text('report', 'Report from the app', 'The app fills this in: leave it as it is, and go on with **What you saw** and the log. Empty? Then '
+                 'answer the questions below instead.'),
+            text('notes', 'What you saw', 'One or two sentences: how far you got, and what went wrong if something did.'),
+            text('log', 'Log of the run', "With a log, ten minutes and the newest kit, the game counts as verified. Hold the game's cover › **Help** › "
+                 '**Share log…** › **Newest game run**, save the file and drag it into this box.'),
+            md('### Only if the first box is empty\n'),
+            pick('game', 'Game and version', catalog.game_options() + [OTHER_VERSION, ANOTHER_GAME], 'Not listed? Pick one of the last two lines '
+                 'and write it in **What you saw**.', required=False),
+            pick('status', 'How far did it go', list(HOW_FAR), required=False),
+            line('minutes', 'Minutes played', 'After the first scene, in one go. A number is enough.', '25'),
+            line('device', 'Device', 'Its model.', 'AYN Thor'),
+            line('gpu', 'GPU', 'As Settings › About shows it.', 'Adreno 740'),
+            line('driver', 'GPU driver', 'Turnip and its version, or Qualcomm, Mali or Xclipse for the system driver. Settings › GPU driver shows it.',
+                 'Turnip 27.0.0-R2'),
+            line('kit_version', 'Kit version', 'Library › Kits › the game shows it.', '1.4.0'),
+            line('app_version', 'Peanuts Native version', 'Settings › About shows it.', '0.2.3'),
+            line('tested_on', 'Day', 'Year-month-day.', '2026-12-24'),
+            rules(),
         ],
     }
 
@@ -544,6 +587,7 @@ FILES = {
     '5_core_fix_request.yml': host_gap,
     '6_tooling_problem.yml': tooling_problem,
     '7_question.yml': with_notice(question),
+    '8_test_report.yml': test_report,
 }
 
 

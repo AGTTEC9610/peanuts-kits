@@ -1,0 +1,18 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Xiaomi 25053PC47G"
+driver = "Turnip T31v2"
+game_version = "1.5"
+status = "playable"
+minutes = 4.8
+tested_on = "2026-12-16"
+notes = "From README.md: Scripted run to the village, about 58 fps, no crash; fights and save load untested."
+
+[[device_reports]]
+device = "Xiaomi 25053PC47G"
+driver = "Qualcomm"
+game_version = "1.5"
+status = "playable"
+tested_on = "2026-12-21"
+notes = "From README.md: Same scripted route reached player control at median 60 fps, no crash."

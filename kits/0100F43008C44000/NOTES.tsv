@@ -1,4 +1,7 @@
 # kit notes	format 1
+version	1.1.7	2026-12-24	0.2.3
+fixed	At caps above 30, the game keeps its normal speed when your device does not reach the cap, down to about 30 fps. Before, it ran in slow motion: at 45 fps with a cap of 60, at three quarters of its speed.	siramok
+fixed	At caps above 60, a few waits and turns no longer run too fast.	siramok
 version	1.1.6	2026-12-22	0.2.3
 fixed	Movement keeps its normal timing at frame rate caps between 30 and 60: you can climb off ladders, land once after a drop and keep moving after a roll.	siramok
 fixed	Camera shake and numbers that count up run at the same speed at every frame rate cap.	siramok

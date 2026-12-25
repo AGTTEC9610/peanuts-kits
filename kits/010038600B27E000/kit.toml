@@ -4,6 +4,7 @@ title_id = "010038600B27E000"
 name = "Bastion"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010038600B27E000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Content/Audio/StreamingWaveBank.xwb"
 [builds."1.0.0"]
 main = "26a2d0ccaee5f39e92aad6bab4ba7c47"
 sdk = "26ffb122262ca25e4c016c0af2f92a29"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

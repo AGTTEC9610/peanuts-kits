@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "OnePlus Pad 2"
+gpu = "Adreno 750"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+status = "playable"
+minutes = 34.2
+notes = "From README.md: 34 minutes at 30 fps with saves, no crash."
+
+[[device_reports]]
+device = "OnePlus Pad 2"
+gpu = "Adreno 750"
+driver = "Qualcomm 762.41"
+game_version = "1.0.1"
+status = "playable"
+minutes = 30.9
+notes = "From README.md: 31 minutes at 30 fps with saves, no crash."

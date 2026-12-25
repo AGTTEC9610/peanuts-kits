@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.2.0"
+status = "menus"
+minutes = 1
+tested_on = "2026-11-17"
+notes = "From README.md: Title screen text rendered near 60 fps, no native crash in 60 seconds. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.2.0"
+status = "menus"
+minutes = 1
+tested_on = "2026-11-21"
+notes = "From README.md: Title-screen boots render text near 60 fps. Fill the screen picture not looked at. (GPU by the device.)"

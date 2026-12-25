@@ -7,11 +7,13 @@ catalog/games.tsv (order, names, companion, contributors) and each kits/<title I
 
     python3 scripts/catalog.py             # write the page
     python3 scripts/catalog.py --check     # exit 1 if the page differs from what this writes, or a row has no kit
+    python3 scripts/catalog.py --tested    # print how far each game version was tried: title ID, version, status
     python3 scripts/catalog.py --released  # print the released title IDs, one a line (release.yml packs these)
 
 Standard library only (Python 3.11+), so every workflow and every contributor runs it without installing anything.
 """
 from pathlib import Path
+import re
 import sys
 import tomllib
 
@@ -44,6 +46,64 @@ def versions(k):
     return [v.split(' (')[0] if not v.startswith('(') else v.strip('()') for v in k.get('builds', {})]
 
 
+# How far a game was tried, by its reports in kits/<title ID>/tests.toml: the rules of pnk-crates' KitBuild::from_reports, for the lists.
+# Kit rules compares the two (kitctl tested against catalog.py --tested).
+RANK = {'untested': 0, 'broken': 1, 'experimental': 2, 'supported': 3, 'verified': 4}
+SAYS = {'perfect': 'supported', 'playable': 'supported', 'ingame': 'supported', 'menus': 'experimental', 'boots': 'experimental', 'broken': 'broken'}
+DRIVERS = [('turnip', 'turnip purplevk freedreno'), ('panvk', 'panvk panfrost'), ('radv', 'radv'), ('qualcomm', 'qualcomm adreno'),
+           ('samsung', 'samsung xclipse'), ('imagination', 'imagination powervr'), ('arm', 'arm mali immortalis')]
+
+
+def driver_kind(text):
+    words = set(re.split(r'[^a-z0-9]+', text.lower()))
+    return next((kind for kind, names in DRIVERS if words & set(names.split())), 'other')
+
+
+def number(version):
+    """A kit version's numbers, to compare two (kitctl check lets only X.Y.Z in)"""
+    return tuple(int(n) for n in version.split('.'))
+
+
+def rating(reports, version, kit_version):
+    """What the reports say of one game version of a kit"""
+    by_gpu = {}
+    for r in reports:
+        kit_v = r.get('kit_version')
+        if r['game_version'] != version or r['status'] not in SAYS or (kit_v and number(kit_v) > number(kit_version)):
+            continue
+        says = SAYS[r['status']]
+        if says == 'supported' and kit_v == kit_version and r.get('minutes', 0) >= 10 and r.get('log', '').startswith('https://'):
+            says = 'verified'
+        both = 'gpu' in r and 'driver' in r
+        key = (r['gpu'], driver_kind(r['driver'])) if both else ('device', r['device'], r.get('driver', ''))
+        by_gpu.setdefault(key, []).append((r.get('tested_on', ''), says))
+    best = 'untested'
+    for runs in by_gpu.values():
+        runs.sort(key=lambda x: x[0])   # stable: of one day, the later in the file is newer
+        says = 'broken' if runs[-1][1] == 'broken' else max((x[1] for x in runs), key=RANK.get)
+        best = max(best, says, key=RANK.get)
+    return best
+
+
+def tested(k, title_id=None, root=ROOT):
+    """[(game version, status)] of a kit, in kit.toml's order: by its tests.toml, or by kit.toml's own word without one"""
+    p = root / 'kits' / (title_id or k['title_id']) / 'tests.toml'
+    builds = k.get('builds', {})
+    if not p.is_file():
+        return [(v, b['status']) for v, b in builds.items()]
+    reports = tomllib.loads(p.read_text(encoding='utf-8')).get('device_reports', [])
+    return [(v, rating(reports, v, k['version'])) for v in builds]
+
+
+def tested_cell(k, title_id, root=ROOT):
+    """The Tested cell: one word when a kit's game versions are alike, else each version's"""
+    if not k:
+        return '?'
+    states = [s.capitalize() for _, s in tested(k, title_id, root)]
+    words = list(dict.fromkeys(states))
+    return words[0] if len(words) == 1 else ', '.join(f'{v}: {s}' for v, s in zip(versions(k), states))
+
+
 def problems(root=ROOT):
     out, seen = [], set()
     for r in rows(root):
@@ -69,9 +129,9 @@ def table(root=ROOT):
         k = kit(r['title_id'], root) or {}
         shown = r['update'] or ', '.join(dict.fromkeys(versions(k))) or '?'
         link = f"[{k.get('version', '?')}]({REPO}/tree/main/kits/{r['title_id']})"
-        lines.append(f"| {r['name']} | `{r['title_id']}` | {shown} | {link} | {'Yes' if r['companion'] == 'yes' else 'No'} | "
+        lines.append(f"| {r['name']} | `{r['title_id']}` | {shown} | {tested_cell(k, r['title_id'], root)} | {link} | {'Yes' if r['companion'] == 'yes' else 'No'} | "
                      f"{' '.join(badge(a) for a in r['contributors'])} |")
-    head = '| Game | Title ID | Game update | Kit | Companion | Brought by |\n|---|---|---|---|---|---|\n'
+    head = '| Game | Title ID | Game update | Tested | Kit | Companion | Brought by |\n|---|---|---|---|---|---|---|\n'
     return len(lines), head + '\n'.join(lines) + '\n'
 
 
@@ -79,9 +139,16 @@ def page(root=ROOT):
     count, rows_md = table(root)
     return ('# Supported games\n\n'
             '<!-- Written by scripts/catalog.py from catalog/games.tsv and the kits. Edit catalog/games.tsv or a kit, not this page. -->\n\n'
-            f'peanuts-kits releases a build kit for {count} games. Game update shows the versions a kit builds; Kit is the kit\'s version '
+            f'peanuts-kits releases a build kit for {count} games. Game update shows the versions a kit builds; Tested how far '
+            'the game was played on Android; Kit is the kit\'s version '
             '(the app shows it under Library › Kits); Companion whether the game is in the Eden Duo Companions catalog; Brought by the '
             'community members who brought the game to Peanuts Native.\n\n'
+            '- **Verified**: built from this very kit and played for at least 10 minutes on Android, with a log anyone can read.\n'
+            '- **Supported**: played on Android, but for a shorter time or not from this very kit.\n'
+            '- **Experimental**: it starts on Android. How far it goes from there is not known.\n'
+            '- **Untested**: nobody has reported a run on Android yet. It may not start.\n'
+            '- **Broken**: it does not run on any GPU someone tried it on.\n\n'
+            'This is the best of all GPUs. The app shows it for yours. [Tell us how a game runs](report-a-test.md): it takes a few minutes.\n\n'
             + rows_md)
 
 
@@ -107,7 +174,8 @@ def readme(root=ROOT):
                    f'  <img alt="coming next" src="https://img.shields.io/badge/coming_next-{len(nxt)}-F2B705">\n'
                    '  <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">\n'
                    '</p>\n'),
-        'games': (f'{count} games have a kit. Game update is the version of the game the kit is made for, Kit the kit\'s own version, Companion '
+        'games': (f'{count} games have a kit. Game update is the version of the game the kit is made for, Tested how far it was played on Android '
+                  '([what the words mean](peanuts-docs/players/supported-games.md)), Kit the kit\'s own version, Companion '
                   'whether the game has a companion for the second screen, and Brought by who brought it to Peanuts Native.\n\n' + rows_md),
         'next': ('| Game | Title ID | Game update |\n|---|---|---|\n' + ''.join(f'| {n} | `{t}` | {v} |\n' for n, t, v in nxt)),
     }
@@ -131,6 +199,12 @@ def game_options(root=ROOT):
 def main(argv):
     if '--released' in argv:
         print('\n'.join(r['title_id'] for r in rows()))
+        return 0
+    if '--tested' in argv:
+        for d in sorted((ROOT / 'kits').iterdir()):
+            k = kit(d.name)
+            for v, says in tested(k, d.name) if k else []:
+                print(f'{d.name}\t{v}\t{says}')
         return 0
     bad = problems()
     want = page()

@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip"
+game_version = "1.0.1"
+status = "playable"
+notes = "From README.md: Knight Academy indoors at 60 fps, graphics and HUD right; Skyloft outdoors with the fog fill not checked."

@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Lenovo Legion Y700 Gen 5"
+gpu = "Adreno 840"
+driver = "Turnip 27.0.0-R2"
+game_version = "3.0.1"
+status = "ingame"
+tested_on = "2026-12-13"
+notes = "From README.md: First boss and Argentum at 60 fps. This A7xx package showed stripes in screen captures; T30 and V39 did not."
+
+[[device_reports]]
+device = "Lenovo Legion Y700 Gen 5"
+gpu = "Adreno 840"
+driver = "Qualcomm 842.31"
+game_version = "3.0.1"
+status = "ingame"
+tested_on = "2026-12-13"
+notes = "From README.md: Playable through Chapter One, but the main character's model stretches into streaks across the screen."

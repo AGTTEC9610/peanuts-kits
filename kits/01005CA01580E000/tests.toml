@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip"
+game_version = "1.0.2"
+status = "playable"
+tested_on = "2026-11-29"
+notes = "From README.md: Party HUD clean in the first casino battle after fix. Longer playthrough untested. (GPU by the device.)"

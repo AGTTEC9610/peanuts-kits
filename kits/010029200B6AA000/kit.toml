@@ -4,6 +4,7 @@ title_id = "010029200B6AA000"
 name = "The Walking Dead: The Complete First Season"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["delusional-png"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010029200B6AA000"
 

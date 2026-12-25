@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy Tab S8+"
+gpu = "Adreno 730"
+driver = "Turnip T30"
+game_version = "1.0.2"
+status = "boots"
+notes = "From README.md: Stated to play at about 55 fps with no crashes; how far is not said."

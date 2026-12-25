@@ -12,6 +12,7 @@
 - {name: game, color: bfdadc, description: "About one game"}
 - {name: build, color: bfdadc, description: "A build or Prepare problem"}
 - {name: kit-delivery, color: bfdadc, description: "Kit download, install, update or import"}
+- {name: test-report, color: 0e8a16, description: "How a game runs on someone's device"}
 - {name: kit-in-progress, color: 0e8a16, description: "Someone is making this kit"}
 - {name: host-gap, color: 5319e7, description: "A game needs a core fix, not a kit key"}
 - {name: kit-lane, color: 0e8a16, description: "A pull request that changes one kit and nothing else"}

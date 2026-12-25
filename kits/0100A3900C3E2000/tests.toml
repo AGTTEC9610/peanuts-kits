@@ -1,0 +1,18 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+status = "playable"
+minutes = 36
+notes = "From README.md: Castle entrance through the first rooftop battle at 60 fps. Ring battle clearing and Toad Town not checked. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.1"
+status = "menus"
+notes = "From README.md: Only the opening checked, at 30 fps. The 60 fps mode is untested on this driver. (GPU by the device.)"

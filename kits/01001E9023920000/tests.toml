@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYANEO Pocket S2"
+gpu = "Adreno 750"
+driver = "Turnip T30"
+game_version = "1.0.6.1"
+status = "menus"
+notes = "From README.md: Reached the opening dialogue at about 59 fps."

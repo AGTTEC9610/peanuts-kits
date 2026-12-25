@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 26.2.0 R5"
+game_version = "1.0.6"
+status = "menus"
+notes = "From README.md: One offline match tried for 24 seconds, 53 to 60 fps. Full matches untested. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.53"
+game_version = "1.0.6"
+status = "broken"
+notes = "From README.md: Crashes before the menu on every start. (GPU by the device.)"

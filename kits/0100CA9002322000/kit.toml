@@ -4,6 +4,7 @@ title_id = "0100CA9002322000"
 name = "SteamWorld Dig 2"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CA9002322000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Cutscenes/cutscene1/cutscene1_0.bntx.z"
 [builds."4.1.1"]
 main = "4417bbfe114aa26572fcc0635e02f58f"
 sdk = "d6afd2cb180ca36e58ec21a12cf27eec"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

@@ -1,0 +1,8 @@
+# Android, empty save through cold startup to the title. L + R opens Players.
+# The Android join screen takes a physical confirmation outside the game's input.
+android_save	new
+android_keys	f1280:L+R~f18
+android_secs	52
+android_reach	1050@44
+android_window	29	10
+android_shots	32,39

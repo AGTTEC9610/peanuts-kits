@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.4.2"
+status = "playable"
+minutes = 6
+tested_on = "2026-11-22"
+notes = "From README.md: Opening course at 60 fps, picture matches Switch; later courses not tested."

@@ -1,0 +1,3 @@
+# kit notes	format 1
+version	1.0.0	2026-12-23	0.2.3
+new	Boots, menus and plays the 3D campaign on Turnip at the game's own 30 fps with normal speed. Only 30 fps is normal speed: 60 and 120 fps display pacing run the game 2x / 4x, so no higher caps are offered.	GJR787878

@@ -1,0 +1,45 @@
+# Game profile of Kynseed (Switch, update 1.0.0.55 = v327680; the update carries the whole game, so the base game is not extracted separately)
+# Format: see dm/games/README.md
+# PEANUTS: a Peanuts Native profile (Banana Native has none for this title); whole file Peanuts' own
+# MonoGame (Microsoft.Xna.Framework over NVN), SDK 19.3.14, NVN. Modules main and sdk only.
+# The shaders are MonoGame effects (MGFX version 10): 31 XNB files in Content and SpriteBatch's built-in effects in main (shader_split.py mgfx_effect).
+# Status: provisional profile (dm/games/profile_guess.py from the survey); memory layout otherwise not measured
+# ---- Identity ----
+title_id	0100783020A1A000
+program_id	0100783020A1A000
+
+# ---- App ----
+name	Kynseed
+ipa	Kynseed.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v327680	1.0.0.55	main=f059f0a7fd3108f454ba17a7f742cf69	sdk=871fb219c95d507fd5b45f667d51f9c1
+package	v327680
+shader_versions	v327680
+
+# ---- Files ----
+# every module main imports from
+modules	main sdk
+romfs_marker	Audio/Audio.pkg
+zip_store	.ogg:.pkg:.png
+
+# ---- Memory ----
+# main sets a heap of at most the pool − 64 MB − 1 MB of bss (counted as used memory): a 3328 MB heap region
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon (Big Brain Academy: Brain vs. Brain sets a heap only then)
+sys_resource	0x0
+# the rewritten modules are 200 MB (main alone is 115 MB of code, 56 MB read-only, 14 MB data), far over the default 64 MB of used memory: the game asks for pool − used − bss, and heap plus modules exceeded the pool (hle_svc.c SetHeapSize). Value from profile_guess.mem_used
+mem_used	0xcc24000
+
+# ---- Compatibility ----
+# takes the newest default gates (DM_VK_IMG_DECL_REMAKE at epoch 1, DM_VK_IMG_DEAD and DM_VK_TEX_LINGER_FRESH at epoch 2, DM_VK_IMG_GPU_ONCE at epoch 3); not yet played with them on a device: the note's Open
+baseline	3
+
+
+# ---- Shader split ----
+shader_groups	/Data/=data /Audio/=audio /Graphics/=graphics /Content/=content /PlaceholderGraphics/=placeholdergraph
+shader_note	Kynseed shaders

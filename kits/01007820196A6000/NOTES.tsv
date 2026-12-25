@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.1.0	2026-12-24	0.2.3
+new	Plays at 60 fps with the game's own 60 fps mode: 30 or 60 from the frame limit, 60 by default. The sound keeps time with the game when a phone does not hold 60.	tapionallanaire
 version	1.0.1	2026-12-20	0.2.3
 changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.0.0	2026-12-10	0.2.0	33e7d0cb6e7c2ea92fd2484571872d2f1128b37d0568f98f5714fa7b4e1e1360

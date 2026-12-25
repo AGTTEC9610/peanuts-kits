@@ -1,0 +1,34 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 26.2.0 R5"
+game_version = "1.4.3"
+status = "playable"
+notes = "From README.md: Booted, opening cave playable, later reached the Great Sky Island pond. Depths cave wall flicker is noted as fixed. (GPU by the device.)"
+
+[[device_reports]]
+device = "nubia NP05J"
+gpu = "Adreno 830"
+driver = "Turnip v27.0.0-R3 (Vulkan 1.4.368)"
+game_version = "1.4.3"
+kit_version = "1.1.6"
+app_version = "0.2.3"
+status = "playable"
+minutes = 20
+tested_on = "2026-12-25"
+by = "tmoroll911-crypto"
+notes = "<img width=\"2400\" height=\"1504\" alt=\"Screenshot_Peanuts Native_20261225_131353\" src=\"https://github.com/user-attachments/assets/ad05ff42-a1a7-40e6-9ef6-d51792c39de4\" /> The best way to play totk Redmagic Astra sd8elite Res x2 Fsr1 Max 60 fps stable"
+
+[[device_reports]]
+device = "Xiaomi 25053PC47I"
+gpu = "Adreno 825"
+driver = "Turnip_A8xx_P1-Fix (Vulkan 1.4.370)"
+game_version = "1.4.3"
+kit_version = "1.1.6"
+app_version = "0.2.3"
+status = "playable"
+minutes = 54
+tested_on = "2026-12-25"
+by = "Thudham"

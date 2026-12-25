@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "POCO F7"
+gpu = "Adreno 825"
+driver = "Turnip V39"
+game_version = "1.0.0"
+status = "menus"
+tested_on = "2026-11-23"
+notes = "From README.md: Logos, title and into gameplay at 60 fps; how far is not said."

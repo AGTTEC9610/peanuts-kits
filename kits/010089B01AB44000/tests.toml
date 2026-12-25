@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.1"
+status = "boots"
+tested_on = "2026-11-17"
+notes = "From README.md: Characters drew as dark silhouettes with only their eyes."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip"
+game_version = "1.0.1"
+status = "menus"
+tested_on = "2026-11-21"
+notes = "From README.md: From the dash tutorial on, newly shown text loses letters."

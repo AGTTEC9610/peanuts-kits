@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "?"
+status = "playable"
+notes = "From README.md: Bazaar stall sales work at 60 fps after character creation. Later farming days untested."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 69e13475cb"
+game_version = "?"
+status = "playable"
+notes = "From README.md: Short check only: autosave loads into the bazaar and stall controls work."

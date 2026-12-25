@@ -1,0 +1,141 @@
+# Collect valid Test report issues into one standing pull request against dev (scripts/collect_reports.py).
+# Uses the repository's GitHub App token so the pull request triggers the required CI checks (Kit rules, Policy, Docs and scripts).
+# Reports that fail parsing or kitctl check are skipped and listed under "Needs a human look" in the PR body so CI stays green.
+# If PEANUTS_APP_ID or PEANUTS_APP_PRIVATE_KEY are not configured yet, the run logs a short note and exits cleanly.
+name: Collect test reports
+
+on:
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: collect-test-reports
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  collect:
+    name: Collect test reports
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      APP_ID: ${{ secrets.PEANUTS_APP_ID }}
+      APP_KEY: ${{ secrets.PEANUTS_APP_PRIVATE_KEY }}
+      BRANCH: bot/test-reports
+      BASE: dev
+    steps:
+      - name: Check GitHub App secrets
+        id: app
+        run: |
+          if [ -z "$APP_ID" ] || [ -z "$APP_KEY" ]; then
+            echo "ready=0" >> "$GITHUB_OUTPUT"
+            echo "PEANUTS_APP_ID or PEANUTS_APP_PRIVATE_KEY is not configured yet. Skipping test-report collection."
+          else
+            echo "ready=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create GitHub App token
+        id: token
+        if: steps.app.outputs.ready == '1'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.PEANUTS_APP_ID }}
+          private-key: ${{ secrets.PEANUTS_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Checkout repository
+        if: steps.app.outputs.ready == '1'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          fetch-depth: 0
+          token: ${{ steps.token.outputs.token }}
+
+      - name: Rust cache
+        if: steps.app.outputs.ready == '1'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: tools/kitctl -> target
+          save-if: false
+
+      - name: Build kitctl
+        if: steps.app.outputs.ready == '1'
+        working-directory: tools/kitctl
+        run: cargo build --release --locked
+
+      - name: Collect open test reports
+        if: steps.app.outputs.ready == '1'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          APP_SLUG: ${{ steps.token.outputs.app-slug }}
+        run: |
+          pr_json=$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$BASE" --head "$BRANCH" --state open --json number,body --jq '.[0] // empty')
+          pr_num=""
+          : > "$RUNNER_TEMP/existing-body.md"
+          if [ -n "$pr_json" ]; then
+            pr_num=$(printf '%s' "$pr_json" | jq -r '.number')
+            printf '%s' "$pr_json" | jq -r '.body // ""' > "$RUNNER_TEMP/existing-body.md"
+            git fetch origin "$BRANCH"
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            echo "Updating open standing PR #$pr_num"
+          else
+            git checkout -B "$BRANCH" "origin/$BASE"
+            echo "No open standing PR found; starting fresh from origin/$BASE"
+          fi
+
+          gh issue list --repo "$GITHUB_REPOSITORY" --label test-report --state open --limit 100 \
+            --json number,title,body,author,url,createdAt > "$RUNNER_TEMP/issues.json"
+
+          python3 scripts/collect_reports.py \
+            --issues "$RUNNER_TEMP/issues.json" \
+            --existing-pr-body "$RUNNER_TEMP/existing-body.md" \
+            --kitctl tools/kitctl/target/release/kitctl \
+            --out-body "$RUNNER_TEMP/pr-body.md" \
+            --out-json "$RUNNER_TEMP/summary.json"
+
+          added=$(jq -r '.added_count' "$RUNNER_TEMP/summary.json")
+          review=$(jq -r '.needs_review | length' "$RUNNER_TEMP/summary.json")
+          echo "added=$added needs_review=$review"
+
+          if [ "$added" -gt 0 ]; then
+            python3 scripts/catalog.py
+            python3 scripts/catalog.py --check
+            python3 scripts/policy.py
+
+            bot_login="${APP_SLUG:-github-actions}[bot]"
+            bot_id=$(gh api "users/$bot_login" --jq .id 2>/dev/null || echo "41898282")
+            git config user.name "$bot_login"
+            git config user.email "${bot_id}+${bot_login}@users.noreply.github.com"
+
+            git add -A
+            total_added=$(jq -r '.added_ids | length' "$RUNNER_TEMP/summary.json")
+            git commit -m "Test reports: add $added report(s) from open issues"
+            if [ -n "$pr_num" ]; then
+              git push origin "HEAD:refs/heads/$BRANCH"
+              gh pr edit "$pr_num" --repo "$GITHUB_REPOSITORY" \
+                --title "Test reports: collect $total_added report(s)" \
+                --body-file "$RUNNER_TEMP/pr-body.md"
+            else
+              git push --force-with-lease origin "HEAD:refs/heads/$BRANCH"
+              gh pr create --repo "$GITHUB_REPOSITORY" \
+                --base "$BASE" --head "$BRANCH" \
+                --label test-report \
+                --title "Test reports: collect $total_added report(s)" \
+                --body-file "$RUNNER_TEMP/pr-body.md"
+            fi
+          elif [ -n "$pr_num" ]; then
+            if ! diff -q "$RUNNER_TEMP/existing-body.md" "$RUNNER_TEMP/pr-body.md" > /dev/null 2>&1; then
+              gh pr edit "$pr_num" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/pr-body.md"
+              echo "Updated standing PR #$pr_num body (no new commits)"
+            else
+              echo "Standing PR #$pr_num is already up to date"
+            fi
+          else
+            echo "No valid new test reports found; no PR created"
+          fi

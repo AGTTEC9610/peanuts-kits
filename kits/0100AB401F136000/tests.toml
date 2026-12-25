@@ -1,0 +1,37 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy S20 FE"
+gpu = "Adreno 650"
+driver = "Qualcomm 0x801f6000"
+game_version = "1.08"
+status = "broken"
+notes = "From README.md: The stock driver is too old and fails the readiness check. Use Turnip."
+
+[[device_reports]]
+device = "Motorola Signature"
+gpu = "Adreno 829"
+driver = "Turnip T31"
+game_version = "1.08"
+status = "playable"
+minutes = 15.4
+notes = "From README.md: About 60 fps, no crash; story scenes run at 30."
+
+[[device_reports]]
+device = "Motorola Signature"
+gpu = "Adreno 829"
+driver = "Qualcomm 0x8034a02b"
+game_version = "1.08"
+status = "playable"
+minutes = 5.1
+notes = "From README.md: About 60 fps, no crash."
+
+[[device_reports]]
+device = "Samsung Galaxy S20 FE"
+gpu = "Adreno 650"
+driver = "Turnip T30"
+game_version = "1.08"
+status = "ingame"
+minutes = 51
+tested_on = "2026-12-10"
+notes = "From README.md: Modes play near 60 fps; one device bus fault after 51 minutes. Sessions of 15 to 25 minutes were clean."

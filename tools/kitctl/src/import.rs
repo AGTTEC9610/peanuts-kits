@@ -135,7 +135,7 @@ fn kit_toml(id: &str, game_tsv: &str, notes: &Notes, family: &str, lock: &CoreLo
         if let Some(sdk) = col("sdk=") {
             t += &format!("sdk = \"{sdk}\"\n");
         }
-        t += "status = \"supported\"\nshaders = \"base\"\n";
+        t += "status = \"untested\"\nshaders = \"base\"\n";
     }
     t += "\n[capabilities]\nruntime_tuning = true\ntyped_patches = false\nraw_code_cuts = false\ncontent_recipes = false\nnative_screen_fill = false\ncustom_readers = false\nanchors = false\n";
     Ok(t)

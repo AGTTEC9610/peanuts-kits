@@ -4,6 +4,7 @@ title_id = "010051701FB46000"
 name = "Monster Train 2"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010051701FB46000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Data/globalgamemanagers"
 [builds."1.1.1"]
 main = "b337cdea2be300e638a0dfb74e9115a9"
 sdk = "6075151627016eef437c1312f2e3ed56"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

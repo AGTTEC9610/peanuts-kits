@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "POCO F7"
+gpu = "Adreno 825"
+driver = "Turnip T30"
+game_version = "1.0.0"
+status = "playable"
+tested_on = "2026-11-22"
+notes = "From README.md: Into gameplay at 60 fps. Opening storm alcove looks mostly black until lightning; daylight is normal."
+
+[[device_reports]]
+device = "POCO F7"
+gpu = "Adreno 825"
+driver = "Qualcomm"
+game_version = "1.0.0"
+status = "playable"
+tested_on = "2026-11-22"
+notes = "From README.md: Into gameplay at 60 fps. Opening storm alcove looks mostly black until lightning; daylight is normal."

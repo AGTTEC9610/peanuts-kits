@@ -4,6 +4,7 @@ title_id = "010043B013C5C000"
 name = "NEO: The World Ends with You"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["munaibh"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010043B013C5C000"
 

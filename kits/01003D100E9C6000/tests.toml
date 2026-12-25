@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "4.04b"
+status = "menus"
+tested_on = "2026-11-24"
+notes = "From README.md: Kaer Morhen opening at 60 fps; one crash in four save loads, not seen again. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.53"
+game_version = "4.04b"
+status = "menus"
+tested_on = "2026-11-24"
+notes = "From README.md: Opening at about 38 fps with wrong shading: hair flat white, body nearly black. (GPU by the device.)"

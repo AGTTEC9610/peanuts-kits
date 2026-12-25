@@ -4,6 +4,7 @@ title_id = "0100965017338000"
 name = "Super Mario Party Jamboree"
 version = "1.1.0"
 released = "2026-12-23"
+authors = ["igawa6", "SennNova", "RickyTr99"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100965017338000"
 

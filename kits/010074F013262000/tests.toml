@@ -1,0 +1,29 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R1"
+game_version = "2.2.1"
+status = "playable"
+tested_on = "2026-11-26"
+notes = "From README.md: New Game and first battle won at about 30 fps, no crash. Use game language British English on the European release. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "2.2.1"
+status = "broken"
+tested_on = "2026-12-01"
+notes = "From README.md: Title renders, but the game crashes with device lost when starting New Game."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "2.2.1"
+status = "playable"
+minutes = 14
+tested_on = "2026-12-03"
+notes = "From README.md: Holds 60 fps in field and Level 2 combat, no crashes or glitches. Later chapters and DLC untested."

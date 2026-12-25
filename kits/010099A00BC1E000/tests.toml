@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip"
+game_version = "?"
+status = "menus"
+notes = "From README.md: Reached the first forest scene at 60 fps. Nothing past it was checked."

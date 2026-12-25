@@ -1,0 +1,24 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket Flip 2"
+gpu = "Adreno 650"
+driver = "Turnip T30"
+game_version = "1.0.3"
+status = "playable"
+notes = "From README.md: Gameplay, saving and reload work in Rolent, about 48 fps at the gate. Locked 60 not reached."
+
+[[device_reports]]
+device = "Retroid Pocket Flip 2"
+gpu = "Adreno 650"
+driver = "Qualcomm"
+game_version = "1.0.3"
+status = "broken"
+notes = "From README.md: The stock driver does not meet the Vulkan requirements. Use Turnip."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+game_version = "1.0.3"
+status = "playable"
+notes = "From README.md: Terrain flicker on Elize Highway was fixed, about 59 fps. Driver was Balemuni Apex V2."

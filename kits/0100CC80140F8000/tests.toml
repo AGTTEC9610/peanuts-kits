@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.1.1"
+status = "playable"
+minutes = 19
+tested_on = "2026-11-30"
+notes = "From README.md: First battle finished at 60 fps. Cold cache drew the map white until background pipelines were off."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676.53"
+game_version = "1.1.1"
+status = "ingame"
+minutes = 16
+tested_on = "2026-11-30"
+notes = "From README.md: Character sprites and trees are not drawn."

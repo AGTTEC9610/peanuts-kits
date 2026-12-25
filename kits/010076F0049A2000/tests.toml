@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "POCO Pad X1"
+driver = "Qualcomm"
+game_version = "1.1"
+status = "playable"
+minutes = 5
+notes = "From README.md: Chapter 1 combat at a median 60 fps, occasional drops; 8 GB tablet only."
+
+[[device_reports]]
+device = "POCO Pad X1"
+driver = "Turnip Turnip Z 0.3.0"
+game_version = "1.1"
+status = "playable"
+minutes = 5
+notes = "From README.md: Chapter 1 combat at a median 60 fps, occasional drops; 8 GB tablet only."

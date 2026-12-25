@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip v26.2.0 R5"
+game_version = "1.05"
+status = "playable"
+minutes = 6
+notes = "From README.md: Opening and first battle map at about 60 fps. DLC entitlement in game not checked. (GPU by the device.)"

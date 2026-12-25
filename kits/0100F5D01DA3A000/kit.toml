@@ -4,6 +4,7 @@ title_id = "0100F5D01DA3A000"
 name = "Brain Memory Training Academy"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F5D01DA3A000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Data/globalgamemanagers"
 [builds."1.0.0"]
 main = "b0a32fd69b176ec50000000000000000"
 sdk = "12f161039300861f1054371f0e36b8c9"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

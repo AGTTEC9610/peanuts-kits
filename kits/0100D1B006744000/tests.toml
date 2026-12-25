@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy Tab S8+"
+gpu = "Adreno 730"
+driver = "Turnip T30"
+game_version = "1.0.0"
+status = "playable"
+minutes = 14.9
+tested_on = "2026-11-27"
+notes = "From README.md: Crash 1 first level to the map, no crash; 30 fps default, 60 fps drops to about 52."

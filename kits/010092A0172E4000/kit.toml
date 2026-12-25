@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/010092a0172e4000"
+title_id = "010092A0172E4000"
+name = "It Takes Two"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["GJR787878"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010092A0172E4000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "010092A0172E4000"
+engine = "ue4"
+romfs_marker = "Nuts/Content/Paks/Nuts-Switch.pak"
+
+[builds."1.0.2"]
+main = "c4067e8cb3258656d8e9b448ee31aa38"
+sdk = "3644a6760469451cabc99f00c540acc2"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

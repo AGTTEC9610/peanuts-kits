@@ -1,0 +1,16 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+game_version = "3.0.3"
+status = "boots"
+notes = "From README.md: Ran at 60 fps with an imported mod; notes do not say how far it got. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-devel"
+game_version = "3.0.3"
+status = "ingame"
+notes = "From igawa6/peanuts-native#3294: Played on the island in the 60 fps mode, which drops at the waterfalls and in busy places."

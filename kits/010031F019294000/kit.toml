@@ -4,6 +4,7 @@ title_id = "010031F019294000"
 name = "Super Monkey Ball Banana Rumble"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010031F019294000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Data/StreamingAssets/Movie/ev_movie_w07_b.usm"
 [builds."2.20"]
 main = "95548fabbca7a4f723c3468e5cfb34d0"
 sdk = "71b1a025aa30641a53aa4fc53ca742a6"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

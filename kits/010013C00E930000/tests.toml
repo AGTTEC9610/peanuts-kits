@@ -1,0 +1,44 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket Flip 2"
+gpu = "Adreno 650"
+driver = "Turnip T30"
+game_version = "1.0.30000"
+status = "playable"
+minutes = 17
+notes = "From README.md: Played to first bench and first boss at 60 fps median, no crash."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "1.0.30000"
+status = "playable"
+minutes = 6
+notes = "From README.md: Played through the first boss at 60 fps with push descriptors off; with them on, brief lighting artefacts appeared."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.30000"
+status = "playable"
+minutes = 28.6
+notes = "From README.md: Played from first boss bench to first bought bench, 60 fps median, no crash."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.30000b"
+status = "menus"
+notes = "From README.md: Opening and first Moss Grotto room at 59.5 fps; areas past the first room not run."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.1.33182"
+status = "playable"
+notes = "From README.md: About 11 minutes of play in Moss Grotto, no crash; later areas not checked."

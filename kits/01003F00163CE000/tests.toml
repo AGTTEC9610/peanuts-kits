@@ -1,0 +1,23 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Qualcomm ae801e1e7c"
+game_version = "1.0.1"
+status = "playable"
+minutes = 31.3
+tested_on = "2026-12-08"
+notes = "From README.md: Missions, Catwoman segment and open world at 30 fps; earlier driver crash fixed by a host change."
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+kit_version = "1.0.1"
+status = "playable"
+minutes = 15.8
+tested_on = "2026-12-23"
+log = "https://github.com/user-attachments/files/36769816/arkham-city-kit-1.0.1-from-pnk.txt"
+notes = "From the first scene on, with gliding over the city."

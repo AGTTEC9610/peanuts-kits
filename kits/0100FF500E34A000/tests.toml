@@ -1,0 +1,49 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip v27.0.0-R1"
+game_version = "1.1.2"
+status = "playable"
+minutes = 6
+tested_on = "2026-11-25"
+notes = "From README.md: Prologue through Colony 9 with save and load; black roads fixed. Save thumbnails are black. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.0"
+game_version = "1.1.2"
+status = "playable"
+tested_on = "2026-12-07"
+notes = "From README.md: About 48 fps at the 60 cap, 30 is steady. Title screen draws scattered green and red patches. (GPU by the device.)"
+
+[[device_reports]]
+device = "Galaxy Z Fold 8"
+gpu = "Adreno 840"
+driver = "Turnip Gen8 V39-patched"
+game_version = "1.1.2"
+status = "ingame"
+minutes = 44
+tested_on = "2026-12-12"
+notes = "From README.md: GPU hang closes the game in Colony 9; with the flushall option it ran 44 minutes without one."
+
+[[device_reports]]
+device = "Not named"
+gpu = "Adreno 840"
+driver = "Turnip Gen8 V39-patched"
+game_version = "1.1.2"
+status = "ingame"
+minutes = 8
+tested_on = "2026-12-12"
+notes = "From README.md: GPU hang closed the game after about 8 minutes at 60 fps."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.1.2"
+status = "playable"
+tested_on = "2026-12-15"
+notes = "From README.md: Holds 60 fps in Colony 9. At 60, party members can fall behind; fix not yet run. (GPU by the device.)"

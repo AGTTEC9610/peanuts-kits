@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "1.1.3167"
+status = "playable"
+minutes = 1.7
+notes = "From README.md: Start of the first level at 60 fps, no crash."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.1.3167"
+status = "playable"
+minutes = 10.8
+notes = "From README.md: First level through the bruiser level at 60 fps, no crash."

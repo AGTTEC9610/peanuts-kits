@@ -1,0 +1,23 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.0"
+status = "playable"
+minutes = 11
+tested_on = "2026-12-11"
+log = "https://github.com/tapionallanaire/peanuts-native-davdxpx/releases/download/evidence-pr1413-1414-20261211/p5-strikers-odin2-logs.zip"
+by = "tapionallanaire"
+notes = "The app had this profile built in; this .pnk itself did not run. Fighting and walking from New Game: Shibuya Crossing, Station Square, Yongen-Jaya. 29.92 fps at the 30 limit, 59.22 fps in 33 s of combat at 60."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.0"
+status = "menus"
+tested_on = "2026-12-02"
+by = "tapionallanaire"
+notes = "The app had this profile built in; this .pnk itself did not run. Title screen only."

@@ -1,0 +1,23 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYANEO Pocket FIT"
+gpu = "Adreno 750"
+driver = "Qualcomm 43c70540de"
+game_version = "1.4.1"
+app_version = "0.2.2.1-dev"
+tested_on = "2026-12-17"
+status = "ingame"
+by = "broxlighters"
+notes = "From igawa6/peanuts-native#3379: Reached a map with unit control and saved. The longest frame was 4.24 s; its cause is unknown."
+
+[[device_reports]]
+device = "AYANEO Pocket FIT"
+gpu = "Adreno 750"
+driver = "Turnip v32 (Mesa 26.3.0-devel 9c7e022677)"
+game_version = "1.4.1"
+app_version = "0.2.2.1-dev"
+tested_on = "2026-12-17"
+status = "menus"
+by = "broxlighters"
+notes = "From igawa6/peanuts-native#3379: Detected the saved game after restart. The longest frame was 578 ms at startup."

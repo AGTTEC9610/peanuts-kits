@@ -4,6 +4,7 @@ title_id = "010092B0091D0000"
 name = "Team Sonic Racing"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010092B0091D0000"
 
@@ -21,7 +22,7 @@ romfs_marker = "data/sound/streamsmulti.pck"
 [builds."1.0.3"]
 main = "ad75285a65eb6ffddfb7df4ec09732cf"
 sdk = "d32250c35c0ed7a04f560320b32d9c41"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

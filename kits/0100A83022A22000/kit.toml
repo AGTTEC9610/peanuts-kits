@@ -4,6 +4,7 @@ title_id = "0100A83022A22000"
 name = "Absolum"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100A83022A22000"
 
@@ -21,13 +22,13 @@ romfs_marker = "data/textures"
 [builds."1.1.1"]
 main = "916f5b8d61baa16d0939404ea047e129"
 sdk = "f118ae1c2e7728471aaf1a0d58484968"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [builds."1.1.2"]
 main = "f2d7d0e177d1e60c33678a9a57ba2056"
 sdk = "f118ae1c2e7728471aaf1a0d58484968"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

@@ -1,0 +1,8 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Not named"
+driver = "Turnip"
+game_version = "1.0.5"
+status = "menus"
+notes = "From README.md: Only an indoor scene checked at the 120 fps target. No crash. Combat and other areas not tested. Device not named."

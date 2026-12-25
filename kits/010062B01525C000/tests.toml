@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "OnePlus 13R"
+gpu = "Adreno 750"
+driver = "Qualcomm 512.762.41"
+game_version = "1.0.2"
+status = "playable"
+minutes = 33.6
+tested_on = "2026-12-01"
+notes = "From README.md: 33 minutes at 60 fps, no crash."
+
+[[device_reports]]
+device = "OnePlus 13R"
+gpu = "Adreno 750"
+driver = "Turnip T30"
+game_version = "1.0.2"
+status = "playable"
+minutes = 20.1
+tested_on = "2026-12-01"
+notes = "From README.md: 20 minutes at 60 fps, no crash."

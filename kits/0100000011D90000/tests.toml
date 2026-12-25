@@ -1,0 +1,8 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Not named"
+driver = "Turnip"
+game_version = "1.3.0"
+status = "playable"
+notes = "From README.md: Short check reached Twinleaf Town at about 59 fps. First battle and later areas untested. Device not named."

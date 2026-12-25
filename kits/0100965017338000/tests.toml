@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip Gen8 V39"
+game_version = "2.3.0"
+status = "playable"
+minutes = 14.6
+notes = "From README.md: Mario Party board turns and minigames at 59 fps without trouble."
+
+[[device_reports]]
+device = "AYN Odin 3 Portal"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 V41"
+game_version = "2.4.0"
+status = "playable"
+minutes = 19
+notes = "From README.md: One board and three minigames, no crash. 3D picture looks low resolution in docked mode."

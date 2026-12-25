@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor Max"
+gpu = "Adreno 740"
+driver = "Turnip T31v2"
+game_version = "1.1.0"
+status = "playable"
+minutes = 13.8
+notes = "From README.md: Combat, death and respawn at 60 fps; short dip on the respawn loading screen."

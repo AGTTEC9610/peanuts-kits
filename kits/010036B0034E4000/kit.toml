@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/010036b0034e4000"
+title_id = "010036B0034E4000"
+name = "Super Mario Party"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/dev/kits/010036B0034E4000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010036B0034E4000"
+engine = "custom"
+romfs_marker = "Archive/Resident.nxonnx32.bea"
+
+[builds."1.1.0"]
+main = "fb321c86b35aa9755d6e42baa5e5d540"
+sdk = "014256a5d58180219805a7d05fba02e4"
+status = "experimental"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

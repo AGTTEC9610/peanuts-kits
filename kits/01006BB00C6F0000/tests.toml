@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+game_version = "1.1.0"
+status = "boots"
+notes = "From README.md: Only a frame pacing finding: 50 to 58 fps before the 60 fps fix. How far the game went is not said. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor Max"
+gpu = "Adreno 740"
+driver = "Turnip 26.0.0 R8"
+game_version = "1.1.0"
+app_version = "0.1.10"
+status = "ingame"
+notes = "From igawa6/peanuts-native#1416: Played through the overworld. Black blocks on many roads."

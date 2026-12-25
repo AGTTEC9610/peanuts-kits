@@ -22,7 +22,7 @@ romfs_marker = "Data/sharedassets0.assets.resS"
 [builds."1.0.7"]
 main = "5cbaf9e303664284bdc3310889dde23e"
 sdk = "0cc95d4d30133833d7df439a890414de"
-status = "verified"
+status = "supported"
 shaders = "base"
 
 [capabilities]

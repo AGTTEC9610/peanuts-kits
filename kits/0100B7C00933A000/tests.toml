@@ -1,0 +1,26 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket Duo"
+gpu = "Adreno 722"
+driver = "Turnip Duo v5.1"
+game_version = "2.0.0"
+status = "playable"
+notes = "From README.md: Plays from the Olimar prologue at about 30 fps; short run only."
+
+[[device_reports]]
+device = "Retroid Pocket Duo"
+gpu = "Adreno 722"
+driver = "Qualcomm"
+game_version = "2.0.0"
+status = "playable"
+minutes = 1
+notes = "From README.md: Short run at about 30 fps; first run pipeline builds cause early frames up to 162 ms."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "2.0.0"
+status = "playable"
+notes = "From README.md: Prologue and rescue mission start at 60 fps; the opening sequence runs too fast at 60, keep 30."
