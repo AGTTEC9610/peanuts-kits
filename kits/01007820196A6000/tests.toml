@@ -19,3 +19,15 @@ status = "playable"
 minutes = 11
 tested_on = "2026-12-03"
 notes = "From README.md: Opening and Armadillo at 30 fps. Needs push descriptors off, which the profile does."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.7"
+status = "playable"
+minutes = 31
+tested_on = "2026-12-11"
+log = "https://github.com/tapionallanaire/peanuts-native-davdxpx/releases/download/evidence-pr1948-576-20261211/rdr1948-thor-logs.zip"
+by = "tapionallanaire"
+notes = "The app had this profile built in; this .pnk itself did not run. Armadillo at the 60 limit, on foot, on horseback and shooting: median 58.9 fps, lowest 51.2."

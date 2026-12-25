@@ -34,6 +34,22 @@ sys_resource	0x0
 # Qualcomm's driver before 512.800 crashes in vkResetCommandBuffer at the opening with push descriptors, 6 of 6 runs (README.md, Push descriptors on Qualcomm's driver)
 push_desc_qcom_old	off
 
+# ---- Frame rate ----
+# RAGE steps the game by measured time: TIME::Update (main+0x1b4190) takes the system tick delta times the time scale, clamped to 0.0001-0.1 s (its fixed 1/60 step
+# is a debug mode no retail path sets). The 30 fps cap is rage::grcDevice::sm_FrameLock (main+0x20dba20): main+0xbd9618 sets it to 2 at start, the NVN window takes it
+# as its present interval (main+0xbd9c88), and the engine's own 60 fps path reads it (dynamic resolution target 15.7 ms instead of 31.4 ms, frame-time scale 16.7 ms
+# instead of 33.5 ms, Scaleform UI sync, the scripts' fs_GetIs30FPS). The row writes 60 / the cap there (1 at 60, 2 at 30, as the game), from masagrator's FPSLocker
+# Warehouse config for this build (patches/01007820196A6000/37531419DA7654EC.yaml, ALL_FPS); its dynamic-resolution hook is left out, as at 30 and 60 the game's own
+# targets are the ones it computes. Every reader tells 2 from the rest, so 20 (3) would take the 60 fps paths: 30 and 60 only. README.md (Frame rate)
+present_interval	display
+fps_limit	60
+fps_modes	30,60
+# The sound keeps real time as the game does (#1945): RAGE steps by measured time, which the host cannot detect, so each presented frame counts the real time since
+# the one before (at most 1/15 s), as for an elapsed-time step or an Unreal main. Counted as 1/60 s a frame, a Thor at 46-55 fps under the 60 limit read the game at
+# 0.86 and the sound led by up to 0.4 s; the game time measured 0.994 of real time. DM_AUDIO_CLOCK=frames turns it off
+audio_clock	own
+fpslocker	37531419da7654ec3f5b586693f7f331	vsync_u32	@0x20dba20	1	0
+
 # ---- Shader split ----
 shader_groups	/shaders.rpf=effects main=main
 shader_note	Red Dead Redemption effect shaders (rgxd in shaders.rpf and main)
