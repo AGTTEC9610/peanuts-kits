@@ -2,9 +2,9 @@ format = "pnk/1"
 id = "peanuts/010063301bd50000"
 title_id = "010063301BD50000"
 name = "SUPER ROBOT WARS Y"
-version = "1.0.0"
-released = "2026-12-18"
-authors = ["igawa6"]
+version = "1.0.1"
+released = "2026-12-25"
+authors = ["igawa6", "broxlighters"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010063301BD50000"
 
