@@ -1,0 +1,40 @@
+# Game profile of Super Mario Party (Switch, update 1.1.0). Provisional, not yet played on a device.
+# NintendoWare Bezel Engine 1.21.1, SDK 9.4.0: nearly all of RomFS is in Bezel Engine archives (.bea, zstd entries);
+# the shaders are BNSH in their .bfsha entries and in main (shader_split.py bea_members). The minigames are 20 NROs (nro/NX_Master, one NRR)
+
+# ---- Identity ----
+title_id	010036B0034E4000
+program_id	010036B0034E4000
+
+# ---- App ----
+name	Super Mario Party
+ipa	SuperMarioParty.ipa
+app_category	public.app-category.board-games
+
+# ---- Versions ----
+build	v131072	1.1.0	main=fb321c86b35aa9755d6e42baa5e5d540	subsdk0=f92af17ed915be68a70ed0b46ed256cd	subsdk1=8bdabfabc6964cd9e55b7079659f51f1	sdk=014256a5d58180219805a7d05fba02e4
+package	v131072
+shader_versions	v131072
+
+# ---- Files ----
+# load order as on Horizon: main, subsdk*, sdk (subsdk0 = GLSLC; subsdk1 = NintendoSDK_movie)
+modules	main subsdk0 subsdk1 sdk
+romfs_marker	Archive/Resident.nxonnx32.bea
+zip_store	.bea:.bfstm:.nro:.metallib
+
+# ---- Memory ----
+# guess: the NPDM declares no system resource, so IsVirtualAddressMemoryEnabled is false and nninitStartup sets a heap of pool - used memory, as Mario Party Superstars
+sys_resource	0
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+address_space	39
+
+# ---- Shader split (shader_split.py; BNSH in the Bezel Engine archives, bea_members) ----
+shader_groups	/Archive/=archive
+shader_note	Super Mario Party shaders
+
+# ---- Mode ----
+# guess: Bezel Engine depth mode near = 0, as Mario Party Superstars and Jamboree; not yet measured on a device
+depth_mode	zero
