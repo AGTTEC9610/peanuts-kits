@@ -1,0 +1,46 @@
+# Game profile of Circuit Superstars (Switch, update 1.6.0 = v65536)
+# Format: see games/README.md
+# Unity 2020.3.40f1 (IL2CPP) on NVN, SDK 14.3.1, FMOD; subsdk0 is the movie module (NintendoSDK_movie). The sdk and subsdk0 builds are SPY×ANYA: Operation Memories' (010089B01AB44000).
+# The shaders are Unity Shader objects in the Addressables bundles under Data/StreamingAssets/aa/Switch and the player's files under Data/, and GLSLC outputs in main
+# (shader_split.py, unityfs.py's Unity 2020.3 layout). The two add-ons (010001000EB0D001, 010001000EB0D002) hold only key.dlc: no shaders, no assets.
+# Status: provisional profile (games/profile_guess.py from the survey, on Linux), checked on a phone through the title menus and a race
+
+# ---- Identity ----
+title_id	010001000EB0C000
+program_id	010001000EB0C000
+
+# ---- App ----
+name	Circuit Superstars
+ipa	CircuitSuperstars.ipa
+app_category	public.app-category.racing-games
+
+# ---- Versions ----
+# checked with the default gates of epoch 3 (peanuts-docs/development/development.md, Default gates)
+baseline	3
+build	v65536	1.6.0	main=20a4a02ed64cccb6a1f21fc631a7301f	subsdk0=75c83c09e25f9a4e60bd960815722e86	sdk=2587a39ac2547a780ec0e4b77e22afab
+package	v65536
+shader_versions	v65536
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/sharedassets0.assets.resS
+zip_store	.assets:.bank:.bundle:.dat:.json:.png:.ress
+
+# ---- Memory ----
+# The survey's guess (16 MB of system resource: virtual address memory, a 5 GB block with a large alias region). The game maps its memory in the alias region
+# (MapPhysicalMemory): at most 2.25 GB of the 3.21 GB application pool through the menus and a race (README.md, Tested on)
+mem_reserve	0x140000000
+mem_alias	0x118000000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Graphics ----
+# the game sets near = 0 with nvnDeviceSetDepthMode ("[nvn] depth mode near=0" in the log)
+depth_mode	zero
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Circuit Superstars shaders
