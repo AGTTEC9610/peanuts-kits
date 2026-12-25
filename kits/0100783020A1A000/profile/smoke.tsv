@@ -1,0 +1,7 @@
+# Android: from an empty save, through the title, New Game, the character creator and the name entry into the opening scene.
+# Frame steps halved by peanuts/scripts/smoke_halve.py: written on a phone against the doubled frame count before GitHub issue #2462 was fixed.
+android_save	new
+android_keys	f450:A,f750:A,f1050:Left~0.3,f1140:A,f1440:A,f1740:Y,f2100:Y
+android_secs	150
+android_reach	7000@140
+android_shots	135
