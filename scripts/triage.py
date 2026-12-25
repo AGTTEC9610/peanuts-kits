@@ -56,7 +56,7 @@ def newer(a, b):
         return False
 
 
-REPORT_KEYS = ['device', 'gpu', 'driver', 'game_version', 'kit_version', 'app_version', 'status', 'minutes', 'tested_on', 'log', 'notes']
+REPORT_KEYS = ['device', 'gpu', 'driver', 'game_version', 'kit_version', 'app_version', 'status', 'minutes', 'tested_on', 'log', 'by', 'notes']
 
 
 def reported(s, root=ROOT):

@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 import catalog  # noqa: E402
+import collect_reports  # noqa: E402
 import issue_forms  # noqa: E402
 import lane  # noqa: E402
 import triage  # noqa: E402
@@ -136,6 +137,100 @@ class Catalog(unittest.TestCase):
         self.assertEqual((catalog.ROOT / 'README.md').read_text(encoding='utf-8'), catalog.readme())
         for name, make in issue_forms.FILES.items():
             self.assertEqual((issue_forms.FORMS / name).read_text(encoding='utf-8'), issue_forms.render(make()), name)
+
+
+class CollectReports(unittest.TestCase):
+    @staticmethod
+    def app_issue(number, login='tester', gpu='Adreno 740', driver='Turnip 27.0.0-R2', status='playable',
+                  notes='Runs nicely.', log='', tested_on='2026-12-25', game_version='4.0.1'):
+        block = (
+            '# Mario Kart 8 Deluxe, 0100152000022000\n'
+            '[[device_reports]]\n'
+            'device = "AYN Thor"\n'
+            f'gpu = "{gpu}"\n'
+            f'driver = "{driver}"\n'
+            f'game_version = "{game_version}"\n'
+            'kit_version = "1.4.0"\n'
+            'app_version = "0.2.3"\n'
+            f'status = "{status}"\n'
+            'minutes = 15\n'
+            f'tested_on = "{tested_on}"\n'
+            f'log = "{log}"\n'
+            'notes = ""\n'
+        )
+        return {
+            'number': number,
+            'author': {'login': login},
+            'body': form(**{'Report from the app': block, 'What you saw': notes, 'Log of the run': log or '_No response_'}),
+        }
+
+    def test_collects_valid_report_with_by_and_closes(self):
+        import tomllib
+        with tempfile.TemporaryDirectory() as d:
+            root = fake_repo(d)
+            summary, pr_body = collect_reports.collect([self.app_issue(209, login='Lma333Prog')], root=root)
+            self.assertEqual(summary['added_count'], 1)
+            self.assertEqual(summary['added_ids'], [209])
+            self.assertEqual(summary['seen_ids'], [209])
+            self.assertIn('Closes #209', pr_body)
+            self.assertIn('<!-- peanuts-kits-reports-seen: 209 -->', pr_body)
+            rows = tomllib.loads((root / 'kits/0100152000022000/tests.toml').read_text(encoding='utf-8'))['device_reports']
+            self.assertEqual(rows[0]['by'], 'Lma333Prog')
+            self.assertEqual(rows[0]['status'], 'playable')
+
+    def test_skips_seen_and_duplicate_reports(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = fake_repo(d)
+            p = root / 'kits/0100152000022000/tests.toml'
+            p.write_text(
+                'format = "pnk-tests/1"\n\n[[device_reports]]\ndevice = "AYN Thor"\ngpu = "Adreno 740"\n'
+                'driver = "Turnip 27.0.0-R2"\ngame_version = "4.0.1"\nstatus = "playable"\ntested_on = "2026-12-25"\n',
+                encoding='utf-8',
+            )
+            existing = '<!-- peanuts-kits-reports-seen: 201 -->\n<!-- peanuts-kits-reports-added: 201 -->\n'
+            issues = [self.app_issue(201, notes='Already handled'), self.app_issue(202, notes='Duplicate row')]
+            summary, pr_body = collect_reports.collect(issues, existing_body=existing, root=root)
+            self.assertEqual(summary['added_count'], 0)
+            self.assertEqual(summary['skipped_seen'], [201])
+            self.assertEqual(summary['skipped_duplicate'], [202])
+            self.assertIn('<!-- peanuts-kits-reports-seen: 201,202 -->', pr_body)
+            self.assertIn('Closes #201', pr_body)
+
+    def test_rolls_back_failing_kitctl_and_autofixes_gpu_name(self):
+        import tomllib
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            root = fake_repo(d)
+            issues = [
+                self.app_issue(210, gpu='Qualcomm Adreno 740'),
+                self.app_issue(211, status='broken', notes=''),
+            ]
+            def fake_check(kitctl, r, tid):
+                txt = (r / 'kits' / tid / 'tests.toml').read_text(encoding='utf-8')
+                if 'Qualcomm Adreno 740' in txt:
+                    return False, 'tests.toml: report 1 (AYN Thor): gpu is "Qualcomm Adreno 740", write "Adreno 740"'
+                if 'status = "broken"' in txt:
+                    return False, 'tests.toml: report 2 (AYN Thor): a broken game needs notes: what goes wrong'
+                return True, 'ok'
+            with mock.patch.object(collect_reports, 'run_kitctl_check', side_effect=fake_check):
+                summary, pr_body = collect_reports.collect(issues, kitctl=Path('kitctl'), root=root)
+            self.assertEqual(summary['added_ids'], [210])
+            self.assertEqual(summary['seen_ids'], [210])
+            self.assertEqual([x['number'] for x in summary['needs_review']], [211])
+            self.assertEqual(summary['added'][0]['auto_fixed_gpu'], 'Qualcomm Adreno 740 -> Adreno 740')
+            self.assertIn('## Needs a human look', pr_body)
+            self.assertIn('#211', pr_body)
+            rows = tomllib.loads((root / 'kits/0100152000022000/tests.toml').read_text(encoding='utf-8'))['device_reports']
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]['gpu'], 'Adreno 740')
+
+    def test_dry_run_restores_tests_toml(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = fake_repo(d)
+            p = root / 'kits/0100152000022000/tests.toml'
+            summary, _ = collect_reports.collect([self.app_issue(220)], root=root, dry_run=True)
+            self.assertEqual(summary['added_count'], 1)
+            self.assertFalse(p.exists())
 
 
 if __name__ == '__main__':
