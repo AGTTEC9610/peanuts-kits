@@ -38,6 +38,8 @@ app_pool	0xCD500000
 sys_resource	0x0
 
 # ---- Graphics ----
+# Let the display pace frames. The 1.0.1 clock handles missed updates.
+present_interval	display
 
 # ---- Shader split (shader_split.py; BNSH / BAHS) ----
 shader_groups	/Model/=model /Pack/=pack /Sequence/=sequence /Banc/=banc /Scene/=scene /Effect/=effect /Sound/=sound /Layout/=layout /Tex/=tex /ViewPlaneIntroSequence/=viewplaneintrose /Env/=env /AI/=ai /Mals/=mals /Lib/=lib /Movie/=movie /RSDB/=rsdb /CameraSequence/=camerasequence /UI/=ui /Lua/=lua /System/=system /Component/=component /Font/=font /GameData/=gamedata /GameParameter/=gameparameter
