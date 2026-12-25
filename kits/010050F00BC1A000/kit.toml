@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010050f00bc1a000"
+title_id = "010050F00BC1A000"
+name = "Resident Evil"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["EctoInkDev"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010050F00BC1A000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010050F00BC1A000"
+engine = "custom"
+romfs_marker = "nativeNXx64/sa/NX_64/root.arc"
+
+[builds."1.0.0"]
+main = "6bec9b23b09df46c315aa6f4bfacf91c"
+sdk = "26ffb122262ca25e4c016c0af2f92a29"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
