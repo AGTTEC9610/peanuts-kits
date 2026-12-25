@@ -1,0 +1,40 @@
+# Game profile of Phoenotopia: Awakening (Switch, update 1.3.3 = v524288)
+# Format: see dm/games/README.md
+# Unity 5.6.5p2 (IL2CPP) on NVN, SDK 3.8.0, FMOD; subsdk0 is the movie module (NintendoSDK_movie). The same Unity and SDK era as INSIDE (0100D2D009028000).
+# The shaders are Unity Shader objects in the player's serialized files under Data/ and GLSLC outputs in main (shader_split.py, unityfs.py's Unity 5.6 layout).
+# Status: provisional profile (dm/games/profile_guess.py from the survey, on Linux); memory values not measured yet
+
+# ---- Identity ----
+title_id	01005E100A4F0000
+program_id	01005E100A4F0000
+
+# ---- App ----
+name	Phoenotopia: Awakening
+ipa	PhoenotopiaAwakening.ipa
+app_category	public.app-category.adventure-games
+
+# ---- Versions ----
+# checked with the default gates of epoch 3 (peanuts-docs/development/development.md, Default gates)
+baseline	3
+build	v524288	1.3.3	main=49fd30a3b6b16544a1e7244aee3a13a7	subsdk0=2d719facf18c89952daacc8e2c3a7980	sdk=0a9eabf878d3d81ce2e16458ffdc9a20
+package	v524288
+shader_versions	v524288
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/resources.assets.resS
+zip_store	.assets:.dat:.resource:.ress
+
+# ---- Memory ----
+# The survey's guess (main sets a heap of at most the pool - 64 MB: a 3328 MB heap region), as INSIDE's. Not measured for this game
+mem_reserve	0x100000000
+mem_alias	0x10000000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon (Big Brain Academy: Brain vs. Brain sets a heap only then)
+sys_resource	0x0
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Phoenotopia: Awakening shaders
