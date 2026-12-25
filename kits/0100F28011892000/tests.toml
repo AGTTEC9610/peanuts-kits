@@ -1,0 +1,15 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.12"
+kit_version = "1.0.0"
+app_version = "0.3.0-dev"
+status = "playable"
+minutes = 2
+tested_on = "2026-12-25"
+log = "https://gist.githubusercontent.com/Filip722/810226c8b5115ed757dabf867d9a573e/raw/983f8d3d312b5c6f16a63b9ae20d81aa80298482/Overcooked-AYCE-1.0.12-Turnip-R2.zip"
+by = "Filip722"
+notes = "Built on Android with peanuts-native #3599 and #3907. Served two orders in Intro Apocalypse and reached the castle and world map. Level 1-1 and sustained play are untested."
