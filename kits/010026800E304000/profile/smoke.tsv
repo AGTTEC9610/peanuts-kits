@@ -1,0 +1,15 @@
+# Boot smoke route through title screen into initial dialogue and map load.
+save	new
+keys	f150:A,f300:A,f450:A
+secs	45
+reach	600@15
+window	20	20
+shots	25,40
+hang	15
+android_save	new
+android_keys	f200:A,f350:A,f500:A
+android_secs	45
+android_reach	600@20
+android_window	20	20
+android_shots	25,40
+android_hang	15
