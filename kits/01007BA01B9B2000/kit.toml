@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01007ba01b9b2000"
+title_id = "01007BA01B9B2000"
+name = "Pummel Party"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["GJR787878"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01007BA01B9B2000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01007BA01B9B2000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.14.1i"]
+main = "7fb67aa2d2f63b26771aee34ba520572"
+sdk = "12f161039300861f1054371f0e36b8c9"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
