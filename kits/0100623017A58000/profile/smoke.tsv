@@ -1,0 +1,6 @@
+# First-start candidate route, with no saved game included. Validate during the phone check.
+android_save	new
+android_keys	20:PLUS,25:A,30:A,40:A,55:A
+android_secs	90
+android_reach	1200@90
+android_shots	60,85
