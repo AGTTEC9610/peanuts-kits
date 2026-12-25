@@ -1,0 +1,9 @@
+# Fresh save boot to the title/menu (about 60 s). Measured on Android (OPPO Pad 4 Pro, Turnip Gen8 patched V41, 2026-12-18): frame 300 about 5 s, 600 about 10 s, 1800 about 30 s (one load stall there), 2100 about 35 s at 60 fps, so 2400 by 50 s.
+save	new
+keys	f600:A
+secs	60
+quick	60
+reach	2400@50
+window	35	20
+shots	20,45
+hang	20
