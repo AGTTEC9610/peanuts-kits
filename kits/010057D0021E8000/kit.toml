@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010057d0021e8000"
+title_id = "010057D0021E8000"
+name = "Shovel Knight: Treasure Trove"
+version = "1.0.0"
+released = "2026-12-26"
+authors = ["rossmessing"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010057D0021E8000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010057D0021E8000"
+engine = "custom"
+romfs_marker = "battle_global_free.pak"
+
+[builds."4.2"]
+main = "ae1c6004c5fe6360b25e5d19995d651f"
+sdk = "b2872a7bcc589969fb7afb8e372414e4"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

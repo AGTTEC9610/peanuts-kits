@@ -1,0 +1,32 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip T30 (PurpleVK 26.3.0-devel, git-62ac221a33)"
+game_version = "4.2"
+kit_version = "1.0.0"
+status = "perfect"
+tested_on = "2026-12-25"
+by = "rossmessing"
+notes = "About 12 minutes, startup and menus included. 60 fps. The kit built on the device by a test build of Peanuts Native dev 15348bac7. Peanuts Native 0.2.3 builds it without shaders: black picture."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip T30 (PurpleVK 26.3.0-devel, git-62ac221a33)"
+game_version = "4.2"
+status = "perfect"
+tested_on = "2026-12-25"
+by = "rossmessing"
+notes = "About 17 minutes, startup and menus included: the village and half of Pridemoor Keep. 60 fps. A test app of Peanuts Native dev 15348bac7 with this profile and a pack made on a Mac, not the kit."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "4.2"
+status = "perfect"
+tested_on = "2026-12-25"
+by = "rossmessing"
+notes = "About 14 minutes, startup and menus included: Shovel of Hope through the first level. 60 fps. A test app of Peanuts Native dev 15348bac7 with this profile and a pack made on a Mac, not the kit."
