@@ -27,3 +27,16 @@ status = "playable"
 tested_on = "2026-12-24"
 by = "benitorellenitoybonito777-code"
 notes = "This Game has a problem of GPU Hang, but, i discovered that The driver Turnip v27.0.0 R4-Patched of StevenMXZ or Turnip Peanuts A6xx-7xx fixes it, with a very Good Performance at 60 FPS option."
+
+[[device_reports]]
+device = "Xiaomi 22081212UG"
+gpu = "Adreno 730"
+driver = "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)"
+game_version = "1.0.1"
+kit_version = "1.0.2"
+app_version = "0.2.3"
+status = "ingame"
+minutes = 1
+tested_on = "2026-12-25"
+by = "benitorellenitoybonito777-code"
+notes = "Ok, it stills runs very well, but It's a Hang that the driver didn't fix it, in The introduction of Glitzville, beggining of Chapter 3."
