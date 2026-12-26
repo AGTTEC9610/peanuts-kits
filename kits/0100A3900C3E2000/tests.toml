@@ -16,3 +16,16 @@ driver = "Qualcomm"
 game_version = "1.0.1"
 status = "menus"
 notes = "From README.md: Only the opening checked, at 30 fps. The 60 fps mode is untested on this driver. (GPU by the device.)"
+
+[[device_reports]]
+device = "Xiaomi 22081212UG"
+gpu = "Adreno 730"
+driver = "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)"
+game_version = "1.0.1"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 35
+tested_on = "2026-12-25"
+by = "benitorellenitoybonito777-code"
+notes = "Is AWESOME!!! At least, for now, the Game runs perfectly on My device, Docked 1x Resolution. I also use the ZeroFG Frame generation to get up From 30 to 60FPS!!!, and has a very Good Performance, stutters only on a few moments, but for me is Perfect. PD: Depending on The driver has graphical errors,"
