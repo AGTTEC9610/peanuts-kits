@@ -11,7 +11,7 @@
 <!-- badges:start -->
 <p align="center">
   <img alt="games" src="https://img.shields.io/badge/games-287-1E5B3A">
-  <img alt="coming next" src="https://img.shields.io/badge/coming_next-96-F2B705">
+  <img alt="coming next" src="https://img.shields.io/badge/coming_next-104-F2B705">
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">
 </p>
 <!-- badges:end -->
@@ -42,7 +42,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 > This list is for Peanuts Native **0.2.3 or newer**. An older version plays only the games it came with, so it can call a game from this list "not supported".
 
 <!-- games:start -->
-287 games have a kit. Game update is the version of the game the kit is made for, Tested how far it was played on Android ([what the words mean](peanuts-docs/players/supported-games.md)), Kit the kit's own version, Companion whether the game has a companion for the second screen, and Brought by who brought it to Peanuts Native.
+287 games have a kit. Game update is the version of the game the kit is made for, Tested how far it was played on Android ([what the words mean](peanuts-docs/players/supported-games.md)), Kit the kit's own version, Companion whether the game has a companion for the second screen, and Brought by who brought it to Peanuts Native. Per-game requirements, features, and tested GPUs are in [game-features.md](peanuts-docs/players/game-features.md).
 
 | Game | Title ID | Game update | Tested | Kit | Companion | Brought by |
 |---|---|---|---|---|---|---|
@@ -66,7 +66,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | Baba Is You | `01002CD00A51C000` | 1.0.12 | Untested | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01002CD00A51C000) | No |  |
 | Balatro | `0100CD801CE5E000` | 1.1.3 | Broken | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CD801CE5E000) | No |  |
 | BALL x PIT | `010086A022444000` | 1.308, 1.293 | 1.308: Supported, 1.293: Untested | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010086A022444000) | No | <a href="https://github.com/rossmessing"><img src="https://img.shields.io/badge/rossmessing-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="rossmessing"></a> |
-| Bastion | `010038600B27E000` | 1.0.0 | Supported | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010038600B27E000) | No |  |
+| Bastion | `010038600B27E000` | 1.0.0 | Supported | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010038600B27E000) | No |  |
 | Batman: Arkham Asylum | `0100E870163CA000` | 1.0.0 | Verified | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E870163CA000) | No | <a href="https://github.com/murizada1"><img src="https://img.shields.io/badge/murizada1-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="murizada1"></a> |
 | Batman: Arkham City | `01003F00163CE000` | 1.0.1 | Verified | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003F00163CE000) | No | <a href="https://github.com/murizada1"><img src="https://img.shields.io/badge/murizada1-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="murizada1"></a> |
 | Batman: Arkham Knight | `0100ACD0163D0000` | 1.0.5 | Supported | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100ACD0163D0000) | No | <a href="https://github.com/tapionallanaire"><img src="https://img.shields.io/badge/tapionallanaire-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="tapionallanaire"></a> |
@@ -88,7 +88,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | Captain Tsubasa 2: World Fighters | `01009720213B0000` | 1.0.6 | Experimental | [1.1.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01009720213B0000) | No |  |
 | Captain Tsubasa: Rise of New Champions | `0100EAE010560000` | 1048576 | Supported | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100EAE010560000) | No |  |
 | Castlevania: Belmont's Curse | `0100BA4026E94000` | 1.1.0, 1.1.4 | 1.1.0: Supported, 1.1.4: Untested | [1.3.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100BA4026E94000) | Yes |  |
-| Catherine: Full Body | `0100BF00112C0000` | 1.0.1a | Supported | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100BF00112C0000) | No |  |
+| Catherine: Full Body | `0100BF00112C0000` | 1.0.1a | Supported | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100BF00112C0000) | No |  |
 | Celeste | `01002B30028F6000` | 1.3.0.0, 1.4.1.1 | 1.3.0.0: Supported, 1.4.1.1: Untested | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01002B30028F6000) | No | <a href="https://github.com/ZahakJ"><img src="https://img.shields.io/badge/ZahakJ-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="ZahakJ"></a> |
 | Chained Echoes | `0100C510166F0000` | 1.41 | Experimental | [1.1.4](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100C510166F0000) | Yes |  |
 | Constance | `010030B01DC52000` | 1.1.2.18259 | Supported | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010030B01DC52000) | No | <a href="https://github.com/marcinsz89"><img src="https://img.shields.io/badge/marcinsz89-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="marcinsz89"></a> |
@@ -173,7 +173,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | Mario + Rabbids Kingdom Battle | `010067300059A000` | 1.9.589692 | Supported | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010067300059A000) | No | <a href="https://github.com/jhuerta27"><img src="https://img.shields.io/badge/jhuerta27-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="jhuerta27"></a> |
 | Mario + Rabbids Sparks of Hope | `0100317013770000` | 1.6.2225577 | Untested | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100317013770000) | No |  |
 | Mario Kart 8 Deluxe | `0100152000022000` | 4.0.0, 4.0.1 | 4.0.0: Untested, 4.0.1: Supported | [1.4.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100152000022000) | Yes | <a href="https://github.com/intermission88"><img src="https://img.shields.io/badge/intermission88-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="intermission88"></a> |
-| Mario Party Superstars | `01006FE013472000` | 1.1.1 | Supported | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006FE013472000) | No |  |
+| Mario Party Superstars | `01006FE013472000` | 1.1.1 | Supported | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006FE013472000) | No |  |
 | Mario Tennis Aces | `0100BDE00862A000` | 3.1.0 | Supported | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100BDE00862A000) | No | <a href="https://github.com/virizar"><img src="https://img.shields.io/badge/virizar-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="virizar"></a> |
 | Mario vs. Donkey Kong | `0100B99019412000` | 1.0.0, 1.0.1 | Supported | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B99019412000) | No | <a href="https://github.com/Filip722"><img src="https://img.shields.io/badge/Filip722-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="Filip722"></a> <a href="https://github.com/Kyss007"><img src="https://img.shields.io/badge/Kyss007-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="Kyss007"></a> |
 | Master Detective Archives: RAIN CODE | `0100149019460000` | 1.4.0 | Experimental | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100149019460000) | No |  |
@@ -288,7 +288,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | Super Smash Bros. Ultimate | `01006A800016E000` | 13.0.5 | Experimental | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006A800016E000) | No | <a href="https://github.com/bryan-era24"><img src="https://img.shields.io/badge/bryan--era24-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="bryan-era24"></a> |
 | Taiko Risshiden V DX | `0100346017304000` | 1.1.1 | Untested | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100346017304000) | No |  |
 | Tales of Eternia Remastered | `010006E0230AC000` | 2.1.0 | Supported | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010006E0230AC000) | No |  |
-| Team Sonic Racing | `010092B0091D0000` | 1.0.3 | Verified | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010092B0091D0000) | No |  |
+| Team Sonic Racing | `010092B0091D0000` | 1.0.3 | Supported | [1.0.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010092B0091D0000) | No |  |
 | Teenage Mutant Ninja Turtles: Shredder's Revenge | `0100BB8017F24000` | 1.0.0 | Experimental | [1.0.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100BB8017F24000) | No | <a href="https://github.com/GJR787878"><img src="https://img.shields.io/badge/GJR787878-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="GJR787878"></a> |
 | Tetris Effect: Connected | `0100DE501433A000` | 2.0.2.2 | Supported | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100DE501433A000) | No | <a href="https://github.com/intermission88"><img src="https://img.shields.io/badge/intermission88-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="intermission88"></a> |
 | The Binding of Isaac: Afterbirth+ | `010021C000B6A000` | 1.7.9b | Supported | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010021C000B6A000) | Yes |  |
@@ -352,8 +352,11 @@ These games have a kit here that is still being worked on and tested. They are n
 | Borderlands: Game of the Year Edition | `010064800F66A000` | 1.0.2 |
 | BRAVELY DEFAULT II | `01006DC010326000` | 1.0.0 |
 | Circuit Superstars | `010001000EB0C000` | 1.6.0 |
+| Citizen Sleeper | `0100A650179CA000` | 1.4.9 |
+| Citizen Sleeper 2: Starward Vector | `0100B4001F81C000` | 1.1.14 |
 | CloverPit | `0100ABA02501A000` | 1.4.2 |
 | Cricket 24 | `010026501B4C6000` | 1.0.0, 1.2.0 |
+| Cruis'n Blast | `0100B41013C82000` | 1.07 |
 | DAEMON X MACHINA | `0100B6400CA56000` | 1.4.2 |
 | Dark Auction | `010029A0250DE000` | 1.0.7 |
 | Darkest Dungeon II | `0100E5E01C098000` | 1.0.9 |
@@ -362,6 +365,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Disney Dreamlight Valley | `0100D39012C1A000` | 1.25.3 |
 | Disney Epic Mickey: Rebrushed | `0100DA201EBF8000` | 1.0.4 |
 | Dog Man: Mission Impawsible | `0100D90020486000` | ? |
+| Dome Keeper | `0100316025376000` | 1.0.1 |
 | Dragon Quest Monsters: The Dark Prince | `0100A77018EA0000` | 1.0.0 |
 | DRAGON QUEST MONSTERS: The Withered World | `01000F1021FB0000` | 1.0.1 |
 | Dragon's Dogma: Dark Arisen | `010032C00AC58000` | 1.0.0, 1.0.1 |
@@ -369,8 +373,10 @@ These games have a kit here that is still being worked on and tested. They are n
 | FIFA 23 Legacy Edition | `01001C8016B4E000` | 1.0.3 |
 | FINAL FANTASY VI (Pixel Remaster) | `0100AA001415E000` | 1.2.1_5 |
 | Gabby's Dollhouse: Ready to Party | `0100F69020BD8000` | 1.0.2 |
+| Godzilla: Destroy All Monsters Melee Remastered | `0100A00026D70000` | 1.0.2 |
 | Guilty Gear -Strive- | `0100AB401F136000` | 1.08 |
 | HOT WHEELS UNLEASHED 2 - Turbocharged | `01001BE01908C000` | 1.0.9 |
+| Iron Meat | `0100367012A7E000` | 1.1.0 |
 | It Takes Two | `010092A0172E4000` | 1.0.2 |
 | Kirby's Dream Buffet | `0100A8E016236000` | 1.0.0 |
 | Kynseed | `0100783020A1A000` | 1.0.0.55 |
@@ -379,6 +385,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | LIVE A LIVE | `0100C29017106000` | 1.0.0 |
 | LOLLIPOP CHAINSAW RePOP | `0100DD301A686000` | 1.0.0 |
 | Marvel Ultimate Alliance 3: The Black Order | `010060700AC50000` | 4.0.1 |
+| MELTY BLOOD: TYPE LUMINA | `01001E30126A0000` | 1.4.6 |
 | Metro 2033 Redux | `0100D4900E82C000` | 1.0.0 |
 | Minecraft Dungeons | `01006C100EC08000` | 1.17.0.0 |
 | Minecraft: Story Mode - Season Two | `01003EF007ABA000` | 1.0.0 |
@@ -424,6 +431,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Sonic Racing CrossWorlds | `01006E001823C000` | 2.00 |
 | SpongeBob SquarePants: The Cosmic Shake | `01009FB0172F4000` | 1.0.7 |
 | Spyro Reignited Trilogy | `010077B00E046000` | 1.01 |
+| SUPER BOMBERMAN R 2 | `0100B87017D94000` | 1.3.2 |
 | Super Mario Party | `010036B0034E4000` | 1.1.0 |
 | SUPER ROBOT WARS X | `010026800E304000` | 1.0.1 |
 | Taiko no Tatsujin: Drum 'n' Fun! | `01002C000B552000` | 1.4.12 |

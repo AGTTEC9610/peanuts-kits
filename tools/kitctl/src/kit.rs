@@ -138,6 +138,36 @@ pub fn needs_problems(needs: &[String], min_app: &str, keys: &BTreeSet<&str>, fe
     p
 }
 
+/// Checks that `[capabilities]` in `kit.toml` agrees with the archive modules and does not claim unused features.
+pub fn capability_problems(caps: &pnk_format::Capabilities, files: &[(String, Vec<u8>)]) -> Vec<String> {
+    let has = |pred: &dyn Fn(&str) -> bool| files.iter().any(|(path, _)| pred(path));
+    let has_runtime = has(&|p| p == "profile/runtime.toml");
+    let has_typed_patches = has(&|p| p == "profile/patches.toml");
+    let has_content = has(&|p| p.starts_with("content/"));
+    let has_display = has(&|p| p.starts_with("display/"));
+    let has_readers = has(&|p| p.starts_with("readers/"));
+    let has_anchors = has(&|p| p == "profile/anchors.toml");
+    let mut p = Vec::new();
+    for (name, declared, present, what) in [
+        ("runtime_tuning", caps.runtime_tuning, has_runtime, "profile/runtime.toml"),
+        ("typed_patches", caps.typed_patches, has_typed_patches, "profile/patches.toml"),
+        ("content_recipes", caps.content_recipes, has_content, "content/"),
+        ("native_screen_fill", caps.native_screen_fill, has_display, "display/"),
+        ("custom_readers", caps.custom_readers, has_readers, "readers/"),
+        ("anchors", caps.anchors, has_anchors, "profile/anchors.toml"),
+    ] {
+        if present && !declared {
+            p.push(format!("kit.toml: [capabilities] {name} must be true because {what} is present"));
+        } else if declared && !present {
+            p.push(format!("kit.toml: [capabilities] {name} is true but {what} is absent"));
+        }
+    }
+    if caps.raw_code_cuts && !has_typed_patches {
+        p.push("kit.toml: [capabilities] raw_code_cuts is true but profile/patches.toml is absent".into());
+    }
+    p
+}
+
 /// core.lock: the peanuts-native and pnk-crates commits this catalog is checked against, and the ABI every kit names.
 pub struct CoreLock {
     pub abi: toml::Table,
@@ -384,6 +414,7 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
                     }
                     // The app reads a word it does not know; a kit is written with the ones there are.
                     p.extend(unknown_words(sealed.as_bytes(), files.iter().find(|(f, _)| f == "compat.toml").map(|(_, b)| b.as_slice())));
+                    p.extend(capability_problems(&m.capabilities, &files));
                     for b in m.builds.values().filter(|b| reports::only_from_reports(b.status)) {
                         p.push(format!(
                             "kit.toml: {} is {:?}, which only {} can say: write supported, experimental or untested (peanuts-docs/creators/how-far-tested.md)",
@@ -548,5 +579,26 @@ mod tests {
         assert!(check(&[], "0.2.3", &["code_word"])[0].contains("must name \"kit.code_word\""));
         assert!(check(&["kit.code_word"], "0.3.0", &["code_word"]).is_empty());
         assert!(check(&["kit.code_word"], "0.2.3", &["code_word"])[0].contains("min_app must be \"0.3.0\""));
+    }
+
+    #[test]
+    fn capabilities_match_archive_modules() {
+        let rt_only = vec![("profile/runtime.toml".to_string(), b"format = \"pnk-runtime/1\"\n".to_vec())];
+        let mut caps = pnk_format::Capabilities::default();
+        caps.runtime_tuning = true;
+        assert!(capability_problems(&caps, &rt_only).is_empty());
+
+        let with_display = vec![
+            ("profile/runtime.toml".to_string(), b"format = \"pnk-runtime/1\"\n".to_vec()),
+            ("display/fill.toml".to_string(), b"x = 1\n".to_vec()),
+        ];
+        assert!(capability_problems(&caps, &with_display)[0].contains("native_screen_fill must be true"));
+        caps.native_screen_fill = true;
+        assert!(capability_problems(&caps, &with_display).is_empty());
+        assert!(capability_problems(&caps, &rt_only)[0].contains("native_screen_fill is true but display/ is absent"));
+
+        caps.native_screen_fill = false;
+        caps.raw_code_cuts = true;
+        assert!(capability_problems(&caps, &rt_only)[0].contains("raw_code_cuts is true"));
     }
 }

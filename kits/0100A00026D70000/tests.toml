@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor Max"
+gpu = "Adreno 740"
+driver = "Turnip T31v2"
+game_version = "1.0.2"
+status = "playable"
+minutes = 10
+notes = "Carried over from README.md: 10.4-minute cold-cache run from unsigned .pnk past opening scene, 0 [RED] lines, 0 failed pipelines."

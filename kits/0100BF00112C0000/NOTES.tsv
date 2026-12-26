@@ -1,3 +1,5 @@
 # kit notes	format 1
+version	1.0.1	2026-12-26	0.2.3
+changed	Update build status in kit.toml to match Android test reports.	davdxpx
 version	1.0.0	2026-12-18	0.3.0
 new	Builds version 1.0.1a.	igawa6

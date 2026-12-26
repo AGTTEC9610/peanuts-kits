@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Z Fold6"
+gpu = "Adreno 750"
+driver = "Turnip T30 (26.3.0-T30-1.4.359)"
+game_version = "1.0.3"
+app_version = "0.2.1"
+status = "playable"
+notes = "Carried over from README.md: built on device with 7 DLC; field gameplay in Minami-Shinagawa at 59-61 fps (frame generation on), no crash."

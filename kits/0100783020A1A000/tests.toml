@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket 6"
+gpu = "Adreno 740"
+driver = "Turnip T30 (26.3.0-T30-1.4.359)"
+game_version = "1.0.0.55"
+status = "playable"
+minutes = 32
+notes = "Carried over from README.md: 32-minute soak (115,019 frames), 56.1-60.0 fps (mean 59.95), save/load works, no crash."
+
+[[device_reports]]
+device = "Retroid Pocket 6"
+gpu = "Adreno 740"
+driver = "Qualcomm 69e13475cb"
+game_version = "1.0.0.55"
+status = "playable"
+minutes = 1
+notes = "Carried over from README.md: ~90 s walking the town at 55.0-60.0 fps (mean 59.5), no crash."

@@ -26,3 +26,16 @@ One pull request (label `tooling`, every kit checked by Kit rules):
    comes with. No kit changes for it but the ones that use it.
 
 Then `kitctl check` must say every kit is good.
+
+## App gates for 0.3.0+
+
+`[abi].needs` (`catalog/features.tsv`) prevents an older app from installing a kit whose runtime requirement it lacks. It is separate from
+Android playtesting (`tests.toml`), which decides whether a kit is `Verified`, `Supported`, `Experimental`, `Broken`, or `Untested`.
+
+Planned and active gates beyond `0.2.3`:
+
+- `nvn2.mesh` (`0.3.0`, empty `keys`): NVN2 mesh shader recording and replay (Switch 2 runtime capability).
+- `nvn2.dlss` (`0.3.0`, empty `keys`): NVN2 DLSS stand-in upscaler replay (Switch 2 runtime capability).
+- `kit.code_word` (`0.3.0`, key `code_word`): startup `code_word` patch rows. Requires `pnk-crates` support before kits may carry `code_word` in `profile/game.tsv`.
+- `kit.ram_saver` (planned after `pnk-crates` bump): automatic RAM saver default on devices with 16 GiB RAM or less (`ram_saver\ton`). Requires `pnk-crates` support and a `core.lock` bump before kits may carry `ram_saver` in `profile/game.tsv`.
+- Existing keys already accepted by `pnk-crates` (`needs_firmware_fonts`, `guest_vulkan`, `ue_malloc`, `d16_pass_end`, `push_desc_qcom_old`) are tracked per game in [catalog/game-features.tsv](../../catalog/game-features.tsv) and [game-features.md](../players/game-features.md).

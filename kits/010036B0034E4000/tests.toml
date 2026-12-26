@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy Tab S9+"
+gpu = "Adreno 740"
+game_version = "1.1.0"
+status = "ingame"
+tested_on = "2026-12-25"
+notes = "Carried over from README.md: plays from packed .pnk on current dev test build (driver not recorded); textures pop in late and needs hid vibration-session fix."

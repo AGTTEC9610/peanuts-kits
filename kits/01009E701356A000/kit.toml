@@ -23,7 +23,7 @@ romfs_marker = "DH/Content/Paks/pakchunk0-Switch.pak"
 [builds."1.0.0"]
 main = "7a4bd7bd8c9388fafdc4346a50d181e2"
 sdk = "b39add63421be525d352e576dab438d3"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [builds."1.0.1"]

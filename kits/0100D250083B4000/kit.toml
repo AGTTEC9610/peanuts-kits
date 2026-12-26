@@ -28,7 +28,7 @@ shaders = "base"
 [builds."1.0.3"]
 main = "ecf47ade11877035c66152dfca9e3c66"
 sdk = "d95547528dcd684e2813ec83d338a472"
-status = "untested"
+status = "supported"
 shaders = "base"
 
 [capabilities]

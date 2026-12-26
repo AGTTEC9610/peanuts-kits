@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "OPPO OPD2409"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 V39-patched (Mesa 27.0.0-devel)"
+game_version = "1.14.1i"
+status = "playable"
+minutes = 13
+tested_on = "2026-12-16"
+notes = "Carried over from README.md: 826 s (60,447 frames) with two controllers and gyro, 120/90/60/45/30 caps held, 0 missing shaders, no crash."

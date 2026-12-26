@@ -131,10 +131,33 @@ class Catalog(unittest.TestCase):
             (root / 'kits/0100152000022000/tests.toml').write_text('format = "pnk-tests/1"\n', encoding='utf-8')
             self.assertIn('| 4.0.0, 4.0.1 | Untested |', catalog.page(root))
 
+    def test_game_features_matrix_derives_requirements_and_gpus(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = fake_repo(d)
+            kdir = root / 'kits/0100152000022000'
+            (kdir / 'profile').mkdir(parents=True, exist_ok=True)
+            (kdir / 'profile/game.tsv').write_text('name\tMario Kart 8 Deluxe\nlocal_play\t1\nfps_limit\t60\nneeds_firmware_fonts\ton\noption\tx\n', encoding='utf-8')
+            (kdir / 'profile/patches.tsv').write_text('format\t1\n', encoding='utf-8')
+            (kdir / 'shaders/base').mkdir(parents=True, exist_ok=True)
+            (kdir / 'shaders/base/shader_map.tsv').write_text('a\tb\n', encoding='utf-8')
+            (kdir / 'tests.toml').write_text(
+                'format = "pnk-tests/1"\n[[device_reports]]\ndevice = "AYN Thor"\ngpu = "Adreno 740"\n'
+                'driver = "Turnip 27.0.0-R2"\ngame_version = "4.0.1"\nstatus = "playable"\ntested_on = "2026-12-24"\n',
+                encoding='utf-8',
+            )
+            s = catalog.kit_profile_summary('0100152000022000', root)
+            self.assertEqual(s['requirements'], 'patches,firmware-fonts')
+            self.assertEqual(s['features'], 'options,fps,local-play,shaders')
+            self.assertEqual(s['tested_gpus'], 'Adreno 740 (turnip)')
+            self.assertIn('0100152000022000\tMario Kart 8 Deluxe\tyes', catalog.features_tsv(root))
+            self.assertIn('patches, firmware-fonts', catalog.features_page(root))
+
     def test_the_repository_is_in_step(self):
         self.assertEqual(catalog.problems(), [])
         self.assertEqual(catalog.PAGE.read_text(encoding='utf-8'), catalog.page())
         self.assertEqual((catalog.ROOT / 'README.md').read_text(encoding='utf-8'), catalog.readme())
+        self.assertEqual(catalog.FEATURES_TSV.read_text(encoding='utf-8'), catalog.features_tsv())
+        self.assertEqual(catalog.FEATURES_PAGE.read_text(encoding='utf-8'), catalog.features_page())
         for name, make in issue_forms.FILES.items():
             self.assertEqual((issue_forms.FORMS / name).read_text(encoding='utf-8'), issue_forms.render(make()), name)
 
