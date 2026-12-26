@@ -15,3 +15,15 @@ driver = "Turnip Gen8 V39"
 game_version = "1.8.7"
 status = "playable"
 notes = "From README.md: Gameplay, saving and DLC character in combat work; audio crackling needs extra settings."
+
+[[device_reports]]
+device = "HONOR HEY2-W09"
+gpu = "Adreno 710"
+driver = "Turnip 710 720 & 722 v4.9-sw (Mesa 27.0.0 Vulkan 1.4.370)"
+game_version = "1.8.7"
+app_version = "0.2.3"
+status = "ingame"
+minutes = 51
+tested_on = "2026-12-26"
+by = "fin022"
+notes = "the game is smooth and okay, but there's this time when we try to play 2players(which is much fun) with my friend. we connect 2 controllers but then there's this pop up thats keeps popping up and keep interrupting our game saying that i need to switch to docked mode for us to play 2 players, which m"
