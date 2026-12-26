@@ -10,7 +10,8 @@ source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010077B00E04600
 
 [abi]
 core_api = 2
-min_app = "0.2.3"
+min_app = "0.3.0"
+needs = ["movies.eos-last-time"]
 profile_schema = 8
 shader_chain = 2
 

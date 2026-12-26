@@ -112,16 +112,35 @@ pub fn parse_features(text: &str) -> Res<Vec<Feature>> {
     Ok(out)
 }
 
-/// What is wrong with a kit's `needs` and `min_app`: every name is a known feature, a game.tsv key that works only with a feature
-/// newer than the first app that reads kits (`base`) has its feature named, and min_app is the newest app the needs come with.
+/// What is wrong with a kit's `needs` and `min_app`: every name is a known feature newer than `base`, a game.tsv key that works only with a
+/// feature newer than `base` has its feature named, and min_app is the newest app the needs (or engine_baseline >= 4) require.
+#[cfg(test)]
 pub fn needs_problems(needs: &[String], min_app: &str, keys: &BTreeSet<&str>, features: &[Feature], base: &str) -> Vec<String> {
+    needs_and_baseline_problems(needs, min_app, keys, features, base, 0)
+}
+
+/// Like [`needs_problems`], also enforcing that kits with `engine_baseline >= 4` (above `0.2.3`'s epoch window) require at least `0.3.0`.
+pub fn needs_and_baseline_problems(
+    needs: &[String],
+    min_app: &str,
+    keys: &BTreeSet<&str>,
+    features: &[Feature],
+    base: &str,
+    engine_baseline: i64,
+) -> Vec<String> {
     let mut p = Vec::new();
     if let Err(e) = check_needs(needs) {
         p.push(format!("kit.toml: [abi] {e}"));
     }
     let mut app = base;
+    if engine_baseline >= 4 && newer("0.3.0", app) {
+        app = "0.3.0";
+    }
     for n in needs {
         match features.iter().find(|f| f.name == *n) {
+            Some(f) if !newer(&f.app, base) => {
+                p.push(format!("kit.toml: [abi] needs {n:?} is already in {base}; omit base features from needs"));
+            }
             Some(f) if newer(&f.app, app) => app = &f.app,
             Some(_) => {}
             None => p.push(format!("kit.toml: [abi] needs {n:?}, which catalog/features.tsv does not list")),
@@ -326,7 +345,7 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
     if in_profile != in_manifest {
         p.push(format!("kit.toml: [abi] engine_baseline is {in_manifest}, game.tsv says baseline {in_profile}: both say the same"));
     }
-    p.extend(needs_problems(&needs, &text(&kit.abi), &keys, &lock.features, &text(&lock.abi)));
+    p.extend(needs_and_baseline_problems(&needs, &text(&kit.abi), &keys, &lock.features, &text(&lock.abi), in_manifest));
     let mut total = 0usize;
     for (path, bytes) in &files {
         total += bytes.len();
@@ -563,22 +582,46 @@ mod tests {
     }
 
     #[test]
-    fn catalog_features_cover_nvn2_and_code_word() {
+    fn catalog_features_cover_0_3_0_gates() {
         let features = parse_features(include_str!("../../../catalog/features.tsv")).unwrap();
         let names: Vec<&str> = features.iter().map(|f| f.name.as_str()).collect();
-        assert_eq!(names, ["kit.options", "kit.recommend", "nvn2.mesh", "nvn2.dlss", "kit.code_word"]);
-        let check = |needs: &[&str], app: &str, keys: &[&str]| {
+        assert_eq!(
+            names,
+            [
+                "kit.options",
+                "kit.recommend",
+                "nvn2.mesh",
+                "nvn2.dlss",
+                "kit.code_word",
+                "kit.ram_saver",
+                "arch.arm32",
+                "hid.vibration-session",
+                "friends.play-history-key",
+                "rewriter.jump-masked-tbnz",
+                "movies.eos-last-time",
+            ]
+        );
+        let check = |needs: &[&str], app: &str, keys: &[&str], baseline: i64| {
             let needs: Vec<String> = needs.iter().map(|n| n.to_string()).collect();
-            needs_problems(&needs, app, &keys.iter().copied().collect(), &features, "0.2.3")
+            needs_and_baseline_problems(&needs, app, &keys.iter().copied().collect(), &features, "0.2.3", baseline)
         };
-        assert!(check(&[], "0.2.3", &["option", "option_group", "option_patch", "recommend", "name"]).is_empty());
-        assert!(check(&["nvn2.mesh"], "0.3.0", &[]).is_empty());
-        assert!(check(&["nvn2.dlss"], "0.3.0", &[]).is_empty());
-        assert!(check(&["nvn2.mesh", "nvn2.dlss"], "0.3.0", &[]).is_empty());
-        assert!(check(&["nvn2.mesh"], "0.2.3", &[])[0].contains("min_app must be \"0.3.0\""));
-        assert!(check(&[], "0.2.3", &["code_word"])[0].contains("must name \"kit.code_word\""));
-        assert!(check(&["kit.code_word"], "0.3.0", &["code_word"]).is_empty());
-        assert!(check(&["kit.code_word"], "0.2.3", &["code_word"])[0].contains("min_app must be \"0.3.0\""));
+        assert!(check(&[], "0.2.3", &["option", "option_group", "option_patch", "recommend", "name"], 3).is_empty());
+        assert!(check(&["kit.options"], "0.2.3", &["option"], 0)[0].contains("omit base features from needs"));
+        assert!(check(&[], "0.2.3", &[], 4)[0].contains("min_app must be \"0.3.0\""));
+        assert!(check(&[], "0.3.0", &[], 4).is_empty());
+        assert!(check(&[], "0.2.3", &["ram_saver"], 0)[0].contains("must name \"kit.ram_saver\""));
+        assert!(check(&["kit.ram_saver"], "0.3.0", &["ram_saver"], 0).is_empty());
+        assert!(check(&["nvn2.mesh"], "0.3.0", &[], 0).is_empty());
+        assert!(check(&["nvn2.dlss"], "0.3.0", &[], 0).is_empty());
+        assert!(check(&["nvn2.mesh", "nvn2.dlss"], "0.3.0", &[], 0).is_empty());
+        assert!(check(&["nvn2.mesh"], "0.2.3", &[], 0)[0].contains("min_app must be \"0.3.0\""));
+        assert!(check(&[], "0.2.3", &["code_word"], 0)[0].contains("must name \"kit.code_word\""));
+        assert!(check(&["kit.code_word"], "0.3.0", &["code_word"], 0).is_empty());
+        assert!(check(&["kit.code_word"], "0.2.3", &["code_word"], 0)[0].contains("min_app must be \"0.3.0\""));
+        for gate in ["arch.arm32", "hid.vibration-session", "friends.play-history-key", "rewriter.jump-masked-tbnz", "movies.eos-last-time"] {
+            assert!(check(&[gate], "0.3.0", &[], 0).is_empty(), "{gate}");
+            assert!(check(&[gate], "0.2.3", &[], 0)[0].contains("min_app must be \"0.3.0\""), "{gate}");
+        }
     }
 
     #[test]

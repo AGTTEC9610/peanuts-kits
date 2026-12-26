@@ -38,10 +38,10 @@ min_app = "0.2.4"
 needs = ["fix.some-name"]
 ```
 
-- `needs`: names from [catalog/features.tsv](../../catalog/features.tsv). The app has its own list and takes the kit when it has them all,
+- `needs`: names from [catalog/features.tsv](../../catalog/features.tsv), formatted as `<area>.<feature>` (for example `kit.*`, `nvn2.*`, `hid.*`, `friends.*`, `rewriter.*`, `movies.*`, `arch.*`). The app has its own list and takes the kit when it has them all,
   whatever its version is called. So a kit runs in a build from source that already has the fix. Name only what the game does not start or
-  play right without. A `game.tsv` key that an older app does not know must be named, and `kitctl check` says which.
-- `min_app`: the first release with all of them, from the same table: words for the player. Without `needs` it is `core.lock`'s.
+  play right without, and omit features already in `core.lock`'s `min_app` (`0.2.3`: `kitctl check` refuses base features in `needs`). A `game.tsv` key that an older app does not know must be named, and `kitctl check` says which.
+- `min_app`: the first release with all of them, from the same table: words for the player. Without `needs` it is `core.lock`'s, except that `engine_baseline >= 4` requires at least `"0.3.0"` because `0.2.3` supports up to epoch `3`.
 
 A player whose app lacks something keeps the newest version of the kit that works there, and the app says which one waits for its update.
 

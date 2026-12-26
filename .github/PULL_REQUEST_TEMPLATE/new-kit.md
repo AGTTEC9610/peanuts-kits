@@ -26,5 +26,6 @@
 
 Attached: the log of each run (Settings › Help › Share log) and the `vk_pipelines.keys` of each driver's run.
 
+- [ ] App requirements: if the game depends on any app fix, shader reader, HLE function, or feature not in `0.2.3`, it is listed in `catalog/features.tsv` and `[abi].needs` with matching `min_app` (not only noted in `README.md`)
 - [ ] A **Kit in progress** issue, if there is one: closes #<!-- number -->
 - [ ] `catalog/games.tsv`: a row is added by a maintainer when the kit is released; leave it out

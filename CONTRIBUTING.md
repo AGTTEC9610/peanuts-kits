@@ -21,6 +21,7 @@ Problems of the app itself go to [Peanuts Native](https://github.com/igawa6/pean
 - Played on a real device, with the log attached: minutes of play past the first scene on each driver that ran; title screens, menus,
   cutscenes and loading do not count. A build that succeeds is not a game that plays.
 - Your run is a report in `tests.toml` ([how far tested](peanuts-docs/creators/how-far-tested.md)).
+- Any dependency on an app fix, shader reader, HLE function, or feature not in `0.2.3` goes into `catalog/features.tsv` and `[abi].needs` with matching `min_app` (and `engine_baseline >= 4` requires `min_app = "0.3.0"`), never only in `README.md`.
 - `catalog/games.tsv` is left out: a maintainer adds the row when the kit is released.
 - The rules a profile is held to, from Peanuts Native: [profile rules](peanuts-docs/development/profile-rules.md) (the smoke route, the
   standard set, the kit notes of a change) and the [new-game pull request](peanuts-docs/development/new-game-pr.md) (device evidence).
@@ -29,6 +30,7 @@ Problems of the app itself go to [Peanuts Native](https://github.com/igawa6/pean
 
 - A new version in `NOTES.tsv` and `kit.toml` for every change of its files ([versions](peanuts-docs/creators/kit-folder.md#versions)).
 - After a `profile/game.tsv` change, `kitctl runtime <title ID>`.
+- If the change requires an app fix or feature newer than `0.2.3`, add it to `catalog/features.tsv` and `[abi].needs` with matching `min_app` (`engine_baseline >= 4` requires `min_app = "0.3.0"`).
 - The [kit-update form](.github/PULL_REQUEST_TEMPLATE/kit-update.md); the kit's authors are asked to review.
 
 ## What a kit holds

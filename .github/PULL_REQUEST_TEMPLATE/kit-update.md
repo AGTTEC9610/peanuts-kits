@@ -18,3 +18,5 @@
 - Not checked: <!-- every item above that did not run -->
 
 Attached: the log of a run with the new kit (Settings › Help › Share log).
+
+- [ ] App requirements: if this update adds a dependency on any app fix, shader reader, HLE function, or feature not in `0.2.3`, it is listed in `catalog/features.tsv` and `[abi].needs` with matching `min_app` (not only noted in `README.md`)
