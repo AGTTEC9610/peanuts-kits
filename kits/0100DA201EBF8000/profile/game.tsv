@@ -1,0 +1,42 @@
+# Provisional game profile: generated from the game's survey, then checked only by the runs in tests.toml
+# Disney Epic Mickey: Rebrushed, SDK 16
+
+# ---- Identity ----
+title_id	0100DA201EBF8000
+program_id	0100DA201EBF8000
+
+# ---- App ----
+name	Disney Epic Mickey: Rebrushed
+
+# ---- Versions ----
+build	v262144	1.0.4	main=10844a7a20c5597e8e5c26b9463db0c1	subsdk0=220d36873cbb6d5dc39a9a37127ea80d	sdk=a5cb2175cad2ca2afdd4c13577dbd079
+package	v262144
+shader_versions	v262144
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	recolored/Content/Paks/recolored-Switch.ucas
+zip_store	.bank:.bk2:.pak:.ttf:.ucas:.utoc:.wav:.metallib
+
+# ---- Memory ----
+# the NPDM declares 80 MB of system resource (virtual address memory) and main sets a heap: a 5 GB block with a large alias region; the heap check sizes the heap region from the heap the game asks for
+mem_reserve	0x140000000
+mem_alias	0x118000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 80 MB of system resource
+sys_resource	0x5000000
+
+# ---- Shader split ----
+# the decoded shader code archives: the engine's global shaders and the game's material shaders
+shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
+shader_note	Disney Epic Mickey: Rebrushed shaders
+
+# heap check: 2026-11-23, heap 0.01 GB
+
+# ---- Address region check ----
+# the game calls nvnDeviceSetDepthMode with near = 0 in the check boot: the pipeline bases made before it runs are made for that mode
+depth_mode	zero
+
+# address regions: 2026-11-23, in its first 15 s in nnMain the game's regions reach alias +62.06 GB, past the profile's 4.38 GB alias region, the first layout the profile was made for: the request returning to main+0x117a7c4 takes 62.00 GB: a smaller one works only if its allocator places nothing by fixed offsets (docs/reference/memory.md, Virtual address memory and the alias region) (rewrite 401d88967243)
