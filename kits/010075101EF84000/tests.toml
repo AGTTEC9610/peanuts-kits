@@ -17,3 +17,16 @@ game_version = "1.0.0"
 status = "playable"
 tested_on = "2026-11-22"
 notes = "From README.md: Into gameplay at 60 fps. Opening storm alcove looks mostly black until lightning; daylight is normal."
+
+[[device_reports]]
+device = "OnePlus LE2111"
+gpu = "Adreno 660"
+driver = "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)"
+game_version = "1.0.0"
+kit_version = "1.0.2"
+app_version = "0.2.3"
+status = "playable"
+minutes = 3
+tested_on = "2026-12-26"
+by = "Medzin-21"
+notes = "The game is broken at 0.75x resolution"
