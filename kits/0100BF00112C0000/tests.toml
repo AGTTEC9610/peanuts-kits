@@ -1,1 +1,12 @@
 format = "pnk-tests/1"
+
+[[device_reports]]
+device = "samsung SM-S938U1"
+gpu = "Adreno 830"
+driver = "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)"
+game_version = "1.0.1a"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "ingame"
+tested_on = "2026-12-26"
+by = "dxim54"
