@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor Max"
+gpu = "Adreno 740"
+driver = "PurpleVK 27.0.0-devel (Turnip_Adreno_Driver_T31v2_Mr_Purple_666_)"
+game_version = "1.07"
+status = "playable"
+minutes = 10.7
+notes = "10m 46.6s cold-cache session (menus, car selection, and races) on Devnuts 0.1-bringup (3194b7cdfab9) with pso_async=off and depth_mode=zero; 59.8 fps median, 0 skipped draws, 0 failed pipelines, 7 save commits."
