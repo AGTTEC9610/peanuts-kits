@@ -13,7 +13,7 @@ All on an **AYN Thor** (Snapdragon 8 Gen 2, Adreno 740), host commit `8d8214e74b
 
 - **Qualcomm's driver** (build `69e13475cb`): about 28 minutes (101,941 frames) from a new game to past the first boss, median 59.8 fps over 341 five-second windows; the only window under 55 fps is the first (startup, 10.5 fps). 30 graphics pipelines (0 failed), no shader missing from the library, no crash, no `[RED]` line. About 221 draws a frame, GPU busy 1.7 ms a frame.
 - **Turnip T31v2** (PurpleVK 27.0.0-devel, `git-4679de8e41`, driver ID 18): about 13.6 minutes (49,147 frames), median 59.8 fps over 164 windows, slowest window 58.3 fps, 39 graphics pipelines (0 failed), no crash, no `[RED]` line.
-- **Turnip T31v2**, fresh save and fresh pipeline cache, recorded on video: the logos, the title, a new game, character creation, the story text, the ship, the first boss and the Shivering Shore in 3 minutes, all drawn as on the Switch; the route of [`smoke.tsv`](smoke.tsv) is from this run.
+- **Turnip T31v2**, fresh save and fresh pipeline cache, recorded on video: the logos, the title, a new game, character creation, the story text, the ship, the first boss and the Shivering Shore in 3 minutes, all drawn as on the Switch; the route of [`smoke.tsv`](profile/smoke.tsv) is from this run.
 - Memory: the footprint the host logs every 300 frames stayed at about 1.0 to 1.2 GB (highest 1,171 MiB, Qualcomm run).
 
 ## Builds
