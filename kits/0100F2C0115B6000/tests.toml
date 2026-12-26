@@ -44,3 +44,15 @@ status = "broken"
 tested_on = "2026-12-25"
 by = "Howardlinsanity"
 notes = "Game immediately crashes on launch"
+
+[[device_reports]]
+device = "OnePlus CPH2747"
+gpu = "Adreno 840"
+driver = "Turnip_A8xx_P1 (Vulkan 1.4.370)"
+game_version = "1.4.3"
+kit_version = "1.1.6"
+app_version = "0.2.3"
+status = "playable"
+minutes = 86
+tested_on = "2026-12-26"
+by = "Atalay05"
