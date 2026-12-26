@@ -1,0 +1,23 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip T30 (PurpleVK 26.3.0-devel, git-62ac221a33)"
+game_version = "1.4.2"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+tested_on = "2026-12-26"
+by = "rossmessing"
+notes = "About 25 minutes, menus included. 57 to 60 fps, no crash."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "1.4.2"
+status = "ingame"
+tested_on = "2026-12-26"
+by = "rossmessing"
+notes = "About 8 minutes, 60 fps, but the slot machine's symbols have black holes after the first spin. Use Turnip. A test app of Peanuts Native dev 15348bac7 with this profile and a pack made on a Mac, not the kit."
