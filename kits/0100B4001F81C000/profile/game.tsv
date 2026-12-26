@@ -1,0 +1,44 @@
+# Game profile of Citizen Sleeper 2: Starward Vector (Switch, update 1.1.14 = v196608)
+# Unity 2022.3.40f1 (IL2CPP) with FMOD, SDK 18.3.2, NVN; subsdk0 is NintendoSDK_movie.
+
+# ---- Identity ----
+title_id	0100B4001F81C000
+program_id	0100B4001F81C000
+
+# ---- App ----
+name	Citizen Sleeper 2: Starward Vector
+ipa	CitizenSleeper2.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v196608	1.1.14	main=8410b28fdebfaa07e28e1d99038f652d	subsdk0=ca1378cdd05a63438ef12ee7fbd5ca9c	sdk=f118ae1c2e7728471aaf1a0d58484968
+package	v196608
+shader_versions	v196608
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/sharedassets0.assets.resS
+zip_store	.assets:.bank:.dat:.png:.resource:.ress
+
+# ---- Memory ----
+# guess: the NPDM declares 16 MB of system resource (virtual address memory) and main sets a heap: a 5 GB block with a large alias region; the heap check sizes the heap region from the heap the game asks for
+mem_reserve	0x140000000
+# guess
+mem_alias	0x118000000
+# guess
+mem_stack	0x10000000
+# guess
+app_pool	0xCD500000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Citizen Sleeper 2 1.1.14 (v196608) Unity 2022.3.40f1 shaders
+
+# ---- Driver ----
+# Turnip T30 is faster than Qualcomm 512.676 on the Adreno 740 (35 against 27 fps in the busiest view)
+recommend	driver.id=8,driver.version&0xffc00000=0x80000000,driver.version&0x3ff000<0x320000	driver=18
