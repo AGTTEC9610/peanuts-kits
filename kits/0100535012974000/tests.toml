@@ -9,3 +9,15 @@ status = "playable"
 minutes = 10
 tested_on = "2026-11-30"
 notes = "From README.md: House of Hades at 60 fps, suspend and resume work. Tartarus not tested; small specks on save slots. (GPU by the device.)"
+
+[[device_reports]]
+device = "OPPO PLE110"
+gpu = "Adreno 825"
+driver = "Turnip Gen8 V41 (Vulkan 1.4.370)"
+game_version = "1.0.38233"
+kit_version = "1.0.2"
+app_version = "0.2.3"
+status = "broken"
+tested_on = "2026-12-26"
+by = "pantaleonjohnpaolo-sketch"
+notes = "In the latest build 1.0.2 the game rebuild but dont have the shader pack <img width=\"1080\" height=\"2362\" alt=\"Screenshot_2026-12-26-12-05-29-55_6a7329529dfdf2f058c792a968577c1c\" src=\"https://github.com/user-attachments/assets/7eb3e3f3-3502-481b-95eb-0e69b87e8347\" />"
