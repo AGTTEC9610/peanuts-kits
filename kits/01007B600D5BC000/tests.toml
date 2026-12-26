@@ -1,1 +1,15 @@
 format = "pnk-tests/1"
+
+[[device_reports]]
+device = "motorola moto g34 5G"
+gpu = "Adreno 619"
+driver = "Turnip_A6xx_A7xx_P1 (Vulkan 1.4.367)"
+game_version = "1.0.1"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "ingame"
+minutes = 4
+tested_on = "2026-12-26"
+log = "https://github.com/user-attachments/files/36876403/01007B600D5BC000-20261226-174254.zip"
+by = "xSparkZx123"
+notes = "playable but with issues. the game seems to run slow if the fps isn't high enough (30-40 fps), but for some reason only the 3D part of the game gets slow? everything else like the HUD and UI seems to be at normal speed (even during the battles)"

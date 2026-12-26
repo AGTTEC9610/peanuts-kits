@@ -1,1 +1,15 @@
 format = "pnk-tests/1"
+
+[[device_reports]]
+device = "motorola moto g34 5G"
+gpu = "Adreno 619"
+driver = "Turnip BioSensor MK-V (Vulkan 1.4)"
+game_version = "1.0.3"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 24
+tested_on = "2026-12-25"
+log = "https://github.com/user-attachments/files/36877252/010092B0091D0000-20261225-070914.zip"
+by = "xSparkZx123"
+notes = "30-40 fps (no fg) 50-60 fps (with fg) grand pix mode (all races) with no crashing or any issues"
