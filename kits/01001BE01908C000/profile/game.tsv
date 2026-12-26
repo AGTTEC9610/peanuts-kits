@@ -1,0 +1,59 @@
+# Game profile of HOT WHEELS UNLEASHED 2 - Turbocharged (Switch, update 1.0.9 = v589824 over base v0).
+# Unreal Engine 4.27.2 (EpicGames+UnrealEngine-4_27_2, FMallocBinned2, PhysX 3.4.0), SDK 15.3.0, NVN, Wwise.
+# Shaders are in 11 LZ4-compressed shader code archives across pakchunk0..9-Switch.pak (unencrypted, Zlib paks): 25,073 unique shaders (1,093 compute, 41 geometry, 19,500 pixel, 4,439 vertex).
+# main's EOS_* imports (nro/EOSSDK-Switch-Shipping.nro, loaded through nn::ro) stay offline.
+
+# ---- Identity ----
+title_id	01001BE01908C000
+program_id	01001BE01908C000
+
+# ---- App ----
+name	HOT WHEELS UNLEASHED 2 - Turbocharged
+ipa	HotWheelsUnleashed2.ipa
+app_category	public.app-category.racing-games
+
+# ---- Versions ----
+build	v589824	1.0.9	main=c95f34910ce1cdc0be3d8a2a8ad71b08	subsdk0=34577ede441d6dddaa1af845b7869356	sdk=d5a1029a57d8cd4fdf4eacad87b0cfd0
+package	v589824
+shader_versions	v589824
+
+# ---- Files ----
+# every module main imports from (load order: main, subsdk*, sdk)
+modules	main subsdk0 sdk
+romfs_marker	hotwheels2/Content/Paks/pakchunk0-Switch.pak
+zip_store	.mp4:.nro:.pak:.ttf
+
+# ---- Memory ----
+# Unreal Engine 4.27.2 with FMallocBinned2: nninitStartup reserves the 62 GB engine region (cut by ue_region.py) and opens a 202 MB heap via SetHeapSize (0xca00000 failed against the 128 MB heap of 0x1028000000).
+# Measured on device (14 min gameplay): heap 0.20 GB, alias mapped up to +3.00 GB (2.50 GB live of 3.21 GB app_pool), footprint peak 2,856 MiB (60 fps) / 2,922 MiB (30 fps).
+mem_reserve	0x10E0000000
+mem_alias	0x1000000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 32 MB of system resource
+sys_resource	0x2000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+# Keep Switch's native r.Streaming.PoolSize=600: FMallocBinned2 shares app_pool (3.21 GB); raising to 1000 MB hit SwitchPlatformMemory OOM.
+# Game creates and finalizes ~1,600 SHADER_CODE pools per session; file-backed pools caused 25k-85k major faults (0.5-1.7 s stalls) on loads and 40-81 ms race hitches.
+mem_fileback	off
+
+# ---- Graphics ----
+# Observed [nvn] depth mode near=0 on device
+depth_mode	zero
+# First cold run with DM_VK_PSO_ASYNC=2 left black sections on track and car (skipped one-time cubemap/lighting bakes). README.md, Status
+recommend	any	pso_async=off
+# Keep pool_giveback sync: async give-back races with FMallocBinned2/FAsyncLoadingThread in vka_mem.c unplace() sw_mmap_fixed+memcpy at 60 fps.
+# Qualcomm 512.676.53 (Adreno 740) crashed in vulkan.adreno.so+0x1ee9d4 with push descriptors on; Turnip and Qualcomm 512.800+ stay unchanged.
+push_desc_qcom_old	off
+
+# ---- Frame rate ----
+# SwitchEngine.ini sets rhi.SyncInterval=2 and nvn.SyncInterval=2 (30 fps stock); ue_cvar.py finds t.MaxFPS (0xb633df8) and rhi.SyncInterval (0xae1ca68) by name.
+fps_target	60
+fps_limit	60
+fps_modes	30,40,45,60
+
+# ---- Shader split ----
+# the decoded shader code archives: the engine's global shaders and the game's material shaders
+shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
+shader_note	HOT WHEELS UNLEASHED 2 - Turbocharged shaders (Unreal Engine 4.27.2 shader code archives, update 1.0.9)
