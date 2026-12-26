@@ -11,7 +11,7 @@
 <!-- badges:start -->
 <p align="center">
   <img alt="games" src="https://img.shields.io/badge/games-287-1E5B3A">
-  <img alt="coming next" src="https://img.shields.io/badge/coming_next-92-F2B705">
+  <img alt="coming next" src="https://img.shields.io/badge/coming_next-96-F2B705">
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">
 </p>
 <!-- badges:end -->
@@ -180,7 +180,7 @@ app. In the app, Library › Kits shows each game's kit, its version and what ch
 | Mega Man 11 | `0100B0C0086B0000` | 1.0.1 | Supported | [1.1.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B0C0086B0000) | No |  |
 | Mega Man Star Force Legacy Collection | `0100C99024EDE000` | 1.0.1 | Supported | [1.0.3](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100C99024EDE000) | No | <a href="https://github.com/ddagent"><img src="https://img.shields.io/badge/ddagent-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="ddagent"></a> |
 | Melatonin | `010012301932A000` | 231013_2 | Supported | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010012301932A000) | No | <a href="https://github.com/pd-phuc"><img src="https://img.shields.io/badge/pd--phuc-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="pd-phuc"></a> |
-| Metroid Dread | `010093801237C000` | 2.1.0, 1.0.0 | 2.1.0: Supported, 1.0.0: Experimental | [1.4.0](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010093801237C000) | Yes |  |
+| Metroid Dread | `010093801237C000` | 2.1.0, 1.0.0 | 2.1.0: Supported, 1.0.0: Experimental | [1.4.1](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010093801237C000) | Yes |  |
 | Metroid Prime Remastered | `010012101468C000` | 1.0.0 | Supported | [1.0.5](https://github.com/davdxpx/peanuts-kits/tree/main/kits/010012101468C000) | Yes | <a href="https://github.com/raptaml"><img src="https://img.shields.io/badge/raptaml-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="raptaml"></a> |
 | Mighty Morphin Power Rangers: Rita's Rewind | `0100CAC01C2E4000` | 1.0.7 | Supported | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CAC01C2E4000) | No | <a href="https://github.com/Filip722"><img src="https://img.shields.io/badge/Filip722-181717?style=flat-square&logo=github&logoColor=white" style="vertical-align: middle;" alt="Filip722"></a> |
 | Mina the Hollower | `0100DCD01F306000` | 1.0.0 | Experimental | [1.0.2](https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100DCD01F306000) | No |  |
@@ -352,6 +352,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Borderlands: Game of the Year Edition | `010064800F66A000` | 1.0.2 |
 | BRAVELY DEFAULT II | `01006DC010326000` | 1.0.0 |
 | Circuit Superstars | `010001000EB0C000` | 1.6.0 |
+| CloverPit | `0100ABA02501A000` | 1.4.2 |
 | Cricket 24 | `010026501B4C6000` | 1.0.0, 1.2.0 |
 | DAEMON X MACHINA | `0100B6400CA56000` | 1.4.2 |
 | Dark Auction | `010029A0250DE000` | 1.0.7 |
@@ -359,6 +360,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Destroy All Humans! | `01009E701356A000` | 1.0.0, 1.0.1 |
 | Disgaea 4 Complete+ | `0100A9800E9B4000` | 1.1.0 |
 | Disney Dreamlight Valley | `0100D39012C1A000` | 1.25.3 |
+| Disney Epic Mickey: Rebrushed | `0100DA201EBF8000` | 1.0.4 |
 | Dog Man: Mission Impawsible | `0100D90020486000` | ? |
 | Dragon Quest Monsters: The Dark Prince | `0100A77018EA0000` | 1.0.0 |
 | DRAGON QUEST MONSTERS: The Withered World | `01000F1021FB0000` | 1.0.1 |
@@ -368,6 +370,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | FINAL FANTASY VI (Pixel Remaster) | `0100AA001415E000` | 1.2.1_5 |
 | Gabby's Dollhouse: Ready to Party | `0100F69020BD8000` | 1.0.2 |
 | Guilty Gear -Strive- | `0100AB401F136000` | 1.08 |
+| HOT WHEELS UNLEASHED 2 - Turbocharged | `01001BE01908C000` | 1.0.9 |
 | It Takes Two | `010092A0172E4000` | 1.0.2 |
 | Kirby's Dream Buffet | `0100A8E016236000` | 1.0.0 |
 | Kynseed | `0100783020A1A000` | 1.0.0.55 |
@@ -413,6 +416,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Shin Megami Tensei III Nocturne HD Remaster | `01003B0012DC2000` | 1.0.3 |
 | SHIN MEGAMI TENSEI V: Vengeance (Asian release) | `0100FD401AB0E000` | 1.0.3 |
 | SHINOBI: Art of Vengeance | `010046701B488000` | 1.21 |
+| Shovel Knight: Treasure Trove | `010057D0021E8000` | 4.2 |
 | Sifu | `01007B5017A12000` | 0.1 |
 | SIGNALIS | `0100307018934000` | 1.4 |
 | Slots & Daggers | `0100A23026CF6000` | 1.0.2 |
