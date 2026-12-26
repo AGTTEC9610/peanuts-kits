@@ -530,4 +530,23 @@ mod tests {
         assert!(check(&["fix.z"], "0.2.3", &[])[0].contains("does not list"));
         assert!(parse_features("Fix A\t0.2.4\t\tx\n").is_err() && parse_features("fix.a\t0.2.4\tx\n").is_err());
     }
+
+    #[test]
+    fn catalog_features_cover_nvn2_and_code_word() {
+        let features = parse_features(include_str!("../../../catalog/features.tsv")).unwrap();
+        let names: Vec<&str> = features.iter().map(|f| f.name.as_str()).collect();
+        assert_eq!(names, ["kit.options", "kit.recommend", "nvn2.mesh", "nvn2.dlss", "kit.code_word"]);
+        let check = |needs: &[&str], app: &str, keys: &[&str]| {
+            let needs: Vec<String> = needs.iter().map(|n| n.to_string()).collect();
+            needs_problems(&needs, app, &keys.iter().copied().collect(), &features, "0.2.3")
+        };
+        assert!(check(&[], "0.2.3", &["option", "option_group", "option_patch", "recommend", "name"]).is_empty());
+        assert!(check(&["nvn2.mesh"], "0.3.0", &[]).is_empty());
+        assert!(check(&["nvn2.dlss"], "0.3.0", &[]).is_empty());
+        assert!(check(&["nvn2.mesh", "nvn2.dlss"], "0.3.0", &[]).is_empty());
+        assert!(check(&["nvn2.mesh"], "0.2.3", &[])[0].contains("min_app must be \"0.3.0\""));
+        assert!(check(&[], "0.2.3", &["code_word"])[0].contains("must name \"kit.code_word\""));
+        assert!(check(&["kit.code_word"], "0.3.0", &["code_word"]).is_empty());
+        assert!(check(&["kit.code_word"], "0.2.3", &["code_word"])[0].contains("min_app must be \"0.3.0\""));
+    }
 }

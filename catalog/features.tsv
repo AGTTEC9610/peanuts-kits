@@ -7,3 +7,6 @@
 # A kit names no feature of the first app that reads kits (core.lock's min_app): every app has those.
 kit.options	0.2.3	option,option_group,option_patch	A signed kit's own switches
 kit.recommend	0.2.3	recommend	A kit's recommended settings
+nvn2.mesh	0.3.0		NVN2 mesh shader recording and replay
+nvn2.dlss	0.3.0		NVN2 DLSS stand-in upscaler replay
+kit.code_word	0.3.0	code_word	Startup code_word patch rows

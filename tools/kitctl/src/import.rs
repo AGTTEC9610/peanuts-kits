@@ -23,7 +23,7 @@ use crate::kit::{CoreLock, EXTRA_FILES, is_title_id, walk};
 use crate::notes::{HEAD, Notes};
 
 /// The tables of the shader chain (the packer's dmsh_chain.INPUT_TABLES and the tables read beside them).
-pub const SHADER_TABLES: [&str; 17] = [
+pub const SHADER_TABLES: [&str; 20] = [
     "shader_facts.tsv",
     "shader_facts_manual.tsv",
     "shader_map.tsv",
@@ -32,6 +32,9 @@ pub const SHADER_TABLES: [&str; 17] = [
     "shader_pairs_optional.tsv",
     "shader_files.tsv",
     "shader_optional.tsv",
+    "shader_edits.bin",
+    "shader_edits_optional.bin",
+    "shader_first.tsv",
     "pso_pairs.tsv",
     "pso_pairs_optional.tsv",
     "pso_manifest.tsv",
@@ -233,6 +236,9 @@ mod tests {
         assert_eq!(place("game.tsv").as_deref(), Some("profile/game.tsv"));
         assert_eq!(place("speedfix60/a.bin").as_deref(), Some("profile/speedfix60/a.bin"));
         assert_eq!(place("shader_map.tsv").as_deref(), Some("shaders/base/shader_map.tsv"));
+        assert_eq!(place("shader_edits.bin").as_deref(), Some("shaders/base/shader_edits.bin"));
+        assert_eq!(place("shader_edits_optional.bin").as_deref(), Some("shaders/base/shader_edits_optional.bin"));
+        assert_eq!(place("shader_first.tsv").as_deref(), Some("shaders/base/shader_first.tsv"));
         assert_eq!(place("patches.py").as_deref(), Some("extra/patches.py"));
         assert_eq!(place("vk_prewarm.bin").as_deref(), Some("seeds/vk_prewarm.bin"));
         assert_eq!(place("mod_ports/ctgpdx.tsv").as_deref(), Some("extra/mod_ports/ctgpdx.tsv"));

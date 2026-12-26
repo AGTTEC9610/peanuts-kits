@@ -11,7 +11,7 @@ every time.
 | `profile/runtime.toml` | yes | `game.tsv` in pnk-profile's form (`pnk-runtime/1`), which the app compiles into `profile.bin`. Written by `kitctl runtime`; `kitctl check` refuses one that says something else than `game.tsv`. |
 | `profile/patches.tsv` and the files its rows name | yes | The patch tables ([game patches](../agents/game-patches.md)). |
 | `profile/smoke.tsv`, `profile/*.tsv`, licences | yes | The smoke route, the profile's other tables, and the licence of anything a table was made from. |
-| `shaders/base/` | yes | The shader chain's tables: `shader_map.tsv`, `shader_pairs.tsv`, `shader_facts.tsv`, `pso_*.tsv`, `bf_want.tsv`, `vk_delta.tsv` and the others. |
+| `shaders/base/` | yes | The shader chain's tables: `shader_map.tsv`, `shader_pairs.tsv`, `shader_facts.tsv`, `shader_edits.bin`, `shader_edits_optional.bin`, `shader_first.tsv`, `pso_*.tsv`, `bf_want.tsv`, `vk_delta.tsv` and the others. |
 | `compat.toml`, `compat/`, `display/`, `seeds/`, `ux/` | yes | Optional modules ([portable .pnk kits](../development/pnk-kits.md)): device reports, the fix table, screen fill, prewarm seeds, controller layouts. |
 | `README.md` | no | The game's notes: what it is, what works, what was checked and on what. |
 | `NOTES.tsv` | no | The kit's versions and what each changed ([below](#notes)). |
