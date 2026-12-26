@@ -32,3 +32,15 @@ status = "playable"
 minutes = 54
 tested_on = "2026-12-25"
 by = "Thudham"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip TurnipZ v0.5.0 (TurnipZ v0.5.0)"
+game_version = "1.4.3"
+kit_version = "1.1.6"
+app_version = "0.2.3"
+status = "broken"
+tested_on = "2026-12-25"
+by = "Howardlinsanity"
+notes = "Game immediately crashes on launch"
