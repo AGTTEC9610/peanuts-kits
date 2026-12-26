@@ -1,0 +1,45 @@
+# Game profile of SUPER BOMBERMAN R 2 (Switch, update 1.3.2 = v393216).
+# Format: see games/README.md
+# Unity 2020.3.36f1 IL2CPP with FMOD, SDK 14.3.0, NVN; subsdk0 is NintendoSDK_movie.
+
+# ---- Identity ----
+title_id	0100B87017D94000
+program_id	0100B87017D94000
+
+# ---- App ----
+name	SUPER BOMBERMAN R 2
+app_category	public.app-category.games
+baseline	3
+
+# ---- Versions ----
+build	v393216	1.3.2	main=68878c9e795f000a25d8a6e3d786b484	subsdk0=c781dd63daf0ddcdb9975da50a198f93	sdk=2aef2cffb104ee7c9e212fd2f4c731e9
+package	v393216
+shader_versions	v393216
+
+# ---- Files ----
+# every module main imports from (subsdk0 = NintendoSDK_movie)
+modules	main subsdk0 sdk
+romfs_marker	Data/globalgamemanagers
+zip_store	.dat:.de:.en-us:.es:.fr:.it:.ja:.ko:.nl:.pt:.ress:.ru:.zh-cn:.zh-tw
+
+# ---- Memory ----
+# 39-bit address space (from NPDM) gives the Switch's 64 GB alias region with a 0.12 GB heap region and 0.25 GB stack region;
+# measured on AYN Odin2 Portal (33 min): StandardAllocator reserves 3.08 GB at alias +0.06 GB, alias mapped up to +12.50 GB, live mapped peak 2.25 GB of the 3.21 GB app_pool
+mem_reserve	0x140000000
+mem_alias	0x118000000
+# loaded modules total ~114.6 MB (main 94.3 MB, sdk 13.7 MB, subsdk0 6.6 MB), above the 64 MB default
+mem_used	0x8000000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: required because Unity maps alias past 12 GB over a session
+address_space	39
+# Android: move finalized pool give-backs off UnityGfx onto the worker thread; give-back >= 5 ms dropped from 66 events (max 139.7 ms, 1,417 ms total, 14 frame drops) in 33 min sync to 1 event (8.3 ms, 0 frame drops) in 10 min Turnip and 0 events (max 0.2 ms) in 6 min Qualcomm
+pool_giveback	async
+
+# ---- Graphics ----
+# measured at runtime: [nvn] depth mode near=0 (as D3D / Metal)
+depth_mode	zero
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	SUPER BOMBERMAN R 2 1.3.2 shaders

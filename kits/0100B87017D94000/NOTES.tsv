@@ -1,0 +1,4 @@
+# kit notes	format 1
+known	Requires the nn::friends availability hooks in Peanuts Native (otherwise aborts on friend:u with Result 0xe15 about 29 s after boot).
+version	1.0.0	2026-12-25	0.2.3
+new	Builds version 1.3.2 at native 60 fps with 18,992 translated shaders and async pool give-backs.	nicodmus0024-rgb
