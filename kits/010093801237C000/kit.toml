@@ -2,9 +2,9 @@ format = "pnk/1"
 id = "peanuts/010093801237c000"
 title_id = "010093801237C000"
 name = "Metroid Dread"
-version = "1.4.0"
-released = "2026-12-24"
-authors = ["igawa6", "ts-miller", "ZahakJ"]
+version = "1.4.1"
+released = "2026-12-25"
+authors = ["igawa6", "ts-miller", "ZahakJ", "mjkoo"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010093801237C000"
 
