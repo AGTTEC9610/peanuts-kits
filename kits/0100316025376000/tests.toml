@@ -1,0 +1,25 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip T30 (PurpleVK 26.3.0-devel, git-62ac221a33)"
+game_version = "1.0.1"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+tested_on = "2026-12-26"
+by = "rossmessing"
+notes = "14.7 minutes with loading and menus: mining, upgrades and fights until the dome fell. 30 fps, no crash. Run before recommend was added."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "1.0.1"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "menus"
+tested_on = "2026-12-26"
+by = "rossmessing"
+notes = "The keeper, the dome and other sprites are missing on the loadout screen. Not played further. Use Turnip."
