@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01001e30126a0000"
+title_id = "01001E30126A0000"
+name = "MELTY BLOOD: TYPE LUMINA"
+version = "1.0.0"
+released = "2026-12-25"
+authors = ["Gh107"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01001E30126A0000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01001E30126A0000"
+engine = "custom"
+romfs_marker = "Movie/MB_OP.mp4"
+
+[builds."1.4.6"]
+main = "9e47b9fa25c29c68a34782283ae10960"
+sdk = "5bb30f7980902b19b8babdc891061ef2"
+status = "experimental"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
