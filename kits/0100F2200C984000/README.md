@@ -10,29 +10,6 @@
 
 - 1280x1080 preview textures take the uncompressed path: the static preview textures of exactly 1280x1080 draw corrupted through the compressed path of RHICreateTexture2DFromDecompressedImage.
 
-## From the source profile (another app)
-
-### Game version
-
-- Update 1.0.26 (`v1703936`) over the base game. The tested data pack also included 31 DLCs.
-
-### Frame rate
-
-- 60 fps in fights, and 30 fps in menus, Fatalities, and fight endings (the game's built-in caps).
-
-### Tested devices
-
-| Device | GPU | Vulkan driver | Game version | nx2android | Result |
-|---|---|---|---|---|---|
-| RedMagic 11 Pro (NX809J) | Adreno 840 | Turnip Gen8 V39 patched (Mesa 27.0.0-devel, git-2648b2059f) | 1.0.26 | `v0.4.0` | plays well: Konquer Story mode and Klassic Towers for 30 minutes; 60 fps in fights, 30 fps in menus and Fatalities/fight endings |
-| Redmi Turbo 3 | Adreno 735 | - | 1.0.26 | - | playable |
-
-Tested on RedMagic 11 Pro with PR #723 (`bbe108ab2c1c9d5fbd1e87171a852ee9abe8185b`) and PR #724 (`8bb4a4e71595f8457bd75e66c1a5e67da120af92`).
-
-### Quirks and known issues
-
-- Menus, Fatalities, and fight endings run at 30 fps due to the game's built-in frame-rate caps; fights run at 60 fps.
-
 ## Open
 
 - **Flicker (report #561, Adreno 732): confirmed gone by one player** with 1.7.3, on a Turnip driver. The game writes a screen image from a compute shader, and the replay did not remake a texture that presents hold (`texture ID 559 has no view of shape 0x1 (storage): reads as unbound`, 1920x1080 RGBA8, flags 0x9). `DM_VK_IMG_UPGRADE_HELD` (on by default for this game) lets it. No other GPU has been reported.
