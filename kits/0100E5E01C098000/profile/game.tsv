@@ -1,4 +1,5 @@
-# Darkest Dungeon II (Red Hook Studios), Unity 2022.3.16f1 IL2CPP, SDK 17.5.3. Made from the survey of update v589824 (1.0.9) and checked on a device: README.md
+# Darkest Dungeon II (Red Hook Studios), Unity IL2CPP: update v589824 (1.0.9) is Unity 2022.3.16f1 with SDK 17.5.3, update v655360 (1.1.0) Unity 2022.3.62f2
+# with SDK 19.3.14. Made from the survey of 1.0.9, with 1.1.0's survey added, and checked on a device: README.md
 # ---- Identity ----
 title_id	0100E5E01C098000
 program_id	0100E5E01C098000
@@ -10,8 +11,11 @@ app_category	public.app-category.games
 
 # ---- Versions ----
 build	v589824	1.0.9	main=a7ea593d3e486245a597d98310c65b0b	subsdk0=2f9e7f4ec017bb00e214af7c2fd70f4b	sdk=311deab1f062b504f3d646a49ddcd4e8
-package	v589824
-shader_versions	v589824
+build	v655360	1.1.0	main=fc04d5f903b31d4ce629587766aa3d4d	subsdk0=b94b22a35b112945c8a43e9c40a93821	sdk=871fb219c95d507fd5b45f667d51f9c1
+package	v655360
+# The tables are 1.1.0's alone: 1.1.0's Unity made almost every shader anew (143 of 5,281 keys are 1.0.9's), so a union with 1.0.9 first fails
+# the targeted split of a 1.1.0 dump. A 1.0.9 dump is split in full, which gives the tables of kit 1.0.1 byte for byte.
+shader_versions	v655360
 
 # ---- Files ----
 # every module main imports from

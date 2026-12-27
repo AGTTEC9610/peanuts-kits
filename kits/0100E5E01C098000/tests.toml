@@ -28,3 +28,45 @@ status = "ingame"
 minutes = 6
 tested_on = "2026-12-22"
 notes = "From README.md: White and lavender blocks cover the scene in combat and on the road."
+
+[[device_reports]]
+device = "OnePlus 13s"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 patched V41 (Mesa 27.0.0-devel)"
+game_version = "1.0.9"
+kit_version = "1.0.1"
+app_version = "0.2.3"
+status = "playable"
+minutes = 6
+tested_on = "2026-12-27"
+log = "https://github.com/user-attachments/files/36885503/oneplus13s-play.log"
+by = "boomerkuigi"
+notes = "The road up to the first fight. Built on the phone from the 1.0.1 .pnk in 23 s: the shader scan read 11 of 1,158 files, its tables the kit's byte for byte. 58.6 fps on average, 1% low 32 fps; the chip reached 98 C."
+
+[[device_reports]]
+device = "Samsung Galaxy S20 FE 5G"
+gpu = "Adreno 650"
+driver = "Turnip T31v2 (PurpleVK 27.0.0-devel)"
+game_version = "1.0.9"
+kit_version = "1.0.1"
+app_version = "0.2.3"
+status = "playable"
+minutes = 5
+tested_on = "2026-12-27"
+log = "https://github.com/user-attachments/files/36885507/s20fe-play.log"
+by = "boomerkuigi"
+notes = "A first build from the 1.0.1 .pnk: 4 min 5 s, 92 s of it paused while the phone cooled; the shader scan read 11 of 1,158 files in 14 s. 34.1 fps on average, 1% low 10 fps: the GPU needs about 32 ms a frame, and the phone throttled when hot (82 C)."
+
+[[device_reports]]
+device = "OnePlus 13s"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 patched V41 (Mesa 27.0.0-devel)"
+game_version = "1.1.0"
+kit_version = "1.1.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 13
+tested_on = "2026-12-27"
+log = "https://github.com/user-attachments/files/36886589/oneplus13s-1.1.0-play.log"
+by = "boomerkuigi"
+notes = "From the start of a run to the Shambler in The Tangled. Built from the 1.1.0 .pnk in 40 s: the shader scan read 11 of 1,159 files, its tables the kit's byte for byte. 57.9 fps on average, 1% low 22 fps; the chip reached 104 C."

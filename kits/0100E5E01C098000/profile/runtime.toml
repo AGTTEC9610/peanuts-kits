@@ -83,11 +83,14 @@ thermal_cap_30fps = false
 title_id = "0100E5E01C098000"
 program_id = "0100E5E01C098000"
 name = "Darkest Dungeon II"
-package = "v589824"
+package = "v655360"
 romfs_marker = "Data/globalgamemanagers"
 shader_note = "Darkest Dungeon II shaders"
 baseline = 0
-builds = ["v589824\t1.0.9\tmain=a7ea593d3e486245a597d98310c65b0b\tsubsdk0=2f9e7f4ec017bb00e214af7c2fd70f4b\tsdk=311deab1f062b504f3d646a49ddcd4e8"]
+builds = [
+    "v589824\t1.0.9\tmain=a7ea593d3e486245a597d98310c65b0b\tsubsdk0=2f9e7f4ec017bb00e214af7c2fd70f4b\tsdk=311deab1f062b504f3d646a49ddcd4e8",
+    "v655360\t1.1.0\tmain=fc04d5f903b31d4ce629587766aa3d4d\tsubsdk0=b94b22a35b112945c8a43e9c40a93821\tsdk=871fb219c95d507fd5b45f667d51f9c1",
+]
 android_builds = []
 cheats = []
 devtools = []

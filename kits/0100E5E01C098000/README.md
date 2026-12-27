@@ -1,9 +1,9 @@
 # Darkest Dungeon II
-<!-- games table row: sdk=17.5.3 | engine=Unity 2022.3.16f1 IL2CPP, FMOD | comment=PEANUTS: Peanuts-only profile -->
+<!-- games table row: sdk=19.3.14 | engine=Unity 2022.3.62f2 IL2CPP, FMOD | comment=PEANUTS: Peanuts-only profile -->
 
-Update `v589824` (display 1.0.9), SDK 17.5.3. Red Hook Studios' **Unity 2022.3.16f1 IL2CPP** game (URP) on **NVN**, with FMOD
-(`.bank` files) and `NintendoSDK_movie` (`subsdk0`). Modules `main`, `subsdk0` and `sdk`. The update carries the whole game: the base
-game (`v0`) is needed only to import it. No game code is cut and no host rule is added; the SDK's own cuts for this `sdk` build
+Updates `v655360` (display 1.1.0, SDK 19.3.14, Unity 2022.3.62f2) and `v589824` (display 1.0.9, SDK 17.5.3, Unity 2022.3.16f1). Red
+Hook Studios' **Unity IL2CPP** game (URP) on **NVN**, with FMOD (`.bank` files) and `NintendoSDK_movie` (`subsdk0`). Modules `main`,
+`subsdk0` and `sdk`. Each update carries the whole game: the base game (`v0`) is needed only to import it. No game code is cut and no host rule is added; the SDK's own cuts for this `sdk` build
 (`packer/sdk_patches.tsv`) apply as for every game with it.
 
 ## Builds
@@ -11,6 +11,7 @@ game (`v0`) is needed only to import it. No game code is cut and no host rule is
 | Version | main | sdk | subsdk0 |
 |---|---|---|---|
 | `v589824` (1.0.9) | `a7ea593d3e486245a597d98310c65b0b` | `311deab1f062b504f3d646a49ddcd4e8` | `2f9e7f4ec017bb00e214af7c2fd70f4b` |
+| `v655360` (1.1.0) | `fc04d5f903b31d4ce629587766aa3d4d` | `871fb219c95d507fd5b45f667d51f9c1` | `b94b22a35b112945c8a43e9c40a93821` |
 
 **Add-ons:** The Binding Blade (`0100E5E01C099001`), Inhuman Bondage (`0100E5E01C099002`), Infernal Supporter Pack (`0100E5E01C099003`)
 and Hero Origin Pack (`0100E5E01C099004`). Their RomFS holds Addressables bundles and FMOD banks only, with no shader of its own: a split of
@@ -19,8 +20,15 @@ offers their heroes (Duelist, Abomination).
 
 ## Shaders
 
-5,273 shaders (vertex 2,568, pixel 2,572, compute 133) from the update's Unity bundles and `globalgamemanagers` (`shader_split.py`,
-no `[RED]` line); the pack's 5,666 SPIR-V modules all pass `spirv-val`.
+The tables are 1.1.0's alone (`shader_versions v655360`): 5,281 shaders (vertex 2,572, pixel 2,576, compute 133) from its Unity bundles
+and `globalgamemanagers` (`shader_split.py`, no `[RED]` line). 1.1.0's Unity made almost every shader anew: 143 of its keys are 1.0.9's.
+A union with 1.0.9 first (10,411 shaders) makes the targeted split of either dump fall back to the full scan, since the first version's
+keys must be in every later one; so 1.0.9 is a registered build outside `shader_versions`. Its Prepare scans every file, and that full
+split makes the tables of kit 1.0.1 (5,273 shaders, the 1.0.9 tables) byte for byte (PC, 2026-12-27).
+
+`shader_files.tsv` lists the 11 RomFS files that hold 1.1.0's shaders (of 1,159 with the add-ons), so a phone's Prepare of 1.1.0 scans
+only those (targeted split): 2.9 s on a PC, 6 s on a OnePlus 13s, its tables the profile's byte for byte. For 1.0.9 (kit 1.0.1, the
+same 11 file names of 1,043): the full split 8.4 s on a PC, the targeted one 3.7 s.
 
 ## Memory and frame rate
 
@@ -43,6 +51,13 @@ no `[RED]` line); the pack's 5,666 SPIR-V modules all pass `spirv-val`.
 
 ## Tested on
 
+- OnePlus 13s, 2026-12-27, update 1.1.0, kit 1.1.0 from its `.pnk` in Peanuts Native 0.2.3, Turnip Gen8 patched V41 (Mesa 27.0.0-devel,
+  driver ID 18): built in 40 s; 14 minutes from the start of a run to the Shambler in The Tangled. 57.9 fps on average, frame time median
+  16.61 ms, p95 16.74 ms; long frames of a second or more only while loading. Memory footprint peak 2,422 MiB, GPU memory 809 MiB; the
+  chip reached 104 C. No `[RED]` line in play (the start's prewarm of the earlier runs' 1.0.9 pipeline keys names 64 shaders 1.1.0 lacks).
+- OnePlus 13s and Galaxy S20 FE 5G (Snapdragon 865, Adreno 650), 2026-12-27, update 1.0.9, kit 1.0.1 from its `.pnk` in Peanuts Native
+  0.2.3, Turnip: built in 23 s (over a 1.0.0 build) and 4 min 5 s (a first build, 92 s of it paused for heat); 7 minutes each, 58.6 and
+  34.1 fps on average. The S20 FE's GPU takes about 32 ms a frame.
 - OnePlus 13s (CPH2723, Snapdragon 8 Elite, Adreno 830, 16 GB, Android 17), 2026-12-22, kit 1.0.0 loaded from its `.pnk`, Mr. Purple
   Turnip T31v2 (PurpleVK 27.0.0-devel, driver ID 18), from a fresh pipeline cache, in play:
   - At 60: 6 minutes 38 s played, frame time median 16.61 ms, p95 16.86 ms, GPU busy about 10 ms a frame; a few busy stretches at 43 to 50 fps.
@@ -60,4 +75,5 @@ no `[RED]` line); the pack's 5,666 SPIR-V modules all pass `spirv-val`.
 - Game speed at a 30 cap: not checked.
 - Frame-rate caps between 30 and 60 (other than 30 and 60) are offered and not checked.
 - Qualcomm's driver on an Adreno 8xx: not run.
+- 1.1.0: memory not measured again; the Galaxy Tab S9 Ultra and Qualcomm's driver not run.
 - iOS and macOS: not tested.

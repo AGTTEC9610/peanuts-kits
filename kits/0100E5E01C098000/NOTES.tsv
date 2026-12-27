@@ -1,4 +1,8 @@
 # kit notes	format 1
 known	On the phone's own Qualcomm GPU driver, white and lavender blocks cover the picture in combat and on the road. Use a Turnip driver.
+version	1.1.0	2026-12-27	0.2.3
+game	Builds game update 1.1.0 too. Update 1.0.9 still builds, with a slower Prepare.	boomerkuigi
+version	1.0.1	2026-12-23	0.2.3
+changed	Preparing the game is faster: the phone reads only the game files that hold its shaders.	boomerkuigi
 version	1.0.0	2026-12-22	0.2.3
 new	Builds Darkest Dungeon II 1.0.9 with its DLC, at up to 60 fps.	boomerkuigi
