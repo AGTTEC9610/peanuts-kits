@@ -29,3 +29,16 @@ minutes = 35
 tested_on = "2026-12-24"
 by = "elder5"
 notes = "Latest update works really good, no issues so far. Almost 3 hours into the story."
+
+[[device_reports]]
+device = "Xiaomi 23049PCD8G"
+gpu = "Adreno 725"
+driver = "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)"
+game_version = "4.04b"
+kit_version = "1.0.3"
+app_version = "0.2.3"
+status = "menus"
+minutes = 1
+tested_on = "2026-12-27"
+log = "https://github.com/user-attachments/files/36889345/01003D100E9C6000-20261227-121557.log"
+by = "novturn"

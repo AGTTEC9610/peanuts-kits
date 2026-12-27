@@ -193,7 +193,7 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | Graveyard Keeper 2 | `0100005027A18000` | Coming | 0.2.3 | - | - | Untested | - | shaders | - |
 | GrimGrimoire OnceMore | `0100189018E56000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (qualcomm), Adreno 740 (turnip) |
 | Guilty Gear -Strive- | `0100AB401F136000` | Coming | 0.2.3 | - | 1 | Supported | - | shaders | Adreno 650 (qualcomm), Adreno 829 (turnip), Adreno 829 (qualcomm), Adreno 650 (turnip) |
-| Hades | `0100535012974000` | Released | 0.2.3 | - | - | Supported | guest-vulkan | fps, shaders | Adreno 740 (turnip), Adreno 825 (turnip) |
+| Hades | `0100535012974000` | Released | 0.2.3 | - | - | Supported | guest-vulkan | fps, shaders | Adreno 740 (turnip), Adreno 825 (turnip), Adreno 735 (turnip) |
 | Hades II | `0100A00019DE0000` | Released | 0.2.3 | - | - | 0.0.126424: Untested, 1.0.141667: Supported | - | fps, shaders, prewarm | Adreno 740 (turnip) |
 | HARVESTELLA | `0100521017B2A000` | Coming | 0.2.3 | - | - | Untested | - | options, recommend, shaders | - |
 | Hatsune Miku Logic Paint S | `0100B4101459A000` | Coming | 0.2.3 | - | - | Untested | - | shaders | - |
@@ -501,7 +501,7 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | The Walking Dead: The Complete First Season | `010029200B6AA000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 750 (turnip), Adreno 750 (qualcomm) |
 | The War of Genesis: Remnants of Gray | `0100276019E96000` | Coming | 0.2.3 | - | - | 1.0.0: Untested, 1.1.0: Supported | - | shaders | Adreno 750 (turnip) |
 | The Witcher 3: Wild Hunt | `0100E67012924000` | Coming | 0.2.3 | - | - | Experimental | - | fps, shaders | Adreno 740 (turnip) |
-| The Witcher 3: Wild Hunt - Complete Edition | `01003D100E9C6000` | Released | 0.2.3 | - | - | Supported | - | fps, shaders, prewarm | Adreno 740 (turnip), Adreno 740 (qualcomm), Adreno 829 (turnip) |
+| The Witcher 3: Wild Hunt - Complete Edition | `01003D100E9C6000` | Released | 0.2.3 | - | - | Supported | - | fps, shaders, prewarm | Adreno 740 (turnip), Adreno 740 (qualcomm), Adreno 829 (turnip), Adreno 725 (turnip) |
 | The Witcher 3: Wild Hunt - Complete Edition | `0100A0800E9C4000` | Coming | 0.2.3 | - | - | Untested | - | fps, shaders | - |
 | The World Ends with You -Final Remix- | `0100C1500B82E000` | Coming | 0.2.3 | - | - | Untested | - | shaders | - |
 | Tiebreak: Official Game of the ATP and WTA | `010008301AA96000` | Released | 0.2.3 | - | - | Supported | - | fps, shaders | Adreno 740 (turnip) |
