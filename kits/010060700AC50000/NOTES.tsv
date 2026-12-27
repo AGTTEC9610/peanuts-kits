@@ -1,3 +1,5 @@
 # kit notes	format 1
+version	1.0.1	2026-12-26	0.2.3
+changed	The 60 fps mode is no longer marked experimental: its game speed was measured by hand against an in-game timer and animations and matches their 30 fps timings.	zerosparrows
 version	1.0.0	2026-12-23	0.2.3
 new	Builds update 4.0.1, with a first profile, the game's own 60 fps mode and a render-condition fix.	zerosparrows
