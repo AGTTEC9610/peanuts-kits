@@ -1,0 +1,13 @@
+format	1
+# Zombie Army 4: Dead War (01000BF0152FA000)
+# Offline ShopServiceAccessor guards for builds without host HLE_FORCE on Finalize / IsAvailable:
+# hle_misc.c stubs ShopServiceAccessor::C1Ev as a no-op, leaving the struct uninitialized; calling sdk's Finalize() reads
+# garbage at +0x40 and crashes in AsyncResponse::Detach() (sdk+0x178698).
+# v0 (1.0.0)
+cut	da29140beeff4a89b9008918a3b8d957	0x11e0d30	d03300b0	00008052	PLT nn::ec::ShopServiceAccessor::IsAvailable() -> mov w0, #0
+cut	da29140beeff4a89b9008918a3b8d957	0x11e0d34	115a43f9	c0035fd6	PLT nn::ec::ShopServiceAccessor::IsAvailable() -> ret (false offline)
+cut	da29140beeff4a89b9008918a3b8d957	0x11e0d50	d03300b0	c0035fd6	PLT nn::ec::ShopServiceAccessor::Finalize() -> ret (struct uninitialized by HLE_FORCE ctor)
+# v65536 (1.1.0)
+cut	cec15ed08aa674444453adf676027ac7	0x11dab40	d03300b0	00008052	PLT nn::ec::ShopServiceAccessor::IsAvailable() -> mov w0, #0
+cut	cec15ed08aa674444453adf676027ac7	0x11dab44	116243f9	c0035fd6	PLT nn::ec::ShopServiceAccessor::IsAvailable() -> ret (false offline)
+cut	cec15ed08aa674444453adf676027ac7	0x11dab60	d03300b0	c0035fd6	PLT nn::ec::ShopServiceAccessor::Finalize() -> ret (struct uninitialized by HLE_FORCE ctor)

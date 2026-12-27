@@ -1,0 +1,42 @@
+# Zombie Army 4: Dead War (Rebellion, Asura engine, SDK 13.3.0)
+
+# ---- Identity ----
+title_id	01000BF0152FA000
+program_id	01000BF0152FA000
+
+# ---- App ----
+name	Zombie Army 4: Dead War
+ipa	01000bf0152fa000.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v0	1.0.0	main=da29140beeff4a89b9008918a3b8d957	subsdk0=7e9f31f59e001cf5d9b546ffb233f480	sdk=2bf3519216f5b9d3e8ce26863c2e98b6
+build	v65536	1.1.0	main=cec15ed08aa674444453adf676027ac7	subsdk0=7e9f31f59e001cf5d9b546ffb233f480	sdk=2bf3519216f5b9d3e8ce26863c2e98b6
+package	v65536
+shader_versions	v0 v65536
+# ---- Recommended settings ----
+option	DM_NVN_CMD_OVERFLOW_HOST	Host command overflow	Keeps static command slots in host memory when they outgrow their buffer instead of jumping into a per-frame ring. Restart the game to apply.	restart
+recommend	any	option.DM_NVN_CMD_OVERFLOW_HOST=on
+baseline	2
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	envs/blobs/SP_blob.pc_textures
+zip_store	.adpcm:.asr:.gui:.mp4:.pc:.pc_en:.pc_textures:.sounds:.streamsounds:.metallib
+
+# ---- Memory ----
+# guess: main sets a heap of at most the pool - 64 MB: a 3328 MB heap region
+mem_reserve	0x100000000
+# guess
+mem_alias	0x10000000
+# the rewritten main, subsdk0 and sdk come to 84 MB (0x53e4000), above the default 64 MB: profile_guess.mem_used gives 88 MB (0x5800000); without it SetHeapSize(pool - used) fails with Result 0x1003
+mem_used	0x5800000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon
+sys_resource	0x0
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Shader split ----
+shader_groups	/envs/=envs /text/=text /Sounds/=sounds /dlcdata/=dlcdata /navmesh/=navmesh /FMV/=fmv /GUIMenu/=guimenu /misc/=misc /3d_frontend/=3dfrontend /Chars/=chars /Fonts/=fonts /graphics/=graphics /gui/=gui
+shader_note	Zombie Army 4: Dead War shaders
