@@ -1,0 +1,25 @@
+title_id	0100779004172000
+program_id	0100779004172000
+
+name	Golf Story
+ipa	GolfStory.ipa
+app_category	public.app-category.sports-games
+
+baseline	3
+depth_mode	gl
+
+build	v65536	1.0.1	main=fcedea4c677dd64398c5c4bf0e3917ce	subsdk0=7759402990738748f119e6b038c8c4d0	subsdk1=ea61d2f28b8d78ebd911134a2a6ff45a	subsdk2=dfd767c4e5e8e681b329a71b0d80712c	subsdk3=c0eb98ae81e293d258ad171a246ddabe	subsdk4=0966d164d8fe502943fb44a0163ba8f5	sdk=96f688a953f4f50d9eb17bb0cd5976aa
+package	v65536
+shader_versions	v65536
+
+modules	main subsdk0 subsdk1 subsdk2 subsdk3 subsdk4 sdk
+romfs_marker	Data/StreamingAssets/ui.bundle
+zip_store	.assets:.bundle:.dat:.resource
+
+mem_reserve	0x100000000
+mem_alias	0x10000000
+sys_resource	0x0
+address_space	39
+
+shader_groups	/Data/=data
+shader_note	Golf Story shaders

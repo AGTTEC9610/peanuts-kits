@@ -1,0 +1,12 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor Max"
+gpu = "Adreno 740"
+driver = "Turnip PurpleVK 27.0.0-devel (Turnip_Adreno_Driver_T31v2_Mr_Purple_666_)"
+game_version = "1.0.1"
+kit_version = "1.0.0"
+status = "playable"
+minutes = 10.6
+tested_on = "2026-12-26"
+notes = "Cold-cache on-device .pnk build and play in Devnuts (3194b7cdfab9), Android 13. Median 59.8 fps, frame-time p50/p95 16.73/18.33 ms, peak footprint 999 MiB, peak GPU memory 620 MiB, no thermal throttling or failed pipelines, and one clean save commit."
