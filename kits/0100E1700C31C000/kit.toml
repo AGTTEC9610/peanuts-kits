@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/0100e1700c31c000"
+title_id = "0100E1700C31C000"
+name = "GRIS"
+version = "1.0.0"
+released = "2026-12-27"
+authors = ["marcinsz89"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E1700C31C000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100E1700C31C000"
+engine = "unity"
+romfs_marker = "Data/sharedassets0.assets.resS"
+
+[builds."2.0.1"]
+main = "406e9d730fa58c4690d17b31ee773572"
+subsdk0 = "66ce9a2e7c75fc6d0a7fe1b5d6d5baee"
+sdk = "5afd9bdf1a579f10081d2ba1c4f9c7ac"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

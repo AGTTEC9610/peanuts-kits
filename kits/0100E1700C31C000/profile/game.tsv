@@ -1,0 +1,37 @@
+# Game profile for GRIS (0100E1700C31C000)
+
+# ---- Identity ----
+title_id	0100E1700C31C000
+program_id	0100E1700C31C000
+
+# ---- App ----
+name	GRIS
+ipa	gris.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v327680	2.0.1	main=406e9d730fa58c4690d17b31ee773572	subsdk0=66ce9a2e7c75fc6d0a7fe1b5d6d5baee	sdk=5afd9bdf1a579f10081d2ba1c4f9c7ac
+package	v327680
+shader_versions	v327680
+
+# ---- Files ----
+modules	main subsdk0 sdk
+romfs_marker	Data/sharedassets0.assets.resS
+zip_store	.bnk:.dat:.mp4:.png:.resource:.ress
+
+# ---- Memory ----
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+mem_used	0x4800000
+sys_resource	0x0
+address_space	39
+pool_giveback	async
+
+# ---- Graphics ----
+depth_mode	zero
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	GRIS shaders
