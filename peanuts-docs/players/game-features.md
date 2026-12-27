@@ -85,7 +85,7 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | Captain Tsubasa: Rise of New Champions | `0100EAE010560000` | Released | 0.2.3 | - | - | Supported | - | fps, shaders | Adreno 825 (turnip), Adreno 740 (turnip), Xclipse 540 (radv) |
 | Castlevania: Belmont's Curse | `0100BA4026E94000` | Released | 0.2.3 | - | - | 1.1.0: Supported, 1.1.4: Untested | - | fps, aspect, shaders | Adreno 740 |
 | Catherine: Full Body | `0100BF00112C0000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 830 (turnip) |
-| Celeste | `01002B30028F6000` | Released | 0.2.3 | - | - | 1.3.0.0: Supported, 1.4.1.1: Untested | - | shaders | Adreno 740 (turnip) |
+| Celeste | `01002B30028F6000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip) |
 | Chained Echoes | `0100C510166F0000` | Released | 0.2.3 | - | - | Experimental | - | aspect, shaders | Adreno 740 (turnip) |
 | Circuit Superstars | `010001000EB0C000` | Coming | 0.2.3 | - | 3 | Supported | - | shaders | Adreno 650 (turnip) |
 | Citizen Sleeper | `0100A650179CA000` | Coming | 0.2.3 | - | - | Supported | qcom-push-desc | recommend, shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
@@ -200,7 +200,7 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | Luigi's Mansion 3 | `0100DCA0064A6000` | Released | 0.2.3 | - | - | Supported | - | options, recommend, fps, aspect, shaders, prewarm | Adreno 740 (turnip), Mali-G615 (panvk) |
 | Mario & Luigi: Brothership | `01006D0017F7A000` | Released | 0.2.3 | - | - | Supported | - | recommend, fps, shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
 | Mario + Rabbids Kingdom Battle | `010067300059A000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
-| Mario + Rabbids® Sparks of Hope | `0100317013770000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
+| Mario + Rabbids® Sparks of Hope | `0100317013770000` | Released | 0.2.3 | - | - | Verified | - | shaders | Adreno 810 (turnip), Adreno 740 (turnip) |
 | Mario Kart 8 Deluxe | `0100152000022000` | Released | 0.2.3 | - | - | 4.0.0: Untested, 4.0.1: Supported | patches | aspect, local-play, online-play, shaders | Adreno 740 (turnip) |
 | Mario Party Superstars | `01006FE013472000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip) |
 | Mario Tennis Aces | `0100BDE00862A000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
@@ -324,7 +324,7 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | Shovel Knight: Treasure Trove | `010057D0021E8000` | Coming | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
 | Sifu | `01007B5017A12000` | Coming | 0.2.3 | - | - | Verified | - | shaders | Adreno 830 (turnip), Adreno 830 (qualcomm) |
 | SIGNALIS | `0100307018934000` | Coming | 0.2.3 | - | 2 | Supported | - | recommend, shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
-| Silver Pines | `0100D5B026844000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
+| Silver Pines | `0100D5B026844000` | Released | 0.2.3 | - | - | Verified | - | shaders | Adreno 740 (turnip) |
 | Slots & Daggers | `0100A23026CF6000` | Coming | 0.2.3 | - | - | Supported | - | shaders | Adreno 650 (turnip), Adreno 740 (qualcomm) |
 | Sonic Frontiers | `01004AD014BF0000` | Coming | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
 | Sonic Racing CrossWorlds | `01006E001823C000` | Coming | 0.2.3 | - | 3 | Supported | - | fps, shaders | Adreno 740 (turnip) |

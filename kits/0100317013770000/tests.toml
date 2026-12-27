@@ -1,1 +1,28 @@
 format = "pnk-tests/1"
+
+[[device_reports]]
+device = "motorola edge 70 fusion plus"
+gpu = "Adreno 810"
+driver = "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)"
+game_version = "1.6.2225577"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "ingame"
+minutes = 1
+tested_on = "2026-12-25"
+by = "charly4macos"
+notes = "There's a problem with the shadows or something like that, i already tried other drivers but same outcome. Game is playable but just that issue. \"See the screenshot to see what I mean\" <img width=\"2772\" height=\"1272\" alt=\"Screenshot_20261226-173042_Peanuts Native\" src=\"https://github.com/user-attach"
+
+[[device_reports]]
+device = "AYN Odin2"
+gpu = "Adreno 740"
+driver = "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)"
+game_version = "1.6.2225577"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "ingame"
+minutes = 61
+tested_on = "2026-12-26"
+log = "https://github.com/user-attachments/files/36879334/0100317013770000-20261226-223326.log"
+by = "andidontneednohookforthis"
+notes = "I'm able to get through it totally fine but the lighting is really weird. Shadows are really dark, objects in light are very bright. Other than that there aren't really any graphical issues, but the shadow troubles are major. There aren't any gameplay issues as far as I'm aware."

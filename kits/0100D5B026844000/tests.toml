@@ -1,1 +1,15 @@
 format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip T30 (PurpleVK 26.3.0-devel, git-62ac221a33)"
+game_version = "1.0.0"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 24
+tested_on = "2026-12-26"
+log = "https://github.com/user-attachments/files/36879270/0100D5B026844000-20261226-183445.zip"
+by = "rossmessing"
+notes = "The motel, the diner, the town and further scenes with enemies: nothing drawn wrong, no crash. A steady 30 fps, the game's own rate, with short drops. Memory peak 2.5 GB. Test app built from v0.2.3-1."

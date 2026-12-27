@@ -62,3 +62,16 @@ status = "playable"
 minutes = 22
 tested_on = "2026-12-24"
 by = "far82east-dev"
+
+[[device_reports]]
+device = "AYN Odin2 Portal"
+gpu = "Adreno 740"
+driver = "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)"
+game_version = "1.0.5"
+kit_version = "1.1.5"
+app_version = "0.2.3"
+status = "ingame"
+minutes = 70
+tested_on = "2026-12-26"
+by = "far82east-dev"
+notes = "Game is playable on ayn odin2 portal 8gb ram. But after awhile roughly after half an hour slowly it is getting twitchy the fps getting lower and lower until the game crash. I suspect the ram usage keep increasing until it max out without the ability to flush out unused old files / textures on the ra"

@@ -58,7 +58,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 010029B018432000	Ghost Trick: Phantom Detective	yes	0.2.3		custom		Untested		shaders	
 01002A000CD48000	Resident Evil 6	yes	0.2.3		custom		Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 01002B00111A2000	Hyrule Warriors: Age of Calamity	yes	0.2.3		custom		Supported	patches	fps,shaders,prewarm	Adreno 740 (turnip), Adreno 740 (qualcomm)
-01002B30028F6000	Celeste	yes	0.2.3		custom		1.3.0.0: Supported, 1.4.1.1: Untested		shaders	Adreno 740 (turnip)
+01002B30028F6000	Celeste	yes	0.2.3		custom		Supported		shaders	Adreno 740 (turnip)
 01002C0008E52000	Tales of Vesperia: Definitive Edition	no	0.2.3		custom	3	Supported		shaders	Adreno 830 (turnip)
 01002C000B552000	Taiko no Tatsujin: Drum 'n' Fun!	no	0.2.3		custom		Supported		shaders	Adreno 735 (turnip)
 01002C9022770000	Trails in the Sky 1st Chapter	yes	0.2.3		custom		Supported	d16-pass-end	shaders,prewarm	Adreno 740 (turnip), Adreno 740 (qualcomm)
@@ -71,7 +71,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100307018934000	SIGNALIS	no	0.2.3		custom	2	Supported		recommend,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 010030B01DC52000	Constance	yes	0.2.3		unity	3	Supported		fps,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 0100316025376000	Dome Keeper	no	0.2.3		custom		Supported		recommend,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
-0100317013770000	Mario + Rabbids® Sparks of Hope	yes	0.2.3		custom		Untested		shaders	
+0100317013770000	Mario + Rabbids® Sparks of Hope	yes	0.2.3		custom		Verified		shaders	Adreno 810 (turnip), Adreno 740 (turnip)
 010031F019294000	Super Monkey Ball Banana Rumble	yes	0.2.3		unity		Untested		shaders	
 010032B01C6F2000	Dreadout 2	yes	0.2.3		ue4		Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 010032C00AC58000	Dragon's Dogma: Dark Arisen	no	0.2.3		custom		Untested		fps,shaders	
@@ -338,7 +338,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100D39012C1A000	Disney Dreamlight Valley	no	0.2.3		custom		Supported		shaders	Adreno 740 (turnip)
 0100D4900E82C000	Metro 2033 Redux	no	0.2.3		custom	3	Untested		shaders	
 0100D560102C8000	BioShock Infinite: The Complete Edition	yes	0.2.3		custom		Supported		shaders	Adreno 750 (turnip), Adreno 750 (qualcomm)
-0100D5B026844000	Silver Pines	yes	0.2.3		unity		Untested		shaders	
+0100D5B026844000	Silver Pines	yes	0.2.3		unity		Verified		shaders	Adreno 740 (turnip)
 0100D7000C2C6000	Katamari Damacy REROLL	yes	0.2.3		unity		Supported	patches	shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 0100D7B01AE58000	Picross S＋	no	0.2.3		custom	2	Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 0100D7C01F254000	DRAGON QUEST I & II HD-2D Remake	yes	0.2.3		ue4		Supported		fps,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm), Adreno 750 (turnip)
