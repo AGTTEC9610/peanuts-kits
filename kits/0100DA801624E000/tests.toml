@@ -19,3 +19,16 @@ status = "playable"
 minutes = 5.7
 tested_on = "2026-12-06"
 notes = "From README.md: 60 fps, no crash. Small dark specks on the title screen and some surfaces."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.3"
+kit_version = "1.0.2"
+app_version = "0.2.3"
+status = "playable"
+minutes = 120
+tested_on = "2026-12-25"
+by = "hasan50577-del"
+notes = "Played about two hours with no problems; steady 60 fps and good thermals."

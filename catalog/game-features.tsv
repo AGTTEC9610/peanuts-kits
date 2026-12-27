@@ -49,6 +49,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 01001BE01908C000	HOT WHEELS UNLEASHED 2 - Turbocharged	no	0.2.3		ue4		Supported	qcom-push-desc	recommend,fps,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 01001C700873E000	GOD EATER 3	no	0.2.3		custom		Untested		shaders	
 01001C8016B4E000	FIFA 23 Legacy Edition	no	0.3.0		custom	4	Supported		shaders	Adreno 650 (turnip)
+01001D301B83A000	Neva	no	0.2.3		unity		Supported		shaders	Adreno 740 (turnip)
 01001DC025BC4000	Toy Story 3 Complete Edition	no	0.2.3		custom		Untested		shaders	
 01001E30126A0000	MELTY BLOOD: TYPE LUMINA	no	0.3.0	friends.play-history-key	custom		Supported		shaders,prewarm	Adreno 840 (turnip)
 01001E9023920000	Trails in the Sky 1st Chapter (Asia)	yes	0.2.3		custom	1	Experimental	d16-pass-end	shaders	Adreno 750 (turnip)
@@ -110,6 +111,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 010038C00EC34000	UNDER NIGHT IN-BIRTH Exe:Late[cl-r]	no	0.2.3		custom		Untested		shaders	
 010038E011940000	Puyo Puyo Tetris 2	no	0.2.3		custom		Supported		shaders	Adreno 740 (qualcomm), Adreno 740 (turnip)
 010038E016264000	MEGAMAN BATTLE NETWORK LEGACY COLLECTION Vol.1	no	0.2.3		custom		Untested		recommend,shaders	
+0100394011C30000	Scott Pilgrim vs. The World: The Game	no	0.2.3		custom		Supported		shaders	Adreno 650 (turnip)
 01003AD01D316000	Planet of Lana	no	0.2.3		custom	1	Untested		shaders	
 01003AE01AA76000	Fate/Samurai Remnant	no	0.2.3		custom		Untested		shaders	
 01003AF0200B0000	Rune Factory: Guardians of Azuma	no	0.2.3		ue5	2	Untested		recommend,fps,local-play,shaders	
@@ -402,6 +404,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100BE7013E06000	Ni no Kuni II: Revenant Kingdom	no	0.2.3		custom		Supported		shaders	Adreno 735 (turnip)
 0100BF00112C0000	Catherine: Full Body	yes	0.2.3		custom		Supported		shaders	Adreno 830 (turnip)
 0100BF500207C000	Bloodstained: Ritual of the Night	no	0.2.3		ue4		Untested		fps,shaders	
+0100C1101EE5A000	High On Life	no	0.2.3		ue5	2	Supported		shaders	
 0100C1500B82E000	The World Ends with You -Final Remix-	no	0.2.3		unity		Untested		shaders	
 0100C1F0051B6000	Donkey Kong Country: Tropical Freeze	yes	0.2.3		custom		Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 0100C250115DC000	Picross S4	yes	0.2.3		custom	3	Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
@@ -430,7 +433,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100CCF012E9A000	ENDER LILIES: Quietus of the Knights	no	0.2.3		ue4		Untested		shaders	
 0100CD4012DCA000	ROMANCE OF THE THREE KINGDOMS XIV: Diplomacy and Strategy Expansion Pack Bundle (Asian version)	no	0.2.3		custom		Untested		shaders	
 0100CD701434C000	Twelve Minutes	no	0.2.3		custom		Untested		shaders	
-0100CD801CE5E000	Balatro	yes	0.2.3		custom		Broken		shaders	Adreno 740 (turnip)
+0100CD801CE5E000	Balatro	yes	0.2.3		custom		Broken		shaders	Adreno 740 (turnip), Adreno 825 (turnip)
 0100CE4010AAC000	FINAL FANTASY CRYSTAL CHRONICLES Remastered Edition	yes	0.2.3		unity		Untested	patches	shaders	
 0100CF401A98E000	Contra: Operation Galuga	yes	0.2.3		custom	3	Supported		fps,shaders	Adreno 830 (turnip)
 0100CF5010FEC000	Bayonetta Origins: Cereza and the Lost Demon	no	0.2.3		custom	3	Experimental		shaders	Adreno 740 (turnip)
@@ -470,11 +473,12 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100DE501433A000	Tetris Effect: Connected	yes	0.2.3		ue4		Supported		shaders	Adreno 740 (turnip), Adreno 830 (turnip)
 0100DE70085E8000	Outlast 2	no	0.2.3		custom		Untested	patches	fps,aspect,shaders	
 0100E000191B4000	Rune Factory 3 Special	no	0.2.3		unity		Untested		shaders	
+0100E1700C31C000	GRIS	no	0.2.3		unity		Supported		shaders	Adreno 740 (turnip)
 0100E1D01EB2E000	Squeakross: Home Squeak Home	no	0.2.3		custom		Untested		shaders	
 0100E21011446000	Monster Hunter Stories 2: Wings of Ruin	yes	0.2.3		custom	1	1.5.2: Untested, 1.6.1: Supported		fps,shaders	Adreno 740 (turnip)
 0100E2D00FE90000	TRIALS of MANA (Korean version)	no	0.2.3		ue4		Untested		options,recommend,shaders	
 0100E44016C22000	Patrick's Parabox	yes	0.2.3		unity		Untested		shaders	
-0100E5E01C098000	Darkest Dungeon II	no	0.2.3		unity		Supported		fps,shaders	Adreno 830 (turnip), Adreno 740 (turnip), Adreno 740 (qualcomm)
+0100E5E01C098000	Darkest Dungeon II	no	0.2.3		unity		1.0.9: Supported, 1.1.0: Verified		fps,shaders	Adreno 830 (turnip), Adreno 740 (turnip), Adreno 740 (qualcomm), Adreno 650 (turnip)
 0100E63013E60000	ASTRONEER	no	0.2.3		ue4		Untested		shaders	
 0100E65002BB8000	Stardew Valley	yes	0.2.3		custom		Untested		shaders	
 0100E67012924000	The Witcher 3: Wild Hunt	no	0.2.3		custom		Experimental		fps,shaders	Adreno 740 (turnip)

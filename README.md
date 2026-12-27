@@ -11,7 +11,7 @@
 <!-- badges:start -->
 <p align="center">
   <img alt="games" src="https://img.shields.io/badge/games-287-1E5B3A">
-  <img alt="coming next" src="https://img.shields.io/badge/coming_next-229-F2B705">
+  <img alt="coming next" src="https://img.shields.io/badge/coming_next-233-F2B705">
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">
 </p>
 <!-- badges:end -->
@@ -370,7 +370,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Cytus α | `010063100B2C2000` | 1.0.6 |
 | DAEMON X MACHINA | `0100B6400CA56000` | 1.4.2 |
 | Dark Auction | `010029A0250DE000` | 1.0.7 |
-| Darkest Dungeon II | `0100E5E01C098000` | 1.0.9 |
+| Darkest Dungeon II | `0100E5E01C098000` | 1.0.9, 1.1.0 |
 | Depixtion | `0100C9100FAE2000` | 1.5 |
 | Destroy All Humans! | `01009E701356A000` | 1.0.0, 1.0.1 |
 | Disgaea 4 Complete+ | `0100A9800E9B4000` | 1.1.0 |
@@ -405,10 +405,12 @@ These games have a kit here that is still being worked on and tested. They are n
 | Grand Theft Auto: Vice City - The Definitive Edition | `0100182014022000` | 1.0.8 |
 | Graveyard Keeper | `0100B6800B5C8000` | 1.0.0.4633 |
 | Graveyard Keeper 2 | `0100005027A18000` | 1.0.4 |
+| GRIS | `0100E1700C31C000` | 2.0.1 |
 | Guilty Gear -Strive- | `0100AB401F136000` | 1.08 |
 | HARVESTELLA | `0100521017B2A000` | 1.0.2 |
 | Hatsune Miku Logic Paint S | `0100B4101459A000` | 1.2.3 |
 | Hellblade: Senua's Sacrifice | `010044500CF8E000` | 1.1.0 |
+| High On Life | `0100C1101EE5A000` | 1.0.3, 1.0.0 |
 | HOT WHEELS UNLEASHED 2 - Turbocharged | `01001BE01908C000` | 1.0.9 |
 | Iron Meat | `0100367012A7E000` | 1.1.0 |
 | It Takes Two | `010092A0172E4000` | 1.0.2 |
@@ -444,6 +446,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Moving Out | `0100C4C00E73E000` | 1.0.6 |
 | Muse Dash | `01008E200C5C2000` | 6.9.1 |
 | My Nonogram Waifu: Forbidden Love | `010019801C616000` | 1.0 |
+| Neva | `01001D301B83A000` | 1.3.4 |
 | Ni no Kuni II: Revenant Kingdom | `0100BE7013E06000` | 1.10 |
 | Nine Sols | `0100D810170D0000` | 1.5 |
 | NINJA GAIDEN: Ragebound | `0100781020710000` | 1.0.7 |
@@ -507,6 +510,7 @@ These games have a kit here that is still being worked on and tested. They are n
 | Sakuna: Of Rice and Ruin | `0100B1400E8FE000` | 1.0.9 |
 | Salt and Sanctuary | `0100D250083B4000` | 1.0.0, 1.0.3 |
 | Sam & Max: The Devil's Playhouse | `0100D5501857E000` | 1.8.0 |
+| Scott Pilgrim vs. The World: The Game | `0100394011C30000` | v196608 |
 | SD GUNDAM BATTLE ALLIANCE | `010080001783A000` | 1.4.0 |
 | Shantae: Half-Genie Hero | `0100AE0003424000` | 1.0.5 |
 | Shin chan: Me and the Professor on Summer Vacation -The Endless Seven-Day Journey- | `01005F0017566000` | 1.0.0 |

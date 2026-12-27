@@ -62,6 +62,7 @@ REPORT_KEYS = ['device', 'gpu', 'driver', 'game_version', 'kit_version', 'app_ve
 def reported(s, root=ROOT):
     """A Test report's title ID and its row: the app's block, or the answers without one. (None, {}) when it names no game"""
     block = s.get('Report from the app', '')
+    log_re = r'https://github\.com/user-attachments/files/[^\s)>"\]]+'
     if block.strip():
         m = re.search(r'\b([0-9A-F]{16})\b', block)
         try:
@@ -69,6 +70,16 @@ def reported(s, root=ROOT):
         except (tomllib.TOMLDecodeError, KeyError, IndexError, TypeError):
             return None, {}
         title = m and m[1]
+        builds = (kit_info(title, root) or {}).get('builds', {}) if title else {}
+        if not row.get('game_version') and s.get('Game and version'):
+            gv_raw = s.get('Game and version', '').strip()
+            mv = re.match(r'.* (\S+) \([0-9A-F]{16}\)$', gv_raw)
+            shown = mv[1] if mv else gv_raw
+            row['game_version'] = next((v for v in builds if shown in (v, v.split(' (')[0], v.strip('()'))), shown)
+        if not row.get('minutes') and s.get('Minutes played'):
+            mm = re.search(r'\d+', s.get('Minutes played', ''))
+            if mm:
+                row['minutes'] = int(mm[0])
     else:
         m = re.match(r'.* (\S+) \(([0-9A-F]{16})\)$', s.get('Game and version', ''))
         title, shown = (m[2], m[1]) if m else (None, None)
@@ -79,7 +90,7 @@ def reported(s, root=ROOT):
                'game_version': next((v for v in builds if shown in (v, v.split(' (')[0], v.strip('()'))), shown),
                'kit_version': kit_version and kit_version[0], 'app_version': s.get('Peanuts Native version'),
                'status': HOW_FAR.get(s.get('How far did it go', '')), 'minutes': minutes and int(minutes[0]), 'tested_on': s.get('Day')}
-    log = re.search(r'https://github\.com/user-attachments/files/[^\s)>"\]]+', s.get('Log of the run', ''))
+    log = re.search(log_re, s.get('Log of the run', '')) or re.search(log_re, s.get('What you saw', ''))
     row['log'] = log[0] if log else row.get('log')
     row['notes'] = s.get('What you saw') or row.get('notes')
     return title, {k: row[k] for k in REPORT_KEYS if isinstance(row.get(k), (str, int, float)) and row[k] != ''}
