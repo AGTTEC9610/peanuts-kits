@@ -599,6 +599,7 @@ mod tests {
                 "friends.play-history-key",
                 "rewriter.jump-masked-tbnz",
                 "movies.eos-last-time",
+                "kit.guest_vulkan",
             ]
         );
         let check = |needs: &[&str], app: &str, keys: &[&str], baseline: i64| {

@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.0.1	2026-12-27	0.3.0
+changed	Require Peanuts Native 0.3.0 for guest_vulkan and guest_spirv .pnk index overlay support (peanuts-native#4010).	davdxpx
 known	Needs an app with the guest Vulkan fix for a game that makes a second Vulkan device (not in 0.2.3): without it the game crashes as it starts.
 version	1.0.0	2026-12-22	0.2.3
 new	Plays at 60 fps with sound: the title, the field, battles, movies, menus and saving.	ydorb-design

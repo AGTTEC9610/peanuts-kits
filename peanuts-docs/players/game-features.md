@@ -194,7 +194,7 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | GrimGrimoire OnceMore | `0100189018E56000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (qualcomm), Adreno 740 (turnip) |
 | GRIS | `0100E1700C31C000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip) |
 | Guilty Gear -Strive- | `0100AB401F136000` | Released | 0.2.3 | - | 1 | Supported | - | shaders | Adreno 650 (qualcomm), Adreno 829 (turnip), Adreno 829 (qualcomm), Adreno 650 (turnip) |
-| Hades | `0100535012974000` | Released | 0.2.3 | - | - | Supported | guest-vulkan | fps, shaders | Adreno 740 (turnip), Adreno 825 (turnip), Adreno 735 (turnip) |
+| Hades | `0100535012974000` | Released | 0.3.0 | kit.guest_vulkan | - | Supported | guest-vulkan | fps, shaders | Adreno 740 (turnip), Adreno 825 (turnip), Adreno 735 (turnip) |
 | Hades II | `0100A00019DE0000` | Released | 0.2.3 | - | - | 0.0.126424: Untested, 1.0.141667: Supported | - | fps, shaders, prewarm | Adreno 740 (turnip) |
 | HARVESTELLA | `0100521017B2A000` | Released | 0.2.3 | - | - | Untested | - | options, recommend, shaders | - |
 | Hatsune Miku Logic Paint S | `0100B4101459A000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
@@ -219,9 +219,9 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | K-Pop Rising - Dream to Shine | `0100C9302832C000` | Released | 0.2.3 | - | - | Supported | - | recommend, fps, shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
 | Katamari Damacy REROLL | `0100D7000C2C6000` | Released | 0.2.3 | - | - | Supported | patches | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
 | KEMONO FRIENDS PICROSS | `01004B100BDA2000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
-| Kingdom Hearts Birth by Sleep Final Mix | `010090C022978004` | Released | 0.2.3 | - | - | Supported | - | - | Adreno 750 (qualcomm) |
-| Kingdom Hearts Final Mix | `010090C022978001` | Released | 0.2.3 | - | - | Supported | - | - | Adreno 740 (qualcomm), Adreno 740 (turnip) |
-| Kingdom Hearts II Final Mix | `010090C022978003` | Released | 0.2.3 | - | - | Supported | - | - | Adreno 740 (qualcomm), Adreno 740 (turnip) |
+| Kingdom Hearts Birth by Sleep Final Mix | `010090C022978004` | Released | 0.3.0 | kit.guest_vulkan | - | Supported | - | - | Adreno 750 (qualcomm) |
+| Kingdom Hearts Final Mix | `010090C022978001` | Released | 0.3.0 | kit.guest_vulkan | - | Supported | - | - | Adreno 740 (qualcomm), Adreno 740 (turnip) |
+| Kingdom Hearts II Final Mix | `010090C022978003` | Released | 0.3.0 | kit.guest_vulkan | - | Supported | - | - | Adreno 740 (qualcomm), Adreno 740 (turnip) |
 | Kingdom Two Crowns | `01005EF003FF2000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
 | Kingdom: New Lands | `0100BD9004AB6000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
 | Kirby and the Forgotten Land | `01004D300C5AE000` | Released | 0.2.3 | - | - | Supported | - | fps, aspect, shaders | Adreno 740 (turnip) |
@@ -490,10 +490,10 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | THE HOUSE OF THE DEAD: Remake | `010088401495E000` | Released | 0.2.3 | - | - | 1.0.0: Untested, 1.1.0: Experimental | - | recommend, shaders | Adreno 730 (turnip) |
 | The Hundred Line -Last Defense Academy- | `010093C0215B4000` | Released | 0.2.3 | - | - | Supported | - | fps, shaders | Adreno 740 (qualcomm), Adreno 740 (turnip) |
 | The Legend of Heroes: Trails beyond the Horizon | `01007B102141A000` | Released | 0.2.3 | - | - | Supported | d16-pass-end | fps, shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
-| The Legend of Heroes: Trails from Zero | `01001920156C2000` | Released | 0.2.3 | - | - | Supported | guest-vulkan | shaders | Adreno 740 (turnip) |
+| The Legend of Heroes: Trails from Zero | `01001920156C2000` | Released | 0.3.0 | kit.guest_vulkan | - | Supported | guest-vulkan | shaders | Adreno 740 (turnip) |
 | The Legend of Heroes: Trails into Reverie | `01008CB0156BC000` | Released | 0.2.3 | - | - | Untested | patches | shaders | - |
 | The Legend of Heroes: Trails through Daybreak II | `0100F6701FED4000` | Released | 0.2.3 | - | - | Supported | d16-pass-end | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
-| The Legend of Heroes: Trails to Azure | `0100FBE015910000` | Released | 0.2.3 | - | - | Supported | guest-vulkan | shaders | Adreno 740 (qualcomm), Adreno 740 (turnip) |
+| The Legend of Heroes: Trails to Azure | `0100FBE015910000` | Released | 0.3.0 | kit.guest_vulkan | - | Supported | guest-vulkan | shaders | Adreno 740 (qualcomm), Adreno 740 (turnip) |
 | The Legend of Zelda: Breath of the Wild | `01007EF00011E000` | Released | 0.2.3 | - | - | 1.9.0: Verified, 1.6.0: Supported | patches | fps, aspect, shaders | Adreno 740 (turnip), Adreno 740 (qualcomm), Adreno 840 (turnip), Adreno 830 (turnip), Adreno 710 (turnip), Adreno 810 (turnip) |
 | The Legend of Zelda: Echoes of Wisdom | `01008CF01BAAC000` | Released | 0.2.3 | - | - | Supported | patches, firmware-fonts | fps, aspect, shaders | - |
 | The Legend of Zelda: Link's Awakening | `01006BB00C6F0000` | Released | 0.2.3 | - | - | Supported | patches, extra-py | fps, aspect, shaders, prewarm | Adreno 740, Adreno 740 (turnip) |

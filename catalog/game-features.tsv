@@ -38,7 +38,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100187003A36000	Pokémon: Let's Go, Eevee!	yes	0.2.3		custom		Experimental		shaders	Adreno 740 (turnip)
 0100189018E56000	GrimGrimoire OnceMore	yes	0.2.3		custom		Supported		shaders	Adreno 740 (qualcomm), Adreno 740 (turnip)
 010018E011D92000	Pokémon Shining Pearl	yes	0.2.3		unity		Experimental		fps,aspect,shaders,prewarm	Adreno 740 (turnip)
-01001920156C2000	The Legend of Heroes: Trails from Zero	yes	0.2.3		custom		Supported	guest-vulkan	shaders	Adreno 740 (turnip)
+01001920156C2000	The Legend of Heroes: Trails from Zero	yes	0.3.0	kit.guest_vulkan	custom		Supported	guest-vulkan	shaders	Adreno 740 (turnip)
 010019801C616000	My Nonogram Waifu: Forbidden Love	yes	0.2.3		custom		Untested		shaders	
 0100199023B2E000	Atelier Ryza: Ever Darkness & the Secret Hideout DX	yes	0.2.3		custom		1.2.0: Untested, 1.0.0: Experimental		shaders	Adreno 740 (turnip)
 010019A01E2F2000	Metroid Prime 4: Beyond	yes	0.2.3		custom		Experimental	patches	recommend,shaders	
@@ -163,7 +163,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100521017B2A000	HARVESTELLA	yes	0.2.3		ue4		Untested		options,recommend,shaders	
 01005270232F2000	OCTOPATH TRAVELER 0	yes	0.2.3		ue4		1.0.5: Experimental, 1.0.6: Untested		fps,aspect,shaders,prewarm	
 0100530012364000	Nonogram Minimal	yes	0.2.3		custom		Untested		shaders	
-0100535012974000	Hades	yes	0.2.3		custom		Supported	guest-vulkan	fps,shaders	Adreno 740 (turnip), Adreno 825 (turnip), Adreno 735 (turnip)
+0100535012974000	Hades	yes	0.3.0	kit.guest_vulkan	custom		Supported	guest-vulkan	fps,shaders	Adreno 740 (turnip), Adreno 825 (turnip), Adreno 735 (turnip)
 0100544020572000	Atelier Yumia: The Alchemist of Memories & the Envisioned Land	yes	0.2.3		custom	3	Untested		shaders	
 010054A020574000	Atelier Yumia: The Alchemist of Memories & the Envisioned Land (Japanese version)	yes	0.2.3		custom		Untested		shaders	
 010054B01AD92000	Unicorn Overlord (Asia)	yes	0.2.3		custom		Supported		shaders	Adreno 750 (turnip), Adreno 730 (turnip)
@@ -306,9 +306,9 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 01008FE00E2F6000	One Piece Pirate Warriors 4	yes	0.2.3		custom		Supported		fps,shaders	Adreno 735 (turnip), Adreno 710 (turnip)
 01009040091E0000	Wolfenstein II: The New Colossus	yes	0.2.3		custom		Supported		shaders	Adreno 830 (turnip)
 01009060193C4000	Five Nights at Freddy's: Security Breach	yes	0.2.3		ue4		Untested		shaders	
-010090C022978001	Kingdom Hearts Final Mix	yes	0.2.3		custom		Supported			Adreno 740 (qualcomm), Adreno 740 (turnip)
-010090C022978003	Kingdom Hearts II Final Mix	yes	0.2.3		custom		Supported			Adreno 740 (qualcomm), Adreno 740 (turnip)
-010090C022978004	Kingdom Hearts Birth by Sleep Final Mix	yes	0.2.3		custom		Supported			Adreno 750 (qualcomm)
+010090C022978001	Kingdom Hearts Final Mix	yes	0.3.0	kit.guest_vulkan	custom		Supported			Adreno 740 (qualcomm), Adreno 740 (turnip)
+010090C022978003	Kingdom Hearts II Final Mix	yes	0.3.0	kit.guest_vulkan	custom		Supported			Adreno 740 (qualcomm), Adreno 740 (turnip)
+010090C022978004	Kingdom Hearts Birth by Sleep Final Mix	yes	0.3.0	kit.guest_vulkan	custom		Supported			Adreno 750 (qualcomm)
 010091B022A8A000	PAW Patrol Dino World	yes	0.2.3		ue5	3	Supported		recommend,fps,shaders	Adreno 740 (turnip)
 010092A0172E4000	It Takes Two	yes	0.2.3		ue4	3	Supported		fps,shaders	Adreno 830 (turnip)
 010092B0091D0000	Team Sonic Racing	yes	0.2.3		custom		Supported		shaders	Adreno 619 (turnip)
@@ -513,7 +513,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100F8D01A06E000	ASTLIBRA Revision	yes	0.2.3		custom		Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 0100F9D023176000	Viewfinder	yes	0.2.3		unity		Experimental		shaders	Adreno 825 (turnip)
 0100F9F00C696000	Crash Team Racing Nitro-Fueled	yes	0.2.3		custom		Supported		fps,aspect,shaders	Adreno 740 (turnip)
-0100FBE015910000	The Legend of Heroes: Trails to Azure	yes	0.2.3		custom		Supported	guest-vulkan	shaders	Adreno 740 (qualcomm), Adreno 740 (turnip)
+0100FBE015910000	The Legend of Heroes: Trails to Azure	yes	0.3.0	kit.guest_vulkan	custom		Supported	guest-vulkan	shaders	Adreno 740 (qualcomm), Adreno 740 (turnip)
 0100FD401AB0E000	SHIN MEGAMI TENSEI V: Vengeance (Asian release)	yes	0.2.3		ue4		Supported		fps,shaders	Adreno 750 (turnip)
 0100FD501F95A000	Viractal	yes	0.2.3		unity		Untested		shaders	
 0100FD8022DAA000	Super Mario Galaxy 2	yes	0.2.3		custom		Broken		shaders	Adreno 825 (turnip)

@@ -2,15 +2,16 @@ format = "pnk/1"
 id = "peanuts/010090c022978004"
 title_id = "010090C022978004"
 name = "Kingdom Hearts Birth by Sleep Final Mix"
-version = "1.0.0"
-released = "2026-12-18"
+version = "1.0.1"
+released = "2026-12-27"
 authors = ["3decker"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010090C022978004"
 
 [abi]
 core_api = 2
-min_app = "0.2.3"
+min_app = "0.3.0"
+needs = ["kit.guest_vulkan"]
 profile_schema = 8
 shader_chain = 2
 
