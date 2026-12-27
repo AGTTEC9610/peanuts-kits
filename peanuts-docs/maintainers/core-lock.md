@@ -31,6 +31,8 @@ Then `kitctl check` must say every kit is good.
 
 `[abi].needs` (`catalog/features.tsv`) prevents an older app from installing a kit whose runtime requirement it lacks. It is separate from
 Android playtesting (`tests.toml`), which decides whether a kit is `Verified`, `Supported`, `Experimental`, `Broken`, or `Untested`.
+For the full architecture (including 32-bit ARM, hybrid updates, collections, and the app UI contract), see
+[Feature gates and architecture gating](../development/feature-gates.md).
 
 Feature names in [catalog/features.tsv](../../catalog/features.tsv) follow `<area>.<feature>` (for example `kit.*`, `nvn2.*`, `hid.*`, `friends.*`, `rewriter.*`, `movies.*`, `arch.*`). Base `0.2.3` features must not be listed in `[abi].needs`, and kits with `engine_baseline >= 4` must declare `min_app = "0.3.0"` (since `0.2.3` supports up to epoch `3`).
 

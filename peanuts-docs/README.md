@@ -25,7 +25,7 @@ here, apart from the app, so a game can get better the day its fix is reviewed. 
 - [The game profile](reference/game-profile.md): every key of `game.tsv`.
 - Development pages from Peanuts Native, on what the app does with a kit: [New game](development/NEW-GAME.md),
   [Adding a game](development/adding-a-game.md), [Profile rules](development/profile-rules.md), [Build kits](development/BUILD-KITS.md),
-  [Portable .pnk kits](development/pnk-kits.md), [Core-to-kit contract](development/core/core-kit-contract.md),
+  [Portable .pnk kits](development/pnk-kits.md), [Feature gates](development/feature-gates.md), [Core-to-kit contract](development/core/core-kit-contract.md),
   [Runtime config](development/core/runtime-config.md), [Testing on Android](development/android/TESTING.md),
   [Shaders on Android](development/android/SHADERS.md), [Validation](development/core/validation/README.md).
 

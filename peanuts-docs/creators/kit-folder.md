@@ -44,6 +44,7 @@ needs = ["fix.some-name"]
 - `min_app`: the first release with all of them, from the same table: words for the player. Without `needs` it is `core.lock`'s, except that `engine_baseline >= 4` requires at least `"0.3.0"` because `0.2.3` supports up to epoch `3`.
 
 A player whose app lacks something keeps the newest version of the kit that works there, and the app says which one waits for its update.
+See [Feature gates and architecture gating](../development/feature-gates.md) for how `[abi].needs`, `FEATURES`, 32-bit builds, and UI refusals work together.
 
 ## Notes
 
