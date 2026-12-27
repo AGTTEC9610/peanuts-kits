@@ -1,0 +1,12 @@
+format	1
+# Metroid Prime 4: Beyond (010019A01E2F2000): the rewriter's patches of this game's own builds.
+#
+# PEANUTS: main+0x115980 pops the last entry of the list at +0x50 (count at +0x48) unconditionally after main+0x115bb0
+# transfers entries from the +0x88 list. When nothing was transferred and the +0x50 list is empty (seen on device
+# during the post-boss FMV, frame 49705: count 0, the pop writes the sentinel pointer over the count field and the
+# next index is wild, CRASH pc main+0x115a2c), guard the pop: count 0 returns at once. The two address
+# computations move to the udf padding before the function (main+0x115974).
+cut	8275fbe1ec5191c279f3a943ad8524f4	0x115974	000000000000000000000000	694201912a11088b21000014	frame-time list pop guard cave: add x9, x19, #0x50; add x10, x9, x8, lsl #4; b main+0x115a00
+cut	8275fbe1ec5191c279f3a943ad8524f4	0x1159f8	69420191	a80900b4	frame-time list pop guard: add x9, x19, #0x50 -> cbz x8, main+0x115b2c (empty list: return)
+cut	8275fbe1ec5191c279f3a943ad8524f4	0x1159fc	2a11088b	deffff17	frame-time list pop guard: add x10, x9, x8, lsl #4 -> b main+0x115974 (the cave above)
+binding	what=frame-time list empty-pop guard	now=build	goal=game	purpose=compat	why=the pop function and its list layout in this build; a function-matched rule could carry it over updates

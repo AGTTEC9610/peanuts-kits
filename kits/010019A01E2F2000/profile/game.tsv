@@ -1,0 +1,24 @@
+# Game profile of Metroid Prime 4: Beyond (Switch, update v131072). Provisional, not yet played on a device.
+# Retro Studios engine (.pak archives, MaterialArchive.arc), SDK 19.3.15, NVN; subsdk0 is the SDK movie library.
+# Shaders are SNVN program records in the packs, as Metroid Prime Remastered (shader_split.py rfrm_shaders).
+title_id	010019A01E2F2000
+program_id	010019A01E2F2000
+name	Metroid Prime 4: Beyond
+ipa	MetroidPrime4Beyond.ipa
+app_category	public.app-category.games
+build	v131072	1.1.0	main=8275fbe1ec5191c279f3a943ad8524f4	subsdk0=9c8b2c03854ffda4e33614d6f42d4a64	sdk=0cc95d4d30133833d7df439a890414de
+package	v131072
+shader_versions	v131072
+modules	main subsdk0 sdk
+romfs_marker	Preload/DuplicateData.pak
+zip_store	.arc:.pak:.metallib
+sys_resource	0x0
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+address_space	39
+mem_used	0x6600000
+shader_groups	/Worlds/=worlds /Preload/=preload /UI/=ui
+shader_note	Metroid Prime 4: Beyond shaders
+recommend	driver.id=8	driver=18

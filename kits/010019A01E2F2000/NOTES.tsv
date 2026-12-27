@@ -1,0 +1,5 @@
+# kit notes	format 1
+version	1.0.1	2026-12-26	0.2.3
+fixed	Guards the frame-time list pop that crashed after the first boss; played on a Tab S9+ up to that crash, the guard is not yet device-verified.	ling-ran
+version	1.0.0	2026-12-25	0.2.3
+new	Provisional kit for update v131072; not yet played on a device.	ling-ran
