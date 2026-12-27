@@ -1,0 +1,12 @@
+# Prewarm seed list. S = shader key and stage, R = render pipeline key, C = compute shader key, M = mesh pipeline.
+# Recorded programs (P rows) from nxnative a8980282 (MIT), dm/tools/recorded_programs.py
+P	6fce816185109f8e	d3c190588dd891d6	4
+P	2a6672709d4abfb2	-
+P	867a7dea3ffed9ec	-
+P	4b2467244223808a	-
+P	8a252c3da861d23f	-
+P	84a820e38d981571	-
+P	3e13b62997efcc2f	-
+P	29a0e16ed5a12ce2	-
+P	cb9365b9f1906501	-
+P	dc53d77d58a0ec89	-

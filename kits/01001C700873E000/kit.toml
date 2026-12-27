@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/01001c700873e000"
+title_id = "01001C700873E000"
+name = "GOD EATER 3"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01001C700873E000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01001C700873E000"
+engine = "custom"
+romfs_marker = "resource/common/boot_config.ini"
+
+[builds."2.5.1"]
+main = "c0f144f5139f542ef1aedc8cdfe34251"
+sdk = "184751379007f9c50fc96ba4d26a5dca"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

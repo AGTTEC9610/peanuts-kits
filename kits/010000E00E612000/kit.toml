@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/010000e00e612000"
+title_id = "010000E00E612000"
+name = "Pixel Puzzle Makeout League"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010000E00E612000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010000E00E612000"
+engine = "custom"
+romfs_marker = "Data/sharedassets5.assets.resS"
+
+[builds."1.0.3"]
+main = "ce57784376fca845980dc53e96a5010a"
+sdk = "d9add76fc264863d85fbbd1d70076c76"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

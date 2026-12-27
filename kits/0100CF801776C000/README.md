@@ -1,0 +1,35 @@
+# Live A Live (`0100CF801776C000`)
+
+Base game 1.0.1 (the `.nup` meta block; NCM version 65536), SDK 12.3.2, NVN, Square Enix's Unreal Engine 4 (project `Richard`, `UE4CommandLine.txt` names `../../../Richard/Richard.uproject`), Wwise sound and Bink 2 movies. The dump is one base package — no update or add-on packages in this `.nup` — holding four code modules (`main`, `rtld`, `sdk`, `subsdk0`) and a loose RomFS of 107 files, 4.88 GB. The profile was made from a survey of the user's own `.nup`, read in place (no extraction of the RomFS; only the ExeFS modules were copied out, small); **bring-up is still open** — no Mac or Android run has been made.
+
+## What the dump holds
+
+- One `base` package (title ID `0100CF801776C000`, NCM version v65536) with ExeFS and RomFS. Its meta block reads: title `LIVE A LIVE`, publisher Nintendo, version 1.0.1, with an icon. `nup.py verify` over the whole file: 122 files, 0 bad.
+- Modules `main` (`cf22083371ddacb2c707e3e12cc92e77`, 47,872,241 bytes stored; 67.1 / 33.7 / 9.5 MB segments, 21.8 MB bss, far), `subsdk0` (NintendoSDK_movie, `dade22cfe6f24efe62d76409522c850b`) and `sdk` (`5bcf525f24eb28658a8d67ac27800d9b`, nnSdk 12.3.2; the same `sdk` and `subsdk0` builds as [OCTOPATH TRAVELER II](../0100A3501946E000/README.md)). `rtld` is replaced by the host. `main` imports `nvnBootstrapLoader` and `nn::os::SetMemoryHeapSize` (732 imports in all), and names Unreal, Wwise and Bink.
+- The NPDM declares 80 MB of system resource (virtual address memory), and its program ID is the title ID. `game.tsv` carries the survey guess's layout for an Unreal game with virtual address memory and a heap (a 62 GB engine region in a 64 GB alias region, `dm/games/profile_guess.py`'s rule, as [Hellblade: Senua's Sacrifice](../010044500CF8E000/README.md) started from): survey values, not measured on this game; confirm the heap request and alias split at bring-up (a heap-check run's `[mem] heap` line gives the request).
+- RomFS (loose): 107 files, 4,882,015,063 bytes — `Richard/Content/Paks/Richard-Switch.pak` (4,002,697,926 bytes, the profile's `romfs_marker`), 51 Bink 2 movies under `Richard/Content/Movies/` (879 MB; `MOV_GoGoBuriki.bk2` is the largest at 87.8 MB) with their 52 small movie `.uasset` stubs beside them, `Manifest_NonUFSFiles_Switch.txt` and `UE4CommandLine.txt`. Everything else is inside the pak.
+- The pak is Unreal pak **version 11** (footer magic at the end, mount point `../../../`, index not encrypted): 221,659 files, 8,813,955,852 raw bytes — 219,853 under `Richard/` and 1,806 under `Engine/`. By extension 100,961 `.uexp` and 97,469 `.uasset` cooked packages, 18,577 `.ubulk`, 3,492 `.umap` and 648 `.res`. Compression by entry: 54,927 `Zlib` blocks and the rest stored; no entry names a compression method the split cannot decode here.
+
+## What it needs
+
+| Setting | Where | Why |
+|---|---|---|
+| `modules main subsdk0 sdk` | [`game.tsv`](game.tsv) | `main`, `subsdk0` (NintendoSDK_movie) and `sdk`; load order main, subsdk*, sdk |
+| `romfs_marker Richard/Content/Paks/Richard-Switch.pak` | `game.tsv` | the game's pak, present in every copy of this game |
+| `zip_store .bk2:.pak:.metallib` | `game.tsv` | already-compressed media (the 51 Bink movies and the pak) |
+| `mem_reserve`, `mem_alias`, `mem_stack`, `app_pool` | `game.tsv` | the survey's provisional Unreal split (a 62 GB engine address region in a 64 GB alias region, as in [Unreal's engine address region and its options](../../../peanuts-docs/reference/memory.md#unreals-engine-address-region-and-its-options)); refine after a real boot |
+| `sys_resource 0x5000000` | `game.tsv` | the NPDM declares 80 MiB of system resource (read from this dump's `main.npdm`) |
+| `shader_groups` | `game.tsv` | the global shader cache, the engine's packages and the game's packages (see Pak and shaders) |
+| `status bring-up` | [`readiness.tsv`](readiness.tsv) | the launcher warns that the game may stop or draw wrongly; nothing has been tested on a phone yet |
+
+No game-specific host hook or rewriter cut is included at this stage: the rewriter's engine-wide Unreal rules (`dm/tools/ue_malloc.py`, `dm/tools/ue_region.py`) apply to any Unreal 4 `main`, and any build-bound patch must wait for a run that shows what it fixes. `depth_mode`, `fps_target` and `pad_layout` are unset: no run or disassembly here has shown the game's depth mode, frame limit or D-pad use yet.
+
+## Pak and shaders
+
+`Richard/Content/Paks/Richard-Switch.pak` names no `.ushaderbytecode` and no `ShaderArchive`, so it holds no shader code archives: each material's shaders are inline in its cooked package, and the engine's global shaders are in `Engine/GlobalShaderCache-SF_GLSL_SWITCH_MOBILE.bin` (2,768,156 raw bytes, Zlib). That is the version 11 inline form of [Unreal Engine 4.27 shaders inline in cooked packages (LZ4)](../../../peanuts-docs/reference/shaders.md#unreal-engine-427-shaders-inline-in-cooked-packages-lz4) — the split's `ue_legacy_jobs` / `ue_inline_shaders` read records in place, Zlib pak blocks decoded in Python, so no Oodle decoder and no Mac host are needed for them. Unreal combines vertex and pixel shaders per draw, so the split pairs each vertex shader with a pixel-input cover. `shader_groups`: `GlobalShaderCache=global #Engine/=engine #Richard/=game`, as [Hellblade](../010044500CF8E000/README.md) and [OCTOPATH TRAVELER II](../0100A3501946E000/README.md) write it.
+
+The split, run in place on the `.nup` (`<file>.nup:base/romfs`, `<file>.nup:base/exefs/main`, no extraction), reads **14,736 distinct shaders** ([`shader_map.tsv`](shader_map.tsv): 12,404 pixel, 2,166 vertex, 166 compute) — 13,622 from the game's packages, 589 from the global shader cache, 493 from the engine's packages and 32 from `main` — with 166 compute answers in [`shader_facts.tsv`](shader_facts.tsv) and 4,332 variation pairs in [`shader_pairs.tsv`](shader_pairs.tsv) (each vertex shader paired with a cover of two pixel shaders). Four pak files (two particle `.uasset` and two collision/environment `.umap`) hold Oodle- or LZ5-compressed chunks a decoder-less split cannot read; with the `dm/third_party/ooz` and `dm/third_party/lizard` workers answering they decode and yield no `LSLG` records, so no shader is missing for them and the tables are the same either way. The tables came from the `.nup` read in place; no game file was copied into the repository (the shader package stays in the work folder outside it).
+
+## Status
+
+Profile, shader tables, docs and the Android game list are in place; the docs / Android game-list checks pass. The Vulkan shader library, the APK and any phone run have not been made. Nothing is known yet about boot, input, rendering or performance on Android. Next: bring-up as in [03-bringup](../../../peanuts-docs/agents/03-bringup.md) and [06-dev-loop](../../../peanuts-docs/agents/06-dev-loop.md#checking-a-change-for-android) — first a code-only pack and a Mac or headless boot, then a phone run on the system driver and a Turnip driver. The registered build is this dump's 1.0.1 (v65536), the only version in this `.nup`.

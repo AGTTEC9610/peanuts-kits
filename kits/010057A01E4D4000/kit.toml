@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/010057a01e4d4000"
+title_id = "010057A01E4D4000"
+name = "TSUKIHIME A piece of blue glass moon"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010057A01E4D4000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010057A01E4D4000"
+engine = "custom"
+romfs_marker = "w_allpac.mrg"
+
+[builds."1.0.2"]
+main = "625fc1d9d9485debdd407d7259722ed5"
+sdk = "1ea0b9fe6cd6867b18e374a5d53d7950"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

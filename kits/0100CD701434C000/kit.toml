@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/0100cd701434c000"
+title_id = "0100CD701434C000"
+name = "Twelve Minutes"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CD701434C000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100CD701434C000"
+engine = "custom"
+romfs_marker = "Data/resources.assets"
+
+[builds."1.0.1"]
+main = "e93717eabaa393489060fcbf8f086ca3"
+sdk = "56ec24747ec9e7f19b3efb062483a19d"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

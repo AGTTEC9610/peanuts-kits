@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/01006960121a8002"
+title_id = "01006960121A8002"
+name = "Piczle Lines DX 500 More Puzzles!"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006960121A8002"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01006960121A8002"
+engine = "ue4"
+romfs_marker = "PiczleLinesDX/Content/Paks/PiczleLinesDX-Switch.pak"
+
+[builds."1.0"]
+main = "74d46bdac407cd4bda09ebc1a89626b0"
+sdk = "95832210b36121e88b4f9b7b66239dad"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

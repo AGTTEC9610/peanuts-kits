@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/01008b701bee8000"
+title_id = "01008B701BEE8000"
+name = "Stacklands"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008B701BEE8000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01008B701BEE8000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/aa/Switch/samplescene_group_b7db40b0_audioisolation_assets_all_3c11cfe8e3a0f9bae49d3c636af37776.bundle"
+
+[builds."1.4.2.0"]
+main = "ec618b5103158c590000000000000000"
+sdk = "12f161039300861f1054371f0e36b8c9"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

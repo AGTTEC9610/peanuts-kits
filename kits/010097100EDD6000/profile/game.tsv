@@ -1,0 +1,46 @@
+# Little Nightmares II, Unreal Engine 4 (project Helios), Wwise, SDK 10.4.1, NVN.
+# Profile made from a survey of the user's own .nup (one base package, v262144, display 1.4, read in place, no
+# extraction); Android bring-up is still open. See README.md.
+# Format: see dm/games/README.md.
+
+# ---- Identity ----
+title_id	010097100EDD6000
+program_id	010097100EDD6000
+
+# ---- App ----
+name	Little Nightmares II
+ipa	LittleNightmaresII.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v262144	1.4	main=7f4216b6e784a4b2f880f5bfa581608d	subsdk0=84e50460493a12f26100e5150fbff271	sdk=d9add76fc264863d85fbbd1d70076c76
+package	v262144
+shader_versions	v262144
+
+# ---- Files ----
+# subsdk0 is NintendoSDK_movie (the cutscenes); rtld is replaced by the host.
+modules	main subsdk0 sdk
+romfs_marker	Helios/Content/Paks/Helios-Switch.pak
+zip_store	.pak:.txt
+
+# ---- Memory ----
+# The NPDM declares 80 MB of system resource (virtual address memory). Survey values (dm/games/profile_guess.py's
+# Unreal rule), not measured on this game: nninitStartup reserves a 62 GB address region and its FMallocBinned3
+# takes large pools out of it, so a 64 GB alias region; the rewriter cuts FMallocBinned3 in any Unreal 4 / 5 main
+# (dm/tools/ue_malloc.py) and gives the region what the alias region has room for (dm/tools/ue_region.py). Confirm
+# the heap request and the alias split at bring-up (a heap-check run's [mem] heap line gives the request).
+mem_reserve	0x1028000000
+mem_alias	0x1000000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x5000000
+
+# ---- Shaders ----
+# No shader code archives: Helios-Switch.pak (version 8; its index AES-encrypted, the key found in main by
+# uepak.Keys; entries stored, the 48 .ini configs the only encrypted ones) holds each material's shaders inline
+# in its cooked packages (.uexp) and the engine's global
+# shaders in Engine/GlobalShaderCache-GLSL_SWITCH.bin, read by shader_split.py's UE legacy pak jobs
+# (ue_legacy_jobs). The #Engine/ and #Helios/ pairs are kept disabled, as in Guilty Gear Strive's profile: the
+# inline shaders take their groups from the split's own labels.
+shader_groups	GlobalShaderCache=global #Engine/=engine #Helios/=game
+shader_note	Little Nightmares II shaders (Unreal Engine 4, inline in cooked packages)

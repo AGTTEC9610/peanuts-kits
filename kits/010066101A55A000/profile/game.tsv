@@ -1,0 +1,49 @@
+# Little Nightmares III (publisher's code name SMG031MP), Unreal Engine 4.27.2, Wwise, SDK 20.5.27, NVN.
+# Profile made from a survey of the user's own .nup (1.2.1, read in place, no extraction), adapted from the
+# upstream nxnative profile of 1.2.2 (v589824: main=080d6d10e92b33ab25787848ba51214c, the same subsdk0 and sdk
+# build IDs as here); bring-up and on-device validation are still open. See README.md.
+# Format: see dm/games/README.md.
+
+# ---- Identity ----
+title_id	010066101A55A000
+program_id	010066101A55A000
+
+# ---- App ----
+name	Little Nightmares III
+ipa	LittleNightmaresIII.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v524288	1.2.1	main=bb02917589cfb448460e1ddac4c52828	subsdk0=6f60c52c0088abef05adc16d71cc1103	sdk=c3c9bfaa757a1a23dc892ea38ab032b5
+package	v524288
+shader_versions	v524288
+
+# ---- Files ----
+# subsdk0 is NintendoSDK_movie.
+modules	main subsdk0 sdk
+romfs_marker	SMG031MP/Content/Paks/SMG031MP-Switch.ucas
+zip_store	.bnk:.json:.pak:.ttf:.txt:.ucas:.utoc:.xml:.metallib
+
+# ---- Memory ----
+# The NPDM declares 80 MiB of system resource. The startup heap fits in the 128 MiB heap region measured upstream
+# (0x140000000 reserve and 0x118000000 alias in the upstream profile's iPhone layout, where the shared Unreal
+# address-region rule fits the game's 62 GiB reservation into that alias area); refine on a real boot.
+mem_reserve	0x140000000
+mem_alias	0x118000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x5000000
+
+# ---- Graphics ----
+# Match the game's near=0 depth mode during pipeline prebuild.
+depth_mode	zero
+# Use the shared Unreal timing controls to present every refresh (the Switch device profile sets
+# rhi.SyncInterval=2 and DefaultEngine.ini disables bUseFixedFrameRate; both names resolved by name in the
+# 1.0.0 base and the 1.2.2 update upstream, so no build is tied).
+fps_target	60
+
+# ---- Shaders ----
+# SMG031MP-Switch.pak contains the global and game shader archives (ShaderArchive-Global-SF_GLSL_SWITCH and
+# ShaderArchive-SMG031MP-SF_GLSL_SWITCH, LZ4-compressed entries the existing Unreal reader decodes).
+shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
+shader_note	Little Nightmares III shaders

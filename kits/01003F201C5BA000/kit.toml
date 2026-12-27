@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/01003f201c5ba000"
+title_id = "01003F201C5BA000"
+name = "Piczle Cross: Story of Seasons"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003F201C5BA000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01003F201C5BA000"
+engine = "ue4"
+romfs_marker = "PiczleCross_SoS/Content/Paks/PiczleCross_SoS-Switch.pak"
+
+[builds."1.021"]
+main = "b3630600658657938ae9a69e2b701bb5"
+sdk = "d5a1029a57d8cd4fdf4eacad87b0cfd0"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

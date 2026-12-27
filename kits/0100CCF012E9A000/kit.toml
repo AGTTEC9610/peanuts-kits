@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/0100ccf012e9a000"
+title_id = "0100CCF012E9A000"
+name = "ENDER LILIES: Quietus of the Knights"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CCF012E9A000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100CCF012E9A000"
+engine = "ue4"
+romfs_marker = "EnderLilies/Content/Paks/EnderLilies-Switch.pak"
+
+[builds."1.1.5c"]
+main = "50ed9207cfdbbfa42d5e1b98e7fde9ea"
+sdk = "204eaef83fe5e5617d0787c8ef01a080"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,41 @@
+# Outlast: Bundle of Terror (Red Barrels), base game 1.0.1 (NCM v65536), SDK 4.4.1, NVN, Unreal Engine 3 (package 864), Wwise.
+# Profile made from a survey of the user's own .nup (read in place, no extraction); boots to frame loop on Android. See README.md.
+# Format: see dm/games/README.md.
+
+# ---- Identity ----
+title_id	01008D4007A1E000
+program_id	01008D4007A1E000
+
+# ---- App ----
+name	Outlast: Bundle of Terror
+ipa	OutlastBundleOfTerror.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v0	1.0.1	main=c3d46bb3c7059db1b2127371f6603ddd	subsdk0=d367871ea581edfb44fe7f9b934487de	sdk=9f834fc45b7849a9472b28f7167698f1
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+# every module main imports from; the four PhysX NROs the RomFS registers are collected at run time
+modules	main subsdk0 sdk
+romfs_marker	OLGame/CookedSwitch/PluginInfo.xml
+zip_store	.bnk:.mp4:.nro:.tfc:.upk:.xml:.xxx:.metallib
+
+# ---- Memory ----
+# The NPDM declares 16 MB of system resource (virtual address memory) and main calls svcSetHeapSize(0xc8800000) (~3.13 GB).
+# Keep 512 MB for alias (MapMemory uses only small thread stacks) so the 5 GB block leaves a 4.0 GB guest heap region instead of OOM at 128 MB.
+mem_reserve	0x140000000
+mem_alias	0x20000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x1000000
+
+# ---- Graphics ----
+# a texture copy into an untracked destination mirrored into its storage, which then follows the CPU's writes (DM_VK_T2T_MIRROR_ANY, vka_tex.c
+# vka_tex_mirror_mip; after Polar's vka_tex_copy_mirror_t2t). Off by default, a player option: untested in this replay, README.md
+option	DM_VK_T2T_MIRROR_ANY	Black texture fix	Lets a texture the game enlarges keep the finer detail it streams in afterwards, for walls and objects that stay pitch black. Untested. Restart the game to apply.	restart
+
+# ---- Shader split ----
+shader_groups	/OLGame/=olgame /.nrr/=nrr
+shader_note	Outlast: Bundle of Terror shaders (Unreal Engine 3, SDK 4 LZ4 caches and cooked packages)

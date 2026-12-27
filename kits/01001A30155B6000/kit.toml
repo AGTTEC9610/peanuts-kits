@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/01001a30155b6000"
+title_id = "01001A30155B6000"
+name = "Piczle Puzzle & Watch Collection"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01001A30155B6000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01001A30155B6000"
+engine = "ue4"
+romfs_marker = "PiczleCross_PaW/Content/Paks/PiczleCross_PaW-Switch.pak"
+
+[builds."1.01"]
+main = "02dd54e917f1f763ddec54711f23cc36"
+sdk = "204eaef83fe5e5617d0787c8ef01a080"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

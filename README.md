@@ -11,7 +11,7 @@
 <!-- badges:start -->
 <p align="center">
   <img alt="games" src="https://img.shields.io/badge/games-287-1E5B3A">
-  <img alt="coming next" src="https://img.shields.io/badge/coming_next-104-F2B705">
+  <img alt="coming next" src="https://img.shields.io/badge/coming_next-229-F2B705">
   <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">
 </p>
 <!-- badges:end -->
@@ -344,56 +344,117 @@ These games have a kit here that is still being worked on and tested. They are n
 |---|---|---|
 | Alan Wake Remastered | `0100623017A58000` | 1.0.1 |
 | Alien: Isolation | `010075D00E8BA000` | 1.1 |
+| Apollo Justice: Ace Attorney Trilogy | `010020D01B890000` | 1.0.1 |
+| ASTRONEER | `0100E63013E60000` | 1.45.1.0 |
 | Atelier Ayesha: The Alchemist of Dusk DX | `0100D9D00EE8C000` | 1.0.0 |
+| Atelier Ryza 2: Lost Legends & the Secret Fairy DX | `01004D5023B32000` | 1.1.0 |
 | Atelier Yumia: The Alchemist of Memories & the Envisioned Land | `0100544020572000` | 1.7.0 |
+| Atelier Yumia: The Alchemist of Memories & the Envisioned Land (Japanese version) | `010054A020574000` | 1.0.1 |
 | Bayonetta Origins: Cereza and the Lost Demon | `0100CF5010FEC000` | 1.0.0 |
 | Biomutant | `01004BA017CD6000` | ? |
+| BLAZBLUE CENTRALFICTION Special Edition | `0100EE800C93E000` | 1.0.1 |
+| Bloodstained: Curse of the Moon | `01004B800AF5A000` | 1.1.1 |
+| Bloodstained: Curse of the Moon 2 | `01004680124E6000` | 1.3.2 |
+| Bloodstained: Ritual of the Night | `0100BF500207C000` | 1.60 |
 | Boomerang Fu | `010081A00EE62000` | 1.4.0 |
 | Borderlands: Game of the Year Edition | `010064800F66A000` | 1.0.2 |
 | BRAVELY DEFAULT II | `01006DC010326000` | 1.0.0 |
+| Cardfight!! Vanguard Dear Days 2 | `0100B6F01DAF6000` | 1.7.2 |
 | Circuit Superstars | `010001000EB0C000` | 1.6.0 |
 | Citizen Sleeper | `0100A650179CA000` | 1.4.9 |
 | Citizen Sleeper 2: Starward Vector | `0100B4001F81C000` | 1.1.14 |
 | CloverPit | `0100ABA02501A000` | 1.4.2 |
+| Cozy Land | `0100777022394000` | 1.0.0 |
 | Cricket 24 | `010026501B4C6000` | 1.0.0, 1.2.0 |
 | Cruis'n Blast | `0100B41013C82000` | 1.07 |
+| Cytus α | `010063100B2C2000` | 1.0.6 |
 | DAEMON X MACHINA | `0100B6400CA56000` | 1.4.2 |
 | Dark Auction | `010029A0250DE000` | 1.0.7 |
 | Darkest Dungeon II | `0100E5E01C098000` | 1.0.9 |
+| Depixtion | `0100C9100FAE2000` | 1.5 |
 | Destroy All Humans! | `01009E701356A000` | 1.0.0, 1.0.1 |
 | Disgaea 4 Complete+ | `0100A9800E9B4000` | 1.1.0 |
 | Disney Dreamlight Valley | `0100D39012C1A000` | 1.25.3 |
 | Disney Epic Mickey: Rebrushed | `0100DA201EBF8000` | 1.0.4 |
 | Dog Man: Mission Impawsible | `0100D90020486000` | ? |
 | Dome Keeper | `0100316025376000` | 1.0.1 |
+| DOOM 3 | `010029D00E740000` | 1.0.5 |
+| DRAGON QUEST BUILDERS 2 | `010042000A986000` | 1.7.3d |
 | Dragon Quest Monsters: The Dark Prince | `0100A77018EA0000` | 1.0.0 |
 | DRAGON QUEST MONSTERS: The Withered World | `01000F1021FB0000` | 1.0.1 |
+| DRAGON QUEST VII Reimagined (Asian version) | `0100505021440000` | 1.1.0, 1.2.0 |
 | Dragon's Dogma: Dark Arisen | `010032C00AC58000` | 1.0.0, 1.0.1 |
+| Emio - The Smiling Man: Famicom Detective Club | `0100A9501759E000` | 1.0.0 |
+| ENDER LILIES: Quietus of the Knights | `0100CCF012E9A000` | 1.1.5c |
+| Farming Simulator 26: Nintendo Switch Edition | `0100D440269E8000` | 1.0.1.0 |
+| Fate/hollow ataraxia REMASTERED | `010070E022546000` | 1.0.2 b723 |
+| Fate/Samurai Remnant | `01003AE01AA76000` | 1.3.2 |
 | FIFA 18 | `0100F7B002340000` | 1.0.0 |
 | FIFA 23 Legacy Edition | `01001C8016B4E000` | 1.0.3 |
+| FINAL FANTASY V | `0100AA201415C000` | 1.2.0_5 |
 | FINAL FANTASY VI (Pixel Remaster) | `0100AA001415E000` | 1.2.1_5 |
+| FINAL FANTASY VIII Remastered | `01008B900DC0A000` | 1.0.1_5 |
+| Five Nights at Freddy's: Help Wanted 2 | `010032F01F7CC000` | 0.3 |
+| Five Nights at Freddy's: Into the Pit | `010015F01C8EC000` | 1.0.15 |
+| Five Nights at Freddy's: Security Breach | `01009060193C4000` | 0.5 |
+| Football Manager 26 Touch | `0100D4A023450000` | 1.0.2 |
 | Gabby's Dollhouse: Ready to Party | `0100F69020BD8000` | 1.0.2 |
+| GOD EATER 3 | `01001C700873E000` | 2.5.1 |
 | Godzilla: Destroy All Monsters Melee Remastered | `0100A00026D70000` | 1.0.2 |
+| Golf Story | `0100779004172000` | 1.0.1 |
+| Grand Theft Auto: Vice City - The Definitive Edition | `0100182014022000` | 1.0.8 |
+| Graveyard Keeper | `0100B6800B5C8000` | 1.0.0.4633 |
+| Graveyard Keeper 2 | `0100005027A18000` | 1.0.4 |
 | Guilty Gear -Strive- | `0100AB401F136000` | 1.08 |
+| HARVESTELLA | `0100521017B2A000` | 1.0.2 |
+| Hatsune Miku Logic Paint S | `0100B4101459A000` | 1.2.3 |
+| Hellblade: Senua's Sacrifice | `010044500CF8E000` | 1.1.0 |
 | HOT WHEELS UNLEASHED 2 - Turbocharged | `01001BE01908C000` | 1.0.9 |
 | Iron Meat | `0100367012A7E000` | 1.1.0 |
 | It Takes Two | `010092A0172E4000` | 1.0.2 |
+| KEMONO FRIENDS PICROSS | `01004B100BDA2000` | 1.0.0 |
+| Kingdom Two Crowns | `01005EF003FF2000` | 2.4.3 |
+| Kingdom: New Lands | `0100BD9004AB6000` | 1.3.1b |
 | Kirby's Dream Buffet | `0100A8E016236000` | 1.0.0 |
+| Kubits Gallery | `0100D5701E874000` | 1.1.0 |
 | Kynseed | `0100783020A1A000` | 1.0.0.55 |
+| L.A. Noire | `0100830004FB6000` | 1.2 |
 | LEGO Bricktales | `0100B12017F0A000` | 1.8.73 |
+| Library Of Ruina | `0100E7A019246000` | 1.03 |
 | Life is Strange Remastered | `0100DC301186A000` | 1.0.0 |
+| Little Nightmares II | `010097100EDD6000` | 1.4 |
+| Little Nightmares III | `010066101A55A000` | 1.2.1 |
 | LIVE A LIVE | `0100C29017106000` | 1.0.0 |
+| Live A Live | `0100CF801776C000` | 1.0.1 |
+| Logic Pic | `0100ADE018E72000` | 1.1 |
 | LOLLIPOP CHAINSAW RePOP | `0100DD301A686000` | 1.0.0 |
+| Lonely Mountains: Downhill | `0100A0C00E0DE000` | 1.0.5 |
+| Magical Girl Witch Trials | `01006C5027060000` | 2.0.1b |
 | Marvel Ultimate Alliance 3: The Black Order | `010060700AC50000` | 4.0.1 |
+| Mega Man Legacy Collection | `01002D4007AE0000` | 1.0.3 |
+| MEGAMAN BATTLE NETWORK LEGACY COLLECTION Vol.1 | `010038E016264000` | 1.0.2 |
+| MEGAMAN BATTLE NETWORK LEGACY COLLECTION Vol.2 | `0100734016266000` | 1.0.3 |
 | MELTY BLOOD: TYPE LUMINA | `01001E30126A0000` | 1.4.6 |
 | Metro 2033 Redux | `0100D4900E82C000` | 1.0.0 |
+| Metroid Prime 4: Beyond | `010019A01E2F2000` | 1.1.0 |
 | Minecraft Dungeons | `01006C100EC08000` | 1.17.0.0 |
 | Minecraft: Story Mode - Season Two | `01003EF007ABA000` | 1.0.0 |
+| Mortal Kombat 1 | `01006560184E6000` | 1.0.0 |
+| Mortal Kombat 11 | `0100F2200C984000` | 1.0.26 |
 | Moving Out | `0100C4C00E73E000` | 1.0.6 |
 | Muse Dash | `01008E200C5C2000` | 6.9.1 |
+| My Nonogram Waifu: Forbidden Love | `010019801C616000` | 1.0 |
 | Ni no Kuni II: Revenant Kingdom | `0100BE7013E06000` | 1.10 |
 | Nine Sols | `0100D810170D0000` | 1.5 |
 | NINJA GAIDEN: Ragebound | `0100781020710000` | 1.0.7 |
+| No Man's Sky | `0100853015E86000` | 7.10.0 |
+| NOBUNAGA'S AMBITION: Awakening (Asian version) | `01007AB012872000` | 1.0.1 |
+| NONO ADVENTURE | `0100DC201AB0C000` | 1.0 |
+| Nonogram Minimal | `0100530012364000` | 1.0.1 |
+| Nonograms Prophecy | `0100FF500E738000` | 1.0.1 |
+| OCTOPATH TRAVELER 0 (Asian version) | `01001300232F4000` | 1.0.4, 1.0.5 |
+| Outlast 2 | `0100DE70085E8000` | 1.0.0 |
+| Outlast: Bundle of Terror | `01008D4007A1E000` | 1.0.1 |
 | Overcooked! All You Can Eat | `0100F28011892000` | 1.0.12 |
 | PAW Patrol Dino World | `010091B022A8A000` | 1.0.3 |
 | PAW Patrol World | `0100273018D70000` | 1.0.2 |
@@ -402,20 +463,50 @@ These games have a kit here that is still being worked on and tested. They are n
 | Persona 5 Tactica | `010087701B092000` | 1.1.0 |
 | Phoenix Wright: Ace Attorney Trilogy | `0100CB000A142000` | 1.1.0 |
 | Phoenotopia: Awakening | `01005E100A4F0000` | 1.3.3 |
+| Pic-a-Pix Deluxe | `01005F900416E000` | 1.20 |
+| Pic-a-Pix Pieces | `010065500C980000` | 1.01 |
+| Picross -LogiartGrimoire- | `010061501E5C4000` | 1.1.0 |
+| PICROSS LORD OF THE NAZARICK | `010012100E8DC000` | 1.0.0 |
+| PICROSS Records of The Shield Hero | `01004C602018A000` | 1.0.2 |
+| PICROSS S CAPCOM CLASSICS edition | `01009AD023F90000` | 1.0.1 |
+| PICROSS S Doraemon & F Characters edition | `01002B901FA74000` | 1.0.0 |
 | PICROSS S NAMCO LEGENDARY edition | `010015101DEF8000` | 1.0.2 |
+| PICROSS S SNK CLASSICS & NEOGEO edition | `0100122023706000` | 1.0.1 |
 | Picross S＋ | `0100D7B01AE58000` | 1.0.1 |
+| PICROSS X : PICBITS VS UZBOROSS | `0100F08018840000` | 1.1.0 |
+| Picross™ : Juufuutei Raden™'s Guide for Pixel Museum | `01003D2020ABA000` | 1.0.3 |
+| Pictooi | `0100C8B0153CE000` | 1.0 |
+| PictoQuest | `010043B00E1CE000` | 1.0.7c |
+| Picture Painting Puzzle 1000! | `0100A1A00C5D8000` | 1.0.2 |
+| Piczle Colors | `010029600CD44000` | 1.1.0 |
+| Piczle Cross Adventure | `01000EE010B40000` | 1.0.1 |
+| Piczle Cross: Rune Factory | `0100147020984000` | 1.04 |
+| Piczle Cross: Story of Seasons | `01003F201C5BA000` | 1.021 |
+| Piczle Lines 2: Into The Puzzleverse | `01008B1019442000` | 1.03 |
+| Piczle Lines DX | `01006960121A8001` | 1.0.0 |
+| Piczle Lines DX 500 More Puzzles! | `01006960121A8002` | 1.0 |
+| Piczle Puzzle & Watch Collection | `01001A30155B6000` | 1.01 |
+| Pixel Puzzle Makeout League | `010000E00E612000` | 1.0.3 |
 | Planet of Lana | `01003AD01D316000` | 1.2.3.0 |
 | Planet of Lana II | `010015401F89E000` | 1.0.3 |
 | Princess Peach: Showtime! | `01007A3009184000` | 1.0.0 |
 | Pummel Party | `01007BA01B9B2000` | 1.14.1i |
+| Puppy Cross | `0100A2B013C4E000` | 1.0.2 |
 | Puyo Puyo Tetris 2 | `010038E011940000` | 1.3.2 |
 | Rayman Legends: Definitive Edition | `01005FF002E2A000` | 1.2 |
+| Refunct | `01007A800D520000` | 11.1 |
 | Resident Evil | `010050F00BC1A000` | 1.0.0 |
 | Resident Evil 5 | `010018100CD46000` | 1.0.3 |
 | Resident Evil Revelations | `0100643002136000` | 1.0.1 |
+| ROMANCE OF THE THREE KINGDOMS XIV: Diplomacy and Strategy Expansion Pack | `0100ED7012DB2000` | 1.0.10 |
+| ROMANCE OF THE THREE KINGDOMS XIV: Diplomacy and Strategy Expansion Pack Bundle (Asian version) | `0100CD4012DCA000` | 1.1.1 |
 | Romancing SaGa 2: Revenge of the Seven | `010045301B86C000` | 1.1.0 |
+| Rune Factory 3 Special | `0100E000191B4000` | 1.0.4 |
+| Rune Factory 5 | `01002F7013224000` | 1.0.2 |
 | Rune Factory: Guardians of Azuma | `01003AF0200B0000` | 1.1.4 |
+| Sakuna: Of Rice and Ruin | `0100B1400E8FE000` | 1.0.9 |
 | Salt and Sanctuary | `0100D250083B4000` | 1.0.0, 1.0.3 |
+| Sam & Max: The Devil's Playhouse | `0100D5501857E000` | 1.8.0 |
 | SD GUNDAM BATTLE ALLIANCE | `010080001783A000` | 1.4.0 |
 | Shantae: Half-Genie Hero | `0100AE0003424000` | 1.0.5 |
 | Shin chan: Me and the Professor on Summer Vacation -The Endless Seven-Day Journey- | `01005F0017566000` | 1.0.0 |
@@ -424,28 +515,62 @@ These games have a kit here that is still being worked on and tested. They are n
 | SHIN MEGAMI TENSEI V: Vengeance (Asian release) | `0100FD401AB0E000` | 1.0.3 |
 | SHINOBI: Art of Vengeance | `010046701B488000` | 1.21 |
 | Shovel Knight: Treasure Trove | `010057D0021E8000` | 4.2 |
+| Sid Meier's Civilization VI | `010044500C182000` | 1.2.19 |
+| Sid Meier's Civilization VII | `0100C3601518C000` | 1.5.1 |
 | Sifu | `01007B5017A12000` | 0.1 |
 | SIGNALIS | `0100307018934000` | 1.4 |
 | Slots & Daggers | `0100A23026CF6000` | 1.0.2 |
 | Sonic Frontiers | `01004AD014BF0000` | 1.4.1 |
 | Sonic Racing CrossWorlds | `01006E001823C000` | 2.00 |
+| Sonic Superstars | `01008F701C074000` | 1.1.8 |
+| South Park: The Fractured but Whole | `01008F2005154000` | 1.05 |
+| South Park: The Stick of Truth | `010095300B6A4000` | 1.01 |
+| South Park™: The Stick Of Truth™ | `010043600B6A6000` | 1.0.0 |
 | SpongeBob SquarePants: The Cosmic Shake | `01009FB0172F4000` | 1.0.7 |
 | Spyro Reignited Trilogy | `010077B00E046000` | 1.01 |
+| Squeakross: Home Squeak Home | `0100E1D01EB2E000` | 1.2 |
+| Stacklands | `01008B701BEE8000` | 1.4.2.0 |
+| STAR OCEAN First Departure R | `0100EBF00E702000` | 1.0.0 |
 | SUPER BOMBERMAN R 2 | `0100B87017D94000` | 1.3.2 |
+| Super Mario 3D All-Stars | `010049900F546000` | 1.1.4 |
 | Super Mario Party | `010036B0034E4000` | 1.1.0 |
+| Super Nintendo Entertainment System - Nintendo Classics | `01008D300C50C000` | 6.0.0 |
+| SUPER ROBOT WARS 30 (Korean version) | `0100ECB0129BE000` | 1.2.3 |
 | SUPER ROBOT WARS X | `010026800E304000` | 1.0.1 |
 | Taiko no Tatsujin: Drum 'n' Fun! | `01002C000B552000` | 1.4.12 |
 | Tales from the Borderlands | `0100F0C011A68000` | 1.0.0 |
+| Tales of Berseria Remastered | `0100C2801F22C000` | 1.0.5 |
+| Tales of Berseria Remastered (Asian version) | `01003FD01F22E000` | 1.0.5 |
 | Tales of Vesperia: Definitive Edition | `01002C0008E52000` | 1.0.2 |
+| Terminator 2D: NO FATE | `0100B51020B68000` | 1.0.4 |
+| The Binding of Isaac: Rebirth | `01009BC00C38A000` | 1.0 |
 | The Legend of Heroes: Trails from Zero | `01001920156C2000` | 1.5.8 |
+| The Legend of Heroes: Trails into Reverie | `01008CB0156BC000` | 1.0.4 |
 | The Legend of Heroes: Trails to Azure | `0100FBE015910000` | 1.2.8 |
 | The Mortuary Assistant | `010068201A48C000` | 1.0.8 |
 | The War of Genesis: Remnants of Gray | `0100276019E96000` | 1.0.0, 1.1.0 |
 | The Witcher 3: Wild Hunt | `0100E67012924000` | 4.04b |
+| The Witcher 3: Wild Hunt - Complete Edition | `0100A0800E9C4000` | 4.04b |
+| The World Ends with You -Final Remix- | `0100C1500B82E000` | 1.0.0 |
 | Tomb Raider: Definitive Edition | `0100092021C80000` | 1.0.1 |
+| Toy Story 3 Complete Edition | `01001DC025BC4000` | 1.0.3 |
+| TRIALS of MANA (Korean version) | `0100E2D00FE90000` | 1.1.1 |
+| TSUKIHIME A piece of blue glass moon | `010057A01E4D4000` | 1.0.2 |
+| Twelve Minutes | `0100CD701434C000` | 1.0.1 |
+| Ultra Kaiju Monster Rancher | `01008E0019388000` | 1.0.1 |
+| ULTRA STREET FIGHTER II: The Final Challengers | `01007330027EE000` | 1.1.1 |
+| UNDER NIGHT IN-BIRTH Exe:Late[cl-r] | `010038C00EC34000` | 1.0.3 |
+| UNDER NIGHT IN-BIRTH II Sys:Celes | `0100BD401D18A000` | 1.42 |
+| Unpacking | `0100701015846000` | 2.01 |
+| Urban Jungle | `0100304027592000` | 1.0.1 |
+| Viractal | `0100FD501F95A000` | 1.4.5 |
+| Voxelgram | `0100082010A4E000` | 2.1.11 |
+| Warhammer Survivors | `0100CAA026246000` | 1.0.0 |
+| Wife Quest | `010082D014B98000` | 1.0.2 |
 | Wolfenstein II: The New Colossus | `01009040091E0000` | 1.2 |
 | Yakuza Kiwami | `0100C9801FEE6000` | 1.01 |
 | Ys Memoire: The Oath in Felghana | `0100F4001E3A0000` | 1.0.1 |
+| Zombie Army 4: Dead War | `01000BF0152FA000` | 1.0.0, 1.1.0 |
 <!-- next:end -->
 
 ## Something wrong with a game?

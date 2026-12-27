@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/010082d014b98000"
+title_id = "010082D014B98000"
+name = "Wife Quest"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010082D014B98000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010082D014B98000"
+engine = "unity"
+romfs_marker = "Data/data.unity3d"
+
+[builds."1.0.2"]
+main = "f80e84f66f8c094d8d200f28635a0a8e"
+sdk = "357efc198e728cb5d55265aff304f03c"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

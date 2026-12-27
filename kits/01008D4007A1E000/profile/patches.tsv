@@ -1,0 +1,24 @@
+format	1
+# Outlast: Bundle of Terror (01008D4007A1E000): the rewriter's patches of this game's own builds. dm/tools/patch_nso.py loads this file (and the profile's patches.py, code) and applies those of a module's NSO build ID;
+# CUTS, OBS and FRAME_STEP as described there ("Registered patches"). Patches of Nintendo SDK module builds are in dm/tools/sdk_patches.py
+# _OBS_UE_MALLOC = 21   # OBS_UE_MALLOC in dm/host/dm.h
+
+# Outlast 1.0.1 (v0) main: the engine's UE3 allocator vtable is main+0x2a71840 (25 slots, 32-bit sizes, UE3 layout:
+# Malloc slot 4 at +0x20, Realloc 5, Free 6, QuantizeSize 3, GetAllocationSize 20). GMalloc is a bss slot at main+0x2cec438;
+# its setup (main+0xb6f920) allocates an 8-byte object (main+0xb6f92c, 0xc8f1c4), writes the guest vtable into it
+# (main+0xb6f93c), then stores the object in GMalloc (main+0xb6f948). Cut the vtable store: the host puts its own
+# vtable in the object at the observation gate on the GMalloc store, where x0 is the object. The game's allocator
+# otherwise returns NULL for ordinary allocations at the first frame (a 0x208-byte object), which crashes the boot.
+# Workaround (open): a render object at +0x7160 is still null at the first frame and the cause is not known.
+# Skip its three dereferences and the tail-call through its vtable so the game reaches its frame loop.
+cut	c3d46bb3c7059db1b2127371f6603ddd	0xb6f93c	080000f9	1f2003d5	UE3 allocator: str x8, [x0] (guest vtable into the GMalloc object) → nop; the host installs its own at the gate
+cut	c3d46bb3c7059db1b2127371f6603ddd	0xb498e0	080540f9	e8031faa	null render object: ldr x8, [x8, #8] → mov x8, xzr (workaround, open)
+cut	c3d46bb3c7059db1b2127371f6603ddd	0xb498e4	010d40f9	e1031faa	null render object: ldr x1, [x8, #0x18] → mov x1, xzr (workaround, open)
+cut	c3d46bb3c7059db1b2127371f6603ddd	0xb498fc	040140f9	e4031faa	null render object: ldr x4, [x8] → mov x4, xzr (workaround, open)
+cut	c3d46bb3c7059db1b2127371f6603ddd	0xb49910	80001fd6	c0035fd6	null render object: br x4 → ret (workaround, open)
+
+obs	c3d46bb3c7059db1b2127371f6603ddd	0xb6f948	0x15	f9000100	GMalloc setup: str x0, [x8] stores the 8-byte allocator object; x0 is the object (hle_uemalloc.c obj_made)
+
+# How general each patch is and could be (dm/tools/docs_patches.py "Binding", listed in docs/agents/game-patches.md): what, its binding now, the loosest it could have (goal),
+# purpose, why; blocked or kept: why the gap stays open (cannot close yet, or left open on purpose); checked: what was checked on game files (else a judgement)
+binding	what=UE3's GMalloc setup cut and the host allocator in (hle_uemalloc.c)	now=build	goal=game	purpose=address space	why=Outlast inlines the allocator setup into one function and its UE3 vtable has no Binned3 name for the engine-wide discovery (ue_malloc.py)

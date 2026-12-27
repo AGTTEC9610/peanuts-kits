@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/0100bd401d18a000"
+title_id = "0100BD401D18A000"
+name = "UNDER NIGHT IN-BIRTH II Sys:Celes"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100BD401D18A000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100BD401D18A000"
+engine = "custom"
+romfs_marker = "Movie/UNI_OP.mp4"
+
+[builds."1.42"]
+main = "483b117cbb580bb22a3780959ebe52bd"
+sdk = "8618895246b420329b77746b960a66ab"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

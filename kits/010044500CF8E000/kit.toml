@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/010044500cf8e000"
+title_id = "010044500CF8E000"
+name = "Hellblade: Senua's Sacrifice"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010044500CF8E000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010044500CF8E000"
+engine = "ue4"
+romfs_marker = "HellbladeGame/Content/Paks/HellbladeGame-Switch.pak"
+
+[builds."1.1.0"]
+main = "9b3ddf2fb9100e51feb11867410606ef"
+sdk = "6bfe1085ed54bdf0dcc5d0ea0262b7c3"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/010038e016264000"
+title_id = "010038E016264000"
+name = "MEGAMAN BATTLE NETWORK LEGACY COLLECTION Vol.1"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010038E016264000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010038E016264000"
+engine = "custom"
+romfs_marker = "launcher/Fonts/Ascender-Uni_210.ttf"
+
+[builds."1.0.2"]
+main = "cc8d0cef5b9e88caaec56a6295f28544"
+sdk = "3644a6760469451cabc99f00c540acc2"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false
