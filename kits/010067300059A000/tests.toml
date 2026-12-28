@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin2 Portal"
+gpu = "Adreno 740"
+driver = "Turnip v30"
+game_version = "1.9.589692"
+status = "playable"
+minutes = 23
+tested_on = "2026-12-01"
+notes = "From README.md: About 23 minutes, stable 30 fps, clean picture. Handheld mode and DLC gameplay not tested."
+
+[[device_reports]]
+device = "AYN Odin2 Portal"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.9.589692"
+status = "playable"
+minutes = 12
+tested_on = "2026-12-01"
+notes = "From README.md: About 12 minutes through two battles, stable 30 fps. Minor artifacts on some hair and flags."

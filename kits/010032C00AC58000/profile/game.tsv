@@ -1,0 +1,42 @@
+# PEANUTS: Game profile of Dragon's Dogma: Dark Arisen (Switch, 1.0.0 = v0 and 1.0.1 = v65536).
+# Format: see dm/games/README.md
+# Capcom's MT Framework on NVN (SDK 6.4.0).
+
+# ---- Identity ----
+title_id	010032C00AC58000
+program_id	010032C00AC58000
+
+# ---- App ----
+name	Dragon's Dogma: Dark Arisen
+ipa	DragonsDogmaDarkArisen.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v0	1.0.0	main=deb6b520bb1e0352eaae90aac407fe08	subsdk0=b2bfdeddd143de2d821031fe668d097b	sdk=e29be8ad6778527aa248310d0c71a8a5
+build	v65536	1.0.1	main=2cdb9b9d70010e887bc8eab8ce61b025	subsdk0=b2bfdeddd143de2d821031fe668d097b	sdk=e29be8ad6778527aa248310d0c71a8a5
+package	v65536
+shader_versions	v0 v65536
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	nativeNX/movie/event/st100ev00.mp4
+zip_store	.arc:.mfx:.mp4
+
+# ---- Memory ----
+# main sets a heap of at most the pool − 64 MB: a 3328 MB heap region
+mem_reserve	0x100000000
+mem_alias	0x10000000
+# main sizes its heap as pool - used memory (64 MB by default); its modules are 68 MB (0x4400000), so SetHeapSize failed (ResultLimitReached) at the first call. At least 0x4400000 fits; 0x4800000 keeps 4 MB of margin
+mem_used	0x4800000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon (Big Brain Academy: Brain vs. Brain sets a heap only then)
+sys_resource	0x0
+
+# ---- Shader split ----
+shader_groups	/nativeNX/=nativenx
+shader_note	Dragon's Dogma: Dark Arisen shaders: the SPK shader packages in the MT Framework archives (31,902)
+
+# ---- Frame rate ----
+# 1.0.1 only (README.md, Frame rate): the launcher offers 30 or 60 fps. 1.0.0 keeps the game's own rate
+fps_lock	2cdb9b9d70010e887bc8eab8ce61b025	fps_f32	0x24924d8/0x504c	1	0	MT Framework target frame rate
+fps_target	60

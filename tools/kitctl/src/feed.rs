@@ -14,7 +14,7 @@ use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use ed25519_dalek::{Signer as _, SigningKey};
-use pnk::{ChangeLine, KitChanges, OlderKit, PnkFeedEntry, PnkFeedManifest};
+use pnk::{ChangeLine, KitBuild, KitChanges, OlderKit, PnkFeedEntry, PnkFeedManifest};
 use pnk_format::{open_container, parse_kit_manifest, sha256_hex};
 use serde_json::{Value, json};
 
@@ -23,7 +23,6 @@ use crate::kit::payload_digest;
 use crate::notes::Notes;
 
 pub const REPOSITORY: &str = "https://github.com/davdxpx/peanuts-kits";
-pub const FEED_VERSION: u32 = 1;
 
 pub struct IndexEntry {
     pub name: String,
@@ -38,6 +37,8 @@ pub struct IndexEntry {
     pub core_api: u32,
     pub engine_baseline: u32,
     pub needs: Vec<String>,
+    /// The game versions and kit.toml's own word on each; the feed has what tests.toml says. None in an index from before the field.
+    pub builds: Option<Vec<KitBuild>>,
     /// Earlier versions, newest first: for apps that cannot use this one, and for a player who wants one back.
     pub older: Vec<OlderKit>,
 }
@@ -50,16 +51,16 @@ const BACK: usize = 3;
 /// The versions before `now` that stay in the feed: the last BACK ones, and each that is the newest for some app, one that lacks a
 /// feature every later version needs, or knows no baseline as high as theirs.
 fn older_versions(now: &IndexEntry, before: &IndexEntry) -> Vec<OlderKit> {
-    let last = OlderKit {
-        kit_version: before.version.clone(),
-        engine_baseline: before.engine_baseline,
-        core_api: before.core_api,
-        sha256: before.sha256.clone(),
-        download_url: before.url.clone(),
-        min_app_version: Some(before.min_app.clone()),
-        size: Some(before.size),
-        needs: Some(before.needs.clone()),
-    };
+    let mut last = OlderKit::default();
+    last.kit_version = before.version.clone();
+    last.engine_baseline = before.engine_baseline;
+    last.core_api = before.core_api;
+    last.sha256 = before.sha256.clone();
+    last.download_url = before.url.clone();
+    last.min_app_version = Some(before.min_app.clone());
+    last.size = Some(before.size);
+    last.needs = Some(before.needs.clone());
+    last.builds = before.builds.clone();
     let mut later = vec![(now.needs.clone(), now.engine_baseline)];
     let mut out = Vec::new();
     for (i, o) in std::iter::once(last).chain(before.older.iter().cloned()).enumerate() {
@@ -74,12 +75,20 @@ fn older_versions(now: &IndexEntry, before: &IndexEntry) -> Vec<OlderKit> {
 
 fn changes(repo: &Path, id: &str) -> Res<Vec<KitChanges>> {
     let notes = Notes::read(&repo.join("kits").join(id).join("NOTES.tsv")).map_err(|e| format!("{id}: {e}"))?;
-    let line = |r: &crate::notes::Row| ChangeLine { kind: r.kind.clone(), text: r.text.clone(), authors: r.authors.clone() };
+    let line = |r: &crate::notes::Row| {
+        let mut l = ChangeLine::default();
+        (l.kind, l.text, l.authors) = (r.kind.clone(), r.text.clone(), r.authors.clone());
+        l
+    };
     Ok(notes
         .versions
         .iter()
         .take(CHANGES)
-        .map(|v| KitChanges { version: v.version.clone(), date: v.date.clone(), lines: v.rows.iter().map(line).collect() })
+        .map(|v| {
+            let mut c = KitChanges::default();
+            (c.version, c.date, c.lines) = (v.version.clone(), v.date.clone(), v.rows.iter().map(line).collect());
+            c
+        })
         .collect())
 }
 
@@ -110,6 +119,7 @@ pub fn read_index(path: &Path) -> Res<Index> {
                 core_api: n(e, "core_api") as u32,
                 engine_baseline: n(e, "engine_baseline") as u32,
                 needs: e.get("needs").map(|v| serde_json::from_value(v.clone())).transpose().map_err(|e| format!("index.json: {id}: {e}"))?.unwrap_or_default(),
+                builds: e.get("builds").map(|v| serde_json::from_value(v.clone())).transpose().map_err(|e| format!("index.json: {id}: {e}"))?,
                 older: e.get("older").map(|v| serde_json::from_value(v.clone())).transpose().map_err(|e| format!("index.json: {id}: {e}"))?.unwrap_or_default(),
             },
         );
@@ -127,7 +137,8 @@ fn index_json(idx: &Index, generated_at: &str) -> String {
                 json!({
                     "name": e.name, "version": e.version, "file": e.file, "url": e.url, "size": e.size,
                     "sha256": e.sha256, "payload_sha256": e.payload_sha256, "tag": e.tag, "min_app": e.min_app,
-                    "core_api": e.core_api, "engine_baseline": e.engine_baseline, "needs": e.needs, "older": e.older,
+                    "core_api": e.core_api, "engine_baseline": e.engine_baseline, "needs": e.needs, "builds": e.builds,
+                    "older": e.older,
                 }),
             )
         })
@@ -136,9 +147,13 @@ fn index_json(idx: &Index, generated_at: &str) -> String {
     serde_json::to_string_pretty(&doc).unwrap() + "\n"
 }
 
+fn unix_seconds() -> u64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
 /// UTC now as RFC 3339 (`2026-12-18T14:05:09Z`).
 pub fn now_rfc3339() -> String {
-    let secs = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0) as i64;
+    let secs = unix_seconds() as i64;
     let (days, rest) = (secs.div_euclid(86400), secs.rem_euclid(86400));
     format!("{}T{:02}:{:02}:{:02}Z", pnk_keys::days_to_date(days), rest / 3600, rest / 60 % 60, rest % 60)
 }
@@ -175,6 +190,7 @@ pub fn write_release(repo: &Path, dist: &Path, tag: &str, out: &Path, previous: 
             core_api: m.abi.core_api,
             engine_baseline: m.abi.engine_baseline,
             needs: m.abi.needs.clone(),
+            builds: Some(KitBuild::of(&m)),
             older: Vec::new(),
         };
         match before.as_ref().and_then(|b| b.kits.get(&m.title_id)) {
@@ -198,31 +214,32 @@ pub fn write_release(repo: &Path, dist: &Path, tag: &str, out: &Path, previous: 
         idx.kits.insert(m.title_id.clone(), e);
     }
     let generated_at = now_rfc3339();
-    let feed = PnkFeedManifest {
-        version: FEED_VERSION,
-        channel: channel.to_string(),
-        generated_at: generated_at.clone(),
-        kits: idx
-            .kits
-            .iter()
-            .map(|(id, e)| Ok(PnkFeedEntry {
-                title_id: id.clone(),
-                name: e.name.clone(),
-                kit_version: e.version.clone(),
-                tier: "official".into(),
-                engine_baseline: e.engine_baseline,
-                core_api: e.core_api,
-                sha256: e.sha256.clone(),
-                download_url: e.url.clone(),
-                min_app_version: Some(e.min_app.clone()),
-                size: Some(e.size),
-                notes: None,
-                needs: Some(e.needs.clone()),
-                older: e.older.clone(),
-                changes: changes(repo, id)?,
-            }))
-            .collect::<Res<_>>()?,
+    let entry = |(id, e): (&String, &IndexEntry)| {
+        let mut k = PnkFeedEntry::default();
+        k.title_id = id.clone();
+        k.name = e.name.clone();
+        k.kit_version = e.version.clone();
+        k.tier = "official".into();
+        k.engine_baseline = e.engine_baseline;
+        k.core_api = e.core_api;
+        k.sha256 = e.sha256.clone();
+        k.download_url = e.url.clone();
+        k.min_app_version = Some(e.min_app.clone());
+        k.size = Some(e.size);
+        k.needs = Some(e.needs.clone());
+        // Reports come in without a new kit version, so every version's builds are rated anew.
+        let reports = crate::reports::read(&repo.join("kits").join(id)).map_err(|e| format!("{id}: {e}"))?;
+        let rated = |version: &str, b: &Option<Vec<KitBuild>>| b.as_ref().map(|b| crate::reports::rate(reports.as_deref(), version, b));
+        k.builds = rated(&e.version, &e.builds);
+        k.older = e.older.clone();
+        for o in &mut k.older {
+            o.builds = rated(&o.kit_version, &o.builds);
+        }
+        k.changes = changes(repo, id)?;
+        Ok(k)
     };
+    // The seconds of the clock grow with every release, so an app can refuse a feed older than the one it has.
+    let feed = PnkFeedManifest::new(channel, &generated_at, unix_seconds(), idx.kits.iter().map(entry).collect::<Res<_>>()?);
     fs::create_dir_all(out).map_err(|e| format!("{}: {e}", out.display()))?;
     let feed_text = serde_json::to_string_pretty(&feed).map_err(|e| e.to_string())? + "\n";
     fs::write(out.join("feed.json"), feed_text).map_err(|e| e.to_string())?;
@@ -266,6 +283,7 @@ mod tests {
             core_api: 2,
             engine_baseline: baseline,
             needs: needs.iter().map(|n| n.to_string()).collect(),
+            builds: Some(vec![KitBuild::new("1.4.1", pnk_format::BuildStatus::Supported)]),
             older,
         }
     }
@@ -297,5 +315,24 @@ mod tests {
         assert_eq!(versions(&now.older), ["3.3.0", "3.2.0", "3.1.0", "2.5.0", "1.5.0"]);
         let next = entry("4.0.0", &[], 0, vec![]);
         assert_eq!(versions(&older_versions(&next, &now)), ["3.4.0", "3.3.0", "3.2.0"]);
+    }
+
+    #[test]
+    fn an_earlier_version_keeps_how_far_it_was_played_and_the_index_remembers_it() {
+        let (before, now) = (entry("1.0.0", &[], 0, vec![]), entry("1.1.0", &[], 0, vec![]));
+        assert_eq!(older_versions(&now, &before)[0].builds, before.builds);
+        let dir = std::env::temp_dir().join(format!("kitctl-index-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("index.json");
+        let builds = before.builds.clone();
+        let text = index_json(&Index { tag: "t".into(), kits: BTreeMap::from([("0100000000010000".to_string(), before)]) }, "2026-12-24T00:00:00Z");
+        fs::write(&path, &text).unwrap();
+        assert_eq!(read_index(&path).unwrap().kits["0100000000010000"].builds, builds);
+        // The index of a release from before the field.
+        let mut old: Value = serde_json::from_str(&text).unwrap();
+        old["kits"]["0100000000010000"].as_object_mut().unwrap().remove("builds");
+        fs::write(&path, old.to_string()).unwrap();
+        assert_eq!(read_index(&path).unwrap().kits["0100000000010000"].builds, None);
+        fs::remove_dir_all(&dir).unwrap();
     }
 }

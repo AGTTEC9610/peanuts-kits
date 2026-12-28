@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010081a00ee62000"
+title_id = "010081A00EE62000"
+name = "Boomerang Fu"
+version = "1.0.0"
+released = "2026-12-21"
+authors = ["machouchefarid1996-ctrl"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010081A00EE62000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010081A00EE62000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.4.0"]
+main = "c530fe9c67acec89586494ff3ee3d31d"
+sdk = "6075151627016eef437c1312f2e3ed56"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

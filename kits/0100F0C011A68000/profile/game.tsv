@@ -1,0 +1,22 @@
+# Tales from the Borderlands (0100F0C011A68000), v1.0.0 (v0), Telltale Tool, NVN.
+title_id	0100F0C011A68000
+program_id	0100F0C011A68000
+name	Tales from the Borderlands
+ipa	TalesFromTheBorderlands.ipa
+app_category	public.app-category.games
+build	v0	1.0.0	main=818c98b88546056103f16182231978c8	sdk=d9add76fc264863d85fbbd1d70076c76
+package	v0
+shader_versions	v0
+modules	main sdk
+romfs_marker	archives/BL_nx_Shaders_mem.ttarch2
+zip_store	.ttarch2:.bik:.mp4
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x0
+shader_groups	/=romfs
+shader_note	Tales from the Borderlands Telltale Tool shaders
+fps_limit_present	1
+fps_limit_max	120
+baseline	3

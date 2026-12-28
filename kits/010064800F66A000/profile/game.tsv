@@ -1,0 +1,21 @@
+# Borderlands: Game of the Year Edition (010064800F66A000), v1.0.2 (v131072), SDK 9.3.0, Unreal Engine 3 on NVN.
+title_id	010064800F66A000
+program_id	010064800F66A000
+name	Borderlands: Game of the Year Edition
+ipa	BorderlandsGOTY.ipa
+app_category	public.app-category.games
+build	v131072	1.0.2	main=1c37c3673e0e4e7aadf7868078d55f63	sdk=230994acc1eb0f13878dd155361beff3
+package	v131072
+package	v131072
+modules	main sdk
+romfs_marker	WillowGame/CookedSwitch/GlobalShaderCache-Switch.bin
+zip_store	.bik:.bnk:.pck:.tfc:.xxx
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x0
+mem_used	0x8000000
+shader_groups	/WillowGame/CookedSwitch/GlobalShaderCache=global /WillowGame/CookedSwitch/=willow /WillowGame/DLC/=dlc
+shader_note	Unreal Engine 3 DNBC shader caches (GlobalShaderCache and CookedSwitch .xxx packages)
+baseline	3

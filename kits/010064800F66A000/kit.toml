@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/010064800f66a000"
+title_id = "010064800F66A000"
+name = "Borderlands: Game of the Year Edition"
+version = "1.0.0"
+authors = ["Sirojepa"]
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010064800F66A000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "010064800F66A000"
+engine = "custom"
+romfs_marker = "WillowGame/CookedSwitch/GlobalShaderCache-Switch.bin"
+
+[builds."1.0.2"]
+main = "1c37c3673e0e4e7aadf7868078d55f63"
+sdk = "230994acc1eb0f13878dd155361beff3"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

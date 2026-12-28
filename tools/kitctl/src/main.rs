@@ -9,6 +9,7 @@ mod feed;
 mod import;
 mod kit;
 mod notes;
+mod reports;
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -30,6 +31,7 @@ const USAGE: &str = "Usage (run from anywhere inside the repository):
   kitctl notes --index <index.json> [--previous <index.json>]
                                                        print the release notes (Markdown) of what changed
   kitctl runtime [<title ID>...]                       write profile/runtime.toml from profile/game.tsv (after a game.tsv change)
+  kitctl tested [<title ID>...]                        print how far each game version was tried, from tests.toml
   kitctl list                                          print every kit: title ID, version, name
   kitctl import <peanuts-native tree> [--only <title ID>...]
                                                        turn games/<title ID>/ profiles into kit folders
@@ -121,6 +123,10 @@ fn run(raw: &[String]) -> Res<bool> {
             let before = args.one("previous").map(|p| feed::read_index(Path::new(p))).transpose()?;
             print!("{}", notes::release_notes(&repo_root()?, &now, before.as_ref())?);
             Ok(true)
+        }
+        "tested" => {
+            let repo = repo_root()?;
+            reports::print_all(&repo, &ids_or_all(&repo, &args.pos)?)
         }
         "list" => {
             let repo = repo_root()?;

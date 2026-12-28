@@ -28,9 +28,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check GitHub App secrets
+        id: app
+        env:
+          APP_ID: ${{ secrets.PEANUTS_APP_ID }}
+          APP_KEY: ${{ secrets.PEANUTS_APP_PRIVATE_KEY }}
+        run: |
+          if [ -n "$APP_ID" ] && [ -n "$APP_KEY" ]; then
+            echo "ready=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Create GitHub App token
+        id: token
+        if: steps.app.outputs.ready == '1'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.PEANUTS_APP_ID }}
+          private-key: ${{ secrets.PEANUTS_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
       - name: Labels and the comment
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.token.outputs.token || github.token }}
+          BOT_LOGIN: ${{ steps.token.outputs.app-slug != '' && format('{0}[bot]', steps.token.outputs.app-slug) || 'github-actions[bot]' }}
           N: ${{ github.event.issue.number }}
           BODY: ${{ github.event.issue.body }}
           COMMENT: ${{ github.event.comment.body }}
@@ -52,7 +72,7 @@ jobs:
           jq -r '.comment' "$RUNNER_TEMP/t.json" > "$RUNNER_TEMP/c.md"
           [ -n "$(tr -d '[:space:]' < "$RUNNER_TEMP/c.md")" ] || exit 0
           if [ "${{ github.event_name }}" = issues ]; then
-            old=$(gh api "repos/$GITHUB_REPOSITORY/issues/$N/comments" --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- peanuts-kits triage -->")))][0].id // empty')
+            old=$(gh api "repos/$GITHUB_REPOSITORY/issues/$N/comments" --jq "[.[] | select(.user.login == \"$BOT_LOGIN\" and (.body | startswith(\"<!-- peanuts-kits triage -->\")))][0].id // empty")
             if [ -n "$old" ]; then
               gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$old" -F body=@"$RUNNER_TEMP/c.md" > /dev/null
               exit 0

@@ -1,0 +1,36 @@
+# PEANUTS: Game profile of DAEMON X MACHINA (Switch, update v786432 = 1.4.2, with the base game's files).
+# Format: see dm/games/README.md
+# Unreal Engine 4 (CRIWARE) on NVN (SDK 5.3.0). Bring-up on an Odin 2 Portal: see README.md.
+
+# ---- Identity ----
+title_id	0100B6400CA56000
+program_id	0100B6400CA56000
+
+# ---- App ----
+name	DAEMON X MACHINA
+ipa	DaemonXMachina.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v786432	1.4.2	main=937209e79e2e0e5ddcaf0bb2505e90c8	subsdk0=6dbbe68dde7a6f62d09368152b83586a	sdk=2871b9db62524ed042cb2018f618c715
+package	v786432
+shader_versions	v786432
+
+# ---- Files ----
+modules	main subsdk0 sdk
+romfs_marker	turtle/Content/Paks
+zip_store	.acb:.awb:.pak:.usm
+
+# ---- Memory ----
+# Unreal: nninitStartup reserves a 62 GB address region and its allocator takes 37 GB of it, so a 64 GB alias region for the bring-up on the Mac; the rewriter cuts the allocator (dm/tools/ue_malloc.py) and sizes the region (ue_region.py), as for SpongeBob SquarePants: Titans of the Tide
+mem_reserve	0x1028000000
+mem_alias	0x1000000000
+sys_resource	0x1000000
+
+# ---- Shader split ----
+shader_groups	/turtle/=game
+shader_note	DAEMON X MACHINA shaders
+
+# ---- Frame rate ----
+# 60 fps comes from the cut in patches.tsv (README.md, Status); the game presents at interval 1
+fps_limit	60

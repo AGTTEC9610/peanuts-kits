@@ -1,0 +1,14 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip_A6xx_A7xx_P1-Fix (Mesa 27.0.0-devel git-2648b2059f)"
+game_version = "2.0.1"
+kit_version = "1.0.0"
+app_version = "0.1-bringup"
+status = "playable"
+minutes = 10
+tested_on = "2026-12-27"
+by = "marcinsz89"
+notes = "Cold-cache run in Devnuts 0.1-bringup (3194b7cdfab9): 11.17 min wall clock (>10 min active gameplay, 39,873 frames, 7 dropped), median 59.8 fps, median window p50/p95 16.73/17.26 ms, median GPU busy 2.20 ms, peak 1814 MiB footprint / 714 MiB GPU, 0 [RED], 126 prewarm keys."

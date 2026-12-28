@@ -1,0 +1,12 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "samsung SM-S938N"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 V39 (Vulkan 1.4.367)"
+game_version = "1.0.0"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+tested_on = "2026-12-25"
+by = "ZeStupendous"

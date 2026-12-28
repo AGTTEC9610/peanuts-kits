@@ -98,7 +98,8 @@ with 0x56 exactly and is stepped over in half of the starting phases. All of thi
 kit 1.1.5 ([#1247](https://github.com/igawa6/peanuts-native/pull/1247)), which gave the clock channels the right period,
 still ran these parts at the wrong speed.
 
-The plan keeps one steady period per cap, in all five entries of a private copy of the table. The action clock now stores
+While the cap is held the plan keeps one steady period, the cap's, in all five entries of a private copy of the table (below
+the cap see [the next part](#below-the-cap)). The action clock now stores
 the ticks really owed, with the remainder carried, and the real rate. The counters, rate tables, frame lengths and three
 timeline players read those, and the two exact comparisons fire on the update that reaches or passes them. The animation
 step at `main+0x1015374` divides by the 30 fps period its data is authored at, so it reads the stock table. At 60 and 30
@@ -125,7 +126,7 @@ fast at 60 and 1.5 times as fast at 45. The plan gives these the real step; at 3
 | `main+0xaf868c`, `main+0x2d6ab64` | a wait of 10 updates in four menus | 1 update |
 | `main+0x25e998` | how long an object must stand still to count as stopped (2 or 4 updates, by the class) | 1 update |
 
-The last two never wait for fewer updates than in the game, so below 30 fps they last longer than 1/3 and 1/15 of a second.
+The last two of the table never wait for fewer updates than in the game, so below 30 fps they last longer than 1/3 and 1/15 of a second.
 
 In the 60 fps class an AI move also starts 5 or 6 updates later than in the 30 fps class (`main+0x8b5154`). That delay
 is now scaled to the cap, about 83 or 100 ms as at 60.
@@ -139,10 +140,50 @@ runs 2 ticks (33 ms) longer than at 30. Five adjust a time by about a frame (`ma
 
 The search covered every reader of the class, every use of a 30 or 60 fps constant and every field that is stepped by a
 constant once per update, found by static analysis, so code reached in an unusual way can still be missing. The physics
-steps already use the real duration. One countdown is left as it is because its start value was not found
-(`main+0x960c48`, near the trade code). The game's Lua scripts add up real seconds in their timed waits, and both calls that
+steps already use the real duration. The game's Lua scripts add up real seconds in their timed waits, and both calls that
 ask for the class (`main+0x2953320`) ignore the answer. One event, the lab warp, waits 15 updates behind a fade to black;
 that is in the game's data and stays.
+
+#### Below the cap
+
+Kit 1.1.6 gave the game the cap's period on every update, also when the device was slower than the cap. The game then ran in
+slow motion: 45 fps under a cap of 60 was 75 % of its speed, 60 fps under a cap of 120 half of it. The controller
+(`main+0x1b296d8`) now reads the counter (`cntvct_el0`) on every update and follows the real time:
+
+- It smooths the real time between updates over about 16 of them, and keeps the real time the game has not been given yet.
+- While that is under 1/16 s the cap counts as held, and every step is exactly the cap's period, as before. Late frames are
+  made up for by the ones after them, and one short hitch changes nothing.
+- Past that the step is the smoothed time and a 64th of what is owed beyond one step and 1/64 s. It moves an eighth of the way
+  there on each update, so uneven frames don't make uneven steps. A step longer than what is owed is cut by a quarter of the
+  difference, so the game doesn't run on too fast when the frames get faster.
+- The cap counts as held again when the smoothed time is within 1/128 of it and less than 1/32 s is owed.
+- A gap of more than 1/8 s, such as a load, is left out.
+- A step is never shorter than the cap's period and, at caps above 30, never longer than 32.9 ms, so the class stays the 60 fps
+  one. Under about 30 fps the game slows down, less than before. At caps of 30 and less nothing changes.
+
+| Cap | Real rate | Game speed, 1.1.6 | Game speed, 1.1.7 |
+|---:|---:|---:|---:|
+| 60 | 55 fps | 91.7 % | 100 % |
+| 60 | 45 fps | 75.0 % | 100 % |
+| 120 | 76 fps | 63.3 % | 100 % |
+| 120 | 60 fps | 50.0 % | 100 % |
+| 60 | 28 fps | 46.7 % | 92.1 % |
+| 30 | 27 fps | 90.0 % | 90.0 % |
+
+The two functions that pick the rendering resolution by the GPU's time (`main+0x113054`, `main+0x113408`) keep reading the cap's
+period. With the longer one they would accept a slower GPU and stop lowering the resolution.
+
+#### Caps above 60
+
+At 60 and below, these are the game's own:
+
+- The end of a ladder's rung and of the climb over the edge (`main+0x5556a4`) is checked before the update's own ticks are added. At
+  caps above 60 the first update is shorter than a tick, so with steps that vary a rung could end a few milliseconds before its 200
+  ms animation. The checks at `main+0x555810` and `main+0x555a14` ask for one more tick there.
+- Seven counts of updates now go up on at most sixty updates a second: `main+0x126358`, `+0x389658`, `+0x95f76c`, `+0x960c44`, `+0xab0e48`,
+  `+0x1002490` and `+0x1cdbd60`. The last one stops the game itself (`abort`) after 600.
+- Two turns took a fixed part on every update, a tenth of the angle left (`main+0x1e1da80`) and 3 degrees (`main+0x1d8dc3c`). They
+  now take the part that belongs to the step.
 
 The controller and period table hooks build on the timing variants of [FPSLocker Warehouse](https://github.com/masagrator/FPSLocker-Warehouse/blob/main/OTHER_WAYS.md)
 and [Fl4sh's timing mods](https://github.com/Fl4sh9174/Switch-Emulator-Ultrawide-FPS-Mods), checked against the executable.
@@ -151,6 +192,14 @@ Checked by running the stock and patched instructions of the patched sites in a 
 agree, apart from the landing check, one constant (0.016666 against 1/60) and, at 60, the fixed steps above. Those were
 run at 12 caps from 20 to 144 fps: real time at each from 30 up, and no change at 30. From 36 to 144 fps 32 ticks take
 520 to 556 ms, both events fire once from every starting phase tried, and 20 seconds count 1,199 or 1,200 ticks.
+
+For kit 1.1.7 the same was done with the counter stepped by the emulator: with the cap held, 53 caps from 15 to 120 fps gave the
+same steps, ticks and rates as kit 1.1.6 on every update; the table above is measured this way with even frames. With uneven
+frames around one rate, from 45 fps up, the speed stayed within 0.7 % of real time and a step changed by at most 7.2 % from one
+update to the next. With a hitch of 110 ms every 2 seconds it was 98 % and 7.7 %. Rates that swing between the cap and half of it
+within a second or less were the hardest: 91 to 98 %, and up to 11.5 %. When the frames come back to the cap after one second at
+10 fps, the game catches up by 0.13 seconds at a cap of 60 and 0.17 at 120, and a step changes by up to 16 %.
+No rung or climb over the edge ended early.
 
 ## Tested on
 
@@ -163,6 +212,11 @@ ticks while climbing and alternating steps at 40, fixed both but left rolls unre
 With this plan ladders and rolls worked and drops landed once at every cap, in one run of 8.5 minutes: 45 (2 minutes),
 40 (35 seconds), 30 (2 minutes), 20 (75 seconds), then 60 and up to 120 (2 minutes together, at 55 to 63 rendered fps).
 Frame generation was off and the player's visual mods were on. The log selects all 402 plan words and has no `[RED]` line.
+
+Kit 1.1.7 was played with a cap of 120 while the device rendered 78 to 91 fps, and the game ran at its normal speed. Earlier kits
+ran in slow motion whenever the cap was not reached. The log selects all 482 plan words and has no `[RED]` line. The runs above are
+of earlier kits.
+
 The AYN Thor timings below predate this work.
 
 ### AYN Thor, Peanuts Native 0.1.6

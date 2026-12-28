@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket 6"
+gpu = "Adreno 740"
+driver = "Turnip 8Gen3 Peanuts (2648b2059f)"
+game_version = "1.0.5"
+app_version = "0.2.1-dev"
+status = "playable"
+minutes = 21
+notes = "Carried over from README.md: 21.2-minute run (73,500+ frames) at 59.5-60.0 fps with all 3 DLC and 6 saves, no crash."
+
+[[device_reports]]
+device = "Retroid Pocket 6"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.5"
+app_version = "0.2.1-dev"
+status = "playable"
+minutes = 18
+notes = "Carried over from README.md: 18.8-minute run (65,100 frames) with 8 saves, no crash."

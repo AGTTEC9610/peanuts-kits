@@ -1,0 +1,16 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "POCO Pad X1"
+driver = "Turnip Z 0.3.0"
+game_version = "1.2"
+status = "playable"
+minutes = 12.5
+notes = "From README.md: Chapter 1 with combat, smooth, no crashes or visible rendering issues. Later chapters untested."
+
+[[device_reports]]
+device = "POCO Pad X1"
+driver = "Qualcomm"
+game_version = "1.2"
+status = "broken"
+notes = "From README.md: System driver crashes (SIGSEGV). Use TurnipZ."

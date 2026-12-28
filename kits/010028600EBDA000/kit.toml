@@ -2,9 +2,9 @@ format = "pnk/1"
 id = "peanuts/010028600ebda000"
 title_id = "010028600EBDA000"
 name = "Super Mario 3D World + Bowser's Fury"
-version = "1.0.3"
-released = "2026-12-10"
-authors = ["igawa6", "intermission88"]
+version = "1.1.0"
+released = "2026-12-24"
+authors = ["igawa6", "intermission88", "ZahakJ"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010028600EBDA000"
 
@@ -21,6 +21,12 @@ romfs_marker = "ShaderData/RenderMaterial.szs"
 
 [builds."1.2.2"]
 main = "635fe25c7cb69847f41b49f19cd9aa89"
+sdk = "204eaef83fe5e5617d0787c8ef01a080"
+status = "supported"
+shaders = "base"
+
+[builds."1.1.0"]
+main = "891687f016a18f1773d4a88ebf8a973c"
 sdk = "204eaef83fe5e5617d0787c8ef01a080"
 status = "supported"
 shaders = "base"

@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.2.0"
+status = "playable"
+minutes = 17.7
+notes = "From README.md: Opening, town, battles, first boss and ship played, no crash."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.2.0"
+status = "boots"
+minutes = 3.2
+notes = "From README.md: Short sessions without crash, but graphical glitches; how far is not said."

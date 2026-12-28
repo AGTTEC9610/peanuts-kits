@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/0100fd401ab0e000"
+title_id = "0100FD401AB0E000"
+name = "SHIN MEGAMI TENSEI V: Vengeance (Asian release)"
+version = "1.0.0"
+released = "2026-12-23"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100FD401AB0E000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100FD401AB0E000"
+engine = "ue4"
+romfs_marker = "Project/Content/Paks/pakchunk0-Switch.pak"
+
+[builds."1.0.3"]
+main = "c60bbee6786a16db3dbe806f5038f357"
+sdk = "8618895246b420329b77746b960a66ab"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

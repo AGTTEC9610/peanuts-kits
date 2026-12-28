@@ -4,6 +4,7 @@ title_id = "0100698009C6E000"
 name = "Blasphemous"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100698009C6E000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Data/resources.assets.resS"
 [builds."1.0.8"]
 main = "ab67af56a9d98348817e8b12c5af3ea1"
 sdk = "86a2afd863c99062d666226a9e7aa764"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

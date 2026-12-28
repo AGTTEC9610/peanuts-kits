@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.3"
+status = "playable"
+minutes = 34
+tested_on = "2026-12-08"
+notes = "From README.md: Played through Undead Parish with clean picture, about 60 fps. Ladders can misbehave at 60 fps."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676.53"
+game_version = "1.0.3"
+status = "ingame"
+minutes = 32
+tested_on = "2026-12-08"
+notes = "From README.md: Runs stably near 60 fps, but outdoor sky and foliage flicker severely all the time."

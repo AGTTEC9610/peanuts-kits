@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/010042000a986000"
+title_id = "010042000A986000"
+name = "DRAGON QUEST BUILDERS 2"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010042000A986000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010042000A986000"
+engine = "custom"
+romfs_marker = "LINKDATA.BIN"
+
+[builds."1.7.3d"]
+main = "4f3d7e03666af9b8aa848afac78cb7f7"
+sdk = "f7c7b7a90ecdc2d41c97508cc7236b8a"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

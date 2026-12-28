@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "1.41.2"
+status = "playable"
+minutes = 22
+tested_on = "2026-12-03"
+notes = "From README.md: Early Act 1 at 30 fps, no crash."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.41.2"
+status = "playable"
+minutes = 20
+tested_on = "2026-12-09"
+notes = "From README.md: Several card battles at 30 fps, no crash; later acts not checked."

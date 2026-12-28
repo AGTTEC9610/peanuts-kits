@@ -1,0 +1,18 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.4.1"
+status = "ingame"
+minutes = 30
+notes = "From README.md: Needs an unmerged app fix or shaded areas draw black; T30 hangs the GPU in the open zone."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.4.1"
+status = "ingame"
+notes = "From README.md: Short run only: open zone terrain missing."

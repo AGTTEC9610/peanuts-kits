@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01005ff002e2a000"
+title_id = "01005FF002E2A000"
+name = "Rayman Legends: Definitive Edition"
+version = "1.0.0"
+authors = ["pablosarm"]
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01005FF002E2A000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01005FF002E2A000"
+engine = "custom"
+romfs_marker = "bundle_nn.ipk"
+
+[builds."1.2"]
+main = "f466da1d713533c2e75f8d19d31909b6"
+sdk = "69eb4c1f08de11d8f4e9bbfb596b8472"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

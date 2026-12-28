@@ -4,6 +4,7 @@ title_id = "01001E9023920000"
 name = "Trails in the Sky 1st Chapter (Asia)"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["giftederic"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01001E9023920000"
 
@@ -22,7 +23,7 @@ romfs_marker = "movie_sc/mp4/sora_1st_ed.mp4"
 [builds."1.0.6.1"]
 main = "6656ba1b5b8ac30af10728f8b257a24c"
 sdk = "7bba185a35ee9b4d0af66a4df910a823"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

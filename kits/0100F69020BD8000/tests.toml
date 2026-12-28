@@ -1,0 +1,13 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.2"
+app_version = "0.2.1-dev"
+status = "playable"
+tested_on = "2026-12-13"
+log = "https://github.com/user-attachments/files/36282566/Gabby-1.0.2-Thor-Turnip-R2.zip"
+by = "Filip722"
+notes = "Before packaging, with the movie fix from Native #3008. Found Pandy on two cold starts, visited the music room, mixed three cupcakes and collected 38 tokens. The session time includes dialogue and loading."

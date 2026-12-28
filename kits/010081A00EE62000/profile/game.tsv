@@ -1,0 +1,43 @@
+# Game profile of Boomerang Fu (Switch, update 1.4.0 = v1507328).
+# Unity 2022.3.54f1 (IL2CPP) with FMOD on NVN, SDK 18.3.5 (same sdk and subsdk0 builds as Monster Train 2).
+# Shaders: 10,273 total (38 compute, 1 geometry, 5,119 pixel, 5,115 vertex; 10,262 from Data/, 11 from main; 5,118 variation pairs).
+
+# ---- Identity ----
+title_id	010081A00EE62000
+program_id	010081A00EE62000
+
+# ---- App ----
+name	Boomerang Fu
+ipa	BoomerangFu.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v1507328	1.4.0	main=c530fe9c67acec89586494ff3ee3d31d	subsdk0=8a72a4dcbfd375d2952288284259da94	sdk=6075151627016eef437c1312f2e3ed56
+package	v1507328
+shader_versions	v1507328
+
+# ---- Files ----
+# load order as on Horizon: main, subsdk*, sdk (subsdk0 = NintendoSDK_movie)
+modules	main subsdk0 sdk
+romfs_marker	Data/globalgamemanagers
+zip_store	.assets:.bank:.bundle:.dat:.resource:.ress:.metallib
+
+# ---- Memory ----
+# NPDM declares 16 MB system resource (virtual address memory), matching Monster Train 2 (Unity 2022.3.54f1, SDK 18.3.5).
+# Modules total ~155 MB (main 135.7 MB, sdk 12.1 MB, subsdk0 6.5 MB), so mem_used is set to 160 MB (0xa000000).
+sys_resource	0x1000000
+mem_reserve	0x140000000
+mem_alias	0x118000000
+mem_stack	0x10000000
+app_pool	0x40000000
+mem_used	0xa000000
+
+# ---- Input ----
+pad_layout	full
+
+# ---- Frame rate ----
+present_interval	display
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Boomerang Fu shaders

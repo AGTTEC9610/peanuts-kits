@@ -1,0 +1,25 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.0"
+status = "playable"
+minutes = 16.5
+tested_on = "2026-12-16"
+log = "https://github.com/user-attachments/files/36451710/run-head-T30.log"
+by = "GeigeeTech"
+notes = "The first field, mostly docked: 48 fps docked at the 60 cap. No crash. Played with this profile before it was a kit, not from the .pnk. The minutes include the title screen and loading the save."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip P1"
+game_version = "1.0.0"
+status = "playable"
+minutes = 16.8
+tested_on = "2026-12-16"
+log = "https://github.com/user-attachments/files/36451713/run-head-P1.log"
+by = "GeigeeTech"
+notes = "The first field: 55 fps docked and 60 handheld at the 60 cap. No crash. Played with this profile before it was a kit, not from the .pnk. The minutes include the title screen and loading the save."

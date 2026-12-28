@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/01008f2005154000"
+title_id = "01008F2005154000"
+name = "South Park: The Fractured but Whole"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01008F2005154000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01008F2005154000"
+engine = "custom"
+romfs_marker = "camel/sdf/nx/data/_FileList.txt"
+
+[builds."1.05"]
+main = "df15edaaf603e00cd7d8a01bd05a15c2"
+sdk = "8bb65519bc6399ab432e0ba7cdb16e2b"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

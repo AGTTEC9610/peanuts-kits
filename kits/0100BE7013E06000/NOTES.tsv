@@ -1,0 +1,4 @@
+# kit notes	format 1
+known	The world map can fall to about 50 fps even in handheld mode (720p). In docked mode (1080p), other large scenes can too.
+version	1.0.0	2026-12-23	0.2.3
+new	Builds version 1.10 and plays at the game's own 60 fps.	murizada1

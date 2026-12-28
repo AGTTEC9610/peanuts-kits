@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy Tab S8+"
+gpu = "Adreno 730"
+driver = "Turnip T30"
+game_version = "1.1.0"
+status = "boots"
+notes = "From README.md: Runs with movies and audio at about 60 fps; how far it was played is not said."

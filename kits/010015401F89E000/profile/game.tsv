@@ -1,0 +1,44 @@
+# Planet of Lana II (Wishfully, Unity 6000.0.61f1 IL2CPP, FMOD, SDK 20.5.28, NVN); see README.md
+
+# ---- Identity ----
+title_id	010015401F89E000
+program_id	010015401F89E000
+
+# ---- App ----
+name	Planet of Lana II
+ipa	PlanetOfLanaII.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v196608	1.0.3	main=0943b1d24a9ded443e3719d450440b74	subsdk0=78a16124d05e8a03d3bbda9d4eb29f41	sdk=5f92c62d545bd33edcc4fc1353350873
+package	v196608
+shader_versions	v196608
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/sharedassets22.assets.resS
+zip_store	.assets:.bank:.bundle:.dat:.mp4:.ress
+
+# ---- Memory ----
+# guess: the NPDM declares 16 MB of system resource (virtual address memory) and main never sets a heap: a 5 GB block with a 4.375 GB alias region, where the game maps its memory itself
+mem_reserve	0x140000000
+# guess
+mem_alias	0x118000000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+# tested on the current defaults (no default gate has changed anything under us since)
+baseline	1
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Planet of Lana II shaders (Unity assets and main)
+
+# ---- Frame rate ----
+# 30 fps on the Switch: the game presents at interval 2 (Unity's quality level has vSyncCount 2), and the GPU is idle meanwhile (0.4-1.6 ms a frame)
+# AYN Pocket FIT, Turnip T30, 2026-12-12: interval 2 ran at 30.0 fps; with display pacing (DM_PRESENT_INTERVAL=display in env-<title>.txt), 59.5-61 fps
+# over a long play stretch, panel up to 120 Hz, window 60 Hz. The timed walk: 3 s of stick right ends pixel-identical at 30 and 60 fps (time-based); the 30 choice held 30.0 fps steadily.
+present_interval	display
+fps_limit	60

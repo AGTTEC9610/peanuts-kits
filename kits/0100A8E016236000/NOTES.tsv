@@ -1,0 +1,7 @@
+# kit notes	format 1
+known	On a Retroid Pocket 5 with Turnip R28 in handheld mode, starting a race restarts the whole device. It does not happen in docked mode with the same driver.
+known	With TurnipZ v0.5.0 the 3D scenes can drop to about 1 fps.
+known	In docked mode with Turnip R28, the GPU driver stopped once during a race and the game closed.
+known	Played on one device (Retroid Pocket 5). Local and online play were not tried.
+version	1.0.0	2026-12-23	0.2.3
+new	Builds the base game 1.0.0. Menus run at 60 fps and 3D scenes at the 30 fps the game is made for.	mintysheep

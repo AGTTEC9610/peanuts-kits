@@ -4,6 +4,7 @@ title_id = "0100429011144000"
 name = "Subnautica"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100429011144000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Data/StreamingAssets/music.bank"
 [builds."1.23.83358"]
 main = "b3db5a1edaf8454f8cd52b31dc82fb02"
 sdk = "3644a6760469451cabc99f00c540acc2"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

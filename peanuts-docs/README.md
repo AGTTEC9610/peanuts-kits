@@ -13,17 +13,19 @@ here, apart from the app, so a game can get better the day its fix is reviewed. 
 
 - [Kits for players](players/README.md): what a kit is, where it comes from, updates, and where a problem goes.
 - [Supported games](players/supported-games.md): every game a released kit covers.
+- [Report a test](players/report-a-test.md): tell others how a game runs on your device.
 
 ## Kit creators
 
 - [Make a kit](creators/README.md): from your own dump to a released kit.
 - [The kit folder](creators/kit-folder.md): what goes where in `kits/<title ID>/`, versions and notes.
+- [How far tested](creators/how-far-tested.md): test reports, and what the app makes of them.
 - [What a kit holds](creators/what-a-kit-holds.md): the zero game data rule and the format's limits.
 - [The agents' guide](agents/README.md): bring-up, graphics, debugging and the new-game pull request, step by step.
 - [The game profile](reference/game-profile.md): every key of `game.tsv`.
 - Development pages from Peanuts Native, on what the app does with a kit: [New game](development/NEW-GAME.md),
   [Adding a game](development/adding-a-game.md), [Profile rules](development/profile-rules.md), [Build kits](development/BUILD-KITS.md),
-  [Portable .pnk kits](development/pnk-kits.md), [Core-to-kit contract](development/core/core-kit-contract.md),
+  [Portable .pnk kits](development/pnk-kits.md), [Feature gates](development/feature-gates.md), [Core-to-kit contract](development/core/core-kit-contract.md),
   [Runtime config](development/core/runtime-config.md), [Testing on Android](development/android/TESTING.md),
   [Shaders on Android](development/android/SHADERS.md), [Validation](development/core/validation/README.md).
 

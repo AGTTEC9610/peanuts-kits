@@ -1,0 +1,23 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2 Portal"
+gpu = "Adreno 740"
+driver = "Turnip 26.3.0-devel (git-62ac221a33)"
+game_version = "?"
+status = "playable"
+tested_on = "2026-12-25"
+by = "alleyu2"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+notes = "Built from kit 1.0.0 (.pnk) on app 0.2.3. Readiness WARN (only: Status on Android missing), 2,814 shaders, no missing-shader lines, 40,188 frames over 11 minutes at 59.9 fps median, past the opening into gameplay."
+
+[[device_reports]]
+device = "AYN Odin 2 Portal"
+gpu = "Adreno 740"
+driver = "Qualcomm 69e13475cb"
+game_version = "?"
+status = "playable"
+tested_on = "2026-12-23"
+by = "alleyu2"
+notes = "Unsigned test kit built from b208b0cc on app 0.2.2.1 (not this kit version). Readiness PASS, 2,814 shaders, no missing-shader lines, 1,487 frames at 56.9 fps median, past the opening into gameplay."

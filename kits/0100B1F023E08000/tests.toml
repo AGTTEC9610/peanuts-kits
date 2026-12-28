@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+status = "playable"
+minutes = 22.2
+tested_on = "2026-12-09"
+notes = "From README.md: First few levels at 60 fps without a crash. Memory address space gets nearly full."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "1.0.1"
+status = "playable"
+minutes = 15
+tested_on = "2026-12-09"
+notes = "From README.md: Levels up to the bus level at 60 fps without a crash."

@@ -1,0 +1,15 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.0"
+kit_version = "1.0.0"
+app_version = "0.2.2.1-dev"
+status = "playable"
+minutes = 10
+tested_on = "2026-12-24"
+log = "https://gist.githubusercontent.com/Filip722/6812c805cfa3a637c5740e51ee7ab8ad/raw/494cf07b4e475e70450b5dd079dd0fab0ad5511f/Peach-1.0.0-Turnip-R2.zip"
+by = "Filip722"
+notes = "Cleared two groups of guards in The Castle of Thorns. Counted only the timed movement, jumps and attacks in town. Occasional stutters at 30 fps. Restarting during the act returned to the theater lobby."

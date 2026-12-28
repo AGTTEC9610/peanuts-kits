@@ -12,7 +12,9 @@ app_category	public.app-category.games
 
 # ---- Versions ----
 build	v327680	1.0.5	main=9fe60a212cff9b9a3656ab63d4f882e5	subsdk0=ca7f78a09c547c54beac3a33ed6bf364	sdk=7bba185a35ee9b4d0af66a4df910a823
-package	v327680
+# 1.0.6: a new main; subsdk0 and sdk are 1.0.5's. Its shaders are not in the tables (shader_versions): a 1.0.6 dump builds them from its own files
+build	v393216	1.0.6	main=7a3ac38d6ad20bafec6cffbd2c3bac17	subsdk0=ca7f78a09c547c54beac3a33ed6bf364	sdk=7bba185a35ee9b4d0af66a4df910a823
+package	v393216
 shader_versions	v327680
 
 # ---- Files ----
@@ -57,9 +59,15 @@ fps_limit_max	120
 # Reviewed FPSLocker Warehouse v4 memory writes for this exact main; no executable patch or arbitrary YAML evaluation.
 fpslocker	9fe60a212cff9b9a3656ab63d4f882e5	zero_i32	0x6c516e8	2	0
 fpslocker	9fe60a212cff9b9a3656ab63d4f882e5	target_f32	0x7c738e0	2	0
+# 1.0.6 (no Warehouse config for its main): the same two variables, r.VSync and t.MaxFPS, each its TAutoConsoleVariable + 0x10 (packer/ue_cvar.py finds the
+# objects by their registered names; on 1.0.4 of DRAGON QUEST XI S it gives that game's two reviewed rows exactly). Both moved by 0x14ff0 from 1.0.5's rows
+fpslocker	7a3ac38d6ad20bafec6cffbd2c3bac17	zero_i32	0x6c666e8	2	0
+fpslocker	7a3ac38d6ad20bafec6cffbd2c3bac17	target_f32	0x7c888e0	2	0
 # PEANUTS begin: picture shapes, untested candidates (aspect_plan, dm/host/aspect_plan.h): Game settings > Display > Fill
 # NOT SEEN ON A DEVICE. Every place the 1.0.5 pack's main has the packed 1920x1080 sizes in code and the 16/9 float words (a scan of the code on 2026-11-21, no community patch behind them):
 # the 3D view may follow the screen, the 2D layer may not, or the game may draw wrongly or not start with Fill. Fit is unchanged. Take out the
 # rows that prove wrong, and list the game in peanuts/aspect-tested.tsv once a device has shown the rest right (the note says what was seen).
 aspect_plan	9fe60a212cff9b9a3656ab63d4f882e5	ratio_f32	m0x563cacc	398ee33f
+# 1.0.6: its main's one 16/9 float word, as 1.0.5's one
+aspect_plan	7a3ac38d6ad20bafec6cffbd2c3bac17	ratio_f32	m0x564d37c	398ee33f
 # PEANUTS end

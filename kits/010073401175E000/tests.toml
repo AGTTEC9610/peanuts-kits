@@ -1,0 +1,18 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.2"
+status = "playable"
+minutes = 48
+notes = "From README.md: Levels for 48 minutes at 30 fps, no crash; about one second black on new pipelines."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.2"
+status = "broken"
+notes = "From README.md: Black glitches flicker, then crash within two minutes."

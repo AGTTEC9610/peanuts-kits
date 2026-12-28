@@ -24,6 +24,15 @@ step_word	646761f643afebb379edd5e6a5151af2	d65f03c0	ret
 step_word	646761f643afebb379edd5e6a5151af2	d10503ff	orig: sub sp,sp,#0x140
 step_b	646761f643afebb379edd5e6a5151af2	0x119a324	back
 step_put	646761f643afebb379edd5e6a5151af2	0x119a320	b:at_119a320	cutscene frame time: the audio clock only below a 60 fps target (state page target fps; 0 and 30 = the original predicate)
+# Nailugger acid ball: its impact action once per ball. The ball's level-hit handler (main+0x626818, CCharClassNailuggerAcidBallMovementComponent vtable +0x328) starts the action
+# "onimpact", which makes the splash at once and deletes the ball 16.67 ms later (timeline.bmsas, CCharClassDeleteEntityEvent at key 5, tenths of a frame at 30 fps). Every hit restarts
+# it from 0. At 60 fps one frame reaches the delete; at 120 fps (8.33 ms) no frame does, so the ball stays and makes a splash on every frame until the engine's unchecked pools are empty:
+# the 1024 particle vertex buffers (write to 0x409 at main+0x16ff38), then the effect materials (read of 0x8 at main+0x1a65cc). With the cuts only the first hit starts the action, so the
+# game's own event deletes the ball. The handler is a copy of the entity-hit handler at main+0x62671c, so the first cut's room holds a test of a flag byte and a branch to that copy. The
+# flag is the padding byte [ball+0x5d9]; the second cut widens the clear of the ball's own hit flag [ball+0x5d8] at its start (main+0x626698) to both bytes
+cut	646761f643afebb379edd5e6a5151af2	0x626818	ffc300d1f44f01a9fd7b02a9fd830091081840f9137541f9930200b4	08645739880000352800805208641739bdffff1720008052c0035fd6	Nailugger acid ball level hit: onimpact once per ball (flag [x0,#0x5d9] set: return 1; else set it and b main+0x62671c, the same handler)
+cut	646761f643afebb379edd5e6a5151af2	0x6266ac	7f621739	7fb20b79	Nailugger acid ball start: strb wzr,[x19,#0x5d8] → strh wzr,[x19,#0x5d8] (clears the onimpact flag at +0x5d9 too)
 # How general each patch is and could be (dm/tools/docs_patches.py "Binding", listed in docs/agents/game-patches.md): what, its binding now, the loosest it could have (goal),
 # purpose, why; blocked or kept: why the gap stays open (cannot close yet, or left open on purpose); checked: what was checked on game files (else a judgement)
 binding	what=cutscene frame time from the game clock at a 60 fps target	now=build	goal=unreviewed	purpose=frame rate	why=the engine's per-frame function picks the cutscene's audio clock over the game clock by a predicate at a fixed offset
+binding	what=Nailugger acid ball: its impact action once per ball	now=build	goal=game	purpose=crash	why=the game's own projectile code restarts the impact action on every hit, so above 60 fps its delete event is never reached; the handler could be found by its fingerprint in another build

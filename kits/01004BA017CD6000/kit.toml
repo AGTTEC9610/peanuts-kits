@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01004ba017cd6000"
+title_id = "01004BA017CD6000"
+name = "Biomutant"
+version = "1.0.0"
+authors = ["stiben7"]
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01004BA017CD6000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01004BA017CD6000"
+engine = "ue4"
+romfs_marker = "Biomutant/Content/Paks/Biomutant-Switch.pak"
+
+[builds."?"]
+main = "5be02e1373bde2cc4a91a4430523f066"
+sdk = "d5a1029a57d8cd4fdf4eacad87b0cfd0"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

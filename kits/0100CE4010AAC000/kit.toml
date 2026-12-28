@@ -4,6 +4,7 @@ title_id = "0100CE4010AAC000"
 name = "FINAL FANTASY CRYSTAL CHRONICLES Remastered Edition"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CE4010AAC000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Data/StreamingAssets/Videos/TitleCredit_Int_High.mp4"
 [builds."1.0.3"]
 main = "e1d8b399b787ae4186bc974403a82d97"
 sdk = "5fd4f531c1195e9e5510c9e73f22cd39"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

@@ -4,6 +4,7 @@ title_id = "0100E8B028B54000"
 name = "Trails in the Sky 2nd Chapter (Asia)"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["giftederic"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E8B028B54000"
 
@@ -22,7 +23,7 @@ romfs_marker = "multilang_resource_list.json"
 [builds."1.0.3a"]
 main = "7e1de35bfa52f4a89320ed2eb9c09948"
 sdk = "148394139d9d26ca8afd5c9ba5d30601"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

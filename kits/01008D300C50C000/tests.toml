@@ -1,0 +1,14 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Xiaomi 25053PC47I"
+gpu = "Adreno 825"
+driver = "Turnip_A8xx_P1-Fix (Vulkan 1.4.370)"
+game_version = "6.0.0"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "menus"
+tested_on = "2026-12-28"
+log = "https://github.com/user-attachments/files/36907748/01008D300C50C000-20261228-083151.log"
+by = "Thudham"
+notes = "Goes in menu, unable to play any game"

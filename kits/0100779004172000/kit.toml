@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/0100779004172000"
+title_id = "0100779004172000"
+name = "Golf Story"
+version = "1.0.0"
+released = "2026-12-26"
+authors = ["marcinsz89"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100779004172000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "0100779004172000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/ui.bundle"
+
+[builds."1.0.1"]
+main = "fcedea4c677dd64398c5c4bf0e3917ce"
+sdk = "96f688a953f4f50d9eb17bb0cd5976aa"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

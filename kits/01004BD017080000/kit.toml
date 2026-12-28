@@ -4,6 +4,7 @@ title_id = "01004BD017080000"
 name = "Suikoden I&II HD Remaster"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["ydorb-design"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01004BD017080000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Data/StreamingAssets/Movie/GS2_OP_HD_JPN.VP9.usm"
 [builds."1.0.3"]
 main = "a481e5e6a88fdfb77e3bb158c3b89b7b"
 sdk = "f6931914435114887d4648aaeeac3f90"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

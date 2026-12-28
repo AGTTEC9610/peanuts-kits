@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy Z Fold6"
+gpu = "Adreno 750"
+driver = "Qualcomm 886.6 custom"
+game_version = "1.0.0"
+status = "playable"
+tested_on = "2026-12-14"
+notes = "From README.md: Plays and saves with custom 886.6 driver, some 30 fps stretches. System driver crashes after the movies."

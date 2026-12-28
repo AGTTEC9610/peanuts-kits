@@ -1,0 +1,20 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.2.8"
+status = "boots"
+tested_on = "2026-12-04"
+notes = "From README.md: Older build ran 17,682 frames without a crash; how far it got is not said."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.2.8"
+status = "playable"
+minutes = 10.5
+tested_on = "2026-12-18"
+notes = "From README.md: Field, battles, movie and saving at 60 fps, no crash."

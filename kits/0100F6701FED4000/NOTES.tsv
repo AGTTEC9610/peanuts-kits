@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.0.3	2026-12-24	0.2.3
+changed	Brings its own fix for wrong shadows on Turnip drivers, which the app does not have built in any more.	igawa6
 version	1.0.2	2026-12-20	0.2.3
 changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.0.1	2026-12-10	0.2.0	d5ef4024f7797b519b75ecaf7647b04ce027c17d2089bc43a47e42f90f72177e

@@ -1,0 +1,29 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T31v2 27.0.0-T31v2-1.4.368"
+game_version = "1.0.3"
+kit_version = "1.0.0"
+app_version = "0.2.2.1-dev"
+status = "playable"
+minutes = 37
+tested_on = "2026-12-25"
+log = "https://github.com/user-attachments/files/36854434/0100D250083B4000-20261225-001228.log"
+by = "recon117"
+notes = "Profile from Peanuts Native dev 8b1de89a (same files as this kit), not built from the .pnk. New game through the ship, the first boss and the Shivering Shore; median 59.9 fps, slowest 5 s window 58.0; no crash."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 69e13475cb"
+game_version = "1.0.3"
+kit_version = "1.0.0"
+app_version = "0.2.2.1-dev"
+status = "playable"
+minutes = 15
+tested_on = "2026-12-25"
+log = "https://github.com/user-attachments/files/36854432/0100D250083B4000-20261225-010234.log"
+by = "recon117"
+notes = "Profile from Peanuts Native dev 8b1de89a (same files as this kit), not built from the .pnk. Median 59.8 fps, slowest 5 s window 58.5; no crash."

@@ -1,0 +1,23 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Xiaomi POCO F7"
+gpu = "Adreno 825"
+driver = "Turnip v32"
+game_version = "1.0.0"
+status = "ingame"
+notes = "From README.md: Versus and training run at 60 fps, but Story Mode hangs on the loading screen."
+
+[[device_reports]]
+device = "Retroid Pocket Nova"
+driver = "Turnip V39"
+game_version = "1.33"
+status = "playable"
+notes = "From README.md: Battles at 60 fps with a few dropped frames. Story, arcade and online not checked."
+
+[[device_reports]]
+device = "Retroid Pocket Nova"
+driver = "Qualcomm"
+game_version = "1.33"
+status = "broken"
+notes = "From README.md: The stock driver hangs the GPU at the lobby warp. Use Turnip."

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010087701b092000"
+title_id = "010087701B092000"
+name = "Persona 5 Tactica"
+version = "1.0.0"
+released = "2026-12-24"
+authors = ["tapionallanaire"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010087701B092000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010087701B092000"
+engine = "unity"
+romfs_marker = "Data/globalgamemanagers"
+
+[builds."1.1.0"]
+main = "b6333790be11542c03ff0ae1d550f34b"
+sdk = "3053b22935e32ddf15ef81997603e5c2"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

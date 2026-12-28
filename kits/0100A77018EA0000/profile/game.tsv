@@ -1,0 +1,22 @@
+# Dragon Quest Monsters: The Dark Prince, base 1.0.0. See README.md.
+title_id	0100A77018EA0000
+program_id	0100A77018EA0000
+name	Dragon Quest Monsters: The Dark Prince
+ipa	DragonQuestMonstersTheDarkPrince.ipa
+app_category	public.app-category.games
+
+build	v0	1.0.0	main=221c19c45e821e7ce155f734e979a800	subsdk0=d0f13015e5badf2243d60a2bc9b978dd	sdk=3644a6760469451cabc99f00c540acc2
+package	v0
+shader_versions	v0
+modules	main subsdk0 sdk
+romfs_marker	Data/globalgamemanagers
+zip_store	.assets:.awb:.dat:.ress
+
+# Alias raised to 16 GiB from the generated 4.375 GiB, where the game crashed; measured basis in README.md, Memory.
+# The NPDM declares 16 MiB of system resource.
+mem_reserve	0x440000000
+mem_alias	0x400000000
+sys_resource	0x1000000
+
+shader_groups	/Data/=data
+shader_note	Dragon Quest Monsters: The Dark Prince shaders

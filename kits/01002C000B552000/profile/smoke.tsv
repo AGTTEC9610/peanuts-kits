@@ -1,0 +1,11 @@
+# Boot smoke route for a phone (CONTRIBUTING.md, The smoke route): key <TAB> value; not run on a Mac, so it has android_ rows only
+# Fresh save through the title (L + R), the licence agreement and the privacy policy (the route pages through both and accepts them), "No" to the
+# motion control help, the button help and the calibration, seven news cards, then Taiko mode, the first controller, DON-chan and the first song offered
+# on Easy. The song is on screen from about frame 12200 (203 s); no notes are hit.
+# Written without any add-on in the game's folder, the game's text in Spanish; frames counted by a build with the fix for GitHub issue #2462.
+android_save	new
+android_keys	f3800:L+R~f20,f4100:Right~f6*18/45,f5000:A~f6,f5200:Right~f6*7/45,f5600:A~f6,f6000:Right~f6,f6060:A~f6,f6300:Right~f6,f6360:A~f6,f6900:Right~f6,f6960:A~f6,f7600:A~f6*7/330,f10000:A~f6,f10360:A~f6,f11000:A~f6,f11500:A~f6,f11950:A~f6
+android_secs	240
+android_reach	13000@235
+android_window	212	20
+android_shots	95,180,215,232

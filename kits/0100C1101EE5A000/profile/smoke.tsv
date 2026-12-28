@@ -1,0 +1,9 @@
+# Fresh save through the splash screens and main menu into the opening sequence.
+# Measured on Android (Samsung Galaxy S24 Ultra, Turnip 27.0.0-R2, 60 fps cap): frame 2400 presented by ~53 s, frame 3000 by ~66 s.
+save	new
+keys	f600:A*10/120
+secs	80
+reach	2400@65
+window	50	20
+shots	45,65
+hang	20

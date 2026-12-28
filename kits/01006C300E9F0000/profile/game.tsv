@@ -12,6 +12,9 @@ ipa	DragonQuestXIS.ipa
 app_category	public.app-category.role-playing-games
 
 # ---- Versions ----
+# 1.0.3 (v196608) has 1.0.4's main, subsdk0 and sdk builds, so the cuts and the fpslocker rows below serve it too. Its row comes first: the host answers
+# GetDisplayVersion with the last row of a main build. Its shaders are not in the tables (shader_versions): a 1.0.3 dump builds them from its own files
+build	v196608	1.0.3	main=1719aabfa5eae42b132b65770b871288	subsdk0=93ff8252d975adf07230cb86c83301c5	sdk=fcf93a41b08c5193a1410d262602dc62
 build	v262144	1.0.4	main=1719aabfa5eae42b132b65770b871288	subsdk0=93ff8252d975adf07230cb86c83301c5	sdk=fcf93a41b08c5193a1410d262602dc62
 package	v262144
 shader_versions	v262144

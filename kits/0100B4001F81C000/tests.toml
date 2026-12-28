@@ -1,0 +1,25 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip T30 (PurpleVK 26.3.0-devel, git-62ac221a33)"
+game_version = "1.1.14"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+tested_on = "2026-12-26"
+by = "rossmessing"
+notes = "10 minutes on the Rig after Darkside. Mostly 60 fps, 35 in the busiest 3D view, no crash."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "1.1.14"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+tested_on = "2026-12-26"
+by = "rossmessing"
+notes = "5 minutes. Nothing drawn wrong, but slower than Turnip: 27 fps in the busiest 3D view. Run before recommend was added."

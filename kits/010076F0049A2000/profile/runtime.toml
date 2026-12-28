@@ -87,7 +87,10 @@ package = "v65536"
 romfs_marker = "data00.cpk"
 shader_note = "Bayonetta shaders"
 baseline = 0
-builds = ["v65536\t1.1\tmain=1f4a4708615f76f7cad4f12b5c417806\tsubsdk0=a82aa14c5d5a359ad04dc4eab9f5d590\tsdk=8ceabb1750539c3874cc9fab45cab335"]
+builds = [
+    "v0\t1.0\tmain=7ae22ddabce854f51e76ed76a773cdd3\tsubsdk0=30fe832b279d4b7c7b63023c995db787\tsdk=62f4861a97688ee05cea47bf75411279",
+    "v65536\t1.1\tmain=1f4a4708615f76f7cad4f12b5c417806\tsubsdk0=a82aa14c5d5a359ad04dc4eab9f5d590\tsdk=8ceabb1750539c3874cc9fab45cab335",
+]
 android_builds = []
 cheats = []
 devtools = []

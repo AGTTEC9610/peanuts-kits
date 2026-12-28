@@ -1,0 +1,32 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "2.1.0"
+status = "playable"
+minutes = 30
+notes = "From README.md: New game through forest, Rasheans and world map battles at 60 fps, no crash."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "2.1.0"
+status = "playable"
+minutes = 26
+notes = "From README.md: Played to world map at 60 fps with push descriptors off; with them on, a sprite draws as atlas tiles."
+
+[[device_reports]]
+device = "samsung SM-S918B"
+gpu = "Adreno 740"
+driver = "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)"
+game_version = "2.1.0"
+kit_version = "1.0.1"
+app_version = "0.2.3"
+status = "playable"
+minutes = 1
+tested_on = "2026-12-25"
+by = "CoderSoLid"
+notes = "I just can't use the cheat in Peanut, but I can in Eden. The cheat I use is below. [54B55157030F6A82.txt](https://github.com/user-attachments/files/36849012/54B55157030F6A82.txt)"

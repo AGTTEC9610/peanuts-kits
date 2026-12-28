@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.0.2	2026-12-21	0.2.3
+fixed	Keeps the action and countdown in sync with real time from 30 to 60 fps in game version 1.0.1.	Filip722	2623
 version	1.0.1	2026-12-20	0.2.3
 changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.0.0	2026-12-10	0.2.0	ff1f3ae4c227b8f38eabbad998169a4b588c188f21c67e96014b91178067cf70

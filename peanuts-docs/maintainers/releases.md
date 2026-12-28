@@ -4,7 +4,7 @@ Kits are released here, apart from the app. A release is a GitHub release named 
 holds every kit that is new or changed since the release before, and three files about all of them:
 
 - `feed.json`: what the app reads. One entry per released kit: title ID, name, kit version, tier, ABI, SHA-256, its download address and
-  the oldest app it needs. An unchanged kit keeps the address of the release that first carried it, so every release's feed lists every kit
+  the oldest app it needs, and how far each game version was played. Its `serial` grows with every release. An unchanged kit keeps the address of the release that first carried it, so every release's feed lists every kit
   and only new kits are uploaded.
 - `feed.json.sig`: the feed's Ed25519 signature by the release key.
 - `delegations.toml` and `revocations.toml`: the root-signed trust lists of `trust/public/`, so a phone learns a new release key, or a

@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.01"
+status = "playable"
+minutes = 33
+notes = "From README.md: 33 minutes at 30 fps without a crash; a 30 minute run at 60 fps also held. Needs the title screen app fix."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676.53"
+game_version = "1.01"
+status = "ingame"
+minutes = 15
+notes = "From README.md: Crashes in the driver after about 15 minutes and draws a heavy doubled motion blur."

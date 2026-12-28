@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/0100521017b2a000"
+title_id = "0100521017B2A000"
+name = "HARVESTELLA"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100521017B2A000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100521017B2A000"
+engine = "ue4"
+romfs_marker = "Harvestella/Content/Paks/Harvestella-Switch.ucas"
+
+[builds."1.0.2"]
+main = "249eab9bf046c5eaa81b647f5ac8b91f"
+sdk = "2bf3519216f5b9d3e8ce26863c2e98b6"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

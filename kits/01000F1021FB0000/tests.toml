@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+status = "playable"
+minutes = 10
+tested_on = "2026-12-21"
+notes = "From README.md: Walking and a battle at 30 fps without a crash."

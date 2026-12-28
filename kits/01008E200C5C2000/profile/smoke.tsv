@@ -1,0 +1,9 @@
+# Fresh save: the title screen, the opening text, then the tutorial song, which plays by itself (AUTO PLAY) with the on-screen button hints.
+# Recorded with DM_REC on a Samsung Galaxy S20 FE (Turnip T30), 2026-12-21; the stick, touch and shake steps of the recording left out
+save	new
+keys	f909:A~f5,f1225:B~f14,f1303:A~f4,f1602:A~f11,f1666:A~f9,f1853:A~f6,f2032:A~f6,f2058:A~f8,f2074:A~f9,f2088:A~f2,f2094:A~f18,f2257:A~f8,f2787:X~f5,f2813:X~f13,f2873:Y~f5,f2890:A~f8,f2911:A~f6,f2936:Y~f9,f2968:A~f13,f3025:Y~f6
+secs	80
+reach	3300@75
+window	60	15
+shots	60,75
+hang	20

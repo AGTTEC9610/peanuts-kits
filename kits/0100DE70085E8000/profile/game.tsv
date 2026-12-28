@@ -1,0 +1,52 @@
+# Outlast 2 (Red Barrels), base game 1.0.0 (NCM v0), SDK 4.4.1, NVN, Unreal Engine 3, Wwise.
+# Profile made from a survey of the user's own .nup (read in place, no extraction of the RomFS); bring-up on Android is still open. See README.md.
+# Format: see dm/games/README.md.
+
+# ---- Identity ----
+title_id	0100DE70085E8000
+program_id	0100DE70085E8000
+
+# ---- App ----
+name	Outlast 2
+ipa	Outlast2.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v0	1.0.0	main=f18acda7a11cb2875beda73d69d915a1	subsdk0=d367871ea581edfb44fe7f9b934487de	sdk=9f834fc45b7849a9472b28f7167698f1
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+# every module main imports from; the seven APEX/PhysX NROs the RomFS registers (.nrr) are collected at run time and import nothing main subsdk0 sdk do not supply
+modules	main subsdk0 sdk
+romfs_marker	OLGame/CookedSwitch/PluginInfo.xml
+zip_store	.bnk:.mp4:.nro:.ol2:.tfc:.upk:.wem:.xml:.xxx:.metallib
+
+# ---- Memory ----
+# The NPDM declares 16 MB of system resource (virtual address memory), as Outlast: Bundle of Terror's does.
+# Its sdk and subsdk0 builds are the same builds (9f834fc4…, d367871e…), and its measured layout is carried over
+# here: a 5 GB block with a 512 MB alias region, leaving a 4.0 GB guest heap region for the heap the SDK
+# sets (~3.13 GB on Outlast), instead of the survey guess's 4.375 GB alias region that leaves the heap 128 MB.
+# Survey values, not measured on this game: confirm at bring-up.
+mem_reserve	0x140000000
+mem_alias	0x20000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x1000000
+
+# ---- Aspect ratio ----
+# Game settings > Aspect ratio (dm/games/README.md "Aspect ratio without a variant"): a picture shape wider
+# than 16:9 that the view follows (dm/host/android/ol2_wide.c, patches.py OBS rows). Screen shape (the phone
+# window's own 19.5:9..21:9) works the same way; 16:9 and narrower stay as shipped.
+aspect	21:9
+
+# ---- Frame rate ----
+# 60 fps (30 on the Switch): patches.py raises UE3's MaxTickRate to 60 and asks
+# present interval 1; present_interval display + fps_limit 60 keep the host
+# presenting every display tick at up to 60.
+present_interval	display
+fps_limit	60
+
+# ---- Shader split ----
+shader_groups	/OLGame/=olgame /.nrr/=nrr
+shader_note	Outlast 2 shaders (Unreal Engine 3, SDK 4 LZ4 caches and cooked packages)

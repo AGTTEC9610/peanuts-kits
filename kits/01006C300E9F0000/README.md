@@ -1,7 +1,7 @@
 # DRAGON QUEST XI S: Echoes of an Elusive Age – Definitive Edition (`01006C300E9F0000`)
 <!-- games table row: sdk=7.3.2 | engine=Unreal Engine 4.18 -->
 
-Update 1.0.4 (v262144) over the base game, SDK 7.3.2. Square Enix, Unreal Engine 4.18 (legacy version 4 paks, LZ5-compressed) on NVN, with Square Enix's own sound driver (`SQEX::Sd`, "SEAD") on the audio renderer. Modules `main`, `subsdk0` (the movie module, driven by Unreal's Switch movie player: WebM, VP9 with two 6-channel Vorbis tracks) and `sdk`; the `sdk` is the same build as Super Mario Odyssey 1.4.1's ([0100000000010000](../0100000000010000/README.md)), and Raging Loop ([010020400E1C2000](../010020400E1C2000/README.md)) runs this game's `sdk` and `subsdk0` builds. Plays on the iPhone; 60 fps (30 on the Switch) by the host's writes of Unreal's frame limits.
+Update 1.0.4 (v262144) over the base game, SDK 7.3.2; update 1.0.3 (v196608) is registered too (see [Update 1.0.3](#update-103)). Square Enix, Unreal Engine 4.18 (legacy version 4 paks, LZ5-compressed) on NVN, with Square Enix's own sound driver (`SQEX::Sd`, "SEAD") on the audio renderer. Modules `main`, `subsdk0` (the movie module, driven by Unreal's Switch movie player: WebM, VP9 with two 6-channel Vorbis tracks) and `sdk`; the `sdk` is the same build as Super Mario Odyssey 1.4.1's ([0100000000010000](../0100000000010000/README.md)), and Raging Loop ([010020400E1C2000](../010020400E1C2000/README.md)) runs this game's `sdk` and `subsdk0` builds. Plays on the iPhone; 60 fps (30 on the Switch) by the host's writes of Unreal's frame limits.
 
 Status: brought up on the Mac through the opening movie, the title (name entry, system settings), the prologue movie (skipped with +) and into free play at Cobblestone Tor (the hero, Gemma, the villagers, the HUD and the minimap), at 30 fps with sound and saves; no red line, about 2.1 GB resident (1.1 GB of it Metal allocations), 1.5 GB mapped in the guest. Playable on an iPhone.
 
@@ -16,6 +16,13 @@ On the release list from 0.1.10 (`release/release-titles.txt`, so in the default
 | Node area cut 1 GB → 62 MB (`sdk+0x32c460` / `+0x32c500`) and 2 MB alignment for regions of 4 MB and more, as SDK 20 (`sdk+0x32c664`, `+0x32c66c`, `+0x32c670`) | `packer/sdk_patches.py` SDK-wide rules, `sdk` build `fcf93a41…` | together they put the engine region 64 MB into the alias region; the 1 GB alignment would have put it 1 GB in; see [Memory](#memory) |
 | Engage's 5 GB block: `mem_reserve 0x140000000`, `mem_alias 0x118000000`, `mem_stack 0x10000000`, `app_pool 0xCD500000` | `game.tsv` | 256 MB in front + 4.375 GB alias region + 256 MB stack region + 128 MB heap region (the game sets no heap) |
 | `pad_layout full` | `game.tsv` | a 3D game: D-pad, right stick (camera) and L3 / R3 on the iPhone's virtual gamepad |
+
+## Update 1.0.3
+
+- Update 1.0.3 (`v196608`) has 1.0.4's three builds: `main` `1719aabf…`, `subsdk0` `93ff8252…` and `sdk` `fcf93a41…` (read from the update's ExeFS, 2026-12-17). So the `sdk` cuts, the rewriter's Unreal rules and the six `fpslocker` rows of that `main` serve it unchanged, and `game.tsv` registers it with the same build IDs.
+- Its row comes before 1.0.4's: the host answers `GetDisplayVersion` with the last row of a `main` build, so the game reads 1.0.4 on a 1.0.3 dump too.
+- Its RomFS is not 1.0.4's (the update is 94 MB, with its own `_P` patch paks). `shader_versions` stays 1.0.4, so a 1.0.3 dump builds its shader tables from its own files. On the device that full split found 38,892 shaders, as many as the tables have; the tables themselves were not compared (the repository has no LZ5 decoder off the Mac host).
+- Run on the AYN Thor (Snapdragon 8 Gen 2, Android 13), Turnip `Turnip_A6xx_A7xx_P1` (Mesa 27.0.0-devel), 2026-12-18, with 1.0.3 and the five DLC: Prepare takes 1.0.3 as a supported version (no Try anyway). The game stopped a few seconds in on its own assertion `PSO CommandMemory OOM Event` until the app's BindProgram record was made small again. 1.0.4 stops the same way without it (Peanuts Native issue #3283), and the fix is on the app's `dev` since 2026-12-22, after 0.2.2.1 (its pull requests #3387 and #3723). This run used an earlier fix of the same cause, pull request #3452; the one on `dev` was not run with 1.0.3. With #3452's fix, more than 10 minutes of play at the 60 cap: 59.5 to 60 fps, frame time p50 16.67 ms and p95 16.7 to 18.7 ms, GPU 3 to 15 ms a frame, memory steady at about 2.5 GB.
 
 ## Frame rate
 
@@ -87,6 +94,7 @@ General host changes first needed here; each applies to every game:
 
 ## Open
 
+- Update 1.0.3: the caps other than 60 were not timed, and the area played was not Cobblestone Tor, where 1.0.4 measured 48 to 49 fps at 60, so the two are not compared.
 - The engine region's gate (4.06 GB instead of the 4064 MB `game_args` gave) has not been run on this game yet: the `[mem] Unreal's engine region` line in a boot's log shows it.
 - The bring-up status (development.md) says 30 fps on the Mac; its frame-rate entry says 60 fps on the Mac with `fps_target 60`. No source records a 60 fps run on the iPhone, while the player-facing README lists the game as 60 fps with 1.0.4.
 - 22 geometry shaders (one-pass cube shadows) do not build.

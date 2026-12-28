@@ -1,0 +1,11 @@
+# Fresh save through the boot logos and the title, A every half second from frame 150 (about 5 s), into the game's opening scene.
+# Measured on Android only (AYN Thor, Turnip 27.0.0-R2, mods off, fresh save, 2026-12-07): the run presented frame 1803 at 60.1 s and
+# was in the game's 41-draw scene from about 50 s. Route written on that build, which counted every presented frame twice (GitHub issue #2462).
+# Frame steps halved by peanuts/scripts/smoke_halve.py: written on a phone against the doubled frame count before GitHub issue #2462 was fixed.
+save	new
+keys	f150:A*120/15
+secs	70
+reach	1800@62
+window	40	20
+shots	45,65
+hang	20

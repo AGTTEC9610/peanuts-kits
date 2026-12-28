@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Not named"
+driver = "Turnip 26.2.0-R5"
+game_version = "1.0.2"
+status = "menus"
+tested_on = "2026-11-17"
+notes = "From README.md: Title and opening movie run at about 30 fps. No gameplay, combat or saving tested."
+
+[[device_reports]]
+device = "Not named"
+driver = "Qualcomm"
+game_version = "1.0.2"
+status = "menus"
+tested_on = "2026-11-17"
+notes = "From README.md: Only the title screen checked, about 30 fps, 45.6 fps with a 60 cap. No gameplay."

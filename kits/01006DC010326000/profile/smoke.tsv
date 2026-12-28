@@ -1,0 +1,6 @@
+# An empty save, no input: boot to the title. Reach from the first run on the AYN Thor (Turnip T30, 2026-12-11, an empty save and an empty cache):
+# frame 2 at 40.3 s after the 36 s preparing step, frame 684 at 57.0 s, then about 58 fps; with the cache warm that step takes seconds, so frame 1,500 by 60 s leaves room.
+save	new
+secs	70
+reach	1500@60
+shots	40,60

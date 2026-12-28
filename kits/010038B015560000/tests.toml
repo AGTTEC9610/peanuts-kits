@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.5.0"
+status = "menus"
+minutes = 9
+notes = "From README.md: Reached the first battle turn at Orbonne at 59.5 fps, no crash in 9 minutes."

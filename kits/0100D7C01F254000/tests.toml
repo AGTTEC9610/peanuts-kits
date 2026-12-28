@@ -1,0 +1,26 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.2"
+status = "playable"
+notes = "From README.md: Combat, audio and boat travel in DQ II checked, no issues reported."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.53"
+game_version = "1.0.2"
+status = "boots"
+notes = "From README.md: Launches, but the scene is severely overexposed. Use Turnip."
+
+[[device_reports]]
+device = "AYANEO Pocket S2"
+gpu = "Adreno 750"
+driver = "Turnip T30"
+game_version = "1.0.2"
+status = "menus"
+tested_on = "2026-12-05"
+notes = "From README.md: Only the Square Enix opening checked; longer play and saving not tested."

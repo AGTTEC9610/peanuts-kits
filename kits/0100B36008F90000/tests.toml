@@ -1,0 +1,16 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "7.0.0"
+status = "menus"
+notes = "From README.md: Menus, team management and the school walk. No match played yet."
+
+[[device_reports]]
+device = "Not named"
+driver = "Qualcomm"
+game_version = "7.0.0"
+status = "menus"
+notes = "From README.md: School scene was washed out white; fixed in the host, fix not confirmed on this driver."

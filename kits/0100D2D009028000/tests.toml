@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "vivo V2404"
+gpu = "Adreno 720"
+driver = "Qualcomm 0x802a4001"
+game_version = "1.0.3"
+status = "broken"
+notes = "From README.md: Coloured blocks, then a GPU hang after about 80 seconds. Use Turnip."
+
+[[device_reports]]
+device = "vivo V2404"
+gpu = "Adreno 720"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.3"
+status = "playable"
+minutes = 9
+tested_on = "2026-12-07"
+notes = "From README.md: Plays at 30 fps from a new save, no crash."

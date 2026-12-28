@@ -1,0 +1,36 @@
+# Game profile of Biomutant (Switch, base game v0). Started from the draft scripts/build_ipa_from_nsp.py writes (survey with dm/games/profile_guess.py), then checked by running it: see README.md
+# 01004BA017CD6000, SDK 15.3.0
+
+# ---- Identity ----
+title_id	01004BA017CD6000
+program_id	01004BA017CD6000
+
+# ---- App ----
+name	Biomutant
+ipa	Biomutant.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v0	?	main=5be02e1373bde2cc4a91a4430523f066	subsdk0=34577ede441d6dddaa1af845b7869356	sdk=d5a1029a57d8cd4fdf4eacad87b0cfd0
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Biomutant/Content/Paks/Biomutant-Switch.pak
+zip_store	.nro:.pak:.ttf:.metallib
+
+# ---- Memory ----
+# Unreal: nninitStartup reserves a 62 GB address region and its FMallocBinned3 takes 37 GB of it, so a 64 GB alias region for the bring-up on the Mac. The rewriter cuts the allocator in any Unreal 4 / 5 main (dm/tools/ue_malloc.py) and gives the region what the alias region has room for (dm/tools/ue_region.py), so an iPhone takes a smaller guest block, as Octopath Traveler 0's profile (docs/reference/memory.md)
+mem_reserve	0x1028000000
+mem_alias	0x1000000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+
+# ---- Shader split ----
+# the decoded shader code archives: the engine's global shaders and the game's material shaders
+shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
+shader_note	Biomutant shaders

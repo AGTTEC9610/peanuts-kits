@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/010044500c182000"
+title_id = "010044500C182000"
+name = "Sid Meier's Civilization VI"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010044500C182000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "010044500C182000"
+engine = "custom"
+romfs_marker = "Base/Platforms/NX64/BLPs/UI/Icons.blp"
+
+[builds."1.2.19"]
+main = "56dc86f30efa78d01071458d31be8d25"
+sdk = "5fd4f531c1195e9e5510c9e73f22cd39"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

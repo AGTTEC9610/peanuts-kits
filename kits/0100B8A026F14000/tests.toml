@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 3"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 V39"
+game_version = "1.0.1"
+status = "playable"
+minutes = 6.5
+tested_on = "2026-11-29"
+notes = "From README.md: From title into play at about 60 fps. Changing voice language stops drawing until restart."
+
+[[device_reports]]
+device = "AYN Odin 3"
+gpu = "Adreno 830"
+driver = "Qualcomm"
+game_version = "1.0.1"
+status = "playable"
+minutes = 1
+tested_on = "2026-11-29"
+notes = "From README.md: About a minute of play at 60 fps, no errors logged."

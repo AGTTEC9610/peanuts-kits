@@ -4,6 +4,7 @@ title_id = "0100F3400332C000"
 name = "Xenoblade Chronicles 2 (Japan)"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["darkwuta"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F3400332C000"
 

@@ -4,7 +4,7 @@
 //! A kit folder (`kits/<title ID>/`) and the `.pnk` made from it.
 //!
 //! The folder holds the archive's files as they are in the archive, plus files that stay in the repository:
-//! `README.md` (the game's notes), `NOTES.tsv` (the kit's versions and what each changed) and `extra/` (files the app
+//! `README.md` (the game's notes), `NOTES.tsv` (the kit's versions and what each changed), `tests.toml` (who played it, on what) and `extra/` (files the app
 //! release and the PC builder take, which no kit carries: code, `vk_programs.bin` and `pc_build.tsv`). `kit.toml` in the
 //! folder has no `[modules]` table; packing adds it from the files, so a digest is never edited by hand.
 
@@ -13,18 +13,19 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use pnk_format::{
-    MAX_ARCHIVE_BYTES, MAX_MANIFEST_BYTES, MAX_TABLE_BYTES, MAX_UNPACKED_BYTES, TrustPolicy, build_pnk_zip_with_cert,
-    canonical_tree_digest, check_needs, is_feature_name, is_shader_table, module_for_path, parse_kit_manifest, sha256_hex, sign_kit_toml, validate_zero_game_data,
+    MAX_ARCHIVE_BYTES, MAX_UNPACKED_BYTES, TrustPolicy, build_pnk_zip_with_cert,
+    canonical_tree_digest, check_needs, is_feature_name, max_entry_bytes, module_for_path, parse_kit_manifest, sha256_hex, sign_kit_toml, unknown_words, validate_zero_game_data,
 };
 
 use crate::Res;
 use crate::feed::Index;
 use crate::notes::{Notes, newer, semver};
+use crate::reports;
 
 /// The cross-game fix kit's folder name (pnk-kits.md, "Fix table").
 pub const FIXES_ID: &str = "fixes";
 /// Files and folders of a kit folder that never go into its archive.
-pub const REPO_ONLY: [&str; 3] = ["README.md", "NOTES.tsv", "extra"];
+pub const REPO_ONLY: [&str; 4] = ["README.md", "NOTES.tsv", "extra", crate::reports::FILE];
 /// What `extra/` may hold: code (the app's tools.zip carries it), `vk_programs.bin` and the PC builder's file.
 pub const EXTRA_FILES: [&str; 2] = ["vk_programs.bin", "pc_build.tsv"];
 
@@ -111,16 +112,35 @@ pub fn parse_features(text: &str) -> Res<Vec<Feature>> {
     Ok(out)
 }
 
-/// What is wrong with a kit's `needs` and `min_app`: every name is a known feature, a game.tsv key that works only with a feature
-/// newer than the first app that reads kits (`base`) has its feature named, and min_app is the newest app the needs come with.
+/// What is wrong with a kit's `needs` and `min_app`: every name is a known feature newer than `base`, a game.tsv key that works only with a
+/// feature newer than `base` has its feature named, and min_app is the newest app the needs (or engine_baseline >= 4) require.
+#[cfg(test)]
 pub fn needs_problems(needs: &[String], min_app: &str, keys: &BTreeSet<&str>, features: &[Feature], base: &str) -> Vec<String> {
+    needs_and_baseline_problems(needs, min_app, keys, features, base, 0)
+}
+
+/// Like [`needs_problems`], also enforcing that kits with `engine_baseline >= 4` (above `0.2.3`'s epoch window) require at least `0.3.0`.
+pub fn needs_and_baseline_problems(
+    needs: &[String],
+    min_app: &str,
+    keys: &BTreeSet<&str>,
+    features: &[Feature],
+    base: &str,
+    engine_baseline: i64,
+) -> Vec<String> {
     let mut p = Vec::new();
     if let Err(e) = check_needs(needs) {
         p.push(format!("kit.toml: [abi] {e}"));
     }
     let mut app = base;
+    if engine_baseline >= 4 && newer("0.3.0", app) {
+        app = "0.3.0";
+    }
     for n in needs {
         match features.iter().find(|f| f.name == *n) {
+            Some(f) if !newer(&f.app, base) => {
+                p.push(format!("kit.toml: [abi] needs {n:?} is already in {base}; omit base features from needs"));
+            }
             Some(f) if newer(&f.app, app) => app = &f.app,
             Some(_) => {}
             None => p.push(format!("kit.toml: [abi] needs {n:?}, which catalog/features.tsv does not list")),
@@ -133,6 +153,36 @@ pub fn needs_problems(needs: &[String], min_app: &str, keys: &BTreeSet<&str>, fe
     }
     if min_app != app {
         p.push(format!("kit.toml: [abi] min_app must be {app:?}, the first app with all the kit needs"));
+    }
+    p
+}
+
+/// Checks that `[capabilities]` in `kit.toml` agrees with the archive modules and does not claim unused features.
+pub fn capability_problems(caps: &pnk_format::Capabilities, files: &[(String, Vec<u8>)]) -> Vec<String> {
+    let has = |pred: &dyn Fn(&str) -> bool| files.iter().any(|(path, _)| pred(path));
+    let has_runtime = has(&|p| p == "profile/runtime.toml");
+    let has_typed_patches = has(&|p| p == "profile/patches.toml");
+    let has_content = has(&|p| p.starts_with("content/"));
+    let has_display = has(&|p| p.starts_with("display/"));
+    let has_readers = has(&|p| p.starts_with("readers/"));
+    let has_anchors = has(&|p| p == "profile/anchors.toml");
+    let mut p = Vec::new();
+    for (name, declared, present, what) in [
+        ("runtime_tuning", caps.runtime_tuning, has_runtime, "profile/runtime.toml"),
+        ("typed_patches", caps.typed_patches, has_typed_patches, "profile/patches.toml"),
+        ("content_recipes", caps.content_recipes, has_content, "content/"),
+        ("native_screen_fill", caps.native_screen_fill, has_display, "display/"),
+        ("custom_readers", caps.custom_readers, has_readers, "readers/"),
+        ("anchors", caps.anchors, has_anchors, "profile/anchors.toml"),
+    ] {
+        if present && !declared {
+            p.push(format!("kit.toml: [capabilities] {name} must be true because {what} is present"));
+        } else if declared && !present {
+            p.push(format!("kit.toml: [capabilities] {name} is true but {what} is absent"));
+        }
+    }
+    if caps.raw_code_cuts && !has_typed_patches {
+        p.push("kit.toml: [capabilities] raw_code_cuts is true but profile/patches.toml is absent".into());
     }
     p
 }
@@ -295,7 +345,7 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
     if in_profile != in_manifest {
         p.push(format!("kit.toml: [abi] engine_baseline is {in_manifest}, game.tsv says baseline {in_profile}: both say the same"));
     }
-    p.extend(needs_problems(&needs, &text(&kit.abi), &keys, &lock.features, &text(&lock.abi)));
+    p.extend(needs_and_baseline_problems(&needs, &text(&kit.abi), &keys, &lock.features, &text(&lock.abi), in_manifest));
     let mut total = 0usize;
     for (path, bytes) in &files {
         total += bytes.len();
@@ -308,7 +358,7 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
         if path.ends_with(".py") {
             p.push(format!("{path}: code goes in extra/ (the app's own tools carry it), a kit holds data only"));
         }
-        let limit = if is_shader_table(path) { MAX_TABLE_BYTES } else { MAX_MANIFEST_BYTES };
+        let limit = max_entry_bytes(path);
         if (path.ends_with(".tsv") || path.ends_with(".toml")) && bytes.len() > limit {
             p.push(format!("{path}: {} MiB, the app takes {} MiB for this file", mib(bytes.len()), mib(limit)));
         }
@@ -375,10 +425,25 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
                 p.push(format!("the .pnk is {} MiB, the app takes {} MiB", mib(zip.len()), mib(MAX_ARCHIVE_BYTES)));
             }
             let sealed = sealed_toml(&kit, &files).unwrap_or_default();
-            if let Err(e) = parse_kit_manifest(sealed.as_bytes()) {
-                p.push(format!("kit.toml: {e}"));
-            } else if let Err(e) = pnk::probe_kit_bytes(&zip, &TrustPolicy::default(), None) {
-                p.push(format!("the .pnk does not open: {e}"));
+            match parse_kit_manifest(sealed.as_bytes()) {
+                Err(e) => p.push(format!("kit.toml: {e}")),
+                Ok(m) => {
+                    if let Err(e) = pnk::probe_kit_bytes(&zip, &TrustPolicy::default(), None) {
+                        p.push(format!("the .pnk does not open: {e}"));
+                    }
+                    // The app reads a word it does not know; a kit is written with the ones there are.
+                    p.extend(unknown_words(sealed.as_bytes(), files.iter().find(|(f, _)| f == "compat.toml").map(|(_, b)| b.as_slice())));
+                    p.extend(capability_problems(&m.capabilities, &files));
+                    for b in m.builds.values().filter(|b| reports::only_from_reports(b.status)) {
+                        p.push(format!(
+                            "kit.toml: {} is {:?}, which only {} can say: write supported, experimental or untested (peanuts-docs/creators/how-far-tested.md)",
+                            b.version,
+                            b.status.as_str(),
+                            reports::FILE
+                        ));
+                    }
+                    p.extend(reports::problems(&dir, &m.version, &m.build_order, &pnk_keys::today_utc()));
+                }
             }
             if let Some(entry) = index.and_then(|i| i.kits.get(id)) {
                 if entry.version == kit.version && entry.payload_sha256 != payload_digest(&sealed) {
@@ -400,7 +465,8 @@ pub fn verify_signed(dist: &Path, root_keys: &Path) -> Res<bool> {
     let text = fs::read(root_keys).map_err(|e| format!("{}: {e}", root_keys.display()))?;
     let roots = pnk_format::parse_root_keys_bytes(&text).map_err(|e| format!("{}: {e}", root_keys.display()))?;
     let today = crate::feed::now_rfc3339()[..10].to_string();
-    let policy = TrustPolicy { root_keys: roots, now_utc_date: Some(today), ..TrustPolicy::default() };
+    let mut policy = TrustPolicy::default();
+    (policy.root_keys, policy.now_utc_date) = (roots, Some(today));
     let (mut good, mut bad) = (0, 0);
     let mut names: Vec<_> = fs::read_dir(dist).map_err(|e| format!("{}: {e}", dist.display()))?.filter_map(|e| e.ok()).map(|e| e.path()).collect();
     names.sort();
@@ -513,5 +579,70 @@ mod tests {
         assert!(check(&[], "0.2.3", &["b"])[0].contains("must name \"key.b\""));
         assert!(check(&["fix.z"], "0.2.3", &[])[0].contains("does not list"));
         assert!(parse_features("Fix A\t0.2.4\t\tx\n").is_err() && parse_features("fix.a\t0.2.4\tx\n").is_err());
+    }
+
+    #[test]
+    fn catalog_features_cover_0_3_0_gates() {
+        let features = parse_features(include_str!("../../../catalog/features.tsv")).unwrap();
+        let names: Vec<&str> = features.iter().map(|f| f.name.as_str()).collect();
+        assert_eq!(
+            names,
+            [
+                "kit.options",
+                "kit.recommend",
+                "nvn2.mesh",
+                "nvn2.dlss",
+                "kit.code_word",
+                "kit.ram_saver",
+                "arch.arm32",
+                "hid.vibration-session",
+                "friends.play-history-key",
+                "rewriter.jump-masked-tbnz",
+                "movies.eos-last-time",
+                "kit.guest_vulkan",
+            ]
+        );
+        let check = |needs: &[&str], app: &str, keys: &[&str], baseline: i64| {
+            let needs: Vec<String> = needs.iter().map(|n| n.to_string()).collect();
+            needs_and_baseline_problems(&needs, app, &keys.iter().copied().collect(), &features, "0.2.3", baseline)
+        };
+        assert!(check(&[], "0.2.3", &["option", "option_group", "option_patch", "recommend", "name"], 3).is_empty());
+        assert!(check(&["kit.options"], "0.2.3", &["option"], 0)[0].contains("omit base features from needs"));
+        assert!(check(&[], "0.2.3", &[], 4)[0].contains("min_app must be \"0.3.0\""));
+        assert!(check(&[], "0.3.0", &[], 4).is_empty());
+        assert!(check(&[], "0.2.3", &["ram_saver"], 0)[0].contains("must name \"kit.ram_saver\""));
+        assert!(check(&["kit.ram_saver"], "0.3.0", &["ram_saver"], 0).is_empty());
+        assert!(check(&["nvn2.mesh"], "0.3.0", &[], 0).is_empty());
+        assert!(check(&["nvn2.dlss"], "0.3.0", &[], 0).is_empty());
+        assert!(check(&["nvn2.mesh", "nvn2.dlss"], "0.3.0", &[], 0).is_empty());
+        assert!(check(&["nvn2.mesh"], "0.2.3", &[], 0)[0].contains("min_app must be \"0.3.0\""));
+        assert!(check(&[], "0.2.3", &["code_word"], 0)[0].contains("must name \"kit.code_word\""));
+        assert!(check(&["kit.code_word"], "0.3.0", &["code_word"], 0).is_empty());
+        assert!(check(&["kit.code_word"], "0.2.3", &["code_word"], 0)[0].contains("min_app must be \"0.3.0\""));
+        for gate in ["arch.arm32", "hid.vibration-session", "friends.play-history-key", "rewriter.jump-masked-tbnz", "movies.eos-last-time"] {
+            assert!(check(&[gate], "0.3.0", &[], 0).is_empty(), "{gate}");
+            assert!(check(&[gate], "0.2.3", &[], 0)[0].contains("min_app must be \"0.3.0\""), "{gate}");
+        }
+    }
+
+    #[test]
+    fn capabilities_match_archive_modules() {
+        let rt_only = vec![("profile/runtime.toml".to_string(), b"format = \"pnk-runtime/1\"\n".to_vec())];
+        let mut caps = pnk_format::Capabilities::default();
+        caps.runtime_tuning = true;
+        assert!(capability_problems(&caps, &rt_only).is_empty());
+
+        let with_display = vec![
+            ("profile/runtime.toml".to_string(), b"format = \"pnk-runtime/1\"\n".to_vec()),
+            ("display/fill.toml".to_string(), b"x = 1\n".to_vec()),
+        ];
+        assert!(capability_problems(&caps, &with_display)[0].contains("native_screen_fill must be true"));
+        caps.native_screen_fill = true;
+        assert!(capability_problems(&caps, &with_display).is_empty());
+        assert!(capability_problems(&caps, &rt_only)[0].contains("native_screen_fill is true but display/ is absent"));
+
+        caps.native_screen_fill = false;
+        caps.raw_code_cuts = true;
+        assert!(capability_problems(&caps, &rt_only)[0].contains("raw_code_cuts is true"));
     }
 }

@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/01003ad01d316000"
+title_id = "01003AD01D316000"
+name = "Planet of Lana"
+version = "1.0.0"
+authors = ["ngilles"]
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003AD01D316000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 1
+
+[game]
+program_id = "01003AD01D316000"
+engine = "custom"
+romfs_marker = "Data/sharedassets88.assets.resS"
+
+[builds."1.2.3.0"]
+main = "4df0f8f3a3133a3fade2fef83f42fd68"
+sdk = "a5cb2175cad2ca2afdd4c13577dbd079"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

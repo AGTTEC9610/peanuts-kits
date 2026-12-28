@@ -1,0 +1,42 @@
+# Game profile of Dark Auction (Switch, update 1.0.7 = v458752). Format: games/README.md
+# Unity 2022.3.62f2 (IL2CPP, URP 14) with FMOD, SDK 19.3.16; subsdk0 is NintendoSDK_movie
+# The shaders are Unity's Shader objects in the serialized files and in the 2,317 bundles in StreamingAssets/aa/Switch
+
+# ---- Identity ----
+title_id	010029A0250DE000
+program_id	010029A0250DE000
+
+# ---- App ----
+name	Dark Auction
+ipa	DarkAuction.ipa
+app_category	public.app-category.adventure-games
+
+# ---- Versions ----
+build	v458752	1.0.7	main=4881cbbe41130eab1f9d74181a93e69a	subsdk0=8205ead9e1f93d8b2337feaddefac330	sdk=8af286d7bfb124125a15e96a39cb1ab7
+package	v458752
+shader_versions	v458752
+
+# ---- Files ----
+modules	main subsdk0 sdk
+romfs_marker	Data/StreamingAssets/aa/Switch/32741e93af9c6c5cff620b4fa4c7da12.bundle
+zip_store	.bundle:.dat:.ress
+
+# ---- Memory ----
+# The NPDM declares 16 MB of system resource (virtual address memory) and a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+sys_resource	0x1000000
+address_space	39
+# guess: the region sizes of the survey, not measured on this game
+mem_reserve	0x140000000
+mem_alias	0x118000000
+
+# ---- Frame rate ----
+# The game asks for present interval 1. 60 is measured (README.md, Status); the lower caps are not, so the caps are marked experimental
+fps_limit	60
+fps_limit_present	1
+
+# ---- Host defaults ----
+baseline	3
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Dark Auction shaders

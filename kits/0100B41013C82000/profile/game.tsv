@@ -1,0 +1,42 @@
+# Cruis'n Blast 1.07 (v131072): plays at 60 fps on an AYN Thor Max (PurpleVK / Turnip).
+# Unity 2019.4.18f1 IL2CPP, Nintendo SDK 10.4.1, NVN, FMOD, subsdk0 NintendoSDK_movie.
+
+# ---- Identity ----
+title_id	0100B41013C82000
+program_id	0100B41013C82000
+
+# ---- App ----
+name	Cruis'n Blast
+ipa	CruisnBlast.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v131072	1.07	main=9346d69abd4cc24ba10e47c580400244	subsdk0=84e50460493a12f26100e5150fbff271	sdk=d9add76fc264863d85fbbd1d70076c76
+package	v131072
+shader_versions	v131072
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/sharedassets1.assets.resS
+zip_store	.assets:.bank:.bundle:.dat:.resource:.ress
+
+# ---- Memory ----
+# 5 GB reserve with a 4.375 GB alias region; alias mapped up to +3.25 GB during the 10m 47s run (peak footprint 2,965 MiB)
+mem_reserve	0x140000000
+mem_alias	0x118000000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Recommended settings ----
+# Background pipelines off (AYN Thor Max, PurpleVK / Turnip, 2026-12-26): on a cold-cache first launch with pso_async=on,
+# 3,317 skipped draws left the 5 car-selection carousel icons solid black; a warm relaunch drew them normally, and a
+# cold-cache launch with pso_async=off rendered all car icons cleanly from frame 1 with 0 skipped draws.
+recommend	any	pso_async=off
+
+# ---- Shader split ----
+depth_mode	zero
+shader_groups	/Data/=data
+shader_note	Cruis'n Blast shaders (Unity 2019.4.18f1 IL2CPP, SDK 10.4.1)

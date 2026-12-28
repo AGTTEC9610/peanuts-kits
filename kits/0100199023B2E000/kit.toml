@@ -2,8 +2,9 @@ format = "pnk/1"
 id = "peanuts/0100199023b2e000"
 title_id = "0100199023B2E000"
 name = "Atelier Ryza: Ever Darkness & the Secret Hideout DX"
-version = "1.0.0"
-released = "2026-12-18"
+version = "1.1.0"
+released = "2026-12-24"
+authors = ["igawa6", "ZahakJ"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100199023B2E000"
 
@@ -20,6 +21,12 @@ romfs_marker = "Data/NX/Sound/pack01.ktsl2stbin"
 
 [builds."1.2.0"]
 main = "b1c897c145e684a16c0be1a9b96c4dcd"
+sdk = "f118ae1c2e7728471aaf1a0d58484968"
+status = "untested"
+shaders = "base"
+
+[builds."1.0.0"]
+main = "a6be42f22d2788f89b2d68a2e3c53141"
 sdk = "f118ae1c2e7728471aaf1a0d58484968"
 status = "supported"
 shaders = "base"

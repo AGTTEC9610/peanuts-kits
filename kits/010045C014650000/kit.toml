@@ -4,6 +4,7 @@ title_id = "010045C014650000"
 name = "13 Sentinels: Aegis Rim (Japan)"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010045C014650000"
 
@@ -21,7 +22,7 @@ romfs_marker = "ROBO.CPK"
 [builds."1.00"]
 main = "932cabe1982fe80a2dbf7c49e09bce0a"
 sdk = "0617f669301f922a811886048dd7b41a"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

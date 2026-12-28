@@ -1,0 +1,18 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.13"
+status = "playable"
+minutes = 13
+notes = "From README.md: Episode 1 completed and free play unlocked."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676.53"
+game_version = "1.0.13"
+status = "playable"
+notes = "From README.md: Free roam and minigame run through to the results screen. Short check."

@@ -2,8 +2,9 @@ format = "pnk/1"
 id = "peanuts/010092b0091d0000"
 title_id = "010092B0091D0000"
 name = "Team Sonic Racing"
-version = "1.0.0"
-released = "2026-12-18"
+version = "1.0.1"
+released = "2026-12-26"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010092B0091D0000"
 

@@ -22,7 +22,7 @@ romfs_marker = "nativeNXx64/movie/op_b.mp4"
 [builds."1.0.3"]
 main = "4e46401bf2fe53a44b69cc07fd951fe6"
 sdk = "b2872a7bcc589969fb7afb8e372414e4"
-status = "untested"
+status = "supported"
 shaders = "base"
 
 [capabilities]

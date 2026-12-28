@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "POCO F7"
+gpu = "Adreno 825"
+driver = "Turnip Gen8 V39"
+game_version = "1.0.0"
+status = "playable"
+minutes = 12
+tested_on = "2026-12-16"
+notes = "From README.md: Into Episode 1 at a locked 30 fps, no crash. Save writing unconfirmed."

@@ -87,7 +87,10 @@ package = "v65536"
 romfs_marker = "Data/resources.assets"
 shader_note = "Castlevania: Belmont's Curse shaders"
 baseline = 0
-builds = ["v65536\t1.1.0\tmain=0f1169aa7d0fa4529c861f96adec306e\tsubsdk0=8205ead9e1f93d8b2337feaddefac330\tsdk=8af286d7bfb124125a15e96a39cb1ab7"]
+builds = [
+    "v65536\t1.1.0\tmain=0f1169aa7d0fa4529c861f96adec306e\tsubsdk0=8205ead9e1f93d8b2337feaddefac330\tsdk=8af286d7bfb124125a15e96a39cb1ab7",
+    "v131072\t1.1.4\tmain=268c3cd5d23f6609a537e6ac7589fa2d\tsubsdk0=8205ead9e1f93d8b2337feaddefac330\tsdk=8af286d7bfb124125a15e96a39cb1ab7",
+]
 android_builds = []
 cheats = []
 devtools = []

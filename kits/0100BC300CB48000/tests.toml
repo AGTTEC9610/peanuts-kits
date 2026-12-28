@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket 6"
+gpu = "Adreno 740"
+driver = "Qualcomm 69e13475cb"
+game_version = "1.0.0"
+status = "playable"
+tested_on = "2026-12-02"
+notes = "From README.md: FFX played, saved. Some flicker, slow save load, brief drops to 5 fps at cutscene transitions."
+
+[[device_reports]]
+device = "Retroid Pocket 6"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.0"
+status = "playable"
+tested_on = "2026-12-02"
+notes = "From README.md: FFX played with no flicker; loading slows down. X-2 not checked."

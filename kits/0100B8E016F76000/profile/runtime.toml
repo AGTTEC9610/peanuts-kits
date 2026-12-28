@@ -92,7 +92,10 @@ package = "v131072"
 romfs_marker = "data014.cpk"
 shader_note = "NieR:Automata The End of YoRHa Edition shaders"
 baseline = 0
-builds = ["v131072\t1.0.3\tmain=98397a10419894652f372d4dc1b6fc2c\tsubsdk0=be1ee79a9968a35a6b63fc8f1036a6d4\tsdk=e8cdceb1e77a8465fe20f21928e8d296"]
+builds = [
+    "v131072\t1.0.3\tmain=98397a10419894652f372d4dc1b6fc2c\tsubsdk0=be1ee79a9968a35a6b63fc8f1036a6d4\tsdk=e8cdceb1e77a8465fe20f21928e8d296",
+    "v65536\t1.0.2\tmain=992787e2b54259948b844059a8ab21ad\tsubsdk0=be1ee79a9968a35a6b63fc8f1036a6d4\tsdk=e8cdceb1e77a8465fe20f21928e8d296",
+]
 android_builds = []
 cheats = []
 devtools = []

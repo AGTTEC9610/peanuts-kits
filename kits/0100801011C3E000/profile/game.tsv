@@ -1,0 +1,45 @@
+# Persona 5 Strikers (Switch, base 1.0.0 = v0), SDK 8.3.2, Koei Tecmo KTGL/MOTOR engine, NVN.
+title_id	0100801011C3E000
+program_id	0100801011C3E000
+
+name	Persona 5 Strikers
+
+build	v0	1.0.0	main=c4df04f647bdc727926348bd9a9918c8	subsdk0=721b196b95fde7248f270bdbcad7ac53	sdk=0444aea83c4abc8f12a7ac7ba5c0dd3a
+package	v0
+shader_versions	v0
+
+modules	main subsdk0 sdk
+romfs_marker	data/motor_rsc/MaterialEditor.rdb.bin
+zip_store	.bin:.bin_0:.file:.rdb:.usm:.acb:.awb
+
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the modules take 0x4200000: with this, SetHeapSize fits inside app_pool
+mem_used	0x4400000
+sys_resource	0x0
+
+# Reviewed FPSLocker Warehouse 1.0.0 (C4DF04F647BDC727) code plan and memory rows.
+# Default 30 fps (game's own rate), 60 fps selectable; Game owned restores original instructions.
+present_interval	display
+fps_limit	30
+fps_limit_min	30
+fps_modes	30,60
+
+fpslocker_plan	c4df04f647bdc727926348bd9a9918c8	m0x4f3d68	09c12c39	1f2003d5
+fpslocker_plan	c4df04f647bdc727926348bd9a9918c8	m0x4f3d7c	09f904b9	1f2003d5
+fpslocker_plan	c4df04f647bdc727926348bd9a9918c8	m0x4f3d8c	4bfd04b9	1f2003d5
+fpslocker_plan	c4df04f647bdc727926348bd9a9918c8	m0x4f3d94	09a10fb9	1f2003d5
+fpslocker_plan	c4df04f647bdc727926348bd9a9918c8	m0x4d8748	09c12c39	1f2003d5
+fpslocker_plan	c4df04f647bdc727926348bd9a9918c8	m0x4d8754	09fd04b9	1f2003d5
+fpslocker_plan	c4df04f647bdc727926348bd9a9918c8	m0x4d8760	09f904b9	1f2003d5
+fpslocker_plan	c4df04f647bdc727926348bd9a9918c8	m0x4d876c	09a10fb9	1f2003d5
+
+fpslocker	c4df04f647bdc727926348bd9a9918c8	target_i32	@0x1d584f8	1	0
+fpslocker	c4df04f647bdc727926348bd9a9918c8	vsync_u32	@0x1d584fc	1	0
+fpslocker	c4df04f647bdc727926348bd9a9918c8	target_f32	@0x1d6bfa0	1	0
+fpslocker	c4df04f647bdc727926348bd9a9918c8	vsync_index_u32	@0x2aefb30	1	0
+
+shader_groups	/data/motor_rsc/=motor /data/=data
+shader_note	Persona 5 Strikers 1.0.0 KTGL shaders

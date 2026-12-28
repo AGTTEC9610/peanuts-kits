@@ -1,0 +1,11 @@
+# Fresh save: the title (A), Right to SLOT 2, A (new game), A past the prologue's made-up-language
+# notice, into the intro. Frames from the AYN Pocket FIT run of 2026-12-17 (Turnip T30, 60 fps,
+# log 010015401F89E000-20261217-170549): the title is up by frame 300, the slot screen by 1100,
+# the notice by 2086, the intro by 2700; frame 3000 came at 54 s. A phone's route only.
+android_save	new
+android_keys	f1400:A,f2000:Right,f2200:A,f2800:A
+android_secs	90
+android_reach	3000@75
+android_window	45	20
+android_shots	50,70
+android_hang	20

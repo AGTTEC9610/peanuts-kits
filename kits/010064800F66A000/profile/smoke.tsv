@@ -1,0 +1,4 @@
+# Borderlands 1 smoke route
+save	new
+keys	F1000:A,F1300:A
+reach	3600@120

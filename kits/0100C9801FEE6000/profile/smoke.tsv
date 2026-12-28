@@ -1,0 +1,9 @@
+# Android: a fresh save, no input, from the launcher through the boot. Reach from the logged run on the OPPO OPD2409 (Turnip Gen8
+# patched, 2026-12-19, at the 120 fps cap): the run's frame lines show 1,066 frames at 10 s and 5,583 at 90 s, so frame 3,000 by 90 s
+# leaves room on a slower phone. The presses into the game were not recorded with DM_KEYS, so the route checks the boot and the
+# presentation, not the menus.
+android_save	new
+android_secs	120
+android_reach	3000@90
+android_window	60	30
+android_shots	40,100

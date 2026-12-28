@@ -1,0 +1,48 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 26.2.0-R5"
+game_version = "1.8d.6523"
+status = "playable"
+notes = "From README.md: Offline Classic Match renders at 60 fps; stadium introduction dips to about 39 fps."
+
+[[device_reports]]
+device = "Lenovo Legion Tab"
+game_version = "1.8d.6523"
+status = "boots"
+notes = "From README.md: Connecting a second controller ended the game; fix not yet rerun on a phone."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.8f.2caf"
+status = "broken"
+tested_on = "2026-12-05"
+notes = "From README.md: Menus run, driver crashes while loading a match; a later start crashed before the menus."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.8f.2caf"
+status = "playable"
+minutes = 8
+tested_on = "2026-12-10"
+notes = "From README.md: Classic Match at 60 fps; crowd animation twitches, flickering blocks around Career manager outline."
+
+[[device_reports]]
+device = "Moorechip Retroid Pocket Flip2"
+gpu = "Adreno 650"
+driver = "Turnip v27.0.0-R3 (Vulkan 1.4.368)"
+game_version = "1.8f.2caf"
+kit_version = "1.5.1"
+app_version = "0.2.3"
+status = "playable"
+minutes = 34
+tested_on = "2026-12-26"
+log = "https://github.com/user-attachments/files/36883396/0100C49025D3E000-20261225-204723.zip"
+by = "kdy6t6n76w-afk"
+notes = "Usually see a crash the first time I select this driver but after that, rarely any. LSFG 2x, 30fps cap."

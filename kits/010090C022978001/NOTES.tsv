@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.0.3	2026-12-27	0.3.0
+changed	Require Peanuts Native 0.3.0 for guest_vulkan and guest_spirv .pnk index overlay support (peanuts-native#4010).	davdxpx
 version	1.0.2	2026-12-20	0.2.3
 changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.0.1	2026-12-10	0.2.0	a725b95fb47db267bbede290e9b7bab86e065ca239563c92d3b24766b3c27eae

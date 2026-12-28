@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "4.0.2"
+status = "playable"
+minutes = 12
+tested_on = "2026-12-06"
+notes = "From README.md: 12 minutes including a battle at 60 fps, no crash, picture correct."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm build 69e13475cb"
+game_version = "4.0.2"
+status = "ingame"
+minutes = 12
+tested_on = "2026-12-06"
+notes = "From README.md: 60 fps without crash, but heavy blocky corruption on characters and ground in the overworld."

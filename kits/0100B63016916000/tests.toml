@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Not named"
+driver = "Turnip"
+game_version = "1.4.2.0"
+status = "playable"
+minutes = 15
+notes = "From README.md: 15 minutes of opening and outdoor play at about 30 fps, no crash. Later quests untested. Device not named."

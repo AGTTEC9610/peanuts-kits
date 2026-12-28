@@ -4,6 +4,7 @@ title_id = "0100CF401A98E000"
 name = "Contra: Operation Galuga"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["huangwenjun0802-dotcom"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CF401A98E000"
 

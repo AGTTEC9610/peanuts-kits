@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/01006dc010326000"
+title_id = "01006DC010326000"
+name = "BRAVELY DEFAULT II"
+version = "1.0.0"
+released = "2026-12-24"
+authors = ["GeigeeTech"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01006DC010326000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 2
+
+[game]
+program_id = "01006DC010326000"
+engine = "ue5"
+romfs_marker = "Sunrise-E/Content/Paks/Sunrise-E-Switch.pak"
+
+[builds."1.0.0"]
+main = "05de5a7f20bd1532d139c16c0b3e8920"
+sdk = "204eaef83fe5e5617d0787c8ef01a080"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

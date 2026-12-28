@@ -1,0 +1,43 @@
+format = "pnk-tests/1"
+
+# Turnip T31v2, one session of 13 minutes (the app's report), kit built on the phone from a file
+[[device_reports]]
+device = "Retroid Pocket Nova"
+gpu = "Adreno 740"
+driver = "Turnip T31v2 (27.0.0-T31v2-1.4.368)"
+game_version = "1.0.4"
+kit_version = "1.0.0"
+app_version = "0.2.3-dev"
+status = "playable"
+minutes = 9
+tested_on = "2026-12-25"
+by = "scar86"
+notes = "Opening cutscenes, then the first castle room: about 9 minutes of play after the first scene, I played to the first gameplay by hand, then kept it running in that area, using adb for screenshots, logs and some controller input while away, so only that area was seen. Device: 12 GB RAM, Snapdragon 8 Gen 2 class. 55.6 fps average with a 60 fps cap, 1% low 28, 21 stutters, SoC peak 89 C, no crash. Saves, later areas and audio over time not checked."
+
+# Turnip T31v2, hand-played session of 12 minutes (the app's report)
+[[device_reports]]
+device = "Retroid Pocket Nova"
+gpu = "Adreno 740"
+driver = "Turnip T31v2 (27.0.0-T31v2-1.4.368)"
+game_version = "1.0.4"
+kit_version = "1.0.0"
+app_version = "0.2.3-dev"
+status = "playable"
+minutes = 10
+tested_on = "2026-12-25"
+by = "scar86"
+notes = "I played this one by hand, about 10 minutes past the first scene, going on from the first castle room into the Dark Beauty Castle quest (the in-game journal map shows me partway along it, and I met Professor Owl's fight tutorial). adb was only used for screenshots and logs. 52.8 fps average, 1% low 27, 34 stutters, SoC peak 89 C, no crash. The log shows 147 five-second windows with median 59.5 fps; the windows at about 30 fps (29.1 to 31.8) are in-game cutscenes, which run at 30. I saw a drop to about 30 for around a second after one cutscene, then it went back to 60; the 5 s windows are too coarse to show that. Pipelines grew to 552 graphics and 715 compute, 0 failed. Device: 12 GB RAM, Snapdragon 8 Gen 2 class. Saves, audio over time and later areas not checked."
+
+# System driver, one run
+[[device_reports]]
+device = "Retroid Pocket Nova"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.53"
+game_version = "1.0.4"
+kit_version = "1.0.0"
+app_version = "0.2.3-dev"
+status = "boots"
+minutes = 0
+tested_on = "2026-12-25"
+by = "scar86"
+notes = "Crashed about 4 minutes in, during the opening cutscenes: SIGSEGV (read of 0xa8) at vulkan.adreno.so+0x1ed124. 32 fps average (30 fps cutscenes). One run only; gameplay not reached on this driver."

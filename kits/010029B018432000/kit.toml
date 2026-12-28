@@ -4,6 +4,7 @@ title_id = "010029B018432000"
 name = "Ghost Trick: Phantom Detective"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010029B018432000"
 
@@ -21,7 +22,7 @@ romfs_marker = "re_chunk_000.pak"
 [builds."1.0.0"]
 main = "9f52de8549d91cfe840e6d1094f5e3b4"
 sdk = "2bf3519216f5b9d3e8ce26863c2e98b6"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

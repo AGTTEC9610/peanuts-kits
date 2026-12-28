@@ -1,0 +1,6 @@
+# Android boots from a fresh save through the splash screens to the first button prompt, without input.
+android_save	new
+android_secs	35
+android_reach	1200@30
+android_window	15	10
+android_shots	25

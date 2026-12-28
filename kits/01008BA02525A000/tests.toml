@@ -1,0 +1,18 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "OnePlus Pad 2"
+gpu = "Adreno 750"
+driver = "Turnip T30"
+game_version = "1.0.19657"
+status = "playable"
+minutes = 54.5
+notes = "From README.md: Chapters 1 and 2 played at a hand-set 30 fps cap. A cold-cache white screen glitch cleared after restart."
+
+[[device_reports]]
+device = "OnePlus Pad 2"
+gpu = "Adreno 750"
+driver = "Qualcomm E031.45.02.26"
+game_version = "1.0.19657"
+status = "broken"
+notes = "From README.md: Stock driver crashes; the 886.6 driver leaks memory until the app is killed. Use Turnip."

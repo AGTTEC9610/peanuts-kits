@@ -1,0 +1,20 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Not named"
+driver = "Turnip"
+game_version = "1.0.1"
+status = "menus"
+notes = "From README.md: First battlefield area and menus, about 100 seconds without a crash. Device not named."
+
+[[device_reports]]
+device = "Xiaomi M2012K11AG"
+gpu = "Adreno 650"
+driver = "Turnip TurnipZ 0.3.0 (TurnipZ 0.3.0 · Mesa 27.0.0-devel)"
+game_version = "1.0.1"
+app_version = "0.2.3"
+status = "ingame"
+minutes = 10
+tested_on = "2026-12-25"
+by = "Lordbun12345678910"
+notes = "Fps are solid but the surface is gone when in oper world"

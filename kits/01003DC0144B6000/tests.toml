@@ -1,0 +1,57 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Turnip T30"
+game_version = "1.1.14"
+status = "playable"
+tested_on = "2026-12-07"
+notes = "From README.md: Played in game with smooth camera and correct speed at 40 and 60 fps."
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Qualcomm 762.31"
+game_version = "1.1.14"
+status = "boots"
+tested_on = "2026-12-07"
+notes = "From README.md: No crash on the system driver; how far it got is not stated."
+
+[[device_reports]]
+device = "AYN Odin 3"
+gpu = "Adreno 830"
+driver = "Turnip Faux123 1.3.1"
+game_version = "1.1.14"
+status = "menus"
+tested_on = "2026-12-12"
+notes = "From README.md: Short run without a crash. Title screen colours are wrong."
+
+[[device_reports]]
+device = "AYN Odin 3"
+gpu = "Adreno 830"
+driver = "Turnip Faux123 1.3.1"
+game_version = "1.1.15.1027"
+status = "playable"
+minutes = 39
+tested_on = "2026-12-13"
+notes = "From README.md: A full loop played with normal movement and ship controls. Title screen colours are wrong."
+
+[[device_reports]]
+device = "AYN Odin 3"
+gpu = "Adreno 830"
+driver = "Qualcomm 800.72"
+game_version = "1.1.15.1027"
+status = "playable"
+tested_on = "2026-12-13"
+notes = "From README.md: Runs at 30, 40 and 60 fps. Title screen colours are wrong."
+
+[[device_reports]]
+device = "AYN Odin 3"
+gpu = "Adreno 830"
+driver = "Qualcomm 800.72"
+game_version = "1.1.14"
+status = "playable"
+minutes = 35
+tested_on = "2026-12-13"
+notes = "From README.md: About 35 minutes without a crash, mostly at 60 fps. Title screen colours are wrong."

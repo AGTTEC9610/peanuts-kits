@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYANEO Pocket S2"
+gpu = "Adreno 750"
+driver = "Turnip T30 26.3.0"
+game_version = "1.00"
+status = "menus"
+tested_on = "2026-12-05"
+notes = "From README.md: Only the title screen reached."

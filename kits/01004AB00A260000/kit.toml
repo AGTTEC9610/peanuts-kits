@@ -4,6 +4,7 @@ title_id = "01004AB00A260000"
 name = "DARK SOULS: REMASTERED"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6", "zelkibuilds"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01004AB00A260000"
 

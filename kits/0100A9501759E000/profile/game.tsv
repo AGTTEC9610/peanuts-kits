@@ -1,0 +1,37 @@
+# Emio – The Smiling Man: Famicom Detective Club, base game 1.0.0 (v0), MAGES/libMgs with Spine, Nintendo SDK 16.2.6.
+
+# ---- Identity ----
+title_id	0100A9501759E000
+program_id	0100A9501759E000
+
+# ---- App ----
+name	Emio – The Smiling Man: Famicom Detective Club
+ipa	0100a9501759e000.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v0	1.0.0	main=a68c14462e9ec9fd1682f8448f253502	subsdk0=bce6101a72fa2200cc078a8e48921c41	subsdk1=220d36873cbb6d5dc39a9a37127ea80d	sdk=a5cb2175cad2ca2afdd4c13577dbd079
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 subsdk1 sdk
+romfs_marker	movie/webm/mv_anime.webm
+zip_store	.lkm:.mpk:.png:.webm
+
+# ---- Memory ----
+# Provisional heap reservation and alias sizing for device bring-up.
+mem_reserve	0xf0000000
+mem_alias	0x10000000
+# The NPDM declares zero system resource and a 39-bit address space.
+sys_resource	0x0
+address_space	39
+
+# ---- Graphics ----
+# First-boot log confirmed NVN depth mode near = -w (GL), avoiding Launch-1 near = 0 shader-parts discard.
+depth_mode	gl
+
+# ---- Shader split ----
+shader_groups	/movie/=movie /data3d/=data3d
+shader_note	Emio – The Smiling Man: Famicom Detective Club shaders (v0)

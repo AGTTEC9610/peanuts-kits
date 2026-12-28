@@ -1,0 +1,9 @@
+# Fresh save through the logo and the title, New Game, then the "Skip the scene?" box (+, Left to Yes, A) over the story crawl and the march, to Terra under the player's control at the Narshe gate (about frame 4,000 on the phone); A for any lines, then Up.
+# A route of android_* rows only: the game has not been run on a Mac.
+android_save	new
+android_keys	f2450:A,f2700:A,f3300:Plus*4/300,f3390:Left*4/300,f3480:A*4/300,f4700:A*8/120,f6000:Up~2
+android_secs	140
+android_reach	4500@100
+android_window	110	20
+android_shots	90,115,135
+android_hang	20

@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/01002c000b552000"
+title_id = "01002C000B552000"
+name = "Taiko no Tatsujin: Drum 'n' Fun!"
+version = "1.0.0"
+released = "2026-12-25"
+authors = ["pablosarm"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01002C000B552000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01002C000B552000"
+engine = "custom"
+romfs_marker = "Data/NX/shader/taiko/taikoShaderList.nushdb"
+
+[builds."1.4.12"]
+main = "138a063437cb14abf8bc5a5470565bfa"
+sdk = "3ae34e689d7a35f13cbf42bfd672af8b"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

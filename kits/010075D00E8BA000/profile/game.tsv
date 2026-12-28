@@ -1,0 +1,32 @@
+# Provisional game profile for Alien: Isolation (Switch, v327680)
+title_id	010075D00E8BA000
+program_id	010075D00E8BA000
+name	Alien: Isolation
+ipa	AlienIsolation.ipa
+app_category	public.app-category.games
+
+build	v327680	1.1	main=1fedf6bf6d8c7392f122cef2ab8ed7b5	subsdk0=8df876f80ce4ceee62360b31405c452f	subsdk1=c8a3cc0b1d1858330a881c0c2fc87940	sdk=3ae34e689d7a35f13cbf42bfd672af8b
+package	v327680
+shader_versions	v327680
+
+modules	main subsdk0 subsdk1 sdk
+romfs_marker	main.nca
+
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+address_space	39
+sys_resource	0x0
+
+shader_groups	/data/=data /resources/=resources
+shader_note	Alien: Isolation shaders
+
+# Rewritten main+subsdk0+subsdk1+sdk = 0x6400000 (100 MiB); SetHeapSize(pool - used) needs mem_used at least that size (Cuphead rule: +4 MiB).
+mem_used	0x6800000
+
+# ---- Frame rate ----
+# Cathode's simulation is time-based (clocks and delta time), not frame-counted, so a display-pacing cap changes how often a frame is presented without changing game speed. The game sets present interval 1 (60 fps) at boot; the 60 cap holds 60.0 fps with normal speed. Only 60 was measured and is offered.
+present_interval	display
+fps_limit	60
+fps_modes	60

@@ -1,0 +1,19 @@
+title_id	01009E701356A000
+program_id	01009E701356A000
+name	Destroy All Humans!
+baseline	2
+build	v0	1.0.0	main=7a4bd7bd8c9388fafdc4346a50d181e2	subsdk0=535249a546887cac875a099e9c8ef367	sdk=b39add63421be525d352e576dab438d3
+build	v65536	1.0.1	main=72e8f20ebbdba29611a737a5e76006dc	subsdk0=535249a546887cac875a099e9c8ef367	sdk=b39add63421be525d352e576dab438d3
+package	v65536
+shader_versions	v0 v65536
+modules	main subsdk0 sdk
+romfs_marker	DH/Content/Paks/pakchunk0-Switch.pak
+mem_reserve	0x1028000000
+mem_alias	0x1000000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+address_space	39
+sys_resource	0x4000000
+shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
+shader_note	Unreal Engine 4 pakchunk0/pakchunk1 shader archives
+ue_texture_pool	1500

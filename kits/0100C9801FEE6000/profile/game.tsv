@@ -1,0 +1,49 @@
+# PEANUTS: new profile (not in Banana Native). Yakuza Kiwami (RGG Studio's engine before the Dragon Engine, on NVN, SDK 18.3.2), update v65536 (1.01).
+# PEANUTS: Started from the NSP script's provisional profile (survey on Linux: the heap check did not run). The ExeFS has main, sdk and subsdk0
+# PEANUTS: (NintendoSDK_movie); main loads one NRO, the minigame module. The RomFS is 2,973 PARC archives of SLLZ entries, CRI sound and USM movies.
+# PEANUTS: The shaders are GLSLC outputs in the .fxo / .vso / .pso entries of data/shader/*.par and in 59 SLLZ streams in main (shader_split.py
+# PEANUTS: parc_shaders, sllz_streams). The memory keys are the survey's guess but for the alias region, measured below.
+
+# ---- Identity ----
+title_id	0100C9801FEE6000
+program_id	0100C9801FEE6000
+
+# ---- App ----
+name	Yakuza Kiwami
+ipa	0100c9801fee6000.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v65536	1.01	main=ae90fd64e7b2fe1e86ac87f8b3ee4592	subsdk0=14765b1d77b12d8654ea87a61c65e2b1	sdk=f118ae1c2e7728471aaf1a0d58484968
+package	v65536
+shader_versions	v65536
+# checked against the newest default-gate epoch on the device run of 2026-12-19
+baseline	3
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	data/chara.par
+zip_store	.awb:.cpk:.hca:.nro:.par:.par_r:.pb:.usm
+
+# ---- Memory ----
+# the NPDM declares 64 MB of system resource (virtual address memory) and main never sets a heap: the game maps its memory itself in the alias region.
+# Its allocator reserves a 32 GB address region at boot (main+0x379938, reserved at main+0x6b62c); a 4.375 GB alias region refused it and the first
+# allocation read a null free list (main+0x61dec). 64 GB of address space, as the Unreal profiles, holds it.
+mem_reserve	0x1028000000
+mem_alias	0x1000000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 64 MB of system resource
+sys_resource	0x4000000
+
+# ---- Frame rate ----
+# The game steps by elapsed frame time (main+0x25a1d60), so display pacing can lift play and cutscenes to the frame limit (20-120).
+# The rewriter cut (patches.py) makes play ask interval 1 and keeps interval 2 for cutscenes; display pacing presents both at the display tick.
+present_interval	display
+fps_limit	60
+fps_limit_max	120
+
+# ---- Shader split ----
+shader_groups	/data/=data /.nrr/=nrr
+shader_note	Yakuza Kiwami 1.01: 2,462 shaders from data/shader/*.par and main

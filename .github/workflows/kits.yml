@@ -75,6 +75,11 @@ jobs:
           [ -f "$RUNNER_TEMP/latest/index.json" ] && idx=(--index "$RUNNER_TEMP/latest/index.json")
           # shellcheck disable=SC2086
           tools/kitctl/target/release/kitctl check ${{ steps.which.outputs.ids }} "${idx[@]}" | tee "$RUNNER_TEMP/check.txt"
+      - name: The lists say what the feed will say
+        run: |
+          tools/kitctl/target/release/kitctl tested | cut -f1-3 > "$RUNNER_TEMP/feed.txt"
+          python3 scripts/catalog.py --tested > "$RUNNER_TEMP/lists.txt"
+          diff "$RUNNER_TEMP/feed.txt" "$RUNNER_TEMP/lists.txt"
       - name: kitctl pack (unsigned, to try on a device)
         if: always() && steps.which.outputs.none != '1' && github.event_name == 'pull_request'
         run: |

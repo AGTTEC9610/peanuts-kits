@@ -1,0 +1,14 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Xiaomi 25053PC47I"
+gpu = "Adreno 825"
+driver = "Turnip_A8xx_P1-Fix (Vulkan 1.4.370)"
+game_version = "1.2"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "broken"
+tested_on = "2026-12-28"
+log = "https://github.com/user-attachments/files/36911295/01005FF002E2A000-20261228-110953.log"
+by = "Thudham"
+notes = "Crashes on launch with Break#1 at sdk+0x9e79c after unserved hwopus service error and 2 missing shaders."

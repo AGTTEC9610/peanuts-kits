@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor Pro"
+driver = "Turnip T31v2"
+game_version = "1.1.0"
+status = "playable"
+minutes = 113
+notes = "From README.md: About 4 hours without the freeze after the patch rows, 60 fps median."

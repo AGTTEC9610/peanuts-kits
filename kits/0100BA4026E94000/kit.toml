@@ -2,9 +2,9 @@ format = "pnk/1"
 id = "peanuts/0100ba4026e94000"
 title_id = "0100BA4026E94000"
 name = "Castlevania: Belmont's Curse"
-version = "1.2.1"
-released = "2026-12-15"
-authors = ["tapionallanaire", "igawa6"]
+version = "1.3.0"
+released = "2026-12-24"
+authors = ["tapionallanaire", "igawa6", "Harrenn"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100BA4026E94000"
 
@@ -23,6 +23,12 @@ romfs_marker = "Data/resources.assets"
 main = "0f1169aa7d0fa4529c861f96adec306e"
 sdk = "8af286d7bfb124125a15e96a39cb1ab7"
 status = "supported"
+shaders = "base"
+
+[builds."1.1.4"]
+main = "268c3cd5d23f6609a537e6ac7589fa2d"
+sdk = "8af286d7bfb124125a15e96a39cb1ab7"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

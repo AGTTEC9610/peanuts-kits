@@ -1,0 +1,41 @@
+# Game profile of Salt and Sanctuary (Switch, update 1.0.3 = v196608, the packed version; the base game 1.0.0 = v0 registered too). Plays on Android (AYN Thor, Turnip and Qualcomm) from a new game past the first boss at 60 fps
+# Format: see dm/games/README.md
+# Ska Studios' C# game on MonoGame (Microsoft.Xna.Framework over NVN) compiled into main, SDK 4.5.0; sdk is the same build as Steven Universe: Save the Light, SteamWorld Heist and DARK SOULS: REMASTERED.
+# The shaders are MonoGame effects: 84 (51 pixel, 33 vertex), 36 in Content XNB files and 48 in Resources/*.mgfxo (shader_split.py mgfx_effect)
+
+# ---- Identity ----
+title_id	0100D250083B4000
+program_id	0100D250083B4000
+
+# ---- App ----
+name	Salt and Sanctuary
+ipa	SaltAndSanctuary.ipa
+app_category	public.app-category.role-playing-games
+
+# ---- Versions ----
+build	v0	1.0.0	main=51156cac4dd69c27f66b35b79a66f3cd	sdk=d95547528dcd684e2813ec83d338a472
+build	v196608	1.0.3	main=ecf47ade11877035c66152dfca9e3c66	sdk=d95547528dcd684e2813ec83d338a472
+package	v196608
+shader_versions	v0 v196608
+
+# ---- Files ----
+# every module main imports from
+modules	main sdk
+romfs_marker	Content/Font_zh.xnb
+zip_store	.ogg:.raw:.zax:.zlx
+
+# ---- Memory ----
+# guess: main sets a heap of at most the pool − 64 MB: a 3328 MB heap region
+mem_reserve	0x100000000
+# guess
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon
+sys_resource	0x0
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Shader split (shader_split.py; MonoGame effects) ----
+shader_groups	/Content/=content /chars/=chars /character/=character /dialog/=dialog /Resources/=resources /hud/=hud /demo/=demo /loot/=loot /maps/=maps /monsters/=monsters /skilltree/=skilltree /audio/=audio /config/=config /map/=map /sfx/=sfx /smash/=smash /smashdefs/=smashdefs /texturesheet/=texturesheet
+shader_note	Salt and Sanctuary shaders

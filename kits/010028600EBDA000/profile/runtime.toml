@@ -87,7 +87,10 @@ package = "v262144"
 romfs_marker = "ShaderData/RenderMaterial.szs"
 shader_note = "Super Mario 3D World + Bowser's Fury shaders"
 baseline = 0
-builds = ["v262144\t1.2.2\tmain=635fe25c7cb69847f41b49f19cd9aa89\tsdk=204eaef83fe5e5617d0787c8ef01a080"]
+builds = [
+    "v65536\t1.1.0\tmain=891687f016a18f1773d4a88ebf8a973c\tsdk=204eaef83fe5e5617d0787c8ef01a080",
+    "v262144\t1.2.2\tmain=635fe25c7cb69847f41b49f19cd9aa89\tsdk=204eaef83fe5e5617d0787c8ef01a080",
+]
 android_builds = []
 cheats = []
 devtools = []

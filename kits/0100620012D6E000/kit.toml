@@ -4,6 +4,7 @@ title_id = "0100620012D6E000"
 name = "Big Brain Academy: Brain vs. Brain"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100620012D6E000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Archive/Permanent~01Boot.nx.bea"
 [builds."1.2.0"]
 main = "bfed48f22df30be71b4eeae5b0373a9f"
 sdk = "2d369d9999e3e10e665106f840ffff9b"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

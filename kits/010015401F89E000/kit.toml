@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/010015401f89e000"
+title_id = "010015401F89E000"
+name = "Planet of Lana II"
+version = "1.0.0"
+authors = ["ngilles"]
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010015401F89E000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 1
+
+[game]
+program_id = "010015401F89E000"
+engine = "custom"
+romfs_marker = "Data/sharedassets22.assets.resS"
+
+[builds."1.0.3"]
+main = "0943b1d24a9ded443e3719d450440b74"
+sdk = "5f92c62d545bd33edcc4fc1353350873"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

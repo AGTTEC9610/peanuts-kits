@@ -1,0 +1,47 @@
+# Game profile of CloverPit (Switch, update 1.4.2 = v131072)
+# Unity 6000.2.6f2 (IL2CPP) with FMOD, SDK 20.5.19, NVN; subsdk0 is NintendoSDK_movie.
+
+# ---- Identity ----
+title_id	0100ABA02501A000
+program_id	0100ABA02501A000
+
+# ---- App ----
+name	CloverPit
+ipa	CloverPit.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v131072	1.4.2	main=a1ddb8e3fb47b8a8870d6d8b953613b8	subsdk0=b1b31ebc17b9417164a4f5fea049367e	sdk=8bfebccd6f5c1392597b364b9ab22a8d
+package	v131072
+shader_versions	v131072
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/globalgamemanagers
+zip_store	.assets:.dat:.resource:.ress
+
+# ---- Memory ----
+# guess: the NPDM declares 16 MB of system resource (virtual address memory) and main never sets a heap: a 5 GB block with a 4.375 GB alias region, as BALL x PIT (same sdk build)
+mem_reserve	0x140000000
+# guess
+mem_alias	0x118000000
+# guess
+mem_stack	0x10000000
+# guess
+app_pool	0xCD500000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Graphics ----
+# measured on an Odin 2 with both drivers: the log says "depth mode near=0 (as D3D / Metal)"
+depth_mode	zero
+# Qualcomm's own driver before 512.800 (driver ID 8, major 512, minor < 800) draws the slot machine's symbols with black holes after the first spin.
+# Measured on an Odin 2 (Adreno 740, 512.676 / 0x802a4000); Turnip T30 draws the same spin right. See README.md
+recommend	driver.id=8,driver.version&0xffc00000=0x80000000,driver.version&0x3ff000<0x320000	driver=18
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	CloverPit 1.4.2 (v131072) Unity 6000.2.6f2 shaders

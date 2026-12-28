@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.2"
+status = "playable"
+tested_on = "2026-11-30"
+notes = "From README.md: Into the first investigation and dream. Use 60 fps only. Somnium timer and QTEs not reached. (GPU by the device.)"

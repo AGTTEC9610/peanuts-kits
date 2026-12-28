@@ -2,8 +2,9 @@ format = "pnk/1"
 id = "peanuts/010038600b27e000"
 title_id = "010038600B27E000"
 name = "Bastion"
-version = "1.0.0"
-released = "2026-12-18"
+version = "1.0.1"
+released = "2026-12-26"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010038600B27E000"
 

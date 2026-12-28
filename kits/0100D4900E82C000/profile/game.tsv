@@ -1,0 +1,35 @@
+# Metro 2033 Redux (0100D4900E82C000), 1.0.0 (v0), SDK 8.2.0, 4A Engine on NVN.
+# Format: see dm/games/README.md
+# ---- Identity ----
+title_id	0100D4900E82C000
+program_id	0100D4900E82C000
+baseline	3
+
+# ---- App ----
+name	Metro 2033 Redux
+ipa	Metro2033Redux.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v0	1.0.0	main=85c362cc9790f0edf23749b041953c51	sdk=3ae34e689d7a35f13cbf42bfd672af8b
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+modules	main sdk
+romfs_marker	shaders.nx
+zip_store	.vfs0:.vfx:.ogv:.nx
+
+# ---- Memory ----
+# main.npdm declares 0 MB system resource (39-bit address space); measured on Poco F7 Turnip run (0100D4900E82C000-20261213-141347.log): heap 1.98 GB (heap region 3.25 GB), peak footprint 1,312 MiB vs app_pool 3.21 GB.
+address_space	39
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x0
+mem_used	0x8000000
+
+# ---- Shader split ----
+shader_groups	/shaders.nx=shaders /content=content
+shader_note	4A Engine NVN shaders in shaders.nx

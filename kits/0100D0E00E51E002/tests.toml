@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "2.03"
+status = "playable"
+minutes = 5
+tested_on = "2026-12-04"
+notes = "From README.md: First levels at 60 fps, no crash; no long run on this driver."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "2.03"
+status = "playable"
+minutes = 21.5
+tested_on = "2026-12-11"
+notes = "From README.md: First levels at 60 fps, no crash; later levels not checked."

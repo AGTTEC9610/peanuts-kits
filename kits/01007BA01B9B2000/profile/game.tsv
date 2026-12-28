@@ -1,0 +1,53 @@
+# PEANUTS: new profile (not in Banana Native). Pummel Party (Rebuilt Games), update v65536 over the base game, display version 1.14.1i (the phone launcher's reading; the dump has no control data), Unity 2021.3.30f1 IL2CPP, SDK 16.2.4, NVN, FMOD.
+# PEANUTS: started from the survey of the game files with games/profile_guess.py and the shader split of the RomFS. Run on an OPPO OPD2409 (Turnip Gen8 V39-patched) on 2026-12-16: boots, plays, 120/90/60/45/30 caps hold their rates. The heap check did not run, so the memory keys are the survey's guess.
+# PEANUTS: Format: see games/README.md; the measurements and what is still open are in README.md beside this file.
+
+# ---- Identity ----
+title_id	01007BA01B9B2000
+program_id	01007BA01B9B2000
+
+# ---- App ----
+name	Pummel Party
+ipa	PummelParty.ipa
+app_category	public.app-category.action-games
+
+# ---- Versions ----
+# Display version from the phone launcher's copy of the package's control data (the dump folder here has no NACP).
+build	v65536	1.14.1i	main=7fb67aa2d2f63b26771aee34ba520572	subsdk0=091bc184412bfb0ec5e395eafa4f7dd1	sdk=12f161039300861f1054371f0e36b8c9
+package	v65536
+shader_versions	v65536
+
+# ---- Files ----
+# main, subsdk0 (NintendoSDK_movie, the movie playback module) and sdk, in Horizon's load order.
+modules	main subsdk0 sdk
+romfs_marker	Data/globalgamemanagers
+zip_store	.assets:.bundle:.dat:.png:.ress
+
+# ---- Memory ----
+# The NPDM declares 16 MB of system resource (virtual address memory) and main sets a heap: a 5 GB block with a large alias region. The heap check was not run (no Mac here), so the sizes stay the survey's guess.
+# guess: the heap check sizes the heap region from the heap the game asks for
+mem_reserve	0x140000000
+# guess
+mem_alias	0x118000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space
+address_space	39
+
+# ---- Shader split ----
+# Unity Shader / ComputeShader objects in the Addressables bundles and the player's serialized files, all under Data/.
+shader_groups	/Data/=data
+shader_note	Pummel Party shaders
+
+# ---- Frame rate ----
+# Unity 2021.3.30f1 steps by elapsed time (Time.deltaTime); default present interval 1 (60 fps). Display pacing with the host frame limit, up to 120,
+# offered where the display has that rate. Measured on an OPPO OPD2409 (Turnip Gen8 V39-patched, 2026-12-16): the caps 120, 90, 60, 45 and 30 each held their
+# rate in frame time (p50 8.33 / 11.11 / 16.67 / 22.22 / 33.33 ms) and were switched live in the in-game panel. Game speed per cap was not measured.
+present_interval	display
+fps_limit	60
+fps_limit_max	120
+fps_limit_min	30
+# every cap is offered as experimental until game speed per cap is checked on a device
+fps_limit_present	1

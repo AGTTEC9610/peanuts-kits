@@ -1,0 +1,10 @@
+# Fresh save through the intro video and menus into the first 3D scene (prologue).
+# Measured on Android (Poco F7, Turnip Gen8 V39-patched, fresh save, 2026-12-13, 30 fps); recorded with DM_REC.
+save	new
+keys	f762:A~f1,f810:A~f3,f837:A~f3,f889:A~f3,f922:Minus~f2,f947:Minus~f2,f973:Plus~f1,f1032:Minus~f2,f1079:A~f1,f1087:B~f2,f1097:Y~f2,f1122:A~f3,f1384:A~f3,f1456:B~f2,f1546:A~f3,f1638:A~f2,f1675:A~f4,f1880:A~f1,f1896:A~f3
+secs	110
+quick	90
+reach	2100@80
+window	75	25
+shots	75,95
+hang	20

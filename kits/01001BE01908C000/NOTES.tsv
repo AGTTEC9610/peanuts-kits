@@ -1,0 +1,4 @@
+# kit notes	format 1
+known	Lighting flickers on older Qualcomm system drivers (such as 512.676); Turnip renders cleanly.
+version	1.0.0	2026-12-26	0.2.3
+new	Builds version 1.0.9 with 30, 40, 45 and 60 fps caps.	nicodmus0024-rgb

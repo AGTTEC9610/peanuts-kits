@@ -1,0 +1,4 @@
+# kit notes	format 1
+known	Peanuts Native 0.2.3 builds it without its shaders, and the picture stays black. A newer app is needed.
+version	1.0.0	2026-12-26	0.2.3
+new	Builds version 4.2.	rossmessing

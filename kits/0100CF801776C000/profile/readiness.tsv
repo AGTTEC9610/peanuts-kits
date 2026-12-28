@@ -1,0 +1,6 @@
+# Live A Live (0100CF801776C000): profile made from the game's own .nup (read in place, no extraction of the RomFS); bring-up on Android is still open.
+# A status row also marks the game as supported on Android: gradle.properties' nxGames builds every such profile into the APK (dm/tools/tests/test_android_games.py).
+status	bring-up
+
+# No rows for the phone's needs yet: no Android shader library of this game has been built or measured here.
+# After a Prepare, run dm/tools/library_caps.py on its library folder and add the feature rows; the memory rows come from a measured run (the note).

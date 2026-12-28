@@ -1,0 +1,67 @@
+# 창세기전 ~회색의 잔영~ (The War of Genesis: Remnants of Gray) 1.0.0/1.1.0, LINE Games / Unreal Engine 4, SDK 15, NVN.
+# Provisional profile, no existing profile in Peanuts Native or nx2android. Measured 2026-12-14 from an
+# nx2arm survey log of the player's own base NSP (v0): the three module build
+# IDs below, subsdk0 is NintendoSDK_movie, SDK 15, one Unreal pak
+# (WOGR_Renewal/Content/Paks/WOGR_Renewal-Switch.pak), RomFS 9 files about 11.3 GB, shaders inside the
+# pak (no top-level BNSH/BAHS), main imports nn::ro but the RomFS has no .nro/.nrr files.
+# Everything else is guessed from the closest profile, One Piece Odyssey Deluxe Edition
+# (0100D9601A994000: Unreal Engine 4.25, SDK 15.3.0, the same subsdk0 and sdk builds, base v0,
+# provisional, its survey memory keys held on a device): the memory rows, zip_store and shader_groups
+# are its, unmeasured for this title. sys_resource is its NPDM value, not this game's.
+# Shader tables: recovered 2026-12-14 from the player's phone after a Build-anyway full scan of
+# the clean XCI base + update v65536 (57,638 shaders: vertex 8,577, pixel 48,280, compute 697,
+# geometry 84; split clean, no unreadable files). shader_map/shader_facts/shader_pairs/pso_pairs
+# are that scan's output verbatim; pso_manifest is empty (no prewarm recorded) and the conflicts
+# table is empty. shader_note keeps its diagnostic wording because the recovered shader_map.tsv
+# header embeds it.
+# The game is 30 fps on the Switch with three graphics modes; no frame-rate row is offered until a
+# device run measures one.
+# Caveat: the player's first NSP failed an NCA hash check on the pak in nx2arm (a damaged dump),
+# though it ran in an emulator; a first Peanuts build of it full-scanned 52,569 shaders and stopped
+# at the compare step, as a profile without tables does. The player then got a clean XCI base plus
+# update v65536 (display version 1.1.0, measured in the Peanuts log, not 1.0.1 as first assumed):
+# nx2arm built it and the game runs there. The update replaces main (measured below); subsdk0 and
+# sdk are unchanged by it (the rewrite log keeps both). Nothing has run in Peanuts Native yet:
+# the Build-anyway run stopped at the shaders step for want of shader_pairs.tsv in the profile,
+# which is what this kit now supplies.
+
+# ---- Identity ----
+title_id	0100276019E96000
+program_id	0100276019E96000
+
+# ---- App ----
+name	The War of Genesis: Remnants of Gray
+ipa	TheWarOfGenesisRemnantsOfGray.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v0	1.0.0	main=e1d8c02bb74556a42f55893c43888e76	subsdk0=34577ede441d6dddaa1af845b7869356	sdk=d5a1029a57d8cd4fdf4eacad87b0cfd0
+# v65536 measured 2026-12-14 in the player's Peanuts Build-anyway log: display version 1.1.0,
+# main replaced (ec983b9153629ac8ea89fa9dd1926c5c), subsdk0 and sdk unchanged and kept.
+build	v65536	1.1.0	main=ec983b9153629ac8ea89fa9dd1926c5c	subsdk0=34577ede441d6dddaa1af845b7869356	sdk=d5a1029a57d8cd4fdf4eacad87b0cfd0
+package	v65536
+shader_versions	v65536
+
+# ---- Files ----
+# every module main imports from (nx2arm survey, 2026-12-14)
+modules	main subsdk0 sdk
+romfs_marker	WOGR_Renewal/Content/Paks/WOGR_Renewal-Switch.pak
+zip_store	.mp4:.pak:.png:.ttf
+
+# ---- Memory ----
+# guess: One Piece Odyssey's survey values (see header), not measured for this title. Unreal:
+# nninitStartup reserves a 62 GB address region and its FMallocBinned3 takes 37 GB of it, so a 64 GB
+# alias region for the bring-up on the Mac. The rewriter cuts the allocator in any Unreal 4 / 5 main
+# (dm/tools/ue_malloc.py) and gives the region what the alias region has room for (dm/tools/ue_region.py)
+mem_reserve	0x1028000000
+mem_alias	0x1000000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+# guess: One Piece Odyssey's NPDM declares 80 MB of system resource; this game's is unmeasured
+sys_resource	0x5000000
+
+# ---- Shader split ----
+# guess: the template's groups; whether this game's shaders are in shader code archives or inline in
+# cooked packages is unmeasured (the survey found no top-level BNSH/BAHS)
+shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
+shader_note	The War of Genesis: Remnants of Gray shaders (provisional profile, no tables yet: the phone's full scan finds them in WOGR_Renewal-Switch.pak)

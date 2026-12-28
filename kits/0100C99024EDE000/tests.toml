@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.1"
+status = "playable"
+notes = "From README.md: All three games play battles and overworld at 60 fps; saving works."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 0x802a4035"
+game_version = "1.0.1"
+status = "menus"
+notes = "From README.md: 3D background stays black behind the menus on the system driver. Use Turnip."

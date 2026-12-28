@@ -2,9 +2,9 @@ format = "pnk/1"
 id = "peanuts/0100b8e016f76000"
 title_id = "0100B8E016F76000"
 name = "NieR:Automata The End of YoRHa Edition"
-version = "1.0.6"
-released = "2026-12-07"
-authors = ["igawa6"]
+version = "1.1.0"
+released = "2026-12-24"
+authors = ["igawa6", "ZahakJ"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B8E016F76000"
 
@@ -21,6 +21,12 @@ romfs_marker = "data014.cpk"
 
 [builds."1.0.3"]
 main = "98397a10419894652f372d4dc1b6fc2c"
+sdk = "e8cdceb1e77a8465fe20f21928e8d296"
+status = "supported"
+shaders = "base"
+
+[builds."1.0.2"]
+main = "992787e2b54259948b844059a8ab21ad"
 sdk = "e8cdceb1e77a8465fe20f21928e8d296"
 status = "supported"
 shaders = "base"

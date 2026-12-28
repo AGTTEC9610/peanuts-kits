@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100a9501759e000"
+title_id = "0100A9501759E000"
+name = "Emio - The Smiling Man: Famicom Detective Club"
+version = "1.0.1"
+released = "2026-12-28"
+authors = ["marcinsz89"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100A9501759E000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100A9501759E000"
+engine = "custom"
+romfs_marker = "movie/webm/mv_anime.webm"
+
+[builds."1.0.0"]
+main = "a68c14462e9ec9fd1682f8448f253502"
+sdk = "a5cb2175cad2ca2afdd4c13577dbd079"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

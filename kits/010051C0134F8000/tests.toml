@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.70"
+status = "menus"
+notes = "From README.md: Opening fight and forest dialogue only; title backdrop has a color cast. (GPU by the device.)"

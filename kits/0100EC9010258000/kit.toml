@@ -4,6 +4,7 @@ title_id = "0100EC9010258000"
 name = "Streets of Rage 4"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100EC9010258000"
 
@@ -21,7 +22,7 @@ romfs_marker = "textures"
 [builds."1.0.9"]
 main = "8817441976e32e94909a95f64405a99a"
 sdk = "ad3fdfbd62a5f4b082d385ffe420d440"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

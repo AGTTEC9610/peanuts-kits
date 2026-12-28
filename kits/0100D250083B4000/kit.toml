@@ -1,0 +1,41 @@
+format = "pnk/1"
+id = "peanuts/0100d250083b4000"
+title_id = "0100D250083B4000"
+name = "Salt and Sanctuary"
+version = "1.0.0"
+authors = ["recon117"]
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100D250083B4000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100D250083B4000"
+engine = "custom"
+romfs_marker = "Content/Font_zh.xnb"
+
+[builds."1.0.0"]
+main = "51156cac4dd69c27f66b35b79a66f3cd"
+sdk = "d95547528dcd684e2813ec83d338a472"
+status = "untested"
+shaders = "base"
+
+[builds."1.0.3"]
+main = "ecf47ade11877035c66152dfca9e3c66"
+sdk = "d95547528dcd684e2813ec83d338a472"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

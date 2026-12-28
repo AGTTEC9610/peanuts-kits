@@ -26,13 +26,16 @@ zip_store	.acb:.assets:.awb:.bundle:.dat:.json:.ress:.usm:.metallib
 
 # ---- Memory ----
 # The NPDM declares 16 MB of system resource, so IsVirtualAddressMemoryEnabled is true. The game sets no heap, and with the hardware pool the heap check's alias region reached +4.27 GB of 4.38 GB within its first seconds.
-# The layout of Cult of the Lamb and SUPER ROBOT WARS Y: a 1 GB pool and the 5 GB block (256 MB in front + 4.375 GB alias region + 256 MB stack region + 128 MB heap region), chosen by the NSP script's heap check
+# nxnative's layout was a 1 GB pool and the 5 GB block (4.375 GB alias region), chosen by the NSP script's heap check
+# PEANUTS: a 16 GB alias region (256 MB in front + 16 GB alias region + 256 MB stack region + 128 MB heap region), address space only on Android, as Advance Wars 1+2. With the 4.375 GB one, the second
+# visit to the first castle had it mapped up to +4.25 GB, then a texture object was invalid (call site main+0x6bf3ac) and the screen stayed black (igawa6/peanuts-native issue 646; peanuts-docs/reference/memory.md, Sizing the pool and alias region for virtual address memory)
 sys_resource	0x1000000
-mem_reserve	0x140000000
-mem_alias	0x118000000
+mem_reserve	0x428000000
+mem_alias	0x400000000
 mem_stack	0x10000000
-# PEANUTS: a 2 GB pool (nxnative: 1 GB). On an AYN Thor (Turnip) the game had 0.91 GB mapped 16 s in, then MapPhysicalMemory was refused (the application pool is full) and it crashed on a null at main+0x627a74; Advance Wars 1+2 needed 2 GB the same way (docs/reference/memory.md, Sizing the pool and alias region)
-app_pool	0x80000000
+# PEANUTS: the Switch's own pool. nxnative's 1 GB crashed 16 s in on an AYN Thor (0.91 GB mapped, then MapPhysicalMemory refused, a null at main+0x627a74); 2 GB was full at 1.93 GB on the way to the
+# castle (issue 646), and the game maps 2.01 GB there now that the app's limit is the Switch's pool. The pool the game is told sizes StandardAllocator's reservation, which the larger alias region holds
+app_pool	0xCD500000
 
 # ---- Graphics ----
 # The game calls nvnDeviceSetDepthMode(near = 0) (log: "depth mode near=0"), so its vertex shaders use the main0_z entries; the pipeline bases made before it runs are made for that mode

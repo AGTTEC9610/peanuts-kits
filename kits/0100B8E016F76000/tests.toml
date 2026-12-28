@@ -1,0 +1,29 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 26.2.0-R5"
+game_version = "1.0.3"
+status = "playable"
+tested_on = "2026-11-20"
+notes = "From README.md: Opening cinematic and ocean flight with combat at 60 fps, save and reload worked, no crash."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.3"
+status = "playable"
+tested_on = "2026-11-20"
+notes = "From README.md: Same scenes draw right; formation cinematic only 36 to 39 fps."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.2"
+status = "playable"
+tested_on = "2026-12-13"
+by = "ZahakJ"
+notes = "A loaded save at the Resistance Camp, standing and walking: 56 to 59 fps with dynamic resolution on, 41 to 42 with it off. Not a route through the game."

@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/0100f69020bd8000"
+title_id = "0100F69020BD8000"
+name = "Gabby's Dollhouse: Ready to Party"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["Filip722"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100F69020BD8000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "0100F69020BD8000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/aa/Switch/84ade0fc994efa168c16125d389ac346.bundle"
+
+[builds."1.0.2"]
+main = "8015c63f1b8a2d35d3cff763e384d152"
+sdk = "191086db0c8bb8477a320ccd7942a254"
+status = "experimental"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

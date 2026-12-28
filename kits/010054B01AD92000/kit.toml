@@ -4,6 +4,7 @@ title_id = "010054B01AD92000"
 name = "Unicorn Overlord (Asia)"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010054B01AD92000"
 

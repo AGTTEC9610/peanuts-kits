@@ -1,0 +1,13 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket 5"
+gpu = "Adreno 650"
+driver = "Turnip R28 A650 Compat (Mesa 27.0.0-devel 22c08cc53b)"
+game_version = "1.6.0"
+status = "playable"
+minutes = 2
+tested_on = "2026-12-17"
+log = "https://gist.github.com/mintysheep/1f6a588184cd78408f249be9e1491916"
+by = "mintysheep"
+notes = "A Grand Prix race at 60 fps, its results and the start of the next track. I played with the profile, before there was a kit."

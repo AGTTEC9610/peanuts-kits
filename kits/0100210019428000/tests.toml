@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.4.2"
+status = "playable"
+minutes = 20.3
+tested_on = "2026-12-11"
+notes = "From README.md: 20 minutes from an early save at about 59 fps, no crash; cutscenes not watched."

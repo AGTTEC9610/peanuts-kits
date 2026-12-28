@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Motorola Signature"
+gpu = "Adreno 829"
+driver = "Turnip Gen8 V39"
+game_version = "1.14.0"
+status = "playable"
+notes = "From README.md: Campaign on the world map at 60 fps, saving and loading work."
+
+[[device_reports]]
+device = "Motorola Signature"
+gpu = "Adreno 829"
+driver = "Qualcomm"
+game_version = "1.14.0"
+status = "playable"
+notes = "From README.md: Boots and plays; no frame rate figures taken."

@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "OnePlus 13R"
+gpu = "Adreno 750"
+driver = "Qualcomm 512.762.41"
+game_version = "(v458752)"
+status = "menus"
+minutes = 2.8
+notes = "From README.md: Plays at about 60 fps; terrain flickered with push descriptors on (now worked around, not rechecked)."
+
+[[device_reports]]
+device = "OnePlus 13R"
+gpu = "Adreno 750"
+driver = "Turnip T30"
+game_version = "(v458752)"
+status = "menus"
+minutes = 2.1
+notes = "From README.md: Plays at 60 fps; two player not tested."

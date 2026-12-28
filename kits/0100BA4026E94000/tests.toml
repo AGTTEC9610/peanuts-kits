@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "POCO F3"
+driver = "Turnip T30"
+game_version = "1.1.0"
+app_version = "0.1.11"
+status = "ingame"
+notes = "From igawa6/peanuts-native#1771: Runs smoothly, but the player and the enemies are invisible."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+game_version = "1.1.0"
+status = "menus"
+tested_on = "2026-12-15"
+notes = "From README.md: Walking tests at 30 to 60 fps behave correctly; how far the game got is not said. (GPU by the device.)"

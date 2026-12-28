@@ -1,0 +1,10 @@
+# Android: fresh save boot through startup logos into the title screen and opening (AYN Thor, Turnip T30, 30 fps default cap, 2026-12-05).
+# Frame 1 presents at 1.5 s, frame 3 at 4.9 s after initial Unreal IoStore load, and steady 29.9 fps reaches frame 1500 near 55 s (1800 near 65 s).
+# Timed A presses advance past logos/title; not yet validated end-to-end under device_smoke.py.
+android_save	new
+android_keys	18:A,24:A,30:A,36:A,42:A
+android_secs	90
+android_reach	1500@75
+android_window	55	20
+android_shots	60,80
+android_hang	20

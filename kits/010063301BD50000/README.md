@@ -1,7 +1,13 @@
 # SUPER ROBOT WARS Y (`010063301BD50000`)
 <!-- games table row: sdk=18.3.5 | engine=Unity 2022.3.44f1 IL2CPP, CRIWARE -->
 
-Update 1.4.1 (v720896) over the base game, SDK 18.3.5. Unity 2022.3.44f1 IL2CPP with CRIWARE on NVN. Modules `main`, `subsdk0` (the SDK's movie library) and `sdk`. Plays on the Mac: the first-run screens, the title and its attract battles, a new game, the first map with a battle played by hand, the rest of it and the start of a second map under Auto, a manual save, Continue on the autosave after a restart, and the start of the Anniversary Expansion. No game-specific rewriter cut and no host change of its own. iPhone and iPad validation remains open.
+## Status
+
+On Android, the player reached a map with unit control, saved and restarted with a different driver. The game detected the save after restart. On the Mac, play covered the first-run screens, the title and its attract battles, a new game, the first map with a battle played by hand, the rest of it and the start of a second map under Auto, a manual save, Continue on the autosave after a restart, and the start of the Anniversary Expansion. No game-specific rewriter cut and no host change of its own.
+
+## Builds
+
+Update 1.4.1 (v720896) over the base game, SDK 18.3.5. Unity 2022.3.44f1 IL2CPP with CRIWARE on NVN. Modules `main`, `subsdk0` (the SDK's movie library) and `sdk`. The PC-built Android pack matched the [profile's package build](game.tsv) (main `0F4138F9B3C475D8`). The targeted shader split reproduced the profile tables byte for byte. One DLC failed the importer's integrity check and was left out of the Android runs.
 
 ## What it needs
 
@@ -16,6 +22,15 @@ Update 1.4.1 (v720896) over the base game, SDK 18.3.5. Unity 2022.3.44f1 IL2CPP 
 
 - 60 fps, as the game asks (present interval 1).
 - Windowless, the fixed 60 Hz timer gives p99 frame intervals around 20 to 28 ms over 40 minutes of play and of attract battles, with single stretches higher around a scene load. With a window, five minutes of Auto battles from the save gave a median p99 of 24.5 ms, at 60.0 fps in the power lines. Compare frame times only between runs of the same kind: a run that shoots a PNG every 0.6 s reads about 45 ms.
+
+## Tested on Android
+
+AYANEO Pocket FIT, Android 14, Adreno 750, Peanuts Native 0.2.2.1-dev, 2026-12-17.
+
+- The map and save were checked with the Qualcomm system driver (`43c70540de`, Vulkan 1.3.128). The longest frame took 4.24 s (frame 22296). The cause is unknown.
+- The second run used Mainline Turnip v32 (Mesa 26.3.0-devel `9c7e022677`, Vulkan 1.4.363). The longest frame took 578 ms at startup (frame 7). The last 10 minutes ranged from 59.8 to 60.2 fps.
+
+The `[vk] pace` readings cover 14 min 40 s on the system driver and 19 min 55 s on Turnip, including startup. The median was 60.0 fps in both runs. Both logs end with `stopped by the user` and show no crash or `[RED]` line. The runs did not follow a fixed route, so the frame times do not establish a driver advantage.
 
 ## Memory
 
@@ -54,6 +69,6 @@ Update 1.4.1 (v720896) over the base game, SDK 18.3.5. Unity 2022.3.44f1 IL2CPP 
 
 - **The CRI USM movies are not tested:** none of the 19 files was opened on any route here (the log's `DM_FS=1` file opens name none of them), so CRI Mana playback has not run on this game.
 - iPhone and iPad runtime validation; no IPA has been built. Memory there is the first thing to watch.
-- Sound is checked only in the log (one AudioOut, no underruns): nobody has listened to it. Input has gone only through `DM_CTL`, not a controller or the keyboard.
+- Sound is checked only in the log (one AudioOut, no underruns): nobody has listened to it. On the Mac, input has gone only through `DM_CTL`, not a controller or the keyboard.
 - Everything past the start of the second map and of the Anniversary Expansion, including the intermission menus.
 - The base game alone was not played or registered; packing it takes a derived profile.

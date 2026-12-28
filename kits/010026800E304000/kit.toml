@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/010026800e304000"
+title_id = "010026800E304000"
+name = "SUPER ROBOT WARS X"
+version = "1.0.0"
+released = "2026-12-24"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010026800E304000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "010026800E304000"
+engine = "custom"
+romfs_marker = "data/btlc/wp00.cpk"
+
+[builds."1.0.1"]
+main = "4873aa2e8514685ff1c15530aaabf65f"
+sdk = "184751379007f9c50fc96ba4d26a5dca"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

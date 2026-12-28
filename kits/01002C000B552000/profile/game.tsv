@@ -1,0 +1,33 @@
+# Taiko no Tatsujin: Drum 'n' Fun! (Bandai Namco, Western release, update 1.4.12 = v2555904 over the base game), SDK 8.2.0, NVN, the NU library (as Super Smash Bros. Ultimate's).
+# Memory keys: dm/games/profile_guess.py's (its README.md says what was checked)
+
+# ---- Identity ----
+title_id	01002C000B552000
+program_id	01002C000B552000
+
+# ---- App ----
+name	Taiko no Tatsujin: Drum 'n' Fun!
+ipa	TaikoDrumNFun.ipa
+app_category	public.app-category.music-games
+
+# ---- Versions ----
+build	v2555904	1.4.12	main=138a063437cb14abf8bc5a5470565bfa	sdk=3ae34e689d7a35f13cbf42bfd672af8b
+package	v2555904
+shader_versions	v2555904
+
+# ---- Files ----
+modules	main sdk
+romfs_marker	Data/NX/shader/taiko/taikoShaderList.nushdb
+zip_store	.adpcm:.bin:.nus3bank:.nutexb
+
+# ---- Memory ----
+# the NPDM declares 16 MB of system resource (virtual address memory); nninitStartup sets a heap of 0x18000000 (384 MB).
+# The heap region is reserve - 256 MB - alias - stack (hle_svc.c), so the alias region gives up 256 MB to hold it:
+# with alias 0x118000000 the Retroid G2 logged "SetHeapSize OOM: req 0x18000000 > cap 0x8000000" (profile_guess.py heap_signals)
+mem_reserve	0x140000000
+mem_alias	0x108000000
+sys_resource	0x1000000
+
+# ---- Shader split ----
+shader_groups	/shader/taiko/=taiko /shader/lumen/=lumen
+shader_note	Taiko no Tatsujin: Drum 'n' Fun! shaders

@@ -1,0 +1,37 @@
+# Dog Man: Mission Impawsible (Switch, base game + update v327680, display version unknown: a dump folder has no control data)
+# Format: see games/README.md
+# Unity 2022.3.32f1 (IL2CPP), SDK 18.3.2: the shaders are Shader objects in UnityFS bundles and data.unity3d, read by shader_split.py through unityfs.py.
+
+# ---- Identity ----
+title_id	0100D90020486000
+program_id	0100D90020486000
+
+# ---- App ----
+name	Dog Man: Mission Impawsible
+ipa	0100d90020486000.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v327680	?	main=5c491f84275207c82d156844ad537388	subsdk0=ca1378cdd05a63438ef12ee7fbd5ca9c	sdk=f118ae1c2e7728471aaf1a0d58484968
+package	v327680
+shader_versions	v327680
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/StreamingAssets/aa/Switch/72c48cd002856e76ac504a89f000abf4.bundle
+zip_store	.assets:.bundle:.dat:.resource:.ress:.metallib
+
+# ---- Memory ----
+# guess: the NPDM declares 16 MB of system resource (virtual address memory) and main sets a heap: a 5 GB block with a large alias region; the heap check sizes the heap region from the heap the game asks for
+mem_reserve	0x140000000
+# guess
+mem_alias	0x118000000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	0100D90020486000 shaders (provisional profile)

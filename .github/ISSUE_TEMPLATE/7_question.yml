@@ -7,7 +7,7 @@ body:
       value: |
         **Requests for new games are not accepted.** Issues are for problems with the games and versions a released kit covers (the [Supported games](https://github.com/davdxpx/peanuts-kits/blob/main/peanuts-docs/players/supported-games.md) list). An issue asking for a game, another version or DLC is closed. Making a kit yourself? Use **Kit in progress**.
 
-        For a problem, use one of the problem forms: their logs and details are what a problem is traced with. How a game runs on your device fits best on the [Discord](https://discord.gg/r6vBWKAqCK); requests for new games are not accepted.
+        For a problem, use one of the problem forms: their logs and details are what a problem is traced with. How a game runs on your device goes into a **Test report**, a chat about it on the [Discord](https://discord.gg/r6vBWKAqCK); requests for new games are not accepted.
         **No game files, keys, firmware or links to them**: don't share them, offer them or ask where to get them. Peanuts Native works with your own dump of a game you own. Posts that break this are edited or removed. Write in English if you can; another language is fine too.
   - type: dropdown
     id: kind

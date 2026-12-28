@@ -4,6 +4,7 @@ title_id = "0100217023F6C000"
 name = "Well Dweller"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100217023F6C000"
 
@@ -21,7 +22,7 @@ romfs_marker = "audiogroup_music.dat"
 [builds."1.0.0"]
 main = "c66955cb8eb7c48507ab69c7d8b0dde9"
 sdk = "fed212d6e0963706f9f4b16ea5d65879"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

@@ -1,0 +1,4 @@
+# kit notes	format 1
+known	Requires an app that can join the four shader map files. Preparation can run out of memory.
+version	1.0.0	2026-12-21	0.2.3
+new	Adds experimental support for Overcooked! All You Can Eat 1.0.12.	Filip722

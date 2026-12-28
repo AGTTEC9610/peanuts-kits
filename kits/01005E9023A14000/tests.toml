@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYANEO Pocket S2"
+gpu = "Adreno 750"
+driver = "Turnip T30 26.3.0"
+game_version = "1.1.0"
+status = "playable"
+notes = "From README.md: Prologue passed, harbor walking at 60 fps. Combat and saving unchecked."

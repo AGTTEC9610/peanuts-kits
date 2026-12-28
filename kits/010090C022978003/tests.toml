@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.0"
+status = "playable"
+minutes = 15
+tested_on = "2026-11-30"
+notes = "From README.md: Player control in Twilight Town day 1, about 15 minutes played, no crash or device loss."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.0"
+status = "playable"
+minutes = 16.6
+tested_on = "2026-12-01"
+notes = "From README.md: Twilight Town day 1 on foot at 60 fps, game speed correct, no crash."

@@ -1,0 +1,38 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Xiaomi 25053PC47I"
+gpu = "Adreno 825"
+driver = "Turnip_A8xx_P1-Fix (Vulkan 1.4.370)"
+game_version = "1.1.4"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "menus"
+tested_on = "2026-12-28"
+log = "https://github.com/user-attachments/files/36909778/010049900F546000-20261228-100621.log"
+by = "Thudham"
+
+[[device_reports]]
+device = "samsung SM-S938B"
+gpu = "Adreno 830"
+driver = "Qualcomm Adreno 842.8 (Vulkan 1.4.304)"
+game_version = "1.1.4"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "menus"
+tested_on = "2026-12-28"
+by = "YaprostoDed"
+
+[[device_reports]]
+device = "AYN Odin 2 Portal"
+gpu = "Adreno 740"
+driver = "Turnip Adreno Driver T31v2 (@Mr_Purple_666)"
+game_version = "1.1.4"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "menus"
+minutes = 0
+tested_on = "2026-12-27"
+log = "https://github.com/user-attachments/files/36900191/010049900F546000-20261227-214932.log"
+by = "eskay993"
+notes = "Launches to game selection menu; selecting a game shows Cannot switch game because the sub-game program pack is missing."

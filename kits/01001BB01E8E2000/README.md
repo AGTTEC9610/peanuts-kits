@@ -8,7 +8,16 @@ The base game (1.0.0) and update v131072 (1.0.2) have different AArch64 `main` m
 
 Both NPDMs declare 16 MiB of system resource. `nninitStartup` computes total minus used memory, rounded down to 2 MiB, then branches on `IsVirtualAddressMemoryEnabled`. On the enabled path it calls `StandardAllocator::Initialize(nullptr, size)` at `main+0x80692c` (base) or `main+0x806a2c` (update). The imported `SetMemoryHeapSize` is on the other branch. The initial partition follows [Super Monkey Ball Banana Rumble](../010031F019294000/README.md#memory), which ships the same SDK and uses the same allocation path. No game-code cuts are required by this profile.
 
-On an AYN Thor, 1.0.2 with a 1 GiB application pool initialized the 1920×1080 swapchain, audio and HID and committed its first system-settings save. `MapPhysicalMemory` then refused 16 MiB, 8 MiB and `0x578000` as the pool filled. Unity reported “Could not allocate memory: System out of memory!” and cleared a null allocation (`sdk+0x50d69c`, caller `main+0xaf7dfc`) before the title screen. The profile raises the physical pool to 2 GiB without changing the address-space partition.
+On an AYN Thor, 1.0.2 with a 1 GiB application pool initialized the 1920×1080 swapchain, audio and HID and committed its first system-settings save. `MapPhysicalMemory` then refused 16 MiB, 8 MiB and `0x578000` as the pool filled. Unity reported “Could not allocate memory: System out of memory!” and cleared a null allocation (`sdk+0x50d69c`, caller `main+0xaf7dfc`) before the title screen. Kits 1.0.0 to 1.0.2 raised the physical pool to 2 GiB without changing the address-space partition.
+
+<!-- PEANUTS begin: kit 1.0.3, memory (igawa6/peanuts-native issue 1880) -->
+**Open (kit 1.0.3, not run on a device yet): a crash after some minutes of play.** Two runs of the game's update 1.0.2 on a POCO F3 (Adreno 650, 8 GB, Turnip, app 0.1.11) crash at the same place, `main+0x391eec`, where Unity writes the end of a 16 MiB block without checking that it got one:
+
+- The 4 GiB alias region: at 75 s the block's address is null (a write to `0xffffe0`). `nninitStartup` alone reserves 1.94 GB of the region.
+- With `DM_ALIAS_SIZE=0x200000000` (8 GiB): 598 s of play, the region mapped up to +4.51 GB, then `MapPhysicalMemory +0x1000000 refused: 1.93 GB mapped, the application pool is full` and a write into the block that has no memory. From 0.2.0 the app's limit is the Switch's pool, whatever a kit says, so the alias region is the limit left with kit 1.0.2.
+
+Kit 1.0.3 takes the layout of [FINAL FANTASY (Pixel Remaster)](../01000EA014150000/README.md): a 16 GiB alias region and the Switch's 3,285 MiB pool. A run has to show 20 minutes or more of play with no refused map and no crash, and the peak memory on a phone with 8 GB.
+<!-- PEANUTS end -->
 
 ## Shaders
 

@@ -1,0 +1,18 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.2"
+status = "playable"
+notes = "From README.md: Intro, Oak's lab and first save at 30 fps; nothing past the lab checked."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.53"
+game_version = "1.0.2"
+status = "menus"
+tested_on = "2026-11-20"
+notes = "From README.md: Black 3D scenes fixed; title and Oak's lab draw, a few dark pixels flicker; intro not rerun."

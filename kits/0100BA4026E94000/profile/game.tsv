@@ -15,8 +15,9 @@ app_category	public.app-category.games
 
 # ---- Versions ----
 build	v65536	1.1.0	main=0f1169aa7d0fa4529c861f96adec306e	subsdk0=8205ead9e1f93d8b2337feaddefac330	sdk=8af286d7bfb124125a15e96a39cb1ab7
+build	v131072	1.1.4	main=268c3cd5d23f6609a537e6ac7589fa2d	subsdk0=8205ead9e1f93d8b2337feaddefac330	sdk=8af286d7bfb124125a15e96a39cb1ab7
 package	v65536
-shader_versions	v65536
+shader_versions	v65536 v131072
 
 # ---- Files ----
 # load order as on Horizon: main, subsdk*, sdk (subsdk0 = NintendoSDK_movie)

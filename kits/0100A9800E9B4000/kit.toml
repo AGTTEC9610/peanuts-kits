@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/0100a9800e9b4000"
+title_id = "0100A9800E9B4000"
+name = "Disgaea 4 Complete+"
+version = "1.0.0"
+released = "2026-12-23"
+authors = ["mintysheep"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100A9800E9B4000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "0100A9800E9B4000"
+engine = "custom"
+romfs_marker = "Data/DATA/ANM_HI.dat"
+
+[builds."1.1.0"]
+main = "6a1bf67d25fc2ed02671bdf93b3fe2de"
+sdk = "e30d2170165e907aba457c79fd83383d"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

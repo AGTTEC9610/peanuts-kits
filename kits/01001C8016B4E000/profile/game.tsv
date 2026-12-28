@@ -1,0 +1,48 @@
+# Game profile of FIFA 23 Legacy Edition (Switch, update v196608, display version 1.0.3). Runs and measurements are in README.md beside this file
+# Format: see games/README.md
+# EA's FIFA engine for the Switch (the RNA renderer "fifarna"), SDK 13.3.5, NVN. The shaders are NXSHADER effects in data/fifarna/shader.big and shaderboot.big inside
+# datax.big (EASF-encrypted, chunkzip), as FIFA 18's
+
+# ---- Identity ----
+title_id	01001C8016B4E000
+program_id	01001C8016B4E000
+
+# ---- App ----
+name	FIFA 23 Legacy Edition
+ipa	FIFA 23 Legacy Edition.ipa
+app_category	public.app-category.sports-games
+
+# ---- Versions ----
+build	v196608	1.0.3	main=4b713267a882da35b4789a5e45823ac4	sdk=43211771ed39e7fcef03d88e27091831
+package	v196608
+shader_versions	v196608
+
+# ---- Files ----
+# not loaded, main takes nothing from them the host does not supply: subsdk0 (GLSLC)
+modules	main sdk
+romfs_marker	data3.big
+zip_store	.big:.cbac:.vp6
+
+# ---- Memory ----
+# main sets a heap: a 3.5 GB heap region beside a 1 GB alias region in the 5 GB block (the survey guessed a 4.375 GB alias region, which leaves 128 MB for the heap;
+# the heap check does not run on Linux). With address_space 39 the game still gets the 64 GB alias region. Measured footprint: 962 to 1,552 MiB
+mem_reserve	0x140000000
+mem_alias	0x40000000
+# the NPDM declares 8 MB of system resource
+sys_resource	0x800000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+# the rewritten modules are larger than the default 64 MB of used memory (profile_guess.py mem_used, from the pack's modules)
+mem_used	0x6c00000
+
+# ---- Shader split ----
+shader_groups	/datax.big/=fifarna
+shader_note	FIFA 23 Legacy Edition shaders
+
+# ---- Vulkan replay (Android) ----
+# taken over from FIFA 18 (GitHub pull request #98), the same renderer: its GPU texture compressors read kits and faces as raw R32. Faces and kits are right with it (README.md)
+image_raw32	on
+
+# ---- Default gates ----
+# epoch 4 turns DM_VK_IMG_REG_WRITE off: with it on, letters are missing in the menus (README.md)
+baseline	4

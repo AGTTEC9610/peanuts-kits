@@ -1,0 +1,37 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27-R1"
+game_version = "1.0.0"
+status = "ingame"
+tested_on = "2026-11-20"
+notes = "From README.md: First encounter cleared; screen can wash out white on a first start with empty pipeline cache. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.0"
+status = "ingame"
+tested_on = "2026-11-26"
+notes = "From README.md: Reaches Behemoth scene at 59 fps; first start with empty cache washes out white."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.0"
+status = "broken"
+tested_on = "2026-11-26"
+notes = "From README.md: Crashes before the title or as the first station scene begins."
+
+[[device_reports]]
+device = "Galaxy Z Fold 8"
+gpu = "Adreno 840"
+driver = "Turnip V39"
+game_version = "1.0.0"
+status = "playable"
+tested_on = "2026-12-06"
+notes = "From README.md: Opening to the Behemoth fight; body flickered out for single frames, later counter change made fix unnecessary."

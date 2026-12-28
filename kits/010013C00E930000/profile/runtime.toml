@@ -83,7 +83,7 @@ thermal_cap_30fps = false
 title_id = "010013C00E930000"
 program_id = "010013C00E930000"
 name = "Hollow Knight: Silksong"
-package = "v786432"
+package = "v851968"
 romfs_marker = "Data/globalgamemanagers"
 shader_note = "Hollow Knight: Silksong shaders"
 baseline = 0
@@ -91,6 +91,7 @@ builds = [
     "v655360\t1.0.30000\tmain=fc9ea4ccc955d5799f37752b2d730b31\tsubsdk0=c89c804fc3b26757661a70fc125aa923\tsdk=e01950c58e17b080c90494784ea1dd29",
     "v720896\t1.0.30000b\tmain=fc9ea4ccc955d5799f37752b2d730b31\tsubsdk0=c89c804fc3b26757661a70fc125aa923\tsdk=e01950c58e17b080c90494784ea1dd29",
     "v786432\t1.1.33182\tmain=cef8a524ed1f33d8760115f2af05d94c\tsubsdk0=a870a783a09f57256d3630b73485398e\tsdk=c668ae02ea221e429677aa61d3dab7c6",
+    "v851968\t1.1.33404\tmain=5ad11d73f9c63fb37f78aadca46afea7\tsubsdk0=a870a783a09f57256d3630b73485398e\tsdk=c668ae02ea221e429677aa61d3dab7c6",
 ]
 android_builds = []
 cheats = []

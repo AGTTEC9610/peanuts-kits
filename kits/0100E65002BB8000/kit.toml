@@ -4,6 +4,7 @@ title_id = "0100E65002BB8000"
 name = "Stardew Valley"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E65002BB8000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Content/XACT/Wave Bank.xwb"
 [builds."1.6.15.13"]
 main = "e7f845093e8cbc68dacf011ccb620d66"
 sdk = "c3c9bfaa757a1a23dc892ea38ab032b5"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

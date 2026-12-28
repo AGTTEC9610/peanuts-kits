@@ -2,8 +2,9 @@ format = "pnk/1"
 id = "peanuts/0100bf00112c0000"
 title_id = "0100BF00112C0000"
 name = "Catherine: Full Body"
-version = "1.0.0"
-released = "2026-12-18"
+version = "1.0.1"
+released = "2026-12-26"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100BF00112C0000"
 

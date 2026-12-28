@@ -1,0 +1,25 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy S23"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.3"
+kit_version = "1.0.0"
+status = "playable"
+minutes = 31.4
+tested_on = "2026-12-23"
+log = "https://github.com/user-attachments/files/36767319/dreadout-baseline3-qualcomm-31.4min-20261223-212318.log"
+notes = "From a new save, no crash."
+
+[[device_reports]]
+device = "Samsung Galaxy S23"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.3"
+kit_version = "1.0.0"
+status = "playable"
+minutes = 10.2
+tested_on = "2026-12-23"
+log = "https://github.com/user-attachments/files/36767321/dreadout-baseline3-turnip-10.2min-20261223-215927.log"
+notes = "From a new save, no crash."

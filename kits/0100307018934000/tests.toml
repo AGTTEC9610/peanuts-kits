@@ -1,0 +1,18 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor Max"
+gpu = "Adreno 740"
+driver = "Turnip T31"
+game_version = "1.4"
+status = "playable"
+minutes = 15
+notes = "From README.md: About 15 minutes at 30 fps; keep background pipelines off or a puzzle screen shows static."
+
+[[device_reports]]
+device = "AYN Thor Max"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.4"
+status = "menus"
+notes = "From README.md: Opening ship room only, about 30 fps."

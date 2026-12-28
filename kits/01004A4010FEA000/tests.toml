@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "POCO Pad X1"
+driver = "Turnip V39"
+game_version = "1.2.0"
+status = "playable"
+tested_on = "2026-11-27"
+notes = "From README.md: Two chapters at 30 fps with a patched Turnip and three environment switches; 60 fps unchecked."

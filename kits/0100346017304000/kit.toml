@@ -4,6 +4,7 @@ title_id = "0100346017304000"
 name = "Taiko Risshiden V DX"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100346017304000"
 
@@ -21,7 +22,7 @@ romfs_marker = "TDATA/BUSTUP.G1T"
 [builds."1.1.1"]
 main = "f5ab74b9d45f955de2dc91da8e039c57"
 sdk = "dfa12b7019fffbe725fa4b4f1335988c"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

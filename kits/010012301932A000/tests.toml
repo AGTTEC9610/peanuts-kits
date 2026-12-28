@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy S20 FE"
+gpu = "Adreno 650"
+driver = "Turnip 26.3.0-devel"
+game_version = "231013_2"
+status = "playable"
+tested_on = "2026-12-06"
+notes = "From README.md: Several levels played without crash, beat stays in sync. Longer runs untested."
+
+[[device_reports]]
+device = "Samsung Galaxy S20 FE"
+gpu = "Adreno 650"
+driver = "Qualcomm"
+game_version = "231013_2"
+status = "broken"
+tested_on = "2026-12-06"
+notes = "From README.md: Black screen: the phone's driver is Vulkan 1.1, the app needs 1.3."

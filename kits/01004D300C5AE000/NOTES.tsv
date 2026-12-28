@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.2.5	2026-12-24	0.2.3
+fixed	The first start prepares the right shaders, so textures and objects no longer pop in while you play.	davdxpx
 version	1.2.4	2026-12-20	0.2.3
 changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.2.3	2026-12-10	0.2.0	2ae8c20f7eea32681beb985648018b46c1b1619b672bef3e961383aa7bb234aa

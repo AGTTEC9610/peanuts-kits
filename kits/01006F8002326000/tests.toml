@@ -1,0 +1,44 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+game_version = "3.0.3"
+status = "boots"
+notes = "From README.md: Ran at 60 fps with an imported mod; notes do not say how far it got. (GPU by the device.)"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-devel"
+game_version = "3.0.3"
+status = "ingame"
+notes = "From igawa6/peanuts-native#3294: Played on the island in the 60 fps mode, which drops at the waterfalls and in busy places."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)"
+game_version = "3.0.3"
+kit_version = "1.1.4"
+app_version = "0.2.3"
+status = "menus"
+minutes = 2
+tested_on = "2026-12-25"
+log = "https://github.com/user-attachments/files/36845954/build-log-01006F8002326000-20261225-095627-ec40818fd98244999e6da73dd0e84d5b.zip"
+by = "JKreifels"
+notes = "[build-log-01006F8002326000-20261225-095627-ec40818fd98244999e6da73dd0e84d5b.zip](https://github.com/user-attachments/files/36845864/build-log-01006F8002326000-20261225-095627-ec40818fd98244999e6da73dd0e84d5b.zip) Not sure what else to provide lmk. Game crashes in specific areas like the top beach e"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)"
+game_version = "3.0.3"
+kit_version = "1.1.4"
+app_version = "0.2.3"
+status = "playable"
+minutes = 18
+tested_on = "2026-12-25"
+log = "https://github.com/user-attachments/files/36851193/01006F8002326000-20261225-154232.zip"
+by = "ShadowClip89"
+notes = "I've played about 16 hours and have 7 villagers. Amiibos work without issues, I'm also using 11 QOL mods, and 1 cheat for faster Swimming. Everything so far has worked well and a steady 30 FPS."

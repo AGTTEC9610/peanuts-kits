@@ -4,6 +4,7 @@ title_id = "010014E00DB56000"
 name = "Digimon Story Cyber Sleuth: Complete Edition"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010014E00DB56000"
 
@@ -21,7 +22,7 @@ romfs_marker = "DSDB.nx64.mvgl"
 [builds."1.0.3"]
 main = "bedae701dd8565cdc494ca8dc3c840e8"
 sdk = "e29be8ad6778527aa248310d0c71a8a5"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

@@ -7,10 +7,10 @@ family = "unity_modern"
 preset = "unity_modern_v1"
 
 [memory]
-mem_reserve = 5368709120
-mem_alias = 4697620480
+mem_reserve = 17850957824
+mem_alias = 17179869184
 sys_resource = 16777216
-app_pool = 2147483648
+app_pool = 3444572160
 mem_stack = 268435456
 mem_used = 67108864
 address_space_bits = 36

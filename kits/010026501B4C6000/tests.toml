@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2 Portal"
+gpu = "Adreno 740"
+driver = "Turnip T30 Mr Purple 666"
+game_version = "1.0.0"
+status = "playable"
+tested_on = "2026-12-13"
+notes = "Carried over from README.md: title screen into a match at 61.8 fps under display pacing, unsigned kit, no crash."

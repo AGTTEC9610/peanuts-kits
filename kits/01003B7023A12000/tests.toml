@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYANEO Pocket S2"
+gpu = "Adreno 750"
+driver = "Turnip T30 26.3.0"
+game_version = "1.2.0"
+status = "menus"
+notes = "From README.md: Reaches the opening story at 30 fps (Chinese). Combat and saving untested."

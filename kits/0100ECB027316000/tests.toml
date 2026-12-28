@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin3"
+gpu = "Adreno 830"
+driver = "Qualcomm"
+game_version = "1.2.0"
+status = "playable"
+tested_on = "2026-12-09"
+notes = "From README.md: Village and first tasks play; the ground flickers black for single frames."
+
+[[device_reports]]
+device = "AYN Odin3"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 V39"
+game_version = "1.2.0"
+status = "playable"
+tested_on = "2026-12-11"
+notes = "From README.md: Smoke route passes at 90 fps. Ground can flicker black for single frames."

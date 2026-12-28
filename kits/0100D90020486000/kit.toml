@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100d90020486000"
+title_id = "0100D90020486000"
+name = "Dog Man: Mission Impawsible"
+version = "1.0.0"
+released = "2026-12-25"
+authors = ["alleyu2"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100D90020486000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100D90020486000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/aa/Switch/72c48cd002856e76ac504a89f000abf4.bundle"
+
+[builds."?"]
+main = "5c491f84275207c82d156844ad537388"
+sdk = "f118ae1c2e7728471aaf1a0d58484968"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

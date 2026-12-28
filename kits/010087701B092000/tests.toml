@@ -1,0 +1,23 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.1.0"
+status = "playable"
+minutes = 11
+tested_on = "2026-12-11"
+log = "https://github.com/tapionallanaire/peanuts-native-davdxpx/releases/download/evidence-pr1413-1414-20261211/p5-tactica-odin2-logs.zip"
+by = "tapionallanaire"
+notes = "The app had this profile built in; this .pnk itself did not run. Kingdom Battles 1 and 2 from New Game. 29.99 fps at the 30 limit, 60.01 fps in 33 s at 60."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.1.0"
+status = "menus"
+tested_on = "2026-12-02"
+by = "tapionallanaire"
+notes = "The app had this profile built in; this .pnk itself did not run. Title screen only."

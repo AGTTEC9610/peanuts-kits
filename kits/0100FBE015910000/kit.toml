@@ -2,14 +2,15 @@ format = "pnk/1"
 id = "peanuts/0100fbe015910000"
 title_id = "0100FBE015910000"
 name = "The Legend of Heroes: Trails to Azure"
-version = "1.0.0"
-released = "2026-12-22"
+version = "1.0.1"
+released = "2026-12-27"
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100FBE015910000"
 
 [abi]
 core_api = 2
-min_app = "0.2.3"
+min_app = "0.3.0"
+needs = ["kit.guest_vulkan"]
 profile_schema = 8
 shader_chain = 2
 

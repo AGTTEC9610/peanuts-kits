@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy S20 FE"
+gpu = "Adreno 650"
+driver = "Turnip T30 (26.3.0-T30-1.4.359)"
+game_version = "1.0.3"
+status = "playable"
+minutes = 15
+tested_on = "2026-12-21"
+notes = "Carried over from README.md: 15 minutes in menus and matches on Peanuts Native dev (f46466aa0), median 59 fps, no crash."

@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/01005f900416e000"
+title_id = "01005F900416E000"
+name = "Pic-a-Pix Deluxe"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01005F900416E000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "01005F900416E000"
+engine = "custom"
+romfs_marker = "Data/sharedassets0.resource"
+
+[builds."1.20"]
+main = "8ddfd089e8070a4cadd998a5334cab20"
+sdk = "d95547528dcd684e2813ec83d338a472"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

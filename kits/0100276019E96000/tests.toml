@@ -1,0 +1,12 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Z Fold6"
+gpu = "Adreno 750"
+driver = "Turnip T30"
+game_version = "1.1.0"
+app_version = "0.2.2.1"
+status = "playable"
+minutes = 16
+tested_on = "2026-12-20"
+notes = "Carried over from README.md: ~16.3 minutes at median 60.0 fps with unsigned build kit, frame generation off, no crash."

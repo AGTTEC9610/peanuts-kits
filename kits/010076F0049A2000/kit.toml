@@ -2,9 +2,9 @@ format = "pnk/1"
 id = "peanuts/010076f0049a2000"
 title_id = "010076F0049A2000"
 name = "Bayonetta"
-version = "1.0.2"
-released = "2026-12-10"
-authors = ["igawa6"]
+version = "1.1.0"
+released = "2026-12-24"
+authors = ["igawa6", "ZahakJ"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010076F0049A2000"
 
@@ -22,6 +22,12 @@ romfs_marker = "data00.cpk"
 [builds."1.1"]
 main = "1f4a4708615f76f7cad4f12b5c417806"
 sdk = "8ceabb1750539c3874cc9fab45cab335"
+status = "supported"
+shaders = "base"
+
+[builds."1.0"]
+main = "7ae22ddabce854f51e76ed76a773cdd3"
+sdk = "62f4861a97688ee05cea47bf75411279"
 status = "supported"
 shaders = "base"
 

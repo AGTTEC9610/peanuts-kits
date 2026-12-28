@@ -1,0 +1,19 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor Pro"
+gpu = "Adreno 740"
+driver = "Turnip T30"
+game_version = "1.0.0"
+status = "playable"
+tested_on = "2026-11-28"
+notes = "From README.md: Played to Kamiki Village, save and reload verified, 30 fps, no crash."
+
+[[device_reports]]
+device = "AYN Thor Pro"
+gpu = "Adreno 740"
+driver = "Qualcomm"
+game_version = "1.0.0"
+status = "broken"
+tested_on = "2026-11-29"
+notes = "From README.md: Pipeline failure and abort about a minute after start, reproduced twice."

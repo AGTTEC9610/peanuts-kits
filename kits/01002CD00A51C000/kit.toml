@@ -4,6 +4,7 @@ title_id = "01002CD00A51C000"
 name = "Baba Is You"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01002CD00A51C000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Assets.dat"
 [builds."1.0.12"]
 main = "4e1e4c7bc925853c998b8af07726c87d"
 sdk = "a65883c2863f42f93e0f43f2d7aba0e8"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

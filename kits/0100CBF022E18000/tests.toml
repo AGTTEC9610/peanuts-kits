@@ -1,0 +1,18 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.03"
+status = "playable"
+minutes = 13.5
+notes = "From README.md: Quick Play runs at locked 30 fps; 60 fps cap reaches about 55 to 58. Online modes unavailable."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 676.0"
+game_version = "1.03"
+status = "ingame"
+notes = "From README.md: Holds 30 fps, but the bottom-right scoreboard bar is corrupted and GPU load is heavier."

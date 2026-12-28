@@ -1,0 +1,5 @@
+# kit notes	format 1
+known	The system GPU driver crashed once in the opening cutscenes; use Turnip.
+known	One of the 55,123 shaders is not made, so some effects may not show.
+version	1.0.0	2026-12-25	0.2.3
+new	First kit for Disney Epic Mickey: Rebrushed (game update 1.0.4).	scar86	

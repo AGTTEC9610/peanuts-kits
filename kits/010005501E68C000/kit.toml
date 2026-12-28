@@ -4,6 +4,7 @@ title_id = "010005501E68C000"
 name = "Ace Attorney Investigations Collection"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010005501E68C000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Data/globalgamemanagers"
 [builds."1.0.0.2"]
 main = "f2755f077e2b2dfd89e1c59dcddce91e"
 sdk = "311deab1f062b504f3d646a49ddcd4e8"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

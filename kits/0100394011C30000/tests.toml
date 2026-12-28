@@ -1,0 +1,12 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Samsung Galaxy S20 FE"
+gpu = "Adreno 650"
+driver = "Turnip 27.0.0-T31v2"
+game_version = "v196608"
+status = "playable"
+minutes = 8
+tested_on = "2026-12-27"
+by = "mnrv-pantheon"
+notes = "The first street of the first level at 60 fps with scripted button presses: fights, a Game Over and Continue. No boss. A test app built from dev with this profile, not the .pnk."

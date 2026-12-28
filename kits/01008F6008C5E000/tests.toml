@@ -1,0 +1,9 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip v26.2.0-R5"
+game_version = "4.0.0"
+status = "menus"
+notes = "From README.md: Reached the academy opening; player stopped before free movement. (GPU by the device.)"

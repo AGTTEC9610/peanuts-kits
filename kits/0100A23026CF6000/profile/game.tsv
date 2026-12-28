@@ -1,0 +1,44 @@
+# Game profile of Slots & Daggers (Switch, update 1.0.2 = v131072)
+# Unity 6000.3.8f1 (IL2CPP) with FMOD, SDK 21.4.3, NVN; subsdk0 is NintendoSDK_movie.
+
+# ---- Identity ----
+title_id	0100A23026CF6000
+program_id	0100A23026CF6000
+
+# ---- App ----
+name	Slots & Daggers
+ipa	SlotsAndDaggers.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v131072	1.0.2	main=0656435ec2290ca2890a6ec034a6ef0f	subsdk0=32f06b3f6c484d14f1b1d4b01ba71190	sdk=cb82ed52216313df5626154efb64d45f
+package	v131072
+shader_versions	v131072
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/globalgamemanagers
+zip_store	.assets:.bank:.bundle:.dat:.ress
+
+# ---- Memory ----
+# guess: the NPDM declares 16 MB of system resource (virtual address memory) and main never sets a heap: a 5 GB block with a 4.375 GB alias region
+mem_reserve	0x140000000
+# guess
+mem_alias	0x118000000
+# guess
+mem_stack	0x10000000
+# guess
+app_pool	0xCD500000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Graphics ----
+# Unity 6 sets NVN depth mode near=0 at startup (seen on other 6000.3 games; to be confirmed in this game's log)
+depth_mode	zero
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Slots & Daggers 1.0.2 (v131072) Unity 6000.3.8f1 shaders

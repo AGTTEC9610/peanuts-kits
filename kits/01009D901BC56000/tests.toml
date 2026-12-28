@@ -1,0 +1,22 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 26.3.0-devel"
+game_version = "1.1.0"
+status = "playable"
+minutes = 12.7
+tested_on = "2026-11-28"
+notes = "From README.md: Menus and two levels played. Opening movie skipped, later levels untested."
+
+[[device_reports]]
+device = "Moorechip Retroid Pocket 6"
+gpu = "Adreno 740"
+driver = "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)"
+game_version = "1.1.0"
+kit_version = "1.0.2"
+app_version = "0.2.3"
+status = "playable"
+tested_on = "2026-12-25"
+by = "frainretro-eng"

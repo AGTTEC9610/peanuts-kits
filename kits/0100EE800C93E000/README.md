@@ -1,0 +1,11 @@
+# BLAZBLUE CENTRALFICTION Special Edition (`0100EE800C93E000`)
+
+## Status
+
+- Engine not recorded, Nintendo SDK 5.5.0, NVN.
+- Builds: 1.0.1 (`v65536`). The preparation takes these versions only.
+- Not run on a device in this app yet: only the profile checks passed.
+
+## Open
+
+- A first run on a device: start, menus, play, a save, and the frame rate.

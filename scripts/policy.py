@@ -4,7 +4,7 @@
 """The repository's policy, over every tracked file and the commits of a pull request (.github/workflows/policy.yml):
 
   - no game data: no game, key, firmware or container file anywhere, no file larger than MAX_FILE;
-  - the kit files people write (kit.toml, NOTES.tsv, runtime.toml, compat.toml, Markdown) have LF line ends and no byte order mark;
+  - the kit files people write (kit.toml, NOTES.tsv, runtime.toml, compat.toml, tests.toml, Markdown) have LF line ends and no byte order mark;
   - every top-level entry is one this repository has (TOP);
   - no em dash, en dash or middle dot in the text this repository writes (everything outside kits/);
   - no commit names an AI tool as its author, committer or co-author (the project's rule: commits carry the people who made them).
@@ -25,7 +25,7 @@ FORBIDDEN_EXT = {'.nsp', '.nsz', '.xci', '.xcz', '.nca', '.ncz', '.nso', '.nro',
 FORBIDDEN_NAME = {'prod.keys', 'title.keys', 'dev.keys', 'main', 'main.npdm', 'rtld', 'sdk', 'dmsh_vk.lib'}
 # The kit files people write here. A profile's tables are data the packer hashes as they are (some came with a CR from Peanuts Native,
 # and changing a byte would change the game's shader inputs), so they are left as they are.
-AUTHORED = {'kit.toml', 'NOTES.tsv', 'runtime.toml', 'compat.toml'}
+AUTHORED = {'kit.toml', 'NOTES.tsv', 'runtime.toml', 'compat.toml', 'tests.toml'}
 # Text this repository writes outside the kits (pages, forms, scripts): no em or en dashes and no middle dots
 WRITTEN = {'.md', '.yml', '.yaml', '.py', '.rs', '.toml', '.tsv', '.sh', '.ps1', '.json', '.txt'}
 AI = re.compile(r'\b(claude|anthropic|chatgpt|openai|codex|copilot|gemini|cursor ?ai|devin)\b', re.I)

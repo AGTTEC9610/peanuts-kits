@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Realme GT 6"
+gpu = "Adreno 750"
+driver = "Turnip Mr Purple T30"
+game_version = "1.4.0"
+app_version = "0.2.2.1"
+status = "playable"
+notes = "Carried over from README.md: boots and plays smoothly into gameplay with no host changes required."

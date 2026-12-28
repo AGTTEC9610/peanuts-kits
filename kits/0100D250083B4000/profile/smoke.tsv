@@ -1,0 +1,10 @@
+# Android: fresh save through the logos and the "save data automatically" notice to the title (about 25 s), A at "Press", A on New Game,
+# A on Accept at the name prompt (the default name), then Plus to start with the default character; the story text runs by itself into the
+# ship (Thor, Turnip T31v2, 2026-12-17: control about 22 s after leaving character creation). The game presents at 60 fps. The presses are in seconds, at least 3 s apart.
+android_save	new
+android_keys	27:A,30:A,33:A,37:Plus
+android_secs	90
+android_reach	3600@80
+android_window	65	15
+android_shots	62,85
+android_hang	20

@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.0"
+status = "boots"
+tested_on = "2026-11-23"
+notes = "From README.md: No crash, but about 41 fps instead of 60. How far it was played is not stated."

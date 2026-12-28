@@ -1,0 +1,40 @@
+# Game profile of SUPER ROBOT WARS X (Switch, update 1.0.1 = v65536)
+# Bandai Namco engine with CRIWARE, SDK 6.4.2, NVN; subsdk0 is NintendoSDK_movie
+
+# ---- Identity ----
+title_id	010026800E304000
+program_id	010026800E304000
+
+# ---- App ----
+name	SUPER ROBOT WARS X
+ipa	SuperRobotWarsX.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v65536	1.0.1	main=4873aa2e8514685ff1c15530aaabf65f	subsdk0=16577266bb9797abf6029f85025f6d35	sdk=184751379007f9c50fc96ba4d26a5dca
+package	v65536
+shader_versions	v65536
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	data/btlc/wp00.cpk
+zip_store	.awb:.bntx:.cpk:.rgba:.usm
+
+# ---- Memory ----
+# measured on Android (Retroid Pocket 6): 2.00 GB StandardAllocator heap inside 2.25 GB region, ~1.0 GB resident footprint
+mem_reserve	0xc0000000
+# measured: 256 MB alias region
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0x90000000
+# the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon (Big Brain Academy: Brain vs. Brain sets a heap only then)
+sys_resource	0x0
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+present_interval	game
+
+# ---- Shader split ----
+shader_groups	/data/=data /commondata/=commondata /shaders/=shaders
+shader_note	SUPER ROBOT WARS X shaders
+baseline	3

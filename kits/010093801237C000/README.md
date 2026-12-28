@@ -47,6 +47,26 @@ Android's reviewed plan follows theboy181's [2.1.0 60fps patch](https://github.c
 - **Current: cutscenes at 60 fps with the profile's `fps_target 60` (Peanuts).** The per-frame function `main+0xd40` takes the cutscene's time step from the audio clock (`main+0x119a3d0`) only while the predicate `main+0x119a320` is true, and returns without drawing when that clock has not moved; the predicate is true during an in-engine cutscene. The 60 fps patch the community ships for 2.1.0 (theboy181's IPSwitch `60fps.pchtxt`, build `646761F643AFEBB3`) returns false from it, so the step is the game clock's, as in gameplay. Its other two edits do nothing under this profile: present interval 1 is already what the game uses (`main+0x15943c`, the SetSwapInterval setter), and `main+0x159280` already holds the instruction it writes. `patches.tsv` has the same edit as a frame step stub, behind the state page's target: 60 returns false, 0 and 30 run the original predicate. A main with a frame step page also takes the frame rate cap as a presentation rate: cap 60 presents every vsync, 30 holds each frame for two (all of the game at 30), 0 is the game's own (cutscenes at 30). Dread's code is rewritten once for it (the rewriter's step page, `main.cuts.tsv`).
 - **To check on a device:** cutscenes at 60 fps on the overlay, the cutscene's sound and lip movement in step through a long one (the stub sits beside the audio-clock function; the step is real time now, the sound thread still 30 Hz), the cap set to 30 in the in-game panel back at 30 fps, and 0 at the game's own.
 
+### Nailugger acid balls at 120 fps
+
+**Resolved for 2.1.0 (kit 1.4.1): a crash at a 120 fps cap while a Nailugger spits acid** ([peanuts-native#1592](https://github.com/igawa6/peanuts-native/issues/1592)). The log reads `CRASH sig=11 addr=0x409 pc=main+0x16ff38`.
+
+- **Cause:** a hit on the level starts the ball's action `onimpact` (the level-hit handler, `main+0x626818`). In the ball's `timeline.bmsas` that action creates the splash at once and deletes the ball (`CCharClassDeleteEntityEvent`) at key 5, in tenths of a frame at 30 fps (the loader's factor 0.1 is at `main+0xc95428`): 16.67 ms. The handler restarts the action on every hit, which sets its clock back to 0. At 60 fps one frame reaches the delete before the next hit. At 120 fps a frame is 8.33 ms, so the delete is never reached: the ball stays and makes a splash on every frame.
+- **The crash is the symptom:** the splashes empty the engine's pool of 1024 particle vertex buffers, and the code that takes a buffer has no bounds check. With only that take guarded, the effect material pool ran out next (`addr=0x8 pc=main+0x1a65cc`).
+- **Fix:** two cuts in `patches.tsv`, keyed by 2.1.0's `main`. The first hit starts `onimpact`; later hits of the same ball do not restart it, so the game's own event deletes the ball. In a simulation with a hit on every frame around the engine's event lookup (`main+0x699a0`), the ball is deleted after 1 frame at 60 fps with and without the cuts; at 90 and 120 fps it is never deleted without them and after 2 frames with them.
+- **Not checked:** the hits on every frame are read from the movement code and not logged on a device. A 90 fps cap was not played.
+- **Checked (2026-12-25):** AYN Odin 3 (Adreno 830, Android 15, Turnip v27.0.0-R4), one room, with the same cuts as a code mod: Peanuts Native 0.2.2.1 with kit 1.3.4, and 0.2.3, there on the builds 0.2.2.1 had made and, for the last run with the cuts, on its own with kit 1.3.5. Not with this kit's `.pnk`: 0.2.3 refuses an unsigned kit that changes `patches.tsv`. At a 120 fps cap, all 3 runs without the cuts crashed at `main+0x16ff38` (2 of them on 0.2.3), and none of the 4 with them did (3 on 0.2.3). The effects looked the same as at 60 fps without the cuts.
+
+| Run | Draws a frame, volleys going | After the volleys | Result |
+|---|---|---|---|
+| 60 fps, no cuts | 460-485 | about 293 | no crash |
+| 120 fps, no cuts | 471 and rising | not reached | crash at `main+0x16ff38` |
+| 120 fps, cuts, 0.2.2.1 | 461-504 for about 110 s | 289-292 | no crash, 120 fps |
+| 120 fps, cuts, 0.2.3 | 460-502 for about 90 s | 289-290 | no crash, 120 fps |
+| 60 fps, cuts | 473-489 for about 100 s | 284-285 | no crash, 60 fps |
+
+A longer run on 0.2.3 with the cuts (the same pack, kit 1.3.5) lasted 44 minutes at a 120 fps cap: 321,000 frames, no crash, stopped by the player. About 33 minutes of it drew a full scene (100 draws a frame or more); the rest was below that. 99.7 % of the frames came within 16.7 ms, and the app's memory stayed at 2.8-2.9 GB after the first minutes. The draws a frame never stayed high as they do in the volley room (450 at most, for a few seconds), so this run checks the cuts in general play and is not counted as a volley test.
+
 ## Rendering
 
 - **Resolved: scenes and characters black, only foliage, light shafts and the HUD drawn.** NVN's `BindProgram(program, stageBits)` binds per stage, and a null program unbinds just those stages. The depth prepass calls `BindProgram(program, vertex | fragment)`, then `BindProgram(null, fragment)`, and draws depth with the vertex shader alone. The host replaced its single bound program on every bind, so a null bind meant "no program bound", and all of the prepass's ~140 draws per frame were dropped. The depth buffer stayed empty, and the G-buffer passes, which test depth `EQUAL` without writing, passed no pixel. The replay now tracks the program per stage (`bind_stages` in `nvn_mtl.m`) and builds a composite program when the stages come from different programs or the fragment stage is unbound (a vertex-only pipeline for the prepass). The combinations the game uses: (program, 0x3), (null, 0x2), (null, 0x7). Found through the pass dumps' new `Z` lines for dropped draws: 144 `Z … draw skipped: no program bound` lines in a frame whose G-buffer pass had draws but stayed black.
@@ -123,11 +143,32 @@ General host changes first needed here; each applies to every game:
 - **The submit-thread autorelease leak** (`g_sub_pool`): [05, Memory growth](../../peanuts-docs/agents/05-debugging.md#memory-growth).
 - **Inline uniform updates inside a pass** (`DM_NVN_UB_DEFER`): [development.md, Power](../../peanuts-docs/development/development.md#power).
 
+## Tested on
+
+- 2.1.0: the Mac and the iPhone, in the sections above; the AYN Thor in [Picture shapes (Android)](#picture-shapes-android); the AYN Odin 3 in [Nailugger acid balls at 120 fps](#nailugger-acid-balls-at-120-fps).
+- 1.0.0: AYN Thor (Snapdragon 8 Gen 2, Adreno 740, 16 GB, Android 13, Turnip T30), [Base game 1.0.0](#base-game-100).
+
+## Builds
+
+| Version | `main` | `subsdk0` | `sdk` |
+|---|---|---|---|
+| 2.1.0 (`v327680`), the package | `646761f643afebb379edd5e6a5151af2` | `507f19d1240d09d00992248e8a0fd77e` | `2d369d9999e3e10e665106f840ffff9b` |
+| 1.0.0 (`v0`) | `49161d9ccbc15df944d0b6278a3c446c` | the same | the same |
+
 ## Open
 
 - 04's Metroid Dread section, now [Inline uniform updates inside a render pass](../../peanuts-docs/reference/rendering.md#inline-uniform-updates-inside-a-render-pass), said every copy or update ends the host's render pass (about 180 one-draw passes in cutscenes); [development.md, Power](../../peanuts-docs/development/development.md#power) says an inline uniform update no longer does (about 246 passes a frame before). The cutscene pass count with the deferred update is not given.
 - `game.tsv` opens with "Bring-up has just started: the memory values are Mario's until measured", while its memory section gives measured values.
 - [games/README.md, Adding a game](../README.md#adding-a-game) gives `0x90000000` as this game's heap region in the guesser's 4 GB layout; in `game.tsv` `0x90000000` is the whole block (`mem_reserve`) and the heap region is 1.5 GB.
-- Only the merged 2.1.0 copy is extracted; the base game's own build IDs are not in the profile.
+- 1.0.0: the frame-step patch and the `fpslocker_plan` and `aspect_plan` rows are not ported to its `main`, so it has no 120 fps mode, no 60 fps cutscenes and no wide picture. Game settings still list the caps up to 120 for it; none applies, since it starts Game owned.
+- The engine's particle pools are still unchecked. Another object whose action is restarted before a delayed delete event could pile up above 60 fps in the same way; the game's other timelines were not searched for one. The acid ball cuts were run in one room, on one device and driver.
+- [peanuts-native#1456](https://github.com/igawa6/peanuts-native/issues/1456) has the same crash address and registers as #1592. That it is the same enemy was not checked.
+- 1.0.0 on the Thor: the areas past the first room, a save carried between 1.0.0 and 2.1.0 and the Qualcomm system driver were not run.
 
 - <!-- PEANUTS --> The [targeted shader split](../../peanuts-docs/development/android/SHADERS.md#targeted-split) uses [478 observed RomFS files](shader_files.tsv) out of 9,774 on 2.1.0. A full split took 4.7 s and the targeted one 0.9 s on a PC; the targeted tables match the full scan's and the profile's byte for byte.
+
+## Base game 1.0.0
+
+The base game 1.0.0 (`v0`) has its own `main` (`49161d9ccbc15df944d0b6278a3c446c`) and 2.1.0's `subsdk0` and `sdk`. The profile registers it with 2.1.0's settings. The frame-step patch (`patches.tsv`) and the `fpslocker_plan` and `aspect_plan` rows are keyed by 2.1.0's `main`, so on 1.0.0 they stay off: the 120 fps mode, the 60 fps cutscenes and the wide picture are 2.1.0's only. With no `fpslocker_plan` row for its `main`, 1.0.0 always starts Game owned: its own 60 fps (cutscenes at 30) in 16:9. 1.0.0 stays outside `shader_versions` and its build takes the full scan.
+
+**On the AYN Thor.** Snapdragon 8 Gen 2 (Adreno 740), 16 GB, Android 13, Turnip T30 (26.3.0): built on the phone from a 1.0.0 dump with Build anyway, which uses the same 2.1.0 settings as this row. A new game through the intro to player control in Artaria. The title and play (standing and walking) at 59.5 fps with no frame over 17 ms; the 3D cutscene at the game's own 30 fps; game speed 0.99 to 1.00 of real time.

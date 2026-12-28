@@ -1,0 +1,4 @@
+# kit notes	format 1
+known	Update 1.0.3 has been played on Turnip and Qualcomm system drivers; base 1.0.0 is not tested on device yet.
+version	1.0.0	2026-12-26	0.2.3
+new	Builds High On Life (1.0.0 and 1.0.3) with the raised 1,500 MB UE4 texture streaming pool.	CarlosFGms

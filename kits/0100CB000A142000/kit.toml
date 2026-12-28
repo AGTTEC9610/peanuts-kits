@@ -1,0 +1,36 @@
+format = "pnk/1"
+id = "peanuts/0100cb000a142000"
+title_id = "0100CB000A142000"
+name = "Phoenix Wright: Ace Attorney Trilogy"
+version = "1.0.0"
+authors = ["giftederic"]
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CB000A142000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+engine_baseline = 3
+
+[game]
+program_id = "0100CB000A142000"
+engine = "unity"
+romfs_marker = "Data/StreamingAssets/GS1/moviescriptable/film01_confront.unity3d"
+
+[builds."1.1.0"]
+main = "c5b5d28842207c47bd0fc97137e5e75f"
+sdk = "0bce43d102a52d02033ca5e145d4be53"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -1,0 +1,25 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYANEO Pocket S2"
+gpu = "Adreno 750"
+driver = "Turnip T30 26.3.0"
+game_version = "1.0.2"
+status = "menus"
+notes = "From README.md: Reaches the opening casino at 60 fps. Battles and saving not tried."
+
+[[device_reports]]
+device = "Motorola XT2611-1"
+gpu = "Adreno 829"
+driver = "Qualcomm 0x8034a02b"
+game_version = "1.0.2"
+status = "boots"
+notes = "From README.md: 60 fps with no dropped frames; how far it was played is not stated."
+
+[[device_reports]]
+device = "Motorola XT2611-1"
+gpu = "Adreno 829"
+driver = "Turnip T30 26.3.0-devel"
+game_version = "1.0.2"
+status = "boots"
+notes = "From README.md: 60 fps with no dropped frames; how far it was played is not stated."

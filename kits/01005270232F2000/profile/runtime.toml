@@ -83,11 +83,14 @@ thermal_cap_30fps = false
 title_id = "01005270232F2000"
 program_id = "01005270232F2000"
 name = "OCTOPATH TRAVELER 0"
-package = "v327680"
+package = "v393216"
 romfs_marker = "Octopath_Traveler0/Content/Paks/pakchunk0-Switch.pak"
 shader_note = "OCTOPATH TRAVELER 0 shaders"
 baseline = 0
-builds = ["v327680\t1.0.5\tmain=9fe60a212cff9b9a3656ab63d4f882e5\tsubsdk0=ca7f78a09c547c54beac3a33ed6bf364\tsdk=7bba185a35ee9b4d0af66a4df910a823"]
+builds = [
+    "v327680\t1.0.5\tmain=9fe60a212cff9b9a3656ab63d4f882e5\tsubsdk0=ca7f78a09c547c54beac3a33ed6bf364\tsdk=7bba185a35ee9b4d0af66a4df910a823",
+    "v393216\t1.0.6\tmain=7a3ac38d6ad20bafec6cffbd2c3bac17\tsubsdk0=ca7f78a09c547c54beac3a33ed6bf364\tsdk=7bba185a35ee9b4d0af66a4df910a823",
+]
 android_builds = []
 cheats = []
 devtools = []

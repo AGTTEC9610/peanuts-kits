@@ -1,0 +1,21 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.15p"
+status = "playable"
+minutes = 18.9
+tested_on = "2026-12-09"
+notes = "From README.md: Played to Settlement 17 at 60 fps, no crash."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 512.676"
+game_version = "1.15p"
+status = "playable"
+minutes = 1.8
+tested_on = "2026-12-09"
+notes = "From README.md: Played only to the first save point; a later 15 minute run had no input. No crash."

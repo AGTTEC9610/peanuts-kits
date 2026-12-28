@@ -1,0 +1,10 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "POCO X7 Pro"
+gpu = "Mali-G720"
+driver = "PanVK faux123 v1.1.9 (Mesa 26.3.0-devel)"
+game_version = "1.0.8"
+app_version = "0.1.9-1"
+status = "playable"
+notes = "Carried over from README.md: three runs (up to 4,109 frames) through opening with FSR 1, mostly 40-50 fps, no crash."

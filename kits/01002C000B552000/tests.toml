@@ -1,0 +1,15 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Turnip A22 TUNED v5 (Mesa 27.0.0-devel git-2b375c25fc)"
+game_version = "1.4.12"
+kit_version = "0.1.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 10
+tested_on = "2026-12-25"
+log = "https://gist.github.com/pablosarm/1f454f708faebbda8ed479267c5e3c2b"
+by = "pablosarm"
+notes = "A 31-minute session, about ten songs by the log; minutes is a low estimate without the menus. Kit 0.1.0 was a local .pnk with the same profile and shader files as 1.0.0. An unofficial add-on was loaded."

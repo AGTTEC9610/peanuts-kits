@@ -1,0 +1,10 @@
+# Fresh save through setup and title screen into the first rendered 3D scene (frame ~1427 / 48 s at 30 fps).
+# Recorded with DM_REC on Poco F7 (Turnip Gen8 V39-patched, fresh save, 2026-12-12, log 0100544020572000-20261212-200757.log): frame 2400 at ~80 s (29.9 fps).
+save	new
+keys	f641:A~f2,f929:Plus~f4,f966:Plus~f4
+secs	90
+quick	80
+reach	2100@75
+window	60	15
+shots	25,55,80
+hang	20

@@ -1,0 +1,57 @@
+# LIVE A LIVE (HD-2D remake), Square Enix / Historia, Unreal Engine 4.
+# Provisional profile, stage 2 (2026-12-19): the diagnostic kit's first
+# on-device build (Peanuts Native 0.2.2.1, Z Fold6, Build anyway) scanned
+# the base v0 (1.0.0, JP) XCI and stopped at the pack step as designed.
+# The shader tables beside this file are that split's output, recovered
+# from the work folder: 14,736 shaders (compute 166, pixel 12,404,
+# vertex 2,166), the same count the other region release
+# (0100CF801776C000) showed in the player's nx2arm log on 2026-12-14.
+#
+# Measured for this title ID from that build log: modules main, subsdk0
+# and sdk; build IDs main=36159c112f06495e4837a94e6d542f22 (differs from
+# the other region release's 6e1059adb083b99f2c9671501061570f),
+# subsdk0=dade22cfe6f24efe62d76409522c850b and
+# sdk=5bcf525f24eb28658a8d67ac27800d9b (both identical to the other
+# release and to OCTOPATH TRAVELER II / TRIANGLE STRATEGY, SDK 12.3.2).
+# The Unreal project is Richard: shaders come from
+# Richard/Content/Paks/Richard-Switch.pak (GlobalShaderCache, #Engine/
+# and #Richard/ sources) plus 32 inline in main.
+#
+# Still estimated, not measured: the memory rows are the Unreal Engine 4
+# layout of OCTOPATH TRAVELER II / TRIANGLE STRATEGY (this game's NPDM
+# was not in the log). fps_target 30 is the game's Switch rate; no
+# 60 fps unlock is assumed. pso_manifest.tsv and bf_want.tsv stay empty
+# (no prewarm seed recorded yet); pso_pairs.tsv came back header-only.
+
+# ---- Identity ----
+title_id	0100C29017106000
+program_id	0100C29017106000
+
+# ---- App ----
+name	LIVE A LIVE
+ipa	LiveALive.ipa
+app_category	public.app-category.role-playing-games
+
+# ---- Versions ----
+build	v0	1.0.0	main=36159c112f06495e4837a94e6d542f22	subsdk0=dade22cfe6f24efe62d76409522c850b	sdk=5bcf525f24eb28658a8d67ac27800d9b
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+modules	main subsdk0 sdk
+romfs_marker	Richard/Content/Paks/Richard-Switch.pak
+zip_store	.awb:.pak:.usm
+
+# ---- Memory ----
+# guess: the OCTOPATH TRAVELER II / TRIANGLE STRATEGY layout (see header).
+mem_reserve	0xF0000000
+mem_alias	0xC8000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x5000000
+
+fps_target	30
+
+# ---- Shaders ----
+shader_groups	GlobalShaderCache=global #Engine/=engine #Richard/=game
+shader_note	LIVE A LIVE shaders (recovered from the first on-device split, 2026-12-19)

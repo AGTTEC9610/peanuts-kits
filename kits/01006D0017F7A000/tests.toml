@@ -1,0 +1,34 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+status = "playable"
+minutes = 12.5
+notes = "From README.md: Played past the beach into the first battle. First launch shows a white beach; restart fixes it."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip T30 26.3.0-devel"
+game_version = "1.0.1"
+status = "playable"
+notes = "From README.md: Beach save, a fight and walking ran without errors. First launch shows a white beach."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Qualcomm 0x802a4035"
+game_version = "1.0.1"
+status = "broken"
+notes = "From README.md: Not playable: white beach, then a crash about a minute after start."
+
+[[device_reports]]
+device = "AYN Odin 2"
+gpu = "Adreno 740"
+driver = "Qualcomm 1a285a84ae"
+game_version = "1.0.1"
+status = "broken"
+notes = "From README.md: Not playable: white beach, and the first battle transition crashes."

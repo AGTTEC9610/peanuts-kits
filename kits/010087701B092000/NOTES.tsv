@@ -1,0 +1,4 @@
+# kit notes	format 1
+known	Played with Turnip. Qualcomm's own driver was only checked up to the title screen.
+version	1.0.0	2026-12-24	0.2.3
+new	Builds update 1.1.0. It plays at the game's own 30 fps, or at 60 fps from the frame limit.	tapionallanaire

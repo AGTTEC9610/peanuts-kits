@@ -1,0 +1,8 @@
+# Measured on Android only (Samsung Galaxy S24 Ultra, Turnip 27.0.0-R2, v65536, 2026-12-19): frame 1623 at 30.0 s, 2592 at 50.0 s, 3191 at 60.0 s (59.8 fps median). Not run on the Mac host.
+save	new
+keys	f300:A*15/60
+secs	80
+reach	2400@60
+window	55	20
+shots	30,50,70
+hang	20

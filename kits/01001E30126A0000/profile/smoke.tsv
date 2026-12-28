@@ -1,0 +1,10 @@
+# Fresh save: both save prompts (Cancel is the default: Up, then A), the opening movie, the title, then Training > Free Training with the first two characters
+# (Arcueid, Ciel); the stage differs from run to run. From frame 6300 the player walks up to the standing dummy and attacks it. Measured on Android only
+# (vivo iPA2693, Turnip, 2026-12-25): frame 6300 at about 109 s. Not run on the Mac host.
+save	new
+keys	f1500:Up~f6,f1530:A~f6,f1860:Up~f6,f1890:A~f6,f3000:A~f6,f3300:A~f6,f3700:Down~f6,f3730:Down~f6,f3760:Down~f6,f3800:A~f6,f3920:A~f6,f4040:A~f6,f4160:A~f6,f4560:A~f6,f4680:A~f6,f4800:A~f6,f4920:A~f6,f5040:A~f6,f6300:Right~f60,f6400:Y~f6*20/60,f6430:X~f6*20/60
+secs	130
+reach	6300@125
+window	112	15
+shots	50,80,112,125
+hang	20

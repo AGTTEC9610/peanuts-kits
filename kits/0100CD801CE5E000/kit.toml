@@ -4,6 +4,7 @@ title_id = "0100CD801CE5E000"
 name = "Balatro"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100CD801CE5E000"
 
@@ -21,7 +22,7 @@ romfs_marker = "resources/fonts/NotoSansSC-Bold.ttf"
 [builds."1.1.3"]
 main = "294d920907e888814f9040550861fdf5"
 sdk = "f118ae1c2e7728471aaf1a0d58484968"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

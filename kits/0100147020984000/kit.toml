@@ -1,0 +1,34 @@
+format = "pnk/1"
+id = "peanuts/0100147020984000"
+title_id = "0100147020984000"
+name = "Piczle Cross: Rune Factory"
+version = "1.0.0"
+released = "2026-12-25"
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100147020984000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100147020984000"
+engine = "ue4"
+romfs_marker = "PiczleCross_RF/Content/Paks/PiczleCross_RF-Switch.ucas"
+
+[builds."1.04"]
+main = "1ad16d8417120786b850f60a59732f18"
+sdk = "835c229763ce5c1816a70f875bd70ccd"
+status = "untested"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

@@ -4,6 +4,7 @@ title_id = "0100FD8022DAA000"
 name = "Super Mario Galaxy 2"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100FD8022DAA000"
 
@@ -21,7 +22,7 @@ romfs_marker = "hagi.config"
 [builds."1.4.0"]
 main = "4c4513d976582b4a7a766401a8ea6dbf"
 sdk = "6075151627016eef437c1312f2e3ed56"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

@@ -1,0 +1,37 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket 5"
+gpu = "Adreno 650"
+driver = "Turnip R28 A650 Compat (Mesa 27.0.0-devel 22c08cc53b)"
+game_version = "1.0.0"
+status = "ingame"
+minutes = 1
+tested_on = "2026-12-12"
+log = "https://gist.github.com/mintysheep/3be26f0083453084493ab8a125f02a7c"
+by = "mintysheep"
+notes = "Docked: two 3D scenes at 30 fps. In handheld mode the start of a race restarts the whole device (peanuts-native issue 3095). I played with the profile, before there was a kit."
+
+[[device_reports]]
+device = "Retroid Pocket 5"
+gpu = "Adreno 650"
+driver = "Turnip TurnipZ v0.5.0 (Mesa 27.0.0-devel 052b2a04bc)"
+game_version = "1.0.0"
+status = "ingame"
+minutes = 2
+tested_on = "2026-12-12"
+log = "https://gist.github.com/mintysheep/3be26f0083453084493ab8a125f02a7c"
+by = "mintysheep"
+notes = "The second 3D scene ran at 0.6 to 2.3 fps. I played with the profile, before there was a kit."
+
+[[device_reports]]
+device = "Retroid Pocket 5"
+gpu = "Adreno 650"
+driver = "Turnip R28 A650 Compat (Mesa 27.0.0-devel 22c08cc53b)"
+game_version = "1.0.0"
+status = "ingame"
+minutes = 10
+tested_on = "2026-12-24"
+log = "https://gist.github.com/mintysheep/3be26f0083453084493ab8a125f02a7c"
+by = "mintysheep"
+notes = "Docked: a script played six races at 30 fps in 14 minutes, about 10 of them play. An earlier docked run ended in a GPU hang after about 3.5 minutes. Handheld mode restarts the device at a race (peanuts-native issue 3095). App: dev of 0.2.3 at 810fbedd0 with the profile built in, not the .pnk."

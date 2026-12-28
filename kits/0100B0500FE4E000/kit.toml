@@ -4,6 +4,7 @@ title_id = "0100B0500FE4E000"
 name = "Good Job!"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["Filip722"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100B0500FE4E000"
 

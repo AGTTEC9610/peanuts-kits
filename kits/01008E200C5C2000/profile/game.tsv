@@ -1,0 +1,41 @@
+# Game profile of Muse Dash (Switch, update v4390912, display version 6.9.1)
+# Format: see games/README.md; bring-up and measurements in README.md beside this file
+# Unity 2019.4.41f1 (IL2CPP) with FMOD, SDK 14.3.1, NVN; subsdk0 is the movie module. The shaders are Unity's Shader objects in the Addressables bundles under
+# Data/StreamingAssets/aa/Switch, plus the player's GLSLC outputs in main. Two add-ons (01008E200C5C3001, 01008E200C5C3002) hold no shaders
+
+# ---- Identity ----
+title_id	01008E200C5C2000
+program_id	01008E200C5C2000
+
+# ---- App ----
+name	Muse Dash
+ipa	Muse Dash.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v4390912	6.9.1	main=fbe0ba5d595b37468fef024014222d1f	subsdk0=75c83c09e25f9a4e60bd960815722e86	sdk=2587a39ac2547a780ec0e4b77e22afab
+package	v4390912
+shader_versions	v4390912
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	Data/StreamingAssets/aa/Switch/fonts_assets_all_6c6b7a4af8de0790d091899f2b97368a.bundle
+zip_store	.assets:.bundle:.dat:.json:.resource:.ress
+
+# ---- Memory ----
+# the survey's guess (the heap check does not run on Linux): a 5 GB block with a large alias region. Measured footprint: 865 to 1,405 MiB
+mem_reserve	0x140000000
+mem_alias	0x118000000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Muse Dash shaders
+
+# ---- Default gates ----
+# a new profile: every switch at its newest default
+baseline	4

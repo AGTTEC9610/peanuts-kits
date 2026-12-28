@@ -1,0 +1,43 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "KONKR Pocket FIT Elite"
+gpu = "Adreno 830"
+driver = "Turnip T31v2 (Mr_Purple_666)"
+game_version = "0.1"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 10
+tested_on = "2026-12-25" # UTC; 2026-12-26 JST
+log = "https://github.com/user-attachments/files/36847870/01007B5017A12000-20261226-014226.log"
+by = "NagaseKouichi"
+notes = "Played past the first scene without observed issues."
+
+[[device_reports]]
+device = "KONKR Pocket FIT Elite"
+gpu = "Adreno 830"
+driver = "Turnip 27.0.0-R3"
+game_version = "0.1"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 10
+tested_on = "2026-12-25" # UTC; 2026-12-26 JST
+log = "https://github.com/user-attachments/files/36847865/01007B5017A12000-20261226-020434.log"
+by = "NagaseKouichi"
+notes = "Played past the first scene without observed issues."
+
+[[device_reports]]
+device = "KONKR Pocket FIT Elite"
+gpu = "Adreno 830"
+driver = "Qualcomm 0x80320030 (system driver, build 2fbb164246)"
+game_version = "0.1"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "ingame"
+minutes = 10
+tested_on = "2026-12-25" # UTC; 2026-12-26 JST
+log = "https://github.com/user-attachments/files/36847866/01007B5017A12000-20261226-015341.log"
+by = "NagaseKouichi"
+notes = "Played past the first scene, but observed graphical errors."

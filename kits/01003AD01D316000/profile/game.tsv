@@ -1,0 +1,42 @@
+# The Planet of Lana (01003AD01D316000, USA base). Provisional profile from
+# build_ipa_from_nsp.py survey + profile_guess.py, with the shader tables
+# written by shader_split.py from the v65536 update dump. Played on AYANEO
+# Pocket FIT (Turnip and the system driver); memory values are the
+# survey/guess values (no heap check).
+
+# ---- Identity ----
+title_id	01003AD01D316000
+program_id	01003AD01D316000
+
+# ---- App ----
+name	Planet of Lana
+ipa	01003ad01d316000.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v65536	1.2.3.0	main=4df0f8f3a3133a3fade2fef83f42fd68	subsdk0=220d36873cbb6d5dc39a9a37127ea80d	sdk=a5cb2175cad2ca2afdd4c13577dbd079
+package	v65536
+shader_versions	v65536
+
+# ---- Files ----
+# every module main imports from (survey)
+modules	main subsdk0 sdk
+romfs_marker	Data/sharedassets88.assets.resS
+zip_store	.assets:.bank:.bundle:.dat:.ress
+
+# ---- Memory ----
+# the NPDM declares 16 MB of system resource (virtual address memory) and main sets a heap: a 5 GB block with an alias region; the heap check sizes the heap region from the heap the game asks for
+# device run (v65536, 1h57m on Turnip + ~15 min on the system driver, AYANEO Pocket FIT): no region refusal, and the layout held; the alias region mapped up to +7.26 GB,
+# so on Android only the Switch's 64 GB alias region (address_space 39) holds it, and where that does not apply (iOS keeps mem_alias) this value is too small
+mem_reserve	0x140000000
+# guess: the run went past this (+7.26 GB); it sizes the block only where address_space 39 does not (iOS)
+mem_alias	0x118000000
+# the NPDM declares 16 MB of system resource
+sys_resource	0x1000000
+# the NPDM declares a 39-bit address space: the Switch's 64 GB alias region, reserved without commit
+address_space	39
+
+# ---- Shader split ----
+shader_groups	/Data/=data
+shader_note	Planet of Lana shaders (v65536, Unity 2021.3.29f1)
+baseline	1

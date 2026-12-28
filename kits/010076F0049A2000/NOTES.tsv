@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.1.0	2026-12-24	0.2.3
+game	Builds the base game 1.0 as well as update 1.1.	ZahakJ
 version	1.0.2	2026-12-20	0.2.3
 changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.0.1	2026-12-10	0.2.0	fdb0b0ca77f1d29ab705ea568b46cb60f372f94489ae3fe75d06daa8f1c6b426

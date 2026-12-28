@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Retroid Pocket 6"
+gpu = "Adreno 740"
+driver = "Turnip 8Gen3 Peanuts (2648b2059f)"
+game_version = "1.0.1"
+status = "playable"
+minutes = 13
+tested_on = "2026-12-19"
+notes = "Carried over from README.md: ~13 minutes (46,089 frames) in handheld and docked at 59.5-60.0 fps, 9 save commits, 0 audio underruns."

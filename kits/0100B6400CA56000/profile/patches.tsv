@@ -1,0 +1,5 @@
+format	1
+# DAEMON X MACHINA 1.4.2 main: the game runs the start-up console command "t.MaxFPS 30" (UTF-16 literal at main+0x61038ec) through the world's Exec (the function at main+0xf1d730).
+# The rewriter's console variable finder (dm/tools/ue_cvar.py) does not find t.MaxFPS in this Unreal 4.16 build, so the literal's "30" becomes "60". A stand-in for a missing finder.
+cut	937209e79e2e0e5ddcaf0bb2505e90c8	0x61038fe	33003000	36003000	the start-up command "t.MaxFPS 30" (UTF-16 literal at main+0x61038ec) → "t.MaxFPS 60"
+binding	what=the start-up command "t.MaxFPS 30" read as 60	now=build	goal=engine	purpose=frame rate	why=an Unreal Engine 4 game that runs a console command string at start-up can be found by its literal in any build; the value is this game's choice	blocked=the console-variable finder (ue_cvar.py) would need this build's registration pattern; one build on hand	checked=main 937209e79e2e0e5ddcaf0bb2505e90c8 (1.4.2): the literal and its one reference (main+0xf1d794) in the start-up function, found by disassembly

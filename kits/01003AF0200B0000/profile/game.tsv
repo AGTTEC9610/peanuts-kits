@@ -1,0 +1,52 @@
+# Rune Factory: Guardians of Azuma: Marvelous, Unreal Engine 5.4.4 (SDK MW+EpicGames+UnrealEngine-5_4_4 in main; mobile renderer, SF_GLSL_SWITCH_MOBILE shaders), SDK 18.3.1, NVN, CRIWARE sound; update 1.1.4 (v589824).
+# Format: see dm/games/README.md
+
+# ---- Identity ----
+title_id	01003AF0200B0000
+program_id	01003AF0200B0000
+
+# ---- App ----
+name	Rune Factory: Guardians of Azuma
+ipa	RuneFactoryGuardiansOfAzuma.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v589824	1.1.4	main=a91a871f86de1a9355dd19f61c7ba74a	subsdk0=98be7d979f987d444eed189dee9c3b4e	sdk=ad9ee4518b1d8ca811fbdf35fc4f26d5
+package	v589824
+shader_versions	v589824
+
+# ---- Files ----
+modules	main subsdk0 sdk
+romfs_marker	Game/Content/Paks/Game-Switch.ucas
+
+# ---- Graphics ----
+# Unreal Engine 5.4.4: ue_cvar.py finds t.MaxFPS (0x8f9e460), r.VSync (0x7f7d6d8), r.DynamicRes.FrameTimeBudget (0x8f64d30), and rhi.SyncInterval (0x8e5ec68).
+fps_target	60
+present_interval	display
+fps_limit	30
+fps_limit_max	60
+# Dynamic texture/sampler slots are enabled by default in the host (#2349; 52 vertex shaders pick handles from c2 tables at run time).
+depth_mode	zero
+# PEANUTS: prefer installed Turnip on Qualcomm driver 0x802a4035 (69e13475cb), which aborted/crashed in two bring-up runs while Turnip ran 18+ minutes cleanly (README.md).
+recommend	driver.id=8,driver.version=0x802a4035	driver=18
+
+# ---- Memory ----
+# Unreal Engine 5.4.4: FMallocBinned3 (0x9f750) and 62 GB engine region (0x12e24) are handled by dm/tools/ue_malloc.py and ue_region.py.
+# main.npdm META +0x0c flags 0x37 (type 3 = 39-bit address space, 32 MB system resource at +0x14): address_space 39 gives the Switch's 64 GB alias region (dm/host/guest_layout.h).
+mem_reserve	0x140000000
+mem_alias	0x118000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x2000000
+address_space	39
+
+# ---- Compatibility ----
+baseline	2
+
+# ---- Input ----
+# Single-player title: main imports nn::ldn without local wireless multiplayer.
+local_play	0
+
+# ---- Shader split ----
+shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
+shader_note	Rune Factory: Guardians of Azuma shaders

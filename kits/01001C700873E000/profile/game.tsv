@@ -1,0 +1,32 @@
+# GOD EATER 3 (BANDAI NAMCO Entertainment Inc.), base version 2.5.1, Nintendo SDK 6.4.2, NVN and CRIWARE.
+# Profile made from a survey of the user's own .nup (read in place, no extraction); bring-up and on-device validation are still open. See README.md.
+# Format: see dm/games/README.md.
+
+# ---- Identity ----
+title_id	01001C700873E000
+program_id	01001C700873E000
+
+# ---- App ----
+name	GOD EATER 3
+ipa	GodEater3.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v0	2.5.1	main=c0f144f5139f542ef1aedc8cdfe34251	subsdk0=16577266bb9797abf6029f85025f6d35	sdk=184751379007f9c50fc96ba4d26a5dca
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+modules	main subsdk0 sdk
+romfs_marker	resource/common/boot_config.ini
+
+# ---- Memory ----
+# From the survey: the NPDM declares 0 MB of system resource (IsVirtualAddressMemoryEnabled is false);
+# main sets its own heap of at most pool - 64 MB - 96 MB of bss; refine these on a real boot.
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x0
+shader_groups	
+shader_note	GOD EATER 3 shaders

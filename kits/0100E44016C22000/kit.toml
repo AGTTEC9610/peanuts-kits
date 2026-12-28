@@ -4,6 +4,7 @@ title_id = "0100E44016C22000"
 name = "Patrick's Parabox"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100E44016C22000"
 
@@ -21,7 +22,7 @@ romfs_marker = "Data/globalgamemanagers"
 [builds."1.0.1"]
 main = "86171cbde77fb44989fbc97905ffc8f4"
 sdk = "9c73fb73f529fedc9ffefa28246711cc"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

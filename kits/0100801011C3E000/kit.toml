@@ -1,0 +1,35 @@
+format = "pnk/1"
+id = "peanuts/0100801011c3e000"
+title_id = "0100801011C3E000"
+name = "Persona 5 Strikers"
+version = "1.0.0"
+released = "2026-12-24"
+authors = ["tapionallanaire"]
+license = "GPL-3.0-only"
+source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100801011C3E000"
+
+[abi]
+core_api = 2
+min_app = "0.2.3"
+profile_schema = 8
+shader_chain = 2
+
+[game]
+program_id = "0100801011C3E000"
+engine = "custom"
+romfs_marker = "data/motor_rsc/MaterialEditor.rdb.bin"
+
+[builds."1.0.0"]
+main = "c4df04f647bdc727926348bd9a9918c8"
+sdk = "0444aea83c4abc8f12a7ac7ba5c0dd3a"
+status = "supported"
+shaders = "base"
+
+[capabilities]
+runtime_tuning = true
+typed_patches = false
+raw_code_cuts = false
+content_recipes = false
+native_screen_fill = false
+custom_readers = false
+anchors = false

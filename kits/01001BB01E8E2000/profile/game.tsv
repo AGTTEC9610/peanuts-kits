@@ -16,10 +16,13 @@ zip_store	.assets:.config:.contdata:.dat:.lua:.ress:.metallib
 
 # Both builds' nninitStartup reserves pool minus used memory in the alias region.
 # Unity exhausted a 1 GiB pool during fresh-save startup on Android.
-mem_reserve	0x140000000
-mem_alias	0x100000000
+# PEANUTS: a 16 GB alias region (256 MB in front + 16 GB alias region + 640 MB stack region + 128 MB heap region), address space only on Android, with the Switch's own pool: the layout of FINAL FANTASY
+# (Pixel Remaster). With the 4 GB alias region the game crashed 75 s into a run (a null block, main+0x391eec); with 8 GB it played 598 s, had it mapped up to +4.51 GB and filled the 2 GB pool at
+# 1.93 GB (igawa6/peanuts-native issue 1880; peanuts-docs/reference/memory.md, Sizing the pool and alias region for virtual address memory)
+mem_reserve	0x440000000
+mem_alias	0x400000000
 mem_stack	0x28000000
-app_pool	0x80000000
+app_pool	0xCD500000
 sys_resource	0x1000000
 
 shader_groups	/Data/=data

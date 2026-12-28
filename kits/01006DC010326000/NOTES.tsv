@@ -1,0 +1,5 @@
+# kit notes	format 1
+known	45 fps picked right after 30 stays at 30 until the app has a fix. Pick 60 first, then 45.
+version	1.0.0	2026-12-24	0.2.3
+new	Builds the base game 1.0.0, at 60 fps in handheld mode (30 on the Switch).	GeigeeTech	2859
+new	Frame rate caps of 30, 45 and 60 fps.	GeigeeTech	2859

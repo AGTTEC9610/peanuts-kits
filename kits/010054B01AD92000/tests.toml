@@ -1,0 +1,17 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYANEO Pocket S2"
+gpu = "Adreno 750"
+driver = "Turnip T30"
+game_version = "1.05"
+status = "menus"
+notes = "From README.md: Title menu and opening scene at 60 fps; battle, saving and loading not tested. (GPU by the device.)"
+
+[[device_reports]]
+device = "Samsung Galaxy S22 Ultra"
+gpu = "Adreno 730"
+driver = "Turnip T31"
+game_version = "1.05"
+status = "playable"
+notes = "From igawa6/peanuts-native#2726: Playable at 60 fps, on the overworld and in the desert."

@@ -1,0 +1,11 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2"
+game_version = "4.04b"
+status = "menus"
+minutes = 38
+tested_on = "2026-12-20"
+notes = "From README.md: Intro, then 30 minutes of control in the first room only, 60 fps, no crash; expansions not started."
