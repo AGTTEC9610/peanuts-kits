@@ -14,6 +14,7 @@ Standard library only (Python 3.11+).
 """
 from pathlib import Path
 import argparse
+import datetime
 import json
 import re
 import subprocess
@@ -68,6 +69,26 @@ def normalize_driver(driver):
     if text.casefold().startswith('turnipz'):
         return 'Turnip ' + text
     return text
+
+
+def clamp_tested_on(tested_on, created_at='', today=None):
+    """Clamp a future tested_on date (e.g. a device clock set ahead) to created_at or today (UTC)."""
+    text = str(tested_on or '').strip()
+    try:
+        parsed = datetime.date.fromisoformat(text)
+    except ValueError:
+        return tested_on
+    cap = today or datetime.datetime.now(datetime.timezone.utc).date()
+    if parsed <= cap:
+        return text
+    created_prefix = str(created_at or '').strip()[:10]
+    try:
+        created_date = datetime.date.fromisoformat(created_prefix)
+        if created_date <= cap:
+            return created_prefix
+    except ValueError:
+        pass
+    return cap.isoformat()
 
 
 def match_build_version(game_version, kit):
@@ -230,6 +251,8 @@ def collect(issues, existing_body='', kitctl=None, root=ROOT, dry_run=False):
                 row['gpu'] = normalize_gpu(row['gpu'])
             if row.get('driver'):
                 row['driver'] = normalize_driver(row['driver'])
+            if row.get('tested_on'):
+                row['tested_on'] = clamp_tested_on(row['tested_on'], issue.get('createdAt', ''))
             gv = match_build_version(str(row.get('game_version') or '').strip(), kit)
             if gv:
                 row['game_version'] = gv

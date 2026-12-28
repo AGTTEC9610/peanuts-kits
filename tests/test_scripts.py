@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 import catalog  # noqa: E402
+import close_in_progress  # noqa: E402
 import collect_reports  # noqa: E402
 import issue_forms  # noqa: E402
 import lane  # noqa: E402
@@ -323,6 +324,55 @@ class CollectReports(unittest.TestCase):
             self.assertEqual(rows[0]['gpu'], 'Xclipse 540')
             self.assertEqual(rows[0]['driver'], 'Turnip TurnipZ 0.3.0 (Mesa 27.0.0-devel)')
             self.assertEqual(rows[0]['game_version'], '4.0.1')
+
+    def test_clamps_future_tested_on_to_issue_created_date(self):
+        import tomllib
+        with tempfile.TemporaryDirectory() as d:
+            root = fake_repo(d)
+            issue = self.app_issue(240, tested_on='2099-01-01')
+            issue['createdAt'] = '2026-12-28T05:25:47Z'
+            summary, _ = collect_reports.collect([issue], root=root)
+            self.assertEqual(summary['added_count'], 1)
+            rows = tomllib.loads((root / 'kits/0100152000022000/tests.toml').read_text(encoding='utf-8'))['device_reports']
+            self.assertEqual(rows[0]['tested_on'], '2026-12-28')
+
+
+class CloseInProgress(unittest.TestCase):
+    def test_new_kit_closes_labeled_and_unlabeled_wip_issues(self):
+        files = [('added', 'kits/0100152000022000/kit.toml'), ('added', 'kits/0100152000022000/profile/game.tsv')]
+        issues = [
+            {'number': 10, 'title': 'Mario Kart 8 Deluxe (0100152000022000)', 'labels': [{'name': 'kit-in-progress'}],
+             'author': {'login': 'alice'}, 'body': '### What it is\n\nA new game (no kit yet)\n'},
+            {'number': 11, 'title': 'Kit in progress: Mario Kart 8 Deluxe (0100152000022000)', 'labels': [],
+             'author': {'login': 'bob'}, 'body': 'Working on it.'},
+        ]
+        res = close_in_progress.find_matches(files, 'charlie', issues)
+        self.assertEqual(res, [
+            {'number': 10, 'title_id': '0100152000022000', 'is_new': True},
+            {'number': 11, 'title_id': '0100152000022000', 'is_new': True},
+        ])
+
+    def test_update_pr_closes_only_same_author_wip_issue(self):
+        files = [('modified', 'kits/0100152000022000/kit.toml')]
+        issues = [
+            {'number': 20, 'title': 'Kit in progress: Mario Kart 8 Deluxe (0100152000022000)', 'labels': [{'name': 'kit-in-progress'}],
+             'author': {'login': 'Alice'}, 'body': '### What it is\n\nA fix or improvement of an existing kit\n'},
+            {'number': 21, 'title': 'Kit in progress: Mario Kart 8 Deluxe (0100152000022000)', 'labels': [{'name': 'kit-in-progress'}],
+             'author': {'login': 'bob'}, 'body': '### What it is\n\nAnother version of a game that has a kit\n'},
+        ]
+        res = close_in_progress.find_matches(files, 'alice', issues)
+        self.assertEqual(res, [{'number': 20, 'title_id': '0100152000022000', 'is_new': False}])
+
+    def test_ignores_regular_bug_issues_and_bulk_prs(self):
+        new_files = [('added', 'kits/0100152000022000/kit.toml')]
+        bug_issue = [{'number': 30, 'title': 'Crash in MK8D (0100152000022000)', 'labels': [{'name': 'bug'}],
+                      'author': {'login': 'alice'}, 'body': '0100152000022000 crashes'}]
+        self.assertEqual(close_in_progress.find_matches(new_files, 'alice', bug_issue), [])
+
+        bulk_files = [(f'added', f'kits/010000000000000{i}/kit.toml') for i in range(6)]
+        wip_issue = [{'number': 31, 'title': 'Kit in progress: Test (0100000000000001)', 'labels': [{'name': 'kit-in-progress'}],
+                      'author': {'login': 'alice'}, 'body': ''}]
+        self.assertEqual(close_in_progress.find_matches(bulk_files, 'alice', wip_issue), [])
 
 
 if __name__ == '__main__':

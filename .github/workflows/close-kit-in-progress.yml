@@ -1,0 +1,78 @@
+# Close matching open "Kit in progress" issues when a kit pull request merges into dev (scripts/close_in_progress.py).
+# Uses the repository's GitHub App token so closures come from peanutsnative[bot].
+name: Close kit in progress
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  close:
+    name: Close matching kit-in-progress issues
+    if: github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'dev' && github.event.pull_request.head.ref != 'bot/test-reports'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          persist-credentials: false
+
+      - name: Check GitHub App secrets
+        id: app
+        env:
+          APP_ID: ${{ secrets.PEANUTS_APP_ID }}
+          APP_KEY: ${{ secrets.PEANUTS_APP_PRIVATE_KEY }}
+        run: |
+          if [ -n "$APP_ID" ] && [ -n "$APP_KEY" ]; then
+            echo "ready=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=0" >> "$GITHUB_OUTPUT"
+            echo "PEANUTS_APP_ID or PEANUTS_APP_PRIVATE_KEY is not configured yet. Skipping."
+          fi
+
+      - name: Create GitHub App token
+        id: token
+        if: steps.app.outputs.ready == '1'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.PEANUTS_APP_ID }}
+          private-key: ${{ secrets.PEANUTS_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Close matching Kit in progress issues
+        if: steps.app.outputs.ready == '1'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[] | "\(.status)\t\(.filename)"' > "$RUNNER_TEMP/files"
+          gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 200 \
+            --json number,title,labels,author,body > "$RUNNER_TEMP/issues.json"
+          python3 scripts/close_in_progress.py \
+            --files "$RUNNER_TEMP/files" \
+            --author "$AUTHOR" \
+            --issues "$RUNNER_TEMP/issues.json" > "$RUNNER_TEMP/matches.json"
+          jq -c '.[]' "$RUNNER_TEMP/matches.json" | while IFS= read -r row; do
+            num=$(printf '%s' "$row" | jq -r '.number')
+            tid=$(printf '%s' "$row" | jq -r '.title_id')
+            is_new=$(printf '%s' "$row" | jq -r '.is_new')
+            if [ "$is_new" = "true" ]; then
+              msg="Merged in #$PR (\`kits/$tid/\`). Thanks for the kit!"
+            else
+              msg="Updated in #$PR (\`kits/$tid/\`). Thanks for the contribution!"
+            fi
+            gh issue close "$num" --repo "$GITHUB_REPOSITORY" --comment "$msg" || true
+            echo "Closed #$num for $tid (is_new=$is_new)"
+          done
