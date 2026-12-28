@@ -1,0 +1,15 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "Moorechip Retroid Pocket 6"
+gpu = "Adreno 740"
+driver = "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)"
+game_version = "1.2"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "broken"
+minutes = 0
+tested_on = "2026-12-27"
+log = "https://github.com/user-attachments/files/36898684/0100830004FB6000-20261227-203157.log.txt"
+by = "tudorproca-tech"
+notes = "Crashes on launch on main thread (last svc 0x1d at sdk+0x77f7a8); log shows unknown nvnDeviceWaitForError lookup and unserved irs service."

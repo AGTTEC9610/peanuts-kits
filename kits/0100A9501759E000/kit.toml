@@ -2,8 +2,9 @@ format = "pnk/1"
 id = "peanuts/0100a9501759e000"
 title_id = "0100A9501759E000"
 name = "Emio - The Smiling Man: Famicom Detective Club"
-version = "1.0.0"
-released = "2026-12-26"
+version = "1.0.1"
+released = "2026-12-28"
+authors = ["marcinsz89"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100A9501759E000"
 

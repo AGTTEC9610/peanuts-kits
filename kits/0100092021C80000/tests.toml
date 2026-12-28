@@ -17,3 +17,15 @@ game_version = "1.0.1"
 status = "playable"
 minutes = 30.9
 notes = "From README.md: 31 minutes at 30 fps with saves, no crash."
+
+[[device_reports]]
+device = "ayn Odin3"
+gpu = "Adreno 830"
+driver = "Turnip Gen8 V39 (Vulkan 1.4.367)"
+game_version = "1.0.1"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+tested_on = "2026-12-28"
+by = "mursaat99"
+notes = "Works correctly on 1.0.1 (missing graphical elements were observed on unsupported 1.0.4)."

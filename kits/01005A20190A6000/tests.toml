@@ -17,3 +17,16 @@ game_version = "1.70"
 status = "playable"
 minutes = 5.5
 notes = "From README.md: Free Battle Practice fights at 30 fps. Story untested. One UI crash at character select."
+
+[[device_reports]]
+device = "Xiaomi 2312DRA50G"
+gpu = "Adreno 710"
+driver = "Turnip 710 720 & 722 v4.8-sw (Mesa 27.0.0 Vulkan 1.4.368)"
+game_version = "1.70"
+kit_version = "1.1.2"
+app_version = "0.2.3"
+status = "ingame"
+minutes = 3
+tested_on = "2026-12-27"
+by = "Malja321999"
+notes = "Visual bugs occur in-game, and the app force closes after a few minutes of playing."
