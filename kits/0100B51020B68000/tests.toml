@@ -1,0 +1,15 @@
+format = "pnk-tests/1"
+
+[[device_reports]]
+device = "OnePlus CPH2611"
+gpu = "Adreno 740"
+driver = "Turnip Balemuni Apex v2 ULTIMATE (SD 8 Gen 2 · Adreno 6xx/7xx/8xx · Android 13+) [b9a2bf3] (26.3.0-devel-kgsl-apex-v2-b9a2bf3)"
+game_version = "1.0.4"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 252
+tested_on = "2026-12-28"
+log = "https://github.com/user-attachments/files/36912947/0100B51020B68000-20261227-181158.log"
+by = "edible-funk"
+notes = "It worked very well with only the occasional flicker."

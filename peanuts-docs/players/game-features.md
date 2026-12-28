@@ -126,7 +126,7 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | Diablo III: Eternal Collection | `01001B300B9BE000` | Released | 0.2.3 | - | - | Supported | - | aspect, shaders | Adreno 740 (turnip) |
 | Digimon Story Cyber Sleuth: Complete Edition | `010014E00DB56000` | Released | 0.2.3 | - | - | Broken | - | shaders | Adreno 740 (turnip) |
 | Digimon Story Time Stranger | `010062E01FE0C000` | Released | 0.2.3 | - | - | Supported | patches | fps, shaders, prewarm | Adreno 740 (qualcomm), Adreno 740 (turnip) |
-| Disco Elysium - The Final Cut | `01006C5015E84000` | Released | 0.2.3 | - | - | Experimental | - | fps, shaders | Adreno 830 (turnip), Adreno 830 (qualcomm) |
+| Disco Elysium - The Final Cut | `01006C5015E84000` | Released | 0.2.3 | - | - | Supported | - | fps, shaders | Adreno 830 (turnip), Adreno 830 (qualcomm), Adreno 740 (turnip) |
 | Disgaea 4 Complete+ | `0100A9800E9B4000` | Released | 0.2.3 | - | 3 | Supported | - | shaders | Adreno 650 (turnip) |
 | Disney Dreamlight Valley | `0100D39012C1A000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip) |
 | Disney Epic Mickey: Rebrushed | `0100DA201EBF8000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
@@ -253,7 +253,7 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | Mario Party Superstars | `01006FE013472000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip) |
 | Mario Tennis Aces | `0100BDE00862A000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
 | Mario vs. Donkey Kong | `0100B99019412000` | Released | 0.2.3 | - | - | Supported | patches | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm), Adreno 722 (turnip) |
-| Marvel Ultimate Alliance 3: The Black Order | `010060700AC50000` | Released | 0.2.3 | - | 2 | Supported | - | recommend, fps, shaders | Adreno 740 (qualcomm), Adreno 740 (turnip) |
+| Marvel Ultimate Alliance 3: The Black Order | `010060700AC50000` | Released | 0.2.3 | - | 2 | Verified | - | recommend, fps, shaders | Adreno 740 (qualcomm), Adreno 740 (turnip), Adreno 825 (turnip) |
 | Master Detective Archives: RAIN CODE | `0100149019460000` | Released | 0.2.3 | - | - | Experimental | - | recommend, fps, shaders | Adreno 740 (turnip) |
 | Mega Man 11 | `0100B0C0086B0000` | Released | 0.2.3 | - | - | Supported | - | fps, shaders | Adreno 740 (turnip) |
 | Mega Man Legacy Collection | `01002D4007AE0000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
@@ -290,10 +290,10 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | NEO: The World Ends with You | `010043B013C5C000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (qualcomm), Adreno 740 (turnip) |
 | Neva | `01001D301B83A000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip) |
 | New Pokemon Snap | `0100F4300BF2C000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip) |
-| Ni no Kuni II: Revenant Kingdom | `0100BE7013E06000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 735 (turnip) |
+| Ni no Kuni II: Revenant Kingdom | `0100BE7013E06000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 735 (turnip), Adreno 840 (turnip) |
 | NieR:Automata The End of YoRHa Edition | `010056B015FE8000` | Released | 0.2.3 | - | - | 1.0.3: Untested, 1.0.2: Supported | patches | fps, shaders | Adreno 740 (turnip) |
 | NieR:Automata The End of YoRHa Edition | `0100B8E016F76000` | Released | 0.2.3 | - | - | Supported | patches | fps, shaders, prewarm | Adreno 740 (turnip), Adreno 740 (qualcomm) |
-| Nine Sols | `0100D810170D0000` | Released | 0.2.3 | - | - | Supported | - | recommend, shaders | - |
+| Nine Sols | `0100D810170D0000` | Released | 0.2.3 | - | - | Supported | - | recommend, shaders | Adreno 825 (turnip) |
 | NINJA GAIDEN: Ragebound | `0100781020710000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip) |
 | No Man's Sky | `0100853015E86000` | Released | 0.2.3 | - | - | Untested | - | options, shaders | - |
 | No More Heroes 3 | `01007C600EB42000` | Released | 0.2.3 | - | - | Experimental | - | recommend, fps, shaders | Adreno 740 (turnip) |
@@ -457,17 +457,17 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | Subnautica: Below Zero | `010014C011146000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
 | Suikoden I&II HD Remaster | `01004BD017080000` | Released | 0.2.3 | - | - | Experimental | - | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
 | SUPER BOMBERMAN R 2 | `0100B87017D94000` | Released | 0.2.3 | - | 3 | Verified | - | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
-| Super Mario 3D All-Stars | `010049900F546000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
+| Super Mario 3D All-Stars | `010049900F546000` | Released | 0.2.3 | - | - | Experimental | - | shaders | Adreno 825 (turnip), Adreno 830 (qualcomm) |
 | Super Mario 3D World + Bowser's Fury | `010028600EBDA000` | Released | 0.2.3 | - | - | 1.2.2: Supported, 1.1.0: Experimental | - | shaders | Adreno 740 (turnip) |
 | Super Mario Bros. Wonder | `010015100B514000` | Released | 0.2.3 | - | - | 1.0.0: Untested, 1.0.1: Untested, 1.2.0: Untested, 1.2.1: Supported | - | fps, aspect, shaders, prewarm | Adreno 740 (turnip), Adreno 740 (qualcomm) |
-| Super Mario Galaxy | `010099C022B96000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
+| Super Mario Galaxy | `010099C022B96000` | Released | 0.2.3 | - | - | Broken | - | shaders | Adreno 740 (turnip) |
 | Super Mario Galaxy 2 | `0100FD8022DAA000` | Released | 0.2.3 | - | - | Broken | - | shaders | Adreno 825 (turnip) |
 | Super Mario Odyssey | `0100000000010000` | Released | 0.2.3 | - | - | 1.3.0: Untested, 1.4.1: Supported | - | aspect, shaders, prewarm | Adreno 740 (turnip), Adreno 830 (turnip), Adreno 830 (qualcomm) |
 | Super Mario Party | `010036B0034E4000` | Coming | 0.3.0 | hid.vibration-session | - | Supported | - | shaders | Adreno 740 |
 | Super Mario Party Jamboree | `0100965017338000` | Released | 0.2.3 | - | 2 | Supported | - | shaders | Adreno 740 (turnip), Adreno 830 (turnip) |
 | Super Mario RPG | `0100BC0018138000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 830 (turnip), Adreno 740 (turnip) |
 | Super Monkey Ball Banana Rumble | `010031F019294000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
-| Super Nintendo Entertainment System - Nintendo Classics | `01008D300C50C000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
+| Super Nintendo Entertainment System - Nintendo Classics | `01008D300C50C000` | Released | 0.2.3 | - | - | Experimental | - | shaders | Adreno 825 (turnip) |
 | SUPER ROBOT WARS 30 (Korean version) | `0100ECB0129BE000` | Released | 0.2.3 | - | - | Untested | - | recommend, shaders | - |
 | SUPER ROBOT WARS X | `010026800E304000` | Released | 0.2.3 | - | 3 | Supported | - | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
 | SUPER ROBOT WARS Y | `010063301BD50000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 750 (qualcomm), Adreno 750 (turnip) |
@@ -476,16 +476,16 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | Taiko Risshiden V DX | `0100346017304000` | Released | 0.2.3 | - | - | Untested | patches | shaders | - |
 | Tales from the Borderlands | `0100F0C011A68000` | Released | 0.2.3 | - | 3 | Untested | - | shaders | - |
 | Tales of Berseria Remastered | `0100C2801F22C000` | Released | 0.2.3 | - | - | Untested | patches | shaders | - |
-| Tales of Berseria Remastered (Asian version) | `01003FD01F22E000` | Released | 0.2.3 | - | - | Untested | patches | shaders | - |
+| Tales of Berseria Remastered (Asian version) | `01003FD01F22E000` | Released | 0.2.3 | - | - | Supported | patches | shaders | Adreno 830 (turnip) |
 | Tales of Eternia Remastered | `010006E0230AC000` | Released | 0.2.3 | - | - | Supported | qcom-push-desc | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |
 | Tales of Vesperia: Definitive Edition | `01002C0008E52000` | Released | 0.2.3 | - | 3 | Supported | - | shaders | Adreno 830 (turnip) |
 | Team Sonic Racing | `010092B0091D0000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 619 (turnip) |
 | Teenage Mutant Ninja Turtles: Shredder's Revenge | `0100BB8017F24000` | Released | 0.2.3 | - | - | Experimental | - | fps, shaders | Adreno 830 (turnip) |
-| Terminator 2D: NO FATE | `0100B51020B68000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
+| Terminator 2D: NO FATE | `0100B51020B68000` | Released | 0.2.3 | - | - | Verified | - | shaders | Adreno 740 (turnip) |
 | Tetris Effect: Connected | `0100DE501433A000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip), Adreno 830 (turnip) |
 | The Binding of Isaac: Afterbirth+ | `010021C000B6A000` | Released | 0.2.3 | - | - | Supported | - | fps, shaders | Adreno 740 (turnip) |
 | The Binding of Isaac: Rebirth | `01009BC00C38A000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
-| The Great Ace Attorney Chronicles | `010036E00FB20000` | Released | 0.2.3 | - | - | Untested | - | shaders | - |
+| The Great Ace Attorney Chronicles | `010036E00FB20000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 830 (turnip) |
 | THE HOUSE OF THE DEAD 2: Remake | `01007A3024D10000` | Released | 0.2.3 | - | - | 1.0.0: Untested, 1.0.2: Experimental | - | recommend, shaders | Adreno 730 (turnip) |
 | THE HOUSE OF THE DEAD: Remake | `010088401495E000` | Released | 0.2.3 | - | - | 1.0.0: Untested, 1.1.0: Experimental | - | recommend, shaders | Adreno 730 (turnip) |
 | The Hundred Line -Last Defense Academy- | `010093C0215B4000` | Released | 0.2.3 | - | - | Supported | - | fps, shaders | Adreno 740 (qualcomm), Adreno 740 (turnip) |
@@ -551,5 +551,5 @@ Machine-readable version: [catalog/game-features.tsv](../../catalog/game-feature
 | Yoru, Tomosu | `0100C2901153C000` | Released | 0.2.3 | - | - | Untested | - | aspect, shaders | - |
 | Yoshi's Crafted World | `01006000040C2000` | Released | 0.2.3 | - | - | Supported | - | fps, shaders, prewarm | Adreno 750 (turnip), Adreno 750 (qualcomm), Adreno 740 (turnip) |
 | Ys Memoire: The Oath in Felghana | `0100F4001E3A0000` | Released | 0.2.3 | - | 3 | Supported | - | shaders | Adreno 740 (turnip) |
-| Zombie Army 4: Dead War | `01000BF0152FA000` | Released | 0.2.3 | - | 2 | Supported | patches | options, recommend, shaders | - |
+| Zombie Army 4: Dead War | `01000BF0152FA000` | Released | 0.2.3 | - | 2 | 1.0.0: Supported, 1.1.0: Untested | patches | options, recommend, shaders | Adreno 735 (turnip) |
 | ŌKAMI HD | `0100276009872000` | Released | 0.2.3 | - | - | Supported | - | shaders | Adreno 740 (turnip), Adreno 740 (qualcomm) |

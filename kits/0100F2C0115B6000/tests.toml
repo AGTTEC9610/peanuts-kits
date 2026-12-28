@@ -56,3 +56,15 @@ status = "playable"
 minutes = 86
 tested_on = "2026-12-26"
 by = "Atalay05"
+
+[[device_reports]]
+device = "realme RMX3823"
+gpu = "Adreno 740"
+driver = "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)"
+game_version = "1.4.3"
+kit_version = "1.1.6"
+app_version = "0.2.3"
+status = "playable"
+minutes = 13
+tested_on = "2026-12-28"
+by = "Code317"

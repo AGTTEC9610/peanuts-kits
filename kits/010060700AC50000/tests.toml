@@ -18,3 +18,17 @@ status = "playable"
 minutes = 11
 tested_on = "2026-12-21"
 notes = "From README.md: Played far into the story, to Chapter 10, at 29.9 fps with no crash. Needs the render_cond off setting."
+
+[[device_reports]]
+device = "OPPO PLE110"
+gpu = "Adreno 825"
+driver = "Turnip Gen8 V41 (Vulkan 1.4.370)"
+game_version = "4.0.1"
+kit_version = "1.0.1"
+app_version = "0.2.3"
+status = "playable"
+minutes = 12
+tested_on = "2026-12-28"
+log = "https://github.com/user-attachments/files/36907883/010060700AC50000-20261228-105306.log"
+by = "pantaleonjohnpaolo-sketch"
+notes = "Nothings wrong, but it become too hot at nebula battle, i think because of the frame lock at 60fps it become playable but too hot if you dont have coolers. [build-log-010060700AC50000-20261228-110952-f4b9ecdb97b648dead2b6cb8eb512a4c.zip](https://github.com/user-attachments/files/36907979/build-log-0"

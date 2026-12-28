@@ -9,3 +9,16 @@ status = "playable"
 minutes = 29
 tested_on = "2026-12-23"
 notes = "Carried over from README.md: 29.3-minute run from .pnk file (0100BE7013E06000-1.0.0.pnk) in handheld mode, mean 59.1 fps, no crash."
+
+[[device_reports]]
+device = "nubia NX809J"
+gpu = "Adreno 840"
+driver = "Turnip Rutabaga-26.10.10 (26.3.0-devel-b00479181d)"
+game_version = "1.10"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 3
+tested_on = "2026-12-28"
+by = "KohaPE"
+notes = "Got to world map on rolling hills game plays well"

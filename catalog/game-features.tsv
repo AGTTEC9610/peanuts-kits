@@ -13,7 +13,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100092021C80000	Tomb Raider: Definitive Edition	yes	0.2.3		custom		Supported	qcom-push-desc	shaders	Adreno 750 (turnip), Adreno 750 (qualcomm)
 010009E0263CA000	Moomin: Midsummer Madness	yes	0.2.3		unity		Verified		shaders	Adreno 740 (turnip)
 01000B202041A000	Dreadout	yes	0.2.3		unity	3	Verified		shaders	Adreno 740 (qualcomm), Adreno 740 (turnip)
-01000BF0152FA000	Zombie Army 4: Dead War	yes	0.2.3		custom	2	Supported	patches	options,recommend,shaders	
+01000BF0152FA000	Zombie Army 4: Dead War	yes	0.2.3		custom	2	1.0.0: Supported, 1.1.0: Untested	patches	options,recommend,shaders	Adreno 735 (turnip)
 01000EA014150000	FINAL FANTASY (Pixel Remaster)	yes	0.2.3		unity		Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 01000EE010B40000	Piczle Cross Adventure	yes	0.2.3		ue4		Untested		shaders	
 01000F1021FB0000	DRAGON QUEST MONSTERS: The Withered World	yes	0.2.3		ue4		Supported		fps,shaders	Adreno 740 (turnip)
@@ -105,7 +105,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 010035F022078000	DRAGON BALL: Sparking! ZERO	yes	0.2.3		ue4		Supported	patches	fps,shaders	Adreno 825 (turnip), Adreno 825 (qualcomm), Adreno 740 (turnip), Adreno 740 (qualcomm), Adreno 644 (turnip)
 0100367012A7E000	Iron Meat	yes	0.2.3		unity		Supported		shaders	Adreno 740 (turnip)
 010036B0034E4000	Super Mario Party	no	0.3.0	hid.vibration-session	custom		Supported		shaders	Adreno 740
-010036E00FB20000	The Great Ace Attorney Chronicles	yes	0.2.3		custom		Untested		shaders	
+010036E00FB20000	The Great Ace Attorney Chronicles	yes	0.2.3		custom		Supported		shaders	Adreno 830 (turnip)
 010038600B27E000	Bastion	yes	0.2.3		custom		Supported		shaders	Adreno 830 (turnip)
 010038B015560000	FINAL FANTASY TACTICS - The Ivalice Chronicles	yes	0.2.3		custom	1	1.2.0: Untested, 1.4.0: Untested, 1.5.0: Experimental	patches,extra-py	shaders	Adreno 740 (turnip)
 010038C00EC34000	UNDER NIGHT IN-BIRTH Exe:Late[cl-r]	yes	0.2.3		custom		Untested		shaders	
@@ -126,7 +126,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 01003F00163CE000	Batman: Arkham City	yes	0.2.3		custom	3	Verified		fps,shaders	Adreno 735 (qualcomm), Adreno 735 (turnip)
 01003F201C5BA000	Piczle Cross: Story of Seasons	yes	0.2.3		ue4		Untested		shaders	
 01003FC01670C000	13 Sentinels: Aegis Rim	yes	0.2.3		custom		Experimental		shaders	Adreno 740 (turnip)
-01003FD01F22E000	Tales of Berseria Remastered (Asian version)	yes	0.2.3		unity		Untested	patches	shaders	
+01003FD01F22E000	Tales of Berseria Remastered (Asian version)	yes	0.2.3		unity		Supported	patches	shaders	Adreno 830 (turnip)
 010040801A4C8000	Blasphemous 2	yes	0.2.3		unity		Untested		shaders	
 010042000A986000	DRAGON QUEST BUILDERS 2	yes	0.2.3		custom		Untested		shaders	
 0100429011144000	Subnautica	yes	0.2.3		unity		Untested		shaders	
@@ -141,7 +141,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 010046701B488000	SHINOBI: Art of Vengeance	yes	0.2.3		unity	3	Supported		shaders	Adreno 740 (turnip)
 01004680124E6000	Bloodstained: Curse of the Moon 2	yes	0.2.3		custom		Untested		shaders	
 010047000E9AA000	AO Tennis 2	yes	0.2.3		custom		Supported		shaders	Adreno 740 (qualcomm), Adreno 740 (turnip)
-010049900F546000	Super Mario 3D All-Stars	yes	0.2.3		custom		Untested		shaders	
+010049900F546000	Super Mario 3D All-Stars	yes	0.2.3		custom		Experimental		shaders	Adreno 825 (turnip), Adreno 830 (qualcomm)
 010049901D704000	Shin chan: Shiro and the Coal Town	yes	0.2.3		unity	3	Supported		shaders	Adreno 740 (qualcomm), Adreno 740 (turnip)
 01004A4010FEA000	Bayonetta 3	yes	0.2.3		custom		Supported		fps,shaders	
 01004AB00A260000	DARK SOULS: REMASTERED	yes	0.2.3		custom		Supported	patches	fps,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
@@ -186,7 +186,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 01005FF002E2A000	Rayman Legends: Definitive Edition	yes	0.2.3		custom		Untested		shaders	
 01006000040C2000	Yoshi's Crafted World	yes	0.2.3		ue4		Supported		fps,shaders,prewarm	Adreno 750 (turnip), Adreno 750 (qualcomm), Adreno 740 (turnip)
 0100606026F12000	FINAL FANTASY RESONANCE	yes	0.2.3		ue4		Supported		fps,aspect,shaders,prewarm	Adreno 650 (turnip)
-010060700AC50000	Marvel Ultimate Alliance 3: The Black Order	yes	0.2.3		custom	2	Supported		recommend,fps,shaders	Adreno 740 (qualcomm), Adreno 740 (turnip)
+010060700AC50000	Marvel Ultimate Alliance 3: The Black Order	yes	0.2.3		custom	2	Verified		recommend,fps,shaders	Adreno 740 (qualcomm), Adreno 740 (turnip), Adreno 825 (turnip)
 010060A00B53C000	Broforce	yes	0.2.3		unity		Supported		shaders	Adreno 740 (qualcomm), Adreno 740 (turnip)
 010061501E5C4000	Picross -LogiartGrimoire-	yes	0.2.3		custom		Untested		shaders	
 010061D00DB74000	Ori and the Blind Forest: Definitive Edition	yes	0.2.3		unity		Supported		shaders	Adreno 750 (qualcomm), Adreno 750 (turnip)
@@ -219,7 +219,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 01006C100EC08000	Minecraft Dungeons	yes	0.2.3		ue4	3	Verified		fps,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 01006C300E9F0000	DRAGON QUEST XI S: Echoes of an Elusive Age - Definitive Edition	yes	0.2.3		ue4		1.0.3: Untested, 1.0.4: Supported		fps,shaders	Adreno 740 (turnip)
 01006C5012DCE000	Romance of the Three Kingdoms XIV with Power Up Kit (KR)	yes	0.2.3		custom	3	Supported		shaders	Adreno 840 (turnip)
-01006C5015E84000	Disco Elysium - The Final Cut	yes	0.2.3		custom		Experimental		fps,shaders	Adreno 830 (turnip), Adreno 830 (qualcomm)
+01006C5015E84000	Disco Elysium - The Final Cut	yes	0.2.3		custom		Supported		fps,shaders	Adreno 830 (turnip), Adreno 830 (qualcomm), Adreno 740 (turnip)
 01006C5027060000	Magical Girl Witch Trials	yes	0.2.3		unity		Untested		shaders	
 01006C7021024000	MotoGP 25	yes	0.2.3		ue4		Supported		shaders	Adreno 740 (turnip)
 01006D0017F7A000	Mario & Luigi: Brothership	yes	0.2.3		ue4		Supported		recommend,fps,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
@@ -292,7 +292,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 01008C8012920000	Dying Light Platinum Edition	yes	0.2.3		custom		Experimental		fps,shaders	Adreno 830 (turnip)
 01008CB0156BC000	The Legend of Heroes: Trails into Reverie	yes	0.2.3		custom		Untested	patches	shaders	
 01008CF01BAAC000	The Legend of Zelda: Echoes of Wisdom	yes	0.2.3		nintendo		Supported	patches,firmware-fonts	fps,aspect,shaders	
-01008D300C50C000	Super Nintendo Entertainment System - Nintendo Classics	yes	0.2.3		custom		Untested		shaders	
+01008D300C50C000	Super Nintendo Entertainment System - Nintendo Classics	yes	0.2.3		custom		Experimental		shaders	Adreno 825 (turnip)
 01008D4007A1E000	Outlast: Bundle of Terror	yes	0.2.3		custom		Untested	patches	options,shaders	
 01008D7016438000	13 Sentinels: Aegis Rim (Asia)	yes	0.2.3		custom		Experimental		shaders	Adreno 750 (turnip)
 01008D9022462000	The Rogue Prince of Persia	yes	0.2.3		unity	3	Supported		fps,shaders	Adreno 740 (turnip)
@@ -322,7 +322,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 010097F018538000	DAVE THE DIVER	yes	0.2.3		unity		Experimental		fps,aspect,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 01009970122E4000	Borderlands 3 Ultimate Edition	yes	0.2.3		ue4		Supported		fps,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 010099A00BC1E000	Resident Evil 4	yes	0.2.3		custom		Experimental		aspect,shaders,prewarm	Adreno 740 (turnip)
-010099C022B96000	Super Mario Galaxy	yes	0.2.3		custom		Untested		shaders	
+010099C022B96000	Super Mario Galaxy	yes	0.2.3		custom		Broken		shaders	Adreno 740 (turnip)
 01009AD023F90000	PICROSS S CAPCOM CLASSICS edition	yes	0.2.3		custom		Untested		shaders	
 01009B2016104000	Picross S7	yes	0.2.3		custom	3	Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 01009B50139A8000	Doraemon Story of Seasons - Friends of the Great Kingdom	yes	0.2.3		unity		Supported		fps,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
@@ -379,7 +379,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100B4001F81C000	Citizen Sleeper 2: Starward Vector	yes	0.2.3		unity		Supported		recommend,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 0100B41013C82000	Cruis'n Blast	yes	0.2.3		unity		Supported		recommend,shaders	Adreno 740 (turnip)
 0100B4101459A000	Hatsune Miku Logic Paint S	yes	0.2.3		custom		Untested		shaders	
-0100B51020B68000	Terminator 2D: NO FATE	yes	0.2.3		custom		Untested		shaders	
+0100B51020B68000	Terminator 2D: NO FATE	yes	0.2.3		custom		Verified		shaders	Adreno 740 (turnip)
 0100B63016916000	My Time at Sandrock	yes	0.2.3		unity		Supported		fps,aspect,shaders	
 0100B6400CA56000	DAEMON X MACHINA	yes	0.2.3		custom		Untested	patches	fps,shaders	
 0100B6800B5C8000	Graveyard Keeper	yes	0.2.3		custom		Untested		shaders	
@@ -401,7 +401,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100BD9004AB6000	Kingdom: New Lands	yes	0.2.3		custom		Untested		shaders	
 0100BDE00862A000	Mario Tennis Aces	yes	0.2.3		custom		Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 0100BDF0197C8000	Once Upon a Katamari	yes	0.2.3		unity		Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
-0100BE7013E06000	Ni no Kuni II: Revenant Kingdom	yes	0.2.3		custom		Supported		shaders	Adreno 735 (turnip)
+0100BE7013E06000	Ni no Kuni II: Revenant Kingdom	yes	0.2.3		custom		Supported		shaders	Adreno 735 (turnip), Adreno 840 (turnip)
 0100BF00112C0000	Catherine: Full Body	yes	0.2.3		custom		Supported		shaders	Adreno 830 (turnip)
 0100BF500207C000	Bloodstained: Ritual of the Night	yes	0.2.3		ue4		Untested		fps,shaders	
 0100C1101EE5A000	High On Life	yes	0.2.3		ue5	2	Supported		shaders	
@@ -455,7 +455,7 @@ title_id	name	released	min_app	needs	engine	engine_baseline	tested	requirements	
 0100D7000C2C6000	Katamari Damacy REROLL	yes	0.2.3		unity		Supported	patches	shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 0100D7B01AE58000	Picross S＋	yes	0.2.3		custom	2	Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 0100D7C01F254000	DRAGON QUEST I & II HD-2D Remake	yes	0.2.3		ue4		Supported		fps,shaders	Adreno 740 (turnip), Adreno 740 (qualcomm), Adreno 750 (turnip)
-0100D810170D0000	Nine Sols	yes	0.2.3		unity		Supported		recommend,shaders	
+0100D810170D0000	Nine Sols	yes	0.2.3		unity		Supported		recommend,shaders	Adreno 825 (turnip)
 0100D90020486000	Dog Man: Mission Impawsible	yes	0.2.3		unity		Supported		shaders	Adreno 740 (turnip), Adreno 740 (qualcomm)
 0100D9601A994000	One Piece Odyssey Deluxe Edition	yes	0.2.3		ue4		Experimental		fps,shaders	Adreno 740 (turnip)
 0100D9D00EE8C000	Atelier Ayesha: The Alchemist of Dusk DX	yes	0.2.3		custom	3	Experimental		fps,shaders	Adreno 740 (qualcomm), Adreno 740 (turnip)

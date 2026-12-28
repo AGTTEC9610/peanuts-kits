@@ -29,3 +29,15 @@ tested_on = "2026-12-25"
 log = "https://github.com/user-attachments/files/36850966/0100A5C00D162000-20261225-153042.log"
 by = "gritr6-art"
 notes = "I think it has something to do with the background moving. Ran great but with side scroller levels, and it was even noticeable a bit while moving on the top down map, there is this weird choppy look like almost screen tearing but horizontally, almost like all the moving images are going back and for"
+
+[[device_reports]]
+device = "AYANEO Pocket ACE"
+gpu = "Adreno 740"
+driver = "Turnip 27.0.0-R2 (Vulkan 1.4.367)"
+game_version = "1.3.7"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "ingame"
+minutes = 2
+tested_on = "2026-12-27"
+by = "doriangauberville-ui"

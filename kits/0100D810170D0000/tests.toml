@@ -16,3 +16,16 @@ game_version = "1.5"
 status = "playable"
 tested_on = "2026-12-21"
 notes = "From README.md: Same scripted route reached player control at median 60 fps, no crash."
+
+[[device_reports]]
+device = "Xiaomi 25053PC47I"
+gpu = "Adreno 825"
+driver = "Turnip_A8xx_P1-Fix (Vulkan 1.4.370)"
+game_version = "1.5"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 6
+tested_on = "2026-12-28"
+log = "https://github.com/user-attachments/files/36908060/0100D810170D0000-20261228-084126.log"
+by = "Thudham"

@@ -1,1 +1,14 @@
 format = "pnk-tests/1"
+
+[[device_reports]]
+device = "LENOVO TB322FC"
+gpu = "Adreno 830"
+driver = "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)"
+game_version = "1.0.0"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+tested_on = "2026-12-27"
+log = "https://github.com/user-attachments/files/36898627/010036E00FB20000-20261227-223610.txt"
+by = "gopocan"
+notes = "Three different game episodes were tested over a period of 20 minutes. No issues were found."

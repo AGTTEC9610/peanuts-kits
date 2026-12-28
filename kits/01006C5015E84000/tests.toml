@@ -17,3 +17,15 @@ game_version = "?"
 status = "menus"
 tested_on = "2026-12-04"
 notes = "From README.md: Reported run without log: main menu only."
+
+[[device_reports]]
+device = "AYN Thor"
+gpu = "Adreno 740"
+driver = "Turnip Gen8 V39-patched (Vulkan 1.4.367)"
+game_version = "?"
+kit_version = "1.0.0"
+app_version = "0.2.3"
+status = "playable"
+minutes = 16
+tested_on = "2026-12-27"
+by = "jakegoldm"
